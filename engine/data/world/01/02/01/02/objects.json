@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010201020001": {
+      "vnum": "O010201020001",
+      "name": {
+        "pt": "Relíquia de Mercado das Lanternas",
+        "en": "Relic of Lantern Market"
+      },
+      "description": {
+        "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam.",
+        "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 9,
+      "stackable": false
+    }
+  }
+}

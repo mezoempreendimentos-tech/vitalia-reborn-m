@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/02/02",
+  "zone_name": {
+    "pt": "Mosteiro do Sino Partido",
+    "en": "Broken Bell Monastery"
+  },
+  "rooms": {
+    "R010202020001": {
+      "vnum": "R010202020001",
+      "name": {
+        "pt": "Limiar — Mosteiro do Sino Partido",
+        "en": "Limiar — Broken Bell Monastery"
+      },
+      "description": {
+        "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia. Este é o limiar de Mosteiro do Sino Partido.",
+        "en": "Um sino rachado marca horas que não pertencem ao mesmo dia. This is the limiar of Broken Bell Monastery."
+      },
+      "exits": {
+        "east": "R010202020002",
+        "south": "R010202010004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "monastery"
+        }
+      }
+    },
+    "R010202020002": {
+      "vnum": "R010202020002",
+      "name": {
+        "pt": "Caminho Interior — Mosteiro do Sino Partido",
+        "en": "Caminho Interior — Broken Bell Monastery"
+      },
+      "description": {
+        "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia. Este é o caminho interior de Mosteiro do Sino Partido.",
+        "en": "Um sino rachado marca horas que não pertencem ao mesmo dia. This is the caminho interior of Broken Bell Monastery."
+      },
+      "exits": {
+        "east": "R010202020003",
+        "west": "R010202020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "monastery"
+        }
+      }
+    },
+    "R010202020003": {
+      "vnum": "R010202020003",
+      "name": {
+        "pt": "Santuário Velado — Mosteiro do Sino Partido",
+        "en": "Santuário Velado — Broken Bell Monastery"
+      },
+      "description": {
+        "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia. Este é o santuário velado de Mosteiro do Sino Partido.",
+        "en": "Um sino rachado marca horas que não pertencem ao mesmo dia. This is the santuário velado of Broken Bell Monastery."
+      },
+      "exits": {
+        "east": "R010202020004",
+        "west": "R010202020002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "monastery"
+        }
+      }
+    },
+    "R010202020004": {
+      "vnum": "R010202020004",
+      "name": {
+        "pt": "Saída Distante — Mosteiro do Sino Partido",
+        "en": "Saída Distante — Broken Bell Monastery"
+      },
+      "description": {
+        "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia. Este é o saída distante de Mosteiro do Sino Partido.",
+        "en": "Um sino rachado marca horas que não pertencem ao mesmo dia. This is the saída distante of Broken Bell Monastery."
+      },
+      "exits": {
+        "west": "R010202020003",
+        "north": "R010202030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "monastery"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010301050001": {
+      "vnum": "O010301050001",
+      "name": {
+        "pt": "Relíquia de Arquivo de Osso",
+        "en": "Relic of Bone Archive"
+      },
+      "description": {
+        "pt": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas.",
+        "en": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 22,
+      "stackable": false
+    }
+  }
+}

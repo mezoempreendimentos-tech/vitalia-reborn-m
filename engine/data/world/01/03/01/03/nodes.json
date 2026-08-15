@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010301030001": {
+      "vnum": "N010301030001",
+      "room": "R010301030002",
+      "name": {
+        "pt": "Veio de Deserto das Agulhas",
+        "en": "Needle Desert vein"
+      },
+      "kind": "resource",
+      "resource": "T010301030001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

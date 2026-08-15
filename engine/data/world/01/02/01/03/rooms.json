@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/01/03",
+  "zone_name": {
+    "pt": "Jardins de Aster",
+    "en": "Aster Gardens"
+  },
+  "rooms": {
+    "R010201030001": {
+      "vnum": "R010201030001",
+      "name": {
+        "pt": "Limiar — Jardins de Aster",
+        "en": "Limiar — Aster Gardens"
+      },
+      "description": {
+        "pt": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. Este é o limiar de Jardins de Aster.",
+        "en": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. This is the limiar of Aster Gardens."
+      },
+      "exits": {
+        "east": "R010201030002",
+        "south": "R010201020004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "garden"
+        }
+      }
+    },
+    "R010201030002": {
+      "vnum": "R010201030002",
+      "name": {
+        "pt": "Caminho Interior — Jardins de Aster",
+        "en": "Caminho Interior — Aster Gardens"
+      },
+      "description": {
+        "pt": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. Este é o caminho interior de Jardins de Aster.",
+        "en": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. This is the caminho interior of Aster Gardens."
+      },
+      "exits": {
+        "east": "R010201030003",
+        "west": "R010201030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "garden"
+        }
+      }
+    },
+    "R010201030003": {
+      "vnum": "R010201030003",
+      "name": {
+        "pt": "Santuário Velado — Jardins de Aster",
+        "en": "Santuário Velado — Aster Gardens"
+      },
+      "description": {
+        "pt": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. Este é o santuário velado de Jardins de Aster.",
+        "en": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. This is the santuário velado of Aster Gardens."
+      },
+      "exits": {
+        "east": "R010201030004",
+        "west": "R010201030002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "garden"
+        }
+      }
+    },
+    "R010201030004": {
+      "vnum": "R010201030004",
+      "name": {
+        "pt": "Saída Distante — Jardins de Aster",
+        "en": "Saída Distante — Aster Gardens"
+      },
+      "description": {
+        "pt": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. Este é o saída distante de Jardins de Aster.",
+        "en": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo. This is the saída distante of Aster Gardens."
+      },
+      "exits": {
+        "west": "R010201030003",
+        "north": "R010201040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "garden"
+        }
+      }
+    }
+  }
+}

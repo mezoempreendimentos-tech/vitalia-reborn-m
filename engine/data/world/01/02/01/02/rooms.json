@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/01/02",
+  "zone_name": {
+    "pt": "Mercado das Lanternas",
+    "en": "Lantern Market"
+  },
+  "rooms": {
+    "R010201020001": {
+      "vnum": "R010201020001",
+      "name": {
+        "pt": "Limiar — Mercado das Lanternas",
+        "en": "Limiar — Lantern Market"
+      },
+      "description": {
+        "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. Este é o limiar de Mercado das Lanternas.",
+        "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. This is the limiar of Lantern Market."
+      },
+      "exits": {
+        "east": "R010201020002",
+        "south": "R010201010004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "urban"
+        }
+      }
+    },
+    "R010201020002": {
+      "vnum": "R010201020002",
+      "name": {
+        "pt": "Caminho Interior — Mercado das Lanternas",
+        "en": "Caminho Interior — Lantern Market"
+      },
+      "description": {
+        "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. Este é o caminho interior de Mercado das Lanternas.",
+        "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. This is the caminho interior of Lantern Market."
+      },
+      "exits": {
+        "east": "R010201020003",
+        "west": "R010201020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "urban"
+        }
+      }
+    },
+    "R010201020003": {
+      "vnum": "R010201020003",
+      "name": {
+        "pt": "Santuário Velado — Mercado das Lanternas",
+        "en": "Santuário Velado — Lantern Market"
+      },
+      "description": {
+        "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. Este é o santuário velado de Mercado das Lanternas.",
+        "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. This is the santuário velado of Lantern Market."
+      },
+      "exits": {
+        "east": "R010201020004",
+        "west": "R010201020002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "urban"
+        }
+      }
+    },
+    "R010201020004": {
+      "vnum": "R010201020004",
+      "name": {
+        "pt": "Saída Distante — Mercado das Lanternas",
+        "en": "Saída Distante — Lantern Market"
+      },
+      "description": {
+        "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. Este é o saída distante de Mercado das Lanternas.",
+        "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam. This is the saída distante of Lantern Market."
+      },
+      "exits": {
+        "west": "R010201020003",
+        "north": "R010201030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "urban"
+        }
+      }
+    }
+  }
+}

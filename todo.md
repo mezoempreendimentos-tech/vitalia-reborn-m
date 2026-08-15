@@ -18,3 +18,14 @@
 - [x] Gerar, revisar e aplicar a migration do perfil de personagem vinculado ao OAuth.
 - [x] Corrigir o registro incompatível dos comandos Jordh que bloqueava a inicialização do núcleo Python.
 - [x] Validar uma sessão autenticada ao vivo, incluindo o terminal, o status em tempo real e os painéis em desktop e mobile.
+- [x] Inventariar todos os motores, módulos, zonas, manifestos, testes e pendências documentadas do núcleo Aethernus.
+- [x] Formalizar a tabela de VNUMs e reservar o Limbo exclusivamente para testes, sem progressão principal.
+- [x] Consolidar uma matriz explícita entre o roadmap e os motores efetivamente entregues, identificando qualquer lacuna remanescente.
+- [x] Criar e conectar vinte zonas de jogo distintas, com salas, exits, entidades, recursos e progressão coerente.
+- [x] Estender os comandos, os dados de mundo e os painéis web para expor os novos sistemas ao jogador.
+- [x] Criar testes de integridade para VNUMs, conexões entre zonas, carregamento de dados e fluxos dos novos motores.
+- [x] Validar cenários multiplayer assíncronos, incluindo sessões concorrentes e estado compartilhado do mundo.
+- [x] Documentar o catálogo de zonas, sistemas implementados, progressão e operação da expansão.
+- [x] Criar testes funcionais dedicados para cada motor da expansão, incluindo Athena, e registrar a cobertura por sistema.
+- [x] Criar painéis web para quests, facções, mutações, economia e ciclo temporal, conectados à sessão real de jogo.
+- [x] Adicionar smoke checks ponta a ponta para os novos comandos e sistemas expostos ao jogador.

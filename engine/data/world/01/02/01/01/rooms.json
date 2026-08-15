@@ -1,0 +1,96 @@
+{
+  "zone_path": "01/02/01/01",
+  "zone_name": {
+    "pt": "Porta Calcinada",
+    "en": "Calcinated Gate"
+  },
+  "rooms": {
+    "R010201010001": {
+      "vnum": "R010201010001",
+      "name": {
+        "pt": "Limiar — Porta Calcinada",
+        "en": "Limiar — Calcinated Gate"
+      },
+      "description": {
+        "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. Este é o limiar de Porta Calcinada.",
+        "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. This is the limiar of Calcinated Gate."
+      },
+      "exits": {
+        "east": "R010201010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ruins"
+        }
+      }
+    },
+    "R010201010002": {
+      "vnum": "R010201010002",
+      "name": {
+        "pt": "Caminho Interior — Porta Calcinada",
+        "en": "Caminho Interior — Calcinated Gate"
+      },
+      "description": {
+        "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. Este é o caminho interior de Porta Calcinada.",
+        "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. This is the caminho interior of Calcinated Gate."
+      },
+      "exits": {
+        "east": "R010201010003",
+        "west": "R010201010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ruins"
+        }
+      }
+    },
+    "R010201010003": {
+      "vnum": "R010201010003",
+      "name": {
+        "pt": "Santuário Velado — Porta Calcinada",
+        "en": "Santuário Velado — Calcinated Gate"
+      },
+      "description": {
+        "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. Este é o santuário velado de Porta Calcinada.",
+        "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. This is the santuário velado of Calcinated Gate."
+      },
+      "exits": {
+        "east": "R010201010004",
+        "west": "R010201010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ruins"
+        }
+      }
+    },
+    "R010201010004": {
+      "vnum": "R010201010004",
+      "name": {
+        "pt": "Saída Distante — Porta Calcinada",
+        "en": "Saída Distante — Calcinated Gate"
+      },
+      "description": {
+        "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. Este é o saída distante de Porta Calcinada.",
+        "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu. This is the saída distante of Calcinated Gate."
+      },
+      "exits": {
+        "west": "R010201010003",
+        "north": "R010201020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ruins"
+        }
+      }
+    }
+  }
+}

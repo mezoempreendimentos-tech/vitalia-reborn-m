@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010302010001": {
+      "vnum": "O010302010001",
+      "name": {
+        "pt": "Relíquia de Porto de Nhal",
+        "en": "Relic of Nhal Harbor"
+      },
+      "description": {
+        "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros.",
+        "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 23,
+      "stackable": false
+    }
+  }
+}

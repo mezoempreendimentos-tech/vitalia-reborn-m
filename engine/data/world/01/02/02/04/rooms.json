@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/02/04",
+  "zone_name": {
+    "pt": "Vila de Ferrugem",
+    "en": "Rust Village"
+  },
+  "rooms": {
+    "R010202040001": {
+      "vnum": "R010202040001",
+      "name": {
+        "pt": "Limiar — Vila de Ferrugem",
+        "en": "Limiar — Rust Village"
+      },
+      "description": {
+        "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. Este é o limiar de Vila de Ferrugem.",
+        "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. This is the limiar of Rust Village."
+      },
+      "exits": {
+        "east": "R010202040002",
+        "south": "R010202030004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "industrial"
+        }
+      }
+    },
+    "R010202040002": {
+      "vnum": "R010202040002",
+      "name": {
+        "pt": "Caminho Interior — Vila de Ferrugem",
+        "en": "Caminho Interior — Rust Village"
+      },
+      "description": {
+        "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. Este é o caminho interior de Vila de Ferrugem.",
+        "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. This is the caminho interior of Rust Village."
+      },
+      "exits": {
+        "east": "R010202040003",
+        "west": "R010202040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "industrial"
+        }
+      }
+    },
+    "R010202040003": {
+      "vnum": "R010202040003",
+      "name": {
+        "pt": "Santuário Velado — Vila de Ferrugem",
+        "en": "Santuário Velado — Rust Village"
+      },
+      "description": {
+        "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. Este é o santuário velado de Vila de Ferrugem.",
+        "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. This is the santuário velado of Rust Village."
+      },
+      "exits": {
+        "east": "R010202040004",
+        "west": "R010202040002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "industrial"
+        }
+      }
+    },
+    "R010202040004": {
+      "vnum": "R010202040004",
+      "name": {
+        "pt": "Saída Distante — Vila de Ferrugem",
+        "en": "Saída Distante — Rust Village"
+      },
+      "description": {
+        "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. Este é o saída distante de Vila de Ferrugem.",
+        "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está. This is the saída distante of Rust Village."
+      },
+      "exits": {
+        "west": "R010202040003",
+        "north": "R010202050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "industrial"
+        }
+      }
+    }
+  }
+}

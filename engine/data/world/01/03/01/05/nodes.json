@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010301050001": {
+      "vnum": "N010301050001",
+      "room": "R010301050002",
+      "name": {
+        "pt": "Veio de Arquivo de Osso",
+        "en": "Bone Archive vein"
+      },
+      "kind": "resource",
+      "resource": "T010301050001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

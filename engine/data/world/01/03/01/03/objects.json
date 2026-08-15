@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010301030001": {
+      "vnum": "O010301030001",
+      "name": {
+        "pt": "Relíquia de Deserto das Agulhas",
+        "en": "Relic of Needle Desert"
+      },
+      "description": {
+        "pt": "Torres finas perfuram o céu e projetam sombras que chegam antes de você.",
+        "en": "Torres finas perfuram o céu e projetam sombras que chegam antes de você."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 20,
+      "stackable": false
+    }
+  }
+}

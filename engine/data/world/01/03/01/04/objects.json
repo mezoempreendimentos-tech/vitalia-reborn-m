@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010301040001": {
+      "vnum": "O010301040001",
+      "name": {
+        "pt": "Relíquia de Fenda do Trovão",
+        "en": "Relic of Thunder Rift"
+      },
+      "description": {
+        "pt": "Cada trovão abre por instantes um caminho que não estava ali.",
+        "en": "Cada trovão abre por instantes um caminho que não estava ali."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 21,
+      "stackable": false
+    }
+  }
+}

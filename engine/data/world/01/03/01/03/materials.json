@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010301030001": {
+      "vnum": "T010301030001",
+      "name": {
+        "pt": "Essência de Deserto das Agulhas",
+        "en": "Essence of Needle Desert"
+      },
+      "category": "resource",
+      "quality": 3,
+      "weight": 1,
+      "value": 16,
+      "stackable": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/01/01",
+  "zone_name": {
+    "pt": "Porta Calcinada",
+    "en": "Calcinated Gate"
+  },
+  "zone_description": {
+    "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu.",
+    "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010201010001",
+      "type": "mob",
+      "rooms": [
+        "R010201010003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010201010001",
+      "type": "node",
+      "rooms": [
+        "R010201010002"
+      ],
+      "qty": 1
+    }
+  ]
+}

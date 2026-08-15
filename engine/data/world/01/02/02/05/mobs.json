@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010202050001": {
+      "vnum": "M010202050001",
+      "room": "R010202050003",
+      "name": {
+        "pt": "Guardião de Campos de Íris Cinzenta",
+        "en": "Guardian of Grey Iris Fields"
+      },
+      "level": 10,
+      "health": 112,
+      "xp": 35,
+      "aggressive": false
+    }
+  }
+}

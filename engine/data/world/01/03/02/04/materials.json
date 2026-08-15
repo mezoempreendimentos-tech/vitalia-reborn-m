@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010302040001": {
+      "vnum": "T010302040001",
+      "name": {
+        "pt": "Essência de Cripta das Marés",
+        "en": "Essence of Tide Crypt"
+      },
+      "category": "resource",
+      "quality": 4,
+      "weight": 1,
+      "value": 22,
+      "stackable": true
+    }
+  }
+}

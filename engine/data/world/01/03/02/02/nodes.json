@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010302020001": {
+      "vnum": "N010302020001",
+      "room": "R010302020002",
+      "name": {
+        "pt": "Veio de Floresta de Cobre",
+        "en": "Copperwood vein"
+      },
+      "kind": "resource",
+      "resource": "T010302020001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

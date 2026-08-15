@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010202010001": {
+      "vnum": "M010202010001",
+      "room": "R010202010003",
+      "name": {
+        "pt": "Guardião de Bosque de Vellum",
+        "en": "Guardian of Vellum Grove"
+      },
+      "level": 6,
+      "health": 80,
+      "xp": 23,
+      "aggressive": false
+    }
+  }
+}

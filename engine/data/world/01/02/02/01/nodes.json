@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010202010001": {
+      "vnum": "N010202010001",
+      "room": "R010202010002",
+      "name": {
+        "pt": "Veio de Bosque de Vellum",
+        "en": "Vellum Grove vein"
+      },
+      "kind": "resource",
+      "resource": "T010202010001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

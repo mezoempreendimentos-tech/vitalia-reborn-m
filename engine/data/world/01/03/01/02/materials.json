@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010301020001": {
+      "vnum": "T010301020001",
+      "name": {
+        "pt": "Essência de Catedral Submersa",
+        "en": "Essence of Sunken Cathedral"
+      },
+      "category": "resource",
+      "quality": 3,
+      "weight": 1,
+      "value": 15,
+      "stackable": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/02/02",
+  "zone_name": {
+    "pt": "Mosteiro do Sino Partido",
+    "en": "Broken Bell Monastery"
+  },
+  "zone_description": {
+    "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia.",
+    "en": "Um sino rachado marca horas que não pertencem ao mesmo dia."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010202020001",
+      "type": "mob",
+      "rooms": [
+        "R010202020003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010202020001",
+      "type": "node",
+      "rooms": [
+        "R010202020002"
+      ],
+      "qty": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010302010001": {
+      "vnum": "M010302010001",
+      "room": "R010302010003",
+      "name": {
+        "pt": "Guardião de Porto de Nhal",
+        "en": "Guardian of Nhal Harbor"
+      },
+      "level": 16,
+      "health": 160,
+      "xp": 53,
+      "aggressive": false
+    }
+  }
+}

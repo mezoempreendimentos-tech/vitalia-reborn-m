@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010301050001": {
+      "vnum": "M010301050001",
+      "room": "R010301050003",
+      "name": {
+        "pt": "Guardião de Arquivo de Osso",
+        "en": "Guardian of Bone Archive"
+      },
+      "level": 15,
+      "health": 152,
+      "xp": 50,
+      "aggressive": false
+    }
+  }
+}

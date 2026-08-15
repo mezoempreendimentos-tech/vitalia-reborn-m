@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010201040001": {
+      "vnum": "O010201040001",
+      "name": {
+        "pt": "Relíquia de Pedreira de Vidro",
+        "en": "Relic of Glass Quarry"
+      },
+      "description": {
+        "pt": "A rocha translúcida canta quando os cinzéis acertam a veia certa.",
+        "en": "A rocha translúcida canta quando os cinzéis acertam a veia certa."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 11,
+      "stackable": false
+    }
+  }
+}

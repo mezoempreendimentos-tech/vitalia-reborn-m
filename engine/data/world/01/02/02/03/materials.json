@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010202030001": {
+      "vnum": "T010202030001",
+      "name": {
+        "pt": "Essência de Ravina das Pontes Mortas",
+        "en": "Essence of Deadbridge Ravine"
+      },
+      "category": "resource",
+      "quality": 2,
+      "weight": 1,
+      "value": 11,
+      "stackable": true
+    }
+  }
+}

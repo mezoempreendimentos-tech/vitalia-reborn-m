@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010301010001": {
+      "vnum": "O010301010001",
+      "name": {
+        "pt": "Relíquia de Estação Abandonada",
+        "en": "Relic of Abandoned Station"
+      },
+      "description": {
+        "pt": "Trilhos enterrados apontam para partidas que foram adiadas por séculos.",
+        "en": "Trilhos enterrados apontam para partidas que foram adiadas por séculos."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 18,
+      "stackable": false
+    }
+  }
+}

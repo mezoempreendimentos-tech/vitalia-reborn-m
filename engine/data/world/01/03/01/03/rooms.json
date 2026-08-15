@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/01/03",
+  "zone_name": {
+    "pt": "Deserto das Agulhas",
+    "en": "Needle Desert"
+  },
+  "rooms": {
+    "R010301030001": {
+      "vnum": "R010301030001",
+      "name": {
+        "pt": "Limiar — Deserto das Agulhas",
+        "en": "Limiar — Needle Desert"
+      },
+      "description": {
+        "pt": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. Este é o limiar de Deserto das Agulhas.",
+        "en": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. This is the limiar of Needle Desert."
+      },
+      "exits": {
+        "east": "R010301030002",
+        "south": "R010301020004"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "desert"
+        }
+      }
+    },
+    "R010301030002": {
+      "vnum": "R010301030002",
+      "name": {
+        "pt": "Caminho Interior — Deserto das Agulhas",
+        "en": "Caminho Interior — Needle Desert"
+      },
+      "description": {
+        "pt": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. Este é o caminho interior de Deserto das Agulhas.",
+        "en": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. This is the caminho interior of Needle Desert."
+      },
+      "exits": {
+        "east": "R010301030003",
+        "west": "R010301030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "desert"
+        }
+      }
+    },
+    "R010301030003": {
+      "vnum": "R010301030003",
+      "name": {
+        "pt": "Santuário Velado — Deserto das Agulhas",
+        "en": "Santuário Velado — Needle Desert"
+      },
+      "description": {
+        "pt": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. Este é o santuário velado de Deserto das Agulhas.",
+        "en": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. This is the santuário velado of Needle Desert."
+      },
+      "exits": {
+        "east": "R010301030004",
+        "west": "R010301030002"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "desert"
+        }
+      }
+    },
+    "R010301030004": {
+      "vnum": "R010301030004",
+      "name": {
+        "pt": "Saída Distante — Deserto das Agulhas",
+        "en": "Saída Distante — Needle Desert"
+      },
+      "description": {
+        "pt": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. Este é o saída distante de Deserto das Agulhas.",
+        "en": "Torres finas perfuram o céu e projetam sombras que chegam antes de você. This is the saída distante of Needle Desert."
+      },
+      "exits": {
+        "west": "R010301030003",
+        "north": "R010301040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "desert"
+        }
+      }
+    }
+  }
+}

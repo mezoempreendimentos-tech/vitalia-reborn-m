@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010202040001": {
+      "vnum": "N010202040001",
+      "room": "R010202040002",
+      "name": {
+        "pt": "Veio de Vila de Ferrugem",
+        "en": "Rust Village vein"
+      },
+      "kind": "resource",
+      "resource": "T010202040001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

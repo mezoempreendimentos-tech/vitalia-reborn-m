@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010201050001": {
+      "vnum": "T010201050001",
+      "name": {
+        "pt": "Essência de Pântano de Sal",
+        "en": "Essence of Salt Marsh"
+      },
+      "category": "resource",
+      "quality": 1,
+      "weight": 1,
+      "value": 8,
+      "stackable": true
+    }
+  }
+}

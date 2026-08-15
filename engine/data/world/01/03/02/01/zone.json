@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/03/02/01",
+  "zone_name": {
+    "pt": "Porto de Nhal",
+    "en": "Nhal Harbor"
+  },
+  "zone_description": {
+    "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros.",
+    "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010302010001",
+      "type": "mob",
+      "rooms": [
+        "R010302010003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010302010001",
+      "type": "node",
+      "rooms": [
+        "R010302010002"
+      ],
+      "qty": 1
+    }
+  ]
+}

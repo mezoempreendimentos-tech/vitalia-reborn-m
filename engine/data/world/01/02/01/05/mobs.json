@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010201050001": {
+      "vnum": "M010201050001",
+      "room": "R010201050003",
+      "name": {
+        "pt": "Guardião de Pântano de Sal",
+        "en": "Guardian of Salt Marsh"
+      },
+      "level": 5,
+      "health": 72,
+      "xp": 20,
+      "aggressive": false
+    }
+  }
+}

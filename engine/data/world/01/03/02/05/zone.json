@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/03/02/05",
+  "zone_name": {
+    "pt": "Coroa de Khar",
+    "en": "Crown of Khar"
+  },
+  "zone_description": {
+    "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino.",
+    "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010302050001",
+      "type": "mob",
+      "rooms": [
+        "R010302050003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010302050001",
+      "type": "node",
+      "rooms": [
+        "R010302050002"
+      ],
+      "qty": 1
+    }
+  ]
+}

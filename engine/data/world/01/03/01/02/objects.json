@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010301020001": {
+      "vnum": "O010301020001",
+      "name": {
+        "pt": "Relíquia de Catedral Submersa",
+        "en": "Relic of Sunken Cathedral"
+      },
+      "description": {
+        "pt": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos.",
+        "en": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 19,
+      "stackable": false
+    }
+  }
+}

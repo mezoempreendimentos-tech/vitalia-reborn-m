@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010202050001": {
+      "vnum": "O010202050001",
+      "name": {
+        "pt": "Relíquia de Campos de Íris Cinzenta",
+        "en": "Relic of Grey Iris Fields"
+      },
+      "description": {
+        "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil.",
+        "en": "Flores pálidas viram o rosto para quem carrega um segredo útil."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 17,
+      "stackable": false
+    }
+  }
+}

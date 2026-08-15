@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010201020001": {
+      "vnum": "T010201020001",
+      "name": {
+        "pt": "Essência de Mercado das Lanternas",
+        "en": "Essence of Lantern Market"
+      },
+      "category": "resource",
+      "quality": 1,
+      "weight": 1,
+      "value": 5,
+      "stackable": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010301010001": {
+      "vnum": "M010301010001",
+      "room": "R010301010003",
+      "name": {
+        "pt": "Guardião de Estação Abandonada",
+        "en": "Guardian of Abandoned Station"
+      },
+      "level": 11,
+      "health": 120,
+      "xp": 38,
+      "aggressive": false
+    }
+  }
+}

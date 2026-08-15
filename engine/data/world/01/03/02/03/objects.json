@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010302030001": {
+      "vnum": "O010302030001",
+      "name": {
+        "pt": "Relíquia de Observatório de Vael",
+        "en": "Relic of Vael Observatory"
+      },
+      "description": {
+        "pt": "Lentes antigas observam as luas como se elas fossem observadoras em retorno.",
+        "en": "Lentes antigas observam as luas como se elas fossem observadoras em retorno."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 25,
+      "stackable": false
+    }
+  }
+}

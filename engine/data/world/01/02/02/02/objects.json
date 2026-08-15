@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010202020001": {
+      "vnum": "O010202020001",
+      "name": {
+        "pt": "Relíquia de Mosteiro do Sino Partido",
+        "en": "Relic of Broken Bell Monastery"
+      },
+      "description": {
+        "pt": "Um sino rachado marca horas que não pertencem ao mesmo dia.",
+        "en": "Um sino rachado marca horas que não pertencem ao mesmo dia."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 14,
+      "stackable": false
+    }
+  }
+}

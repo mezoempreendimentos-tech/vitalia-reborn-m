@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010302050001": {
+      "vnum": "M010302050001",
+      "room": "R010302050003",
+      "name": {
+        "pt": "Guardião de Coroa de Khar",
+        "en": "Guardian of Crown of Khar"
+      },
+      "level": 20,
+      "health": 192,
+      "xp": 65,
+      "aggressive": false
+    }
+  }
+}

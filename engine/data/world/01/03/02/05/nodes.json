@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010302050001": {
+      "vnum": "N010302050001",
+      "room": "R010302050002",
+      "name": {
+        "pt": "Veio de Coroa de Khar",
+        "en": "Crown of Khar vein"
+      },
+      "kind": "resource",
+      "resource": "T010302050001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

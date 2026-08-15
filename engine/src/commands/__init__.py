@@ -29,6 +29,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
         socials,
         toggles,
         util,
+        world,
         wiz,
         # Módulos preservados da outra personalidade
         look,
@@ -44,6 +45,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
     character.register(registry, host)
     hecate.register(registry, host)
     jordh.register(registry, host)
+    world.register(registry, host)
     socials.register(registry, host)
     toggles.register(registry, host)
     util.register(registry, host)

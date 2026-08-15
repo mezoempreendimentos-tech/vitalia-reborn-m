@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/01/05",
+  "zone_name": {
+    "pt": "Pântano de Sal",
+    "en": "Salt Marsh"
+  },
+  "zone_description": {
+    "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais.",
+    "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010201050001",
+      "type": "mob",
+      "rooms": [
+        "R010201050003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010201050001",
+      "type": "node",
+      "rooms": [
+        "R010201050002"
+      ],
+      "qty": 1
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/02/04",
+  "zone_name": {
+    "pt": "Cripta das Marés",
+    "en": "Tide Crypt"
+  },
+  "rooms": {
+    "R010302040001": {
+      "vnum": "R010302040001",
+      "name": {
+        "pt": "Limiar — Cripta das Marés",
+        "en": "Limiar — Tide Crypt"
+      },
+      "description": {
+        "pt": "As sepulturas só abrem quando o mar decide contar uma verdade. Este é o limiar de Cripta das Marés.",
+        "en": "As sepulturas só abrem quando o mar decide contar uma verdade. This is the limiar of Tide Crypt."
+      },
+      "exits": {
+        "east": "R010302040002",
+        "south": "R010302030004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302040002": {
+      "vnum": "R010302040002",
+      "name": {
+        "pt": "Caminho Interior — Cripta das Marés",
+        "en": "Caminho Interior — Tide Crypt"
+      },
+      "description": {
+        "pt": "As sepulturas só abrem quando o mar decide contar uma verdade. Este é o caminho interior de Cripta das Marés.",
+        "en": "As sepulturas só abrem quando o mar decide contar uma verdade. This is the caminho interior of Tide Crypt."
+      },
+      "exits": {
+        "east": "R010302040003",
+        "west": "R010302040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302040003": {
+      "vnum": "R010302040003",
+      "name": {
+        "pt": "Santuário Velado — Cripta das Marés",
+        "en": "Santuário Velado — Tide Crypt"
+      },
+      "description": {
+        "pt": "As sepulturas só abrem quando o mar decide contar uma verdade. Este é o santuário velado de Cripta das Marés.",
+        "en": "As sepulturas só abrem quando o mar decide contar uma verdade. This is the santuário velado of Tide Crypt."
+      },
+      "exits": {
+        "east": "R010302040004",
+        "west": "R010302040002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302040004": {
+      "vnum": "R010302040004",
+      "name": {
+        "pt": "Saída Distante — Cripta das Marés",
+        "en": "Saída Distante — Tide Crypt"
+      },
+      "description": {
+        "pt": "As sepulturas só abrem quando o mar decide contar uma verdade. Este é o saída distante de Cripta das Marés.",
+        "en": "As sepulturas só abrem quando o mar decide contar uma verdade. This is the saída distante of Tide Crypt."
+      },
+      "exits": {
+        "west": "R010302040003",
+        "north": "R010302050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    }
+  }
+}

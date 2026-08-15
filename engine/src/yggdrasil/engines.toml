@@ -76,3 +76,48 @@ listen_to = []
 [engines.jordh.config]
 day_length_ticks = 1
 season_length_days = 30
+
+[engines.kairos]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.kairos.config]
+phase_ticks = 20
+
+[engines.midas]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["quest_completed"]
+
+[engines.midas.config]
+starting_copper = 40
+
+[engines.moiras]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["room_entered", "death", "gather_success"]
+
+[engines.athena]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["attack", "room_entered"]
+
+[engines.athena.config]
+decision_interval_ticks = 4
+
+[engines.tyr]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["quest_completed"]
+
+[engines.kali]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["death", "spell_cast"]

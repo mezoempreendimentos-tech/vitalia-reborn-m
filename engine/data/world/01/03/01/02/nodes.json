@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010301020001": {
+      "vnum": "N010301020001",
+      "room": "R010301020002",
+      "name": {
+        "pt": "Veio de Catedral Submersa",
+        "en": "Sunken Cathedral vein"
+      },
+      "kind": "resource",
+      "resource": "T010301020001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

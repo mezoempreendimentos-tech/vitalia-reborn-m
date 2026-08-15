@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010301040001": {
+      "vnum": "M010301040001",
+      "room": "R010301040003",
+      "name": {
+        "pt": "Guardião de Fenda do Trovão",
+        "en": "Guardian of Thunder Rift"
+      },
+      "level": 14,
+      "health": 144,
+      "xp": 47,
+      "aggressive": false
+    }
+  }
+}

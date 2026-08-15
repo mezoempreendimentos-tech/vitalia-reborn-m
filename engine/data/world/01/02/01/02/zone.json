@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/01/02",
+  "zone_name": {
+    "pt": "Mercado das Lanternas",
+    "en": "Lantern Market"
+  },
+  "zone_description": {
+    "pt": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam.",
+    "en": "Mercadores trocam mapas, rumores e promessas sob lanternas que não apagam."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010201020001",
+      "type": "mob",
+      "rooms": [
+        "R010201020003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010201020001",
+      "type": "node",
+      "rooms": [
+        "R010201020002"
+      ],
+      "qty": 1
+    }
+  ]
+}

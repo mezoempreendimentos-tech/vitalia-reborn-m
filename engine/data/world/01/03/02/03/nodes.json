@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010302030001": {
+      "vnum": "N010302030001",
+      "room": "R010302030002",
+      "name": {
+        "pt": "Veio de Observatório de Vael",
+        "en": "Vael Observatory vein"
+      },
+      "kind": "resource",
+      "resource": "T010302030001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010201020001": {
+      "vnum": "N010201020001",
+      "room": "R010201020002",
+      "name": {
+        "pt": "Veio de Mercado das Lanternas",
+        "en": "Lantern Market vein"
+      },
+      "kind": "resource",
+      "resource": "T010201020001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010201030001": {
+      "vnum": "M010201030001",
+      "room": "R010201030003",
+      "name": {
+        "pt": "Guardião de Jardins de Aster",
+        "en": "Guardian of Aster Gardens"
+      },
+      "level": 3,
+      "health": 56,
+      "xp": 14,
+      "aggressive": false
+    }
+  }
+}

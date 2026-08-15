@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/02/01",
+  "zone_name": {
+    "pt": "Porto de Nhal",
+    "en": "Nhal Harbor"
+  },
+  "rooms": {
+    "R010302010001": {
+      "vnum": "R010302010001",
+      "name": {
+        "pt": "Limiar — Porto de Nhal",
+        "en": "Limiar — Nhal Harbor"
+      },
+      "description": {
+        "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. Este é o limiar de Porto de Nhal.",
+        "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. This is the limiar of Nhal Harbor."
+      },
+      "exits": {
+        "east": "R010302010002",
+        "south": "R010301050004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302010002": {
+      "vnum": "R010302010002",
+      "name": {
+        "pt": "Caminho Interior — Porto de Nhal",
+        "en": "Caminho Interior — Nhal Harbor"
+      },
+      "description": {
+        "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. Este é o caminho interior de Porto de Nhal.",
+        "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. This is the caminho interior of Nhal Harbor."
+      },
+      "exits": {
+        "east": "R010302010003",
+        "west": "R010302010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302010003": {
+      "vnum": "R010302010003",
+      "name": {
+        "pt": "Santuário Velado — Porto de Nhal",
+        "en": "Santuário Velado — Nhal Harbor"
+      },
+      "description": {
+        "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. Este é o santuário velado de Porto de Nhal.",
+        "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. This is the santuário velado of Nhal Harbor."
+      },
+      "exits": {
+        "east": "R010302010004",
+        "west": "R010302010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    },
+    "R010302010004": {
+      "vnum": "R010302010004",
+      "name": {
+        "pt": "Saída Distante — Porto de Nhal",
+        "en": "Saída Distante — Nhal Harbor"
+      },
+      "description": {
+        "pt": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. Este é o saída distante de Porto de Nhal.",
+        "en": "Navios sem bandeira atracam apenas quando a maré apaga seus rastros. This is the saída distante of Nhal Harbor."
+      },
+      "exits": {
+        "west": "R010302010003",
+        "north": "R010302020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "coast"
+        }
+      }
+    }
+  }
+}

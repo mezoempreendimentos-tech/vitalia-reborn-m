@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/02/02",
+  "zone_name": {
+    "pt": "Floresta de Cobre",
+    "en": "Copperwood"
+  },
+  "rooms": {
+    "R010302020001": {
+      "vnum": "R010302020001",
+      "name": {
+        "pt": "Limiar — Floresta de Cobre",
+        "en": "Limiar — Copperwood"
+      },
+      "description": {
+        "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. Este é o limiar de Floresta de Cobre.",
+        "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. This is the limiar of Copperwood."
+      },
+      "exits": {
+        "east": "R010302020002",
+        "south": "R010302010004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010302020002": {
+      "vnum": "R010302020002",
+      "name": {
+        "pt": "Caminho Interior — Floresta de Cobre",
+        "en": "Caminho Interior — Copperwood"
+      },
+      "description": {
+        "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. Este é o caminho interior de Floresta de Cobre.",
+        "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. This is the caminho interior of Copperwood."
+      },
+      "exits": {
+        "east": "R010302020003",
+        "west": "R010302020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010302020003": {
+      "vnum": "R010302020003",
+      "name": {
+        "pt": "Santuário Velado — Floresta de Cobre",
+        "en": "Santuário Velado — Copperwood"
+      },
+      "description": {
+        "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. Este é o santuário velado de Floresta de Cobre.",
+        "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. This is the santuário velado of Copperwood."
+      },
+      "exits": {
+        "east": "R010302020004",
+        "west": "R010302020002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010302020004": {
+      "vnum": "R010302020004",
+      "name": {
+        "pt": "Saída Distante — Floresta de Cobre",
+        "en": "Saída Distante — Copperwood"
+      },
+      "description": {
+        "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. Este é o saída distante de Floresta de Cobre.",
+        "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram. This is the saída distante of Copperwood."
+      },
+      "exits": {
+        "west": "R010302020003",
+        "north": "R010302030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010201040001": {
+      "vnum": "N010201040001",
+      "room": "R010201040002",
+      "name": {
+        "pt": "Veio de Pedreira de Vidro",
+        "en": "Glass Quarry vein"
+      },
+      "kind": "resource",
+      "resource": "T010201040001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

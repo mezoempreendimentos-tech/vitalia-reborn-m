@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010302030001": {
+      "vnum": "M010302030001",
+      "room": "R010302030003",
+      "name": {
+        "pt": "Guardião de Observatório de Vael",
+        "en": "Guardian of Vael Observatory"
+      },
+      "level": 18,
+      "health": 176,
+      "xp": 59,
+      "aggressive": false
+    }
+  }
+}

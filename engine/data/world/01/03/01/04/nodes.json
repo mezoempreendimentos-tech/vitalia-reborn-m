@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010301040001": {
+      "vnum": "N010301040001",
+      "room": "R010301040002",
+      "name": {
+        "pt": "Veio de Fenda do Trovão",
+        "en": "Thunder Rift vein"
+      },
+      "kind": "resource",
+      "resource": "T010301040001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

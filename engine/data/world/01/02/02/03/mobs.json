@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010202030001": {
+      "vnum": "M010202030001",
+      "room": "R010202030003",
+      "name": {
+        "pt": "Guardião de Ravina das Pontes Mortas",
+        "en": "Guardian of Deadbridge Ravine"
+      },
+      "level": 8,
+      "health": 96,
+      "xp": 29,
+      "aggressive": false
+    }
+  }
+}

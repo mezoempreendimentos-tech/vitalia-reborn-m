@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010302040001": {
+      "vnum": "N010302040001",
+      "room": "R010302040002",
+      "name": {
+        "pt": "Veio de Cripta das Marés",
+        "en": "Tide Crypt vein"
+      },
+      "kind": "resource",
+      "resource": "T010302040001",
+      "max_resource": 8,
+      "current_resource": 62
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010201010001": {
+      "vnum": "M010201010001",
+      "room": "R010201010003",
+      "name": {
+        "pt": "Guardião de Porta Calcinada",
+        "en": "Guardian of Calcinated Gate"
+      },
+      "level": 1,
+      "health": 40,
+      "xp": 8,
+      "aggressive": false
+    }
+  }
+}

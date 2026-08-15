@@ -48,7 +48,7 @@ class TelnetServer:
         session_registry: "SessionRegistry | None" = None,
         hermes: "Hermes | None" = None,
         default_lang: str = "pt",
-        spawn_room: str = "R010101010001",
+        spawn_room: str = "R010201010001",
     ) -> None:
         self.host = host
         self.port = port

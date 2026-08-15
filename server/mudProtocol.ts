@@ -25,6 +25,14 @@ export type MudStatus = {
     exits: string[];
   };
   inventory: MudInventoryItem[];
+  systems: {
+    wallet: number;
+    timePhase: string;
+    className: string;
+    quests: Array<{ id: string; progress: number; done: boolean }>;
+    factions: Record<string, number>;
+    mutation: { name?: string; expires_at?: number };
+  };
   updatedAt: number;
 };
 
@@ -116,6 +124,16 @@ export const MUD_COMMAND_HINTS = [
   "atacar",
   "coletar",
   "examinar",
+  "quests",
+  "aceitar",
+  "facção",
+  "jurar",
+  "mutações",
+  "classe",
+  "carteira",
+  "comprar",
+  "vender",
+  "hora",
   "ajuda",
   "sair",
 ];

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010202020001": {
+      "vnum": "M010202020001",
+      "room": "R010202020003",
+      "name": {
+        "pt": "Guardião de Mosteiro do Sino Partido",
+        "en": "Guardian of Broken Bell Monastery"
+      },
+      "level": 7,
+      "health": 88,
+      "xp": 26,
+      "aggressive": false
+    }
+  }
+}

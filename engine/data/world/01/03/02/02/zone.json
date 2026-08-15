@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/03/02/02",
+  "zone_name": {
+    "pt": "Floresta de Cobre",
+    "en": "Copperwood"
+  },
+  "zone_description": {
+    "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram.",
+    "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010302020001",
+      "type": "mob",
+      "rooms": [
+        "R010302020003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010302020001",
+      "type": "node",
+      "rooms": [
+        "R010302020002"
+      ],
+      "qty": 1
+    }
+  ]
+}

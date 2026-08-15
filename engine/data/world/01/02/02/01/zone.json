@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/02/01",
+  "zone_name": {
+    "pt": "Bosque de Vellum",
+    "en": "Vellum Grove"
+  },
+  "zone_description": {
+    "pt": "As folhas carregam inscrições que se reorganizam com o vento.",
+    "en": "As folhas carregam inscrições que se reorganizam com o vento."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010202010001",
+      "type": "mob",
+      "rooms": [
+        "R010202010003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010202010001",
+      "type": "node",
+      "rooms": [
+        "R010202010002"
+      ],
+      "qty": 1
+    }
+  ]
+}

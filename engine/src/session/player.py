@@ -20,6 +20,7 @@ from yggdrasil.component import Component
 from yggdrasil.i18n import pick
 from yggdrasil.room_loader import RoomLoader
 from yggdrasil.tag_store import TagStore
+from shared.live_state import load_json, player_path, save_json
 
 if TYPE_CHECKING:
     from engines.hermes import Hermes
@@ -484,7 +485,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "attack.you_engage": "Você entra em combate com {name}.\r\n",
         "attack.you_hit": "Você atinge {name} causando {amount} de dano.\r\n",
         "attack.you_missed": "Você ataca {name} mas não causa dano.\r\n",
-        "banner.welcome": "Bem-vindo ao Limbo. O limiar entre o nada e o tudo.\r\nDigite 'olhar' para ver ao redor, 'ajuda' para comandos, 'sair' para sair.\r\n",
+        "banner.welcome": "Bem-vindo a Aethernus. O mundo responde a cada escolha.\r\nDigite 'olhar' para ver ao redor, 'ajuda' para comandos, 'sair' para sair.\r\n",
         "commands.error": "Algo deu errado ao processar esse comando.\r\n",
         "commands.help": "Comandos disponíveis:\r\n  look / olhar            — ver ao redor\r\n  examine / examinar <tgt> — examinar um mob, node, etc.\r\n  <direção>                — mover (norte, sul, leste, oeste, etc.)\r\n  go <dir> / ir <dir>      — mover (verbo explícito)\r\n  gather / coletar <node>  — coletar de um node\r\n  skin / esfolar <mob>     — esfolar um mob morto (precisa de faca)\r\n  attack <mob> / atacar    — entrar em combate com mob\r\n  flee / fugir             — tentar fugir do combate (50%)\r\n  surrender / render       — se render (encerra combate)\r\n  drink / beber            — beber de um node com líquido\r\n  eat / comer              — comer item de comida do inventário (ou node)\r\n  inventory / inventario   — ver seu inventário\r\n  recipes                  — ver receitas conhecidas\r\n  study / estudiar <rec>   — aprender receita de pergaminho\r\n  craft / forjar / cozinhar — começar craft (stateful)\r\n  needs / necessidades     — ver sede, fome, HP, nível\r\n  help / ajuda             — esta mensagem\r\n  quit / sair              — sair\r\n",
         "commands.unknown": "Comando desconhecido. Digite 'ajuda' para ver o que você pode fazer.\r\n",
@@ -959,7 +960,7 @@ class PlayerSession:
         session_registry: "SessionRegistry | None" = None,
         hermes: "Hermes | None" = None,
         default_lang: str = "pt",
-        spawn_room: str = "R010101010001",
+        spawn_room: str = "R010201010001",
     ) -> None:
         self.reader = reader
         self.writer = writer
@@ -1155,10 +1156,32 @@ class PlayerSession:
         character_key = str(payload.get("characterKey", ""))[:64]
         display_name = str(payload.get("displayName", ""))[:80]
         if character_key:
+            old_entity_id = self.entity_id
+            if character_key != old_entity_id:
+                if self._session_registry is not None:
+                    self._session_registry.unregister(old_entity_id)
+                initial_tags = self._tag_store._tags.pop(old_entity_id, {})
+                persisted = load_json(player_path(character_key), {})
+                persisted_tags = persisted.get("tags") if isinstance(persisted, dict) else None
+                self._tag_store._tags[character_key] = persisted_tags if isinstance(persisted_tags, dict) else initial_tags
+                if isinstance(persisted, dict) and isinstance(persisted.get("current_room"), str):
+                    self.current_room = persisted["current_room"]
+                self.entity_id = character_key
+                if self._session_registry is not None:
+                    self._session_registry.register(self.entity_id, self)
             self.web_session = {
                 "characterKey": character_key,
-                "displayName": display_name or self.entity_id,
+                "displayName": display_name or character_key,
             }
+
+    def _save_web_state(self) -> None:
+        if self.web_session is None:
+            return
+        save_json(player_path(self.entity_id), {
+            "current_room": self.current_room,
+            "tags": self._tag_store.get_all(self.entity_id),
+            "saved_at": int(asyncio.get_running_loop().time() * 1000),
+        })
 
     def _web_status(self) -> dict[str, Any]:
         health = component_mod.get(self._tag_store, self.entity_id, "Health")
@@ -1181,6 +1204,13 @@ class PlayerSession:
                 "quantity": int(item.get("qty", item.get("quantity", 1)) or 1),
                 "vnum": vnum,
             })
+        wallets = load_json("midas/wallets.json", {})
+        quests = load_json("moiras/quests.json", {})
+        reputations = load_json("tyr/reputation.json", {})
+        mutation = component_mod.get(self._tag_store, self.entity_id, "Mutation")
+        archetype = component_mod.get(self._tag_store, self.entity_id, "Archetype")
+        character_quests = quests.get(self.entity_id, {}) if isinstance(quests, dict) else {}
+        character_reputations = reputations.get(self.entity_id, {}) if isinstance(reputations, dict) else {}
         return {
             "characterName": self.web_session.get("displayName", self.entity_id) if self.web_session else self.entity_id,
             "characterKey": self.web_session.get("characterKey", self.entity_id) if self.web_session else self.entity_id,
@@ -1195,6 +1225,17 @@ class PlayerSession:
             "xpToNext": int(char_mod.get_xp_to_next(self._tag_store, self.entity_id)),
             "location": {"id": self.current_room, "name": room_name, "exits": exits_list},
             "inventory": inventory,
+            "systems": {
+                "wallet": int(wallets.get(self.entity_id, 40)) if isinstance(wallets, dict) else 40,
+                "timePhase": str(self._tag_store.get("WORLD", "kairos.phase", "dawn")),
+                "className": str(archetype.get("name", "errante")) if archetype else "errante",
+                "quests": [
+                    {"id": str(quest_id), "progress": int(quest.get("progress", 0)), "done": bool(quest.get("done", 0))}
+                    for quest_id, quest in character_quests.items() if isinstance(quest, dict)
+                ],
+                "factions": {str(name): int(value) for name, value in character_reputations.items()},
+                "mutation": mutation.tags if mutation else {},
+            },
             "updatedAt": int(asyncio.get_running_loop().time() * 1000),
         }
 
@@ -1433,6 +1474,7 @@ class PlayerSession:
             pass
         finally:
             self.alive = False
+            self._save_web_state()
             # Desregistra do SessionRegistry
             if self._session_registry is not None:
                 self._session_registry.unregister(self.entity_id)
