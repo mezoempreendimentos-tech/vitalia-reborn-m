@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "version": "2026-08-14",
+    "description": "Jordh — tabela de eclipses (Slice E2). 3 tipos canônicos quando as 2 luas se alinham. Cycle: LCM(28,35) = 140 dias. Efeito: regen multiplier (boost ou penalty).",
+    "rule": "Cycle dos eclipses é o LCM dos cycles das luas (28 e 35 = 140). Em D=0 do cycle, tipos baseados em phase de cada lua. duration_days = quantos dias o efeito dura. regen_modifier = multiplicador no regen do node (1.0 = normal, >1 = boost, <1 = penalty)."
+  },
+  "eclipses": {
+    "double_full_moon": {
+      "label_en": "double full moon",
+      "label_pt": "duas luas cheias",
+      "lore": "Vael e Dusca em fase cheia simultânea. O céu dobra em luz. Regen duplica.",
+      "condition": "vael_phase == 'full' AND dusca_phase == 'full'",
+      "duration_days": 1,
+      "regen_modifier": 2.0,
+      "rarity": "raríssimo (LCM-based)"
+    },
+    "double_new_moon": {
+      "label_en": "double new moon",
+      "label_pt": "duas luas novas",
+      "lore": "Vael e Dusca em fase nova simultânea. Escuridão absoluta. Plantas murcham.",
+      "condition": "vael_phase == 'new' AND dusca_phase == 'new'",
+      "duration_days": 1,
+      "regen_modifier": 0.0,
+      "rarity": "raríssimo"
+    },
+    "vael_eclipses_dusca": {
+      "label_en": "Vael eclipses Dusca",
+      "label_pt": "Vael eclipsa Dusca",
+      "lore": "Vael em fase nova sobrepõe Dusca em fase cheia. Dusca escurece por 1 dia.",
+      "condition": "vael_phase == 'new' AND dusca_phase == 'full'",
+      "duration_days": 1,
+      "regen_modifier": 0.7,
+      "rarity": "incomum (1× a cada 140 dias no D=0)"
+    }
+  }
+}

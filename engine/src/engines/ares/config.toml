@@ -1,0 +1,9 @@
+# Ares — motor de combate (modelo v0.2: 1 round por tick, sem cooldown)
+# regen_per_tick: HP regenerado por tick (apenas fora de combate).
+#   Respeita Health.regen per-entity (se for 0, não regenera).
+# state_default_duration: duração padrão (em ticks) de stunned, prone, etc.
+# death_threshold_hp: HP mínimo que dispara `death`. (0 = quando HP=0)
+
+regen_per_tick = 1
+state_default_duration = 3
+death_threshold_hp = 0

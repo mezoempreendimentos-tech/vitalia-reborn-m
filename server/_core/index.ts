@@ -8,6 +8,7 @@ import { registerStorageProxy } from "./storageProxy";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import { registerMudWebSocket, shutdownMudBridge } from "../mudBridge";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -44,6 +45,7 @@ async function startServer() {
       createContext,
     })
   );
+  registerMudWebSocket(server);
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);
@@ -61,6 +63,10 @@ async function startServer() {
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
+
+  const stopWorld = () => { void shutdownMudBridge(); };
+  process.once("SIGTERM", stopWorld);
+  process.once("SIGINT", stopWorld);
 }
 
 startServer().catch(console.error);

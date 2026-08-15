@@ -1,0 +1,15 @@
+# Izanami — motor de morte e pós-vida
+# v0.1: o mínimo viável — corpse, soul, ghost state.
+# v0.2+: resurrection, judgment, karmic weights.
+
+# Ticks até o cadáver desaparecer (decay).
+corpse_decay_ticks = 30
+
+# Ticks até o ghost state expirar (volta à vida normal).
+ghost_duration_ticks = 15
+
+# VNUM do ghost NPC template (vazio = sem template, usa defaults).
+ghost_template_vnum = ""
+
+# Habilita auto-ressurreição após ghost_duration_ticks.
+auto_resurrect = false

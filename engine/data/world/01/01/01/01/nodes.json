@@ -1,0 +1,209 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "nodes": {
+    "N010101010001": {
+      "vnum": "N010101010001",
+      "name": {
+        "en": "an old stone well",
+        "pt": "um velho poço de pedra"
+      },
+      "description": {
+        "en": "Stone worn smooth by something older than hands. The shaft drops into a darkness that is not quite dark — the water far below holds the last of the light and gives it back as a small, trembling coin. A wooden bucket hangs from a frayed rope. The rope moves, though nothing is touching it.",
+        "pt": "Pedra gasta até ficar lisa por algo mais antigo que mãos. O poço desce pra uma escuridão que não é bem escuridão — a água lá embaixo segura o resto da luz e devolve como uma moedinha trêmula. Um balde de madeira pende de uma corda gasta. A corda se move, embora ninguém a esteja tocando."
+      },
+      "flavor": {
+        "en": "The water has no temperature. It has no taste. It has weight.",
+        "pt": "A água não tem temperatura. Não tem gosto. Tem peso."
+      },
+      "kind": "drinkable",
+      "resource": "water",
+      "regen_ticks": 20,
+      "current_resource": 100,
+      "current_resource_cap": 100,
+      "aliases": [
+        "poço",
+        "poco",
+        "well",
+        "balde",
+        "bucket",
+        "água",
+        "agua"
+      ]
+    },
+    "N010101010002": {
+      "vnum": "N010101010002",
+      "name": {
+        "en": "a tangerine tree",
+        "pt": "uma árvore de tangerinas"
+      },
+      "description": {
+        "en": "Low and patient, the kind of tree that has decided to grow in a place that did not ask for it. The bark is the color of paper left out in the rain. One tangerine hangs low — the only one that matters today, ripe and dimpled and waiting for the first hand brave enough to ask for it.",
+        "pt": "Baixa e paciente, o tipo de árvore que decidiu crescer num lugar que não pediu. A casca é da cor de papel deixado na chuva. Uma tangerina pende baixa — a única que importa hoje, madura, rugosa, esperando pela primeira mão corajosa o bastante pra pedir."
+      },
+      "flavor": {
+        "en": "The single fruit sways when you breathe near it.",
+        "pt": "O único fruto balança quando você respira perto dele."
+      },
+      "kind": "gatherable",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101010008",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 1,
+        "difficulty": 1,
+        "tool_required": null,
+        "cooldown_ticks": 1
+      },
+      "regen_ticks": 1,
+      "current_resource": 20,
+      "current_resource_cap": 20,
+      "aliases": [
+        "árvore",
+        "arvore",
+        "tree",
+        "tangerina",
+        "tangerine",
+        "fruto",
+        "fruta"
+      ]
+    },
+    "N010101010003": {
+      "vnum": "N010101010003",
+      "name": {
+        "en": "a stone oven",
+        "pt": "um forno de pedra"
+      },
+      "description": {
+        "en": "A wide stone oven, hot enough to make the air above it lean. The mouth is dark inside, but a low, patient glow says it has not gone out in a long time. Beside it, a counter with flour on it, a pan on a hook, a knife left in a cutting board. A working kitchen waiting for the first pair of hands today.",
+        "pt": "Um forno de pedra largo, quente o bastante pra fazer o ar em cima se curvar. A boca é escura por dentro, mas um brilho baixo e paciente diz que não se apaga há muito tempo. Ao lado, um balcão com farinha em cima, uma frigideira num gancho, uma faca esquecida numa tábua. Uma cozinha de trabalho esperando pelo primeiro par de mãos de hoje."
+      },
+      "flavor": {
+        "en": "The flour on the counter is deeper than the sack that holds it. The pan is where you left it last time. The oven is hot.",
+        "pt": "A farinha no balcão é mais profunda do que o saco que a contém. A frigideira está onde você deixou da última vez. O forno está quente."
+      },
+      "kind": "station",
+      "tags": [
+        "oven",
+        "kitchen"
+      ],
+      "tools_provided": [
+        "pan"
+      ],
+      "infinite_materials": {
+        "A010101010010": 999
+      },
+      "aliases": [
+        "forno",
+        "oven",
+        "estação",
+        "estacao",
+        "cozinha",
+        "kitchen"
+      ],
+      "current_resource": 100
+    },
+    "N010101010004": {
+      "vnum": "N010101010004",
+      "name": {
+        "en": "a strawberry bush",
+        "pt": "um arbusto de morangos"
+      },
+      "description": {
+        "en": "A small bush that decided to grow here, low and stubborn, the kind of thing that survives because it does not know it should not. The berries are redder than they have any right to be, and the leaves are the color of tired hands.",
+        "pt": "Um arbusto pequeno que decidiu crescer aqui, baixo e teimoso, o tipo de coisa que sobrevive porque não sabe que não deveria. Os frutos são mais vermelhos do que têm direito de ser, e as folhas são da cor de mãos cansadas."
+      },
+      "flavor": {
+        "en": "The strawberries here taste like the last thing you should have said and didn't.",
+        "pt": "Os morangos daqui têm gosto da última coisa que você deveria ter dito e não disse."
+      },
+      "kind": "gatherable",
+      "resource": "strawberry",
+      "current_resource": 20,
+      "current_resource_cap": 20,
+      "regen_ticks": 1,
+      "aliases": [
+        "arbusto",
+        "bush",
+        "morango",
+        "strawberry",
+        "morangueiro"
+      ],
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101010009",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 1,
+        "difficulty": 1,
+        "tool_required": null,
+        "cooldown_ticks": 1
+      }
+    },
+    "N010101010005": {
+      "vnum": "N010101010005",
+      "name": {
+        "en": "an echo fountain",
+        "pt": "uma fonte de eco"
+      },
+      "description": {
+        "en": "A basin of black glass, set flush with the floor, the size of a baptismal font. The water inside is darker than the glass. The water does not move on its own. The water does not need to. Around the rim, scratched into the glass with a fingernail or a small and patient tool, are four short words in a language you almost speak — the first three you can read, the fourth you can feel at the back of your teeth.",
+        "pt": "Uma bacia de vidro negro, embutida no chão, do tamanho de uma pia batismal. A água dentro é mais escura do que o vidro. A água não se move sozinha. A água não precisa. Ao redor da borda, riscadas no vidro com uma unha ou uma ferramenta pequena e paciente, há quatro palavras curtas numa língua que você quase fala — as três primeiras você consegue ler, a quarta você sente no fundo dos dentes."
+      },
+      "flavor": {
+        "en": "Anything said within arm's reach of the basin is repeated. Not always exactly. The fountain eats the soft sounds first — the h in honest, the breath between a question and an answer — and gives them back harder, as consonants. A whisper becomes a name. A name becomes the same name, twice, in a voice that is not yours. What is not said is also kept: the fountain holds the shape of the sentence you almost spoke, and on some nights, when no one is in the room, it says it for you. No one is sure who taught it to do this. The water remembers anyway.",
+        "pt": "Tudo o que é dito ao alcance de um braço da bacia é repetido. Nem sempre exatamente. A fonte engole primeiro os sons moles — o h de honesto, o fôlego entre uma pergunta e uma resposta — e os devolve mais duros, como consoantes. Um sussurro vira um nome. Um nome vira o mesmo nome, duas vezes, numa voz que não é a sua. O que não é dito também fica guardado: a fonte segura a forma da frase que você quase falou, e em algumas noites, quando ninguém está no cômodo, ela a diz por você. Ninguém tem certeza de quem a ensinou a fazer isso. A água lembra de qualquer jeito."
+      },
+      "kind": "drinkable",
+      "resource": "water",
+      "regen_ticks": 20,
+      "current_resource": 100,
+      "current_resource_cap": 100,
+      "aliases": [
+        "fonte",
+        "fountain",
+        "eco",
+        "echo",
+        "água",
+        "agua",
+        "water"
+      ]
+    },
+    "N010101010006": {
+      "vnum": "N010101010006",
+      "name": {
+        "en": "a chalk circle",
+        "pt": "um círculo de giz"
+      },
+      "description": {
+        "en": "A circle of white chalk, drawn on bare stone, in a small chamber at the top of a staircase. The line is clean and the line has been drawn over. Seven times. You can count the layers where the chalk has cracked and been filled in. Inside the circle, a ring of small letters — not letters, sigils, but the chalk-maker knew the difference and did not care — runs around the rim. At the very center, a thumbprint of cold water sits on the stone, no wider than a mouth, deep enough to drink from. The room smells of dust. The dust tastes of chalk. The chalk tastes of a lesson.",
+        "pt": "Um círculo de giz branco, desenhado em pedra nua, num cômodo pequeno no topo de uma escada. A linha é limpa e a linha foi redesenhada. Sete vezes. Dá pra contar as camadas onde o giz rachou e foi preenchido de novo. Dentro do círculo, um anel de letrinhas — não letras, sigilos, mas quem fez o giz sabia a diferença e não se importou — corre ao longo da borda. No exato centro, uma marca d'água fria do tamanho de um polegar se assenta na pedra, não mais larga que uma boca, funda o bastante pra beber. O cômodo cheira a poeira. A poeira tem gosto de giz. O giz tem gosto de uma lição."
+      },
+      "flavor": {
+        "en": "The water at the center is not the same as the water in the well. The water in the well is a voice remembering your name; the water in the circle is a question remembering your name. It is colder. It is better to drink when you are not sure what to do next. Step into the circle and the air gets thinner. Step out and the sigils have moved — not far, a thumb's width, the way a sleeping dog shifts in its sleep. No one has explained this. The grimoire on the lectern has an explanation on its last page, but the last page has been folded down so many times the corner is soft as cloth.",
+        "pt": "A água no centro não é a mesma que a água do poço. A água do poço é uma voz lembrando o seu nome; a água do círculo é uma pergunta lembrando o seu nome. É mais fria. É melhor beber quando você não tem certeza do que fazer a seguir. Entre no círculo e o ar fica mais fino. Saia e os sigilos se moveram — não muito, a largura de um polegar, do jeito que um cachorro adormecido se ajeita no sono. Ninguém explicou isso. O grimório no atril tem uma explicação na última página, mas a última página foi dobrada tantas vezes que a ponta está macia como pano."
+      },
+      "kind": "drinkable",
+      "resource": "water",
+      "regen_ticks": 30,
+      "current_resource": 50,
+      "current_resource_cap": 50,
+      "aliases": [
+        "círculo",
+        "circulo",
+        "circle",
+        "giz",
+        "chalk",
+        "chalk_circle",
+        "fonte",
+        "fonte_arcana"
+      ]
+    }
+  }
+}

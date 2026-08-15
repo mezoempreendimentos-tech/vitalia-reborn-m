@@ -1,0 +1,78 @@
+# Lista de chamada dos motores do Yggdrasil.
+#
+# Cada motor tem:
+#   enabled: bool — se false, motor não é carregado
+#   critical: bool — se true, falha do motor derruba o Yggdrasil
+#   on_failure: str — política de fallback: 'log' | 'restart' | 'fail'
+#   listen_to: list — eventos extras que o motor escuta (além de TICK)
+
+[engines.tlaloc]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.ares]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["attack", "state_change"]
+
+[engines.izanami]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["death"]
+
+[engines.interactions]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.angra]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.angra.config]
+xp_per_success = 5
+xp_per_critical = 15
+xp_per_narrow = 3
+
+[engines.hermes]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["player_message"]
+
+[engines.hermes.config]
+max_message_len = 500
+allow_gossip = true
+mail_expiry_days = 30
+courier_delivery_ticks = 5
+
+[engines.hecate]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = ["cast_attempt"]
+
+[engines.hecate.config]
+mp_max = 100
+mp_init = 100
+mp_regen_per_tick = 2
+cooldown_divisor = 15
+cooldown_global_min = 1
+fizzle_chance_3plus = 0.05
+
+[engines.jordh]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.jordh.config]
+day_length_ticks = 1
+season_length_days = 30

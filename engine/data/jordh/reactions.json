@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "version": "2026-08-13",
+    "description": "Jordh — tabela declarativa de reactions (weather_effects + season_effects). 7 seasons canônicas (verge/loam/cairn/hale/shorn/brume/hollow). Editável sem mudar código.",
+    "rule": "regen_modifier multiplica o base regen do node. growth_bonus é aplicado em plant lifecycle (slice 3). wither_chance é prob de wither (slice 3). soil_recovery_modifier é multiplicador do recovery de soil (slice 4)."
+  },
+  "weather_effects": {
+    "clear": {
+      "well":   {"regen_modifier": 1.0},
+      "tree":   {"regen_modifier": 1.2, "growth_bonus": 1},
+      "crop":   {"regen_modifier": 1.5}
+    },
+    "rain": {
+      "well":   {"regen_modifier": 2.0},
+      "tree":   {"regen_modifier": 1.0},
+      "crop":   {"regen_modifier": 1.3}
+    },
+    "storm": {
+      "well":   {"regen_modifier": 3.0},
+      "tree":   {"regen_modifier": 0.0, "growth_bonus": 0},
+      "crop":   {"regen_modifier": 0.0, "wither_chance": 0.3}
+    },
+    "fog":   {"*": {"regen_modifier": 0.5}}
+  },
+  "season_effects": {
+    "verge": {
+      "well":   {"regen_modifier": 1.1},
+      "tree":   {"regen_modifier": 1.4, "growth_bonus": 1},
+      "crop":   {"regen_modifier": 1.3, "growth_bonus": 1},
+      "soil_recovery_modifier": 1.5
+    },
+    "loam": {
+      "well":   {"regen_modifier": 1.0},
+      "tree":   {"regen_modifier": 1.5, "growth_bonus": 2},
+      "crop":   {"regen_modifier": 1.6, "growth_bonus": 2},
+      "soil_recovery_modifier": 2.0
+    },
+    "cairn": {
+      "well":   {"regen_modifier": 0.8},
+      "tree":   {"regen_modifier": 1.2},
+      "crop":   {"regen_modifier": 1.0},
+      "soil_recovery_modifier": 1.0
+    },
+    "hale": {
+      "well":   {"regen_modifier": 0.7},
+      "tree":   {"regen_modifier": 1.0},
+      "crop":   {"regen_modifier": 0.7, "harvest_bonus": 2},
+      "soil_recovery_modifier": 0.6
+    },
+    "shorn": {
+      "well":   {"regen_modifier": 0.6},
+      "tree":   {"regen_modifier": 0.5},
+      "crop":   {"regen_modifier": 0.4, "harvest_bonus": 3},
+      "soil_recovery_modifier": 0.4
+    },
+    "brume": {
+      "well":   {"regen_modifier": 0.7},
+      "tree":   {"regen_modifier": 0.3},
+      "crop":   {"regen_modifier": 0.2},
+      "soil_recovery_modifier": 0.2
+    },
+    "hollow": {
+      "well":   {"regen_modifier": 0.5, "wither": true},
+      "tree":   {"regen_modifier": 0.0, "wither": true},
+      "crop":   {"regen_modifier": 0.0, "wither": true},
+      "soil_recovery_modifier": 0.0
+    }
+  }
+}

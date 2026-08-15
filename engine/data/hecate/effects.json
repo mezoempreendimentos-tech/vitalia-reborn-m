@@ -1,0 +1,289 @@
+{
+  "_doc": "Hécate — tabela de effects. Slice 1 cobre APENAS 8 verbos × 6 elementos t1 = 48 entries. Slice 4 expande pra t2/t3. Cada entry tem kind (damage/heal/buff/debuff) + params (dice, element, duration).",
+  "_schema": {
+    "kind": "damage | heal | buff | debuff | summon | reveal",
+    "dice": "notação NdN+M (ex: 1d6, 2d4+1)",
+    "element": "fire|air|earth|water|ice|lightning|arcane",
+    "duration_ticks": "duração do efeito em ticks (buff/debuff)",
+    "dot": "efeito contínuo de dano (ex: burn)",
+    "dot_dice": "dice do dot (ex: 1d2 por tick)",
+    "dot_ticks": "duração do dot em ticks",
+    "save_type": "pra|rod|petri|breath|spell — se aplicável",
+    "save_negates": "true se save sucesso = efeito não aplica (buff/debuff)"
+  },
+  "effects": {
+    "cast.ignis": {
+      "kind": "damage",
+      "element": "fire",
+      "dice": "1d6",
+      "dot": "burn",
+      "dot_dice": "1d2",
+      "dot_ticks": 3
+    },
+    "cast.aer": {
+      "kind": "damage",
+      "element": "air",
+      "dice": "1d4",
+      "dot": null
+    },
+    "cast.terra": {
+      "kind": "damage",
+      "element": "earth",
+      "dice": "1d6+1"
+    },
+    "cast.aqua": {
+      "kind": "damage",
+      "element": "water",
+      "dice": "1d4+1"
+    },
+    "cast.glacies": {
+      "kind": "damage",
+      "element": "ice",
+      "dice": "1d6",
+      "dot": "chill",
+      "dot_dice": "1d1",
+      "dot_ticks": 2
+    },
+    "cast.fulmen": {
+      "kind": "damage",
+      "element": "lightning",
+      "dice": "1d8"
+    },
+    "evoke.ignis": {
+      "kind": "summon",
+      "summon_kind": "fire_wisp",
+      "duration_ticks": 30
+    },
+    "evoke.aer": {
+      "kind": "summon",
+      "summon_kind": "air_wisp",
+      "duration_ticks": 30
+    },
+    "evoke.terra": {
+      "kind": "summon",
+      "summon_kind": "earth_wisp",
+      "duration_ticks": 30
+    },
+    "evoke.aqua": {
+      "kind": "heal",
+      "element": "water",
+      "dice": "1d4+2"
+    },
+    "evoke.glacies": {
+      "kind": "summon",
+      "summon_kind": "ice_wisp",
+      "duration_ticks": 30
+    },
+    "evoke.fulmen": {
+      "kind": "summon",
+      "summon_kind": "lightning_wisp",
+      "duration_ticks": 20
+    },
+    "abjure.ignis": {
+      "kind": "buff",
+      "buff_kind": "fire_shield",
+      "absorb_dice": "1d6",
+      "duration_ticks": 15
+    },
+    "abjure.aer": {
+      "kind": "buff",
+      "buff_kind": "wind_wall",
+      "duration_ticks": 10
+    },
+    "abjure.terra": {
+      "kind": "buff",
+      "buff_kind": "stone_skin",
+      "ac_bonus": 2,
+      "duration_ticks": 20
+    },
+    "abjure.aqua": {
+      "kind": "heal",
+      "element": "water",
+      "dice": "1d6+1"
+    },
+    "abjure.glacies": {
+      "kind": "buff",
+      "buff_kind": "cold_shield",
+      "absorb_dice": "1d4",
+      "duration_ticks": 15
+    },
+    "abjure.fulmen": {
+      "kind": "buff",
+      "buff_kind": "shock_ward",
+      "duration_ticks": 12
+    },
+    "enchant.ignis": {
+      "kind": "debuff",
+      "save_type": "spell",
+      "save_negates": true,
+      "stat": "hitroll",
+      "modifier": -1,
+      "duration_ticks": 8
+    },
+    "enchant.aer": {
+      "kind": "debuff",
+      "save_type": "spell",
+      "save_negates": true,
+      "stat": "dex",
+      "modifier": -1,
+      "duration_ticks": 8
+    },
+    "enchant.terra": {
+      "kind": "debuff",
+      "save_type": "spell",
+      "save_negates": true,
+      "stat": "move",
+      "modifier": -2,
+      "duration_ticks": 6
+    },
+    "enchant.aqua": {
+      "kind": "debuff",
+      "save_type": "spell",
+      "save_negates": true,
+      "stat": "str",
+      "modifier": -1,
+      "duration_ticks": 8
+    },
+    "enchant.glacies": {
+      "kind": "debuff",
+      "save_type": "para",
+      "save_negates": true,
+      "stat": "move",
+      "modifier": -3,
+      "duration_ticks": 4
+    },
+    "enchant.fulmen": {
+      "kind": "debuff",
+      "save_type": "para",
+      "save_negates": true,
+      "stat": "dex",
+      "modifier": -2,
+      "duration_ticks": 4
+    },
+    "illude.ignis": {
+      "kind": "buff",
+      "buff_kind": "fire_cloak",
+      "duration_ticks": 12
+    },
+    "illude.aer": {
+      "kind": "buff",
+      "buff_kind": "invis",
+      "duration_ticks": 10
+    },
+    "illude.terra": {
+      "kind": "buff",
+      "buff_kind": "blend",
+      "duration_ticks": 8
+    },
+    "illude.aqua": {
+      "kind": "buff",
+      "buff_kind": "blur",
+      "duration_ticks": 6
+    },
+    "illude.glacies": {
+      "kind": "buff",
+      "buff_kind": "mirror",
+      "duration_ticks": 8
+    },
+    "illude.fulmen": {
+      "kind": "buff",
+      "buff_kind": "blur",
+      "duration_ticks": 6
+    },
+    "divine.ignis": {
+      "kind": "reveal",
+      "reveal_kind": "thermal"
+    },
+    "divine.aer": {
+      "kind": "reveal",
+      "reveal_kind": "wind"
+    },
+    "divine.terra": {
+      "kind": "reveal",
+      "reveal_kind": "stone"
+    },
+    "divine.aqua": {
+      "kind": "reveal",
+      "reveal_kind": "current"
+    },
+    "divine.glacies": {
+      "kind": "reveal",
+      "reveal_kind": "cold"
+    },
+    "divine.fulmen": {
+      "kind": "reveal",
+      "reveal_kind": "static"
+    },
+    "necromance.ignis": {
+      "kind": "damage",
+      "element": "fire",
+      "dice": "1d4",
+      "lifesteal_pct": 0.3
+    },
+    "necromance.aer": {
+      "kind": "damage",
+      "element": "air",
+      "dice": "1d3",
+      "lifesteal_pct": 0.3
+    },
+    "necromance.terra": {
+      "kind": "debuff",
+      "save_type": "spell",
+      "save_negates": true,
+      "stat": "con",
+      "modifier": -1,
+      "duration_ticks": 10
+    },
+    "necromance.aqua": {
+      "kind": "damage",
+      "element": "water",
+      "dice": "1d4",
+      "lifesteal_pct": 0.3
+    },
+    "necromance.glacies": {
+      "kind": "damage",
+      "element": "ice",
+      "dice": "1d6",
+      "lifesteal_pct": 0.3,
+      "dot": "chill",
+      "dot_dice": "1d1",
+      "dot_ticks": 3
+    },
+    "necromance.fulmen": {
+      "kind": "damage",
+      "element": "shadow",
+      "dice": "1d6+1",
+      "lifesteal_pct": 0.4
+    },
+    "transmute.ignis": {
+      "kind": "buff",
+      "buff_kind": "fire_touched",
+      "duration_ticks": 12
+    },
+    "transmute.aer": {
+      "kind": "buff",
+      "buff_kind": "featherweight",
+      "duration_ticks": 12
+    },
+    "transmute.terra": {
+      "kind": "buff",
+      "buff_kind": "iron_grip",
+      "duration_ticks": 12
+    },
+    "transmute.aqua": {
+      "kind": "buff",
+      "buff_kind": "flow",
+      "duration_ticks": 12
+    },
+    "transmute.glacies": {
+      "kind": "buff",
+      "buff_kind": "frost_touch",
+      "duration_ticks": 12
+    },
+    "transmute.fulmen": {
+      "kind": "buff",
+      "buff_kind": "static_charge",
+      "duration_ticks": 12
+    }
+  }
+}

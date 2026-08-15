@@ -1,0 +1,156 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "objects": {
+    "O010101010001": {
+      "vnum": "O010101010001",
+      "name": {"en": "a kitchen knife", "pt": "uma faca de cozinha"},
+      "name_plural": {"en": "kitchen knives", "pt": "facas de cozinha"},
+      "description": {
+        "en": "A short blade with a wooden handle worn smooth by every hand that has held it. Sharp enough to peel a tangerine in one long strip, or to do the kind of work that nobody wants to talk about later. It does not judge what you cut. It only cuts.",
+        "pt": "Uma lâmina curta com cabo de madeira gasto até ficar liso por todas as mãos que a seguraram. Afiada o bastante pra descascar uma tangerina numa tira só, ou pra fazer o tipo de trabalho que ninguém quer comentar depois. Não julga o que você corta. Só corta."
+      },
+      "category": "tool",
+      "tool": "knife",
+      "weight": 2,
+      "value": 5,
+      "is_stackable": false,
+      "is_equippable": true,
+      "equip_slot": "hand",
+      "effects": {}
+    },
+    "O010101010002": {
+      "vnum": "O010101010002",
+      "name": {"en": "a smithing hammer", "pt": "um martelo de ferreiro"},
+      "name_plural": {"en": "smithing hammers", "pt": "martelos de ferreiro"},
+      "description": {
+        "en": "A heavy head on a hickory handle, dark with use. It has struck a thousand blows, and it remembers the shape of every one. You do not swing it. You ask it a question, and it answers.",
+        "pt": "Uma cabeça pesada num cabo de nogueira, escurecida de uso. Já deu mil golpes, e lembra do formato de cada um. Você não balança ele. Você faz uma pergunta, e ele responde."
+      },
+      "category": "tool",
+      "tool": "hammer",
+      "weight": 5,
+      "value": 20,
+      "is_stackable": false,
+      "is_equippable": true,
+      "equip_slot": "hand",
+      "effects": {}
+    },
+    "O010101010003": {
+      "vnum": "O010101010003",
+      "name": {"en": "a frying pan", "pt": "uma frigideira"},
+      "name_plural": {"en": "frying pans", "pt": "frigideiras"},
+      "description": {
+        "en": "Cast iron, seasoned black, with a handle that has been gripped so many times the wood has taken the shape of a hand. It holds heat the way a promise holds a debt. Whatever you cook in it, it will remember the next time you pick it up.",
+        "pt": "Ferro fundido, curada de preto, com um cabo que foi segurado tantas vezes que a madeira tomou a forma de uma mão. Segura o calor do jeito que uma promessa segura uma dívida. O que quer que você cozinhe nela, ela vai lembrar da próxima vez que você a pegar."
+      },
+      "category": "tool",
+      "tool": "pan",
+      "weight": 4,
+      "value": 12,
+      "is_stackable": false,
+      "is_equippable": true,
+      "equip_slot": "hand",
+      "effects": {}
+    },
+    "O010101010004": {
+      "vnum": "O010101010004",
+      "name": {"en": "a fruit tart", "pt": "uma torta de frutas"},
+      "name_plural": {"en": "fruit tarts", "pt": "tortas de frutas"},
+      "description": {
+        "en": "Still warm when it should not be. The crust flakes if you look at it too long, and the smell is the smell of a kitchen that has decided to keep going. You eat it before you remember you were hungry.",
+        "pt": "Ainda quente quando não deveria estar. A massa esfarela se você olhar tempo demais, e o cheiro é o de uma cozinha que decidiu continuar. Você come antes de lembrar que estava com fome."
+      },
+      "category": "food",
+      "consumable": true,
+      "weight": 2,
+      "value": 8,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {"hp_bonus": 10, "mp_bonus": 5}
+    },
+    "O010101010005": {
+      "vnum": "O010101010005",
+      "name": {"en": "a tangerine", "pt": "uma tangerina"},
+      "name_plural": {"en": "tangerines", "pt": "tangerinas"},
+      "description": {
+        "en": "Heavy for its size, the way a small truth is heavy. The peel comes off in three strips if you know the trick. Underneath, the fruit is so bright it looks like it has not been told yet what the world is.",
+        "pt": "Pesada pro tamanho, do jeito que uma verdade pequena é pesada. A casca sai em três tiras se você souber o truque. Por baixo, a fruta é tão cor de sol que parece que ainda não foi contada sobre o que é o mundo."
+      },
+      "category": "food",
+      "consumable": true,
+      "weight": 1,
+      "value": 2,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {"hp_bonus": 10}
+    },
+    "O010101010006": {
+      "vnum": "O010101010006",
+      "name": {"en": "a recipe scroll: fruit tart", "pt": "um pergaminho: torta de frutas"},
+      "name_plural": {"en": "recipe scrolls: fruit tart", "pt": "pergaminhos: torta de frutas"},
+      "description": {
+        "en": "The handwriting is small, deliberate, and the ink is the color of dried blood — though it is not dried blood. The recipe is short. Most of the scroll is taken up by a drawing of a tangerine with a face on it, smiling.",
+        "pt": "A letra é pequena, deliberada, e a tinta é da cor de sangue seco — embora não seja sangue seco. A receita é curta. A maior parte do pergaminho é ocupada por um desenho de uma tangerina com um rosto, sorrindo."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "fruit_tart",
+      "weight": 0,
+      "value": 1,
+      "is_stackable": false,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "O010101010007": {
+      "vnum": "O010101010007",
+      "name": {"en": "a recipe scroll: elven fruit tart", "pt": "um pergaminho: torta élfica de frutas"},
+      "name_plural": {"en": "recipe scrolls: elven fruit tart", "pt": "pergaminhos: torta élfica de frutas"},
+      "description": {
+        "en": "The ink is not ink. It is the color of a dawn that took longer to arrive than the one you woke up to, and it moves if you watch it from the corner of your eye. The recipe is written in a hand that knew it had time. At the bottom, a small annotation in a different hand, shakier: 'This one remembers who eats it.'",
+        "pt": "A tinta não é tinta. É da cor de uma aurora que demorou mais pra chegar do que aquela em que você acordou, e se mexe se você observa de canto. A receita é escrita numa letra que sabia que tinha tempo. No fim, uma anotação pequena em outra letra, mais trêmula: 'Esta lembra quem a come.'"
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "elven_fruit_tart",
+      "weight": 0,
+      "value": 50,
+      "is_stackable": false,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "O010101010008": {
+      "vnum": "O010101010008",
+      "name": {"en": "a folded note", "pt": "um bilhete dobrado"},
+      "name_plural": {"en": "folded notes", "pt": "bilhetes dobrados"},
+      "description": {
+        "en": "A slip of paper no larger than a child's palm, folded twice, the creases sharp as if made this morning. The paper is the color of weak tea and the ink is the color of stronger tea, and the handwriting is three hands, as you can tell by the slant: one careful, one hurried, one carefuler again. The first line reads, \"If you are reading this, the doors have been used.\" The second line is in a hand you do not recognize and says only, \"Do not drink from the third one.\" The third line has been folded under and cannot be read without damaging the page.",
+        "pt": "Um pedaço de papel não maior que a palma da mão de uma criança, dobrado duas vezes, as dobras afiadas como se feitas esta manhã. O papel é da cor de chá fraco e a tinta é da cor de chá mais forte, e a letra é de três mãos, como dá pra ver pela inclinação: uma cuidadosa, uma apressada, uma cuidadosa de novo. A primeira linha diz: \"Se você está lendo isto, as portas já foram usadas.\" A segunda linha é numa letra que você não reconhece e diz apenas: \"Não beba da terceira.\" A terceira linha foi dobrada pra baixo e não dá pra ser lida sem estragar a página."
+      },
+      "category": "flavor",
+      "weight": 0,
+      "value": 0,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "O010101010009": {
+      "vnum": "O010101010009",
+      "name": {"en": "a dusty grimoire", "pt": "um grimório empoeirado"},
+      "name_plural": {"en": "dusty grimoires", "pt": "grimórios empoeirados"},
+      "description": {
+        "en": "A book the size of a prayer book, bound in something that was once leather and is now only the idea of leather. The cover is grey with dust, and the dust is grey with the room, and if you brush the dust away you can see a single word stamped into the spine in a language you almost read. The pages are uneven at the edge, as if the book has been opened and closed at the same page many times, and the page it has been opened to is empty except for a single line of handwriting at the top, in the same careful hand as the first hand on the note downstairs, and the line reads: \"Do not begin on a day that ends in a question.\" The last page has been folded down so many times the corner is soft as cloth.",
+        "pt": "Um livro do tamanho de um livro de oração, encadernado em algo que um dia foi couro e agora é só a ideia de couro. A capa é cinza de poeira, e a poeira é cinza do cômodo, e se você tira a poeira vê uma única palavra gravada na lombada numa língua que você quase lê. As páginas são desiguais na borda, como se o livro tivesse sido aberto e fechado na mesma página muitas vezes, e a página em que ele está aberto é vazia exceto por uma única linha de letra no topo, na mesma mão cuidadosa da primeira mão do bilhete lá embaixo, e a linha diz: \"Não comece num dia que termine em pergunta.\" A última página foi dobrada tantas vezes que a ponta está macia como pano."
+      },
+      "category": "flavor",
+      "weight": 1,
+      "value": 0,
+      "is_stackable": false,
+      "is_equippable": false,
+      "effects": {}
+    }
+  }
+}

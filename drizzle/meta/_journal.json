@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1786807809957,
+      "tag": "0000_lowly_hobgoblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1786808830467,
+      "tag": "0001_brown_thunderbird",
+      "breakpoints": true
+    }
+  ]
 }

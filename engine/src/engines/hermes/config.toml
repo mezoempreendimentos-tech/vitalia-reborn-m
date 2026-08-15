@@ -1,0 +1,32 @@
+# Hermes — motor de comunicação
+# Slice v0.2.0: say, tell, reply, gossip
+# Slice 2a: whisper/shout/holler/grats/gemote/ask + 8 toggles
+# Slice 2b: mail (correio offline)
+# Slice 2c: language (barreiras de compreensão)
+# Slice 2d: messenger (courier NPC — modelo abstrato)
+
+max_message_len = 500
+allow_gossip = true
+mail_expiry_days = 30
+courier_delivery_ticks = 5  # ~15s a 3s/tick — tempo de entrega do courier
+
+# Canais (declarados aqui, podem ser override por data/hermes/channels.toml)
+[[channels]]
+name = "say"
+scope = "room"
+min_role = "player"
+
+[[channels]]
+name = "tell"
+scope = "direct"
+min_role = "player"
+
+[[channels]]
+name = "reply"
+scope = "direct"
+min_role = "player"
+
+[[channels]]
+name = "gossip"
+scope = "world"
+min_role = "player"

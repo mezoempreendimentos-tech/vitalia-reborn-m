@@ -1,0 +1,114 @@
+"""MobLoader — carrega blueprints de mob do filesystem (data/).
+
+Endereçamento derivável da VNUM: M<world><continent><region><zone><entity>
+→ path: <data_root>/world/<world>/<continent>/<region>/<zone>/mobs.json
+
+**Mudança em 2026-08-10:** o campo `room` saiu do blueprint. O spawn é
+controlado 100% pelo `zone.json` (ver `zone_manifest.py`). O loader pode
+receber um `ZoneManifest` opcional — se injetado, `get_in_room()` consulta
+o manifesto; se não, faz fallback pro comportamento antigo (filtra por
+`room` no blueprint) pra manter compat com blueprints legados.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+log = logging.getLogger("yggdrasil.mob_loader")
+
+
+class MobLoader:
+    """Carrega blueprints de mob a partir do data/."""
+
+    def __init__(
+        self,
+        data_root: Path,
+        manifest: "Any | None" = None,  # ZoneManifest (forward ref)
+    ) -> None:
+        self.data_root = data_root
+        self._cache: dict[str, dict[str, Any]] = {}
+        # Se injetado, get_in_room consulta o manifesto ao invés do blueprint.
+        self._manifest = manifest
+
+    def _vnum_to_path(self, vnum: str) -> Path | None:
+        """Deriva o path do arquivo JSON a partir da VNUM."""
+        if len(vnum) < 13:
+            return None
+        if vnum[0] not in "M":
+            return None
+        world = vnum[1:3]
+        continent = vnum[3:5]
+        region = vnum[5:7]
+        zone = vnum[7:9]
+        return self.data_root / "world" / world / continent / region / zone / "mobs.json"
+
+    def get(self, vnum: str) -> dict[str, Any] | None:
+        """Retorna o blueprint do mob pela VNUM, ou None."""
+        if vnum in self._cache:
+            return self._cache[vnum]
+        path = self._vnum_to_path(vnum)
+        if path is None or not path.exists():
+            return None
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            log.error("falha ao ler %s: %s", path, e)
+            return None
+        mobs = data.get("mobs", {})
+        mob = mobs.get(vnum)
+        if mob is not None:
+            self._cache[vnum] = mob
+        return mob
+
+    def get_in_room(self, room_vnum: str) -> list[dict[str, Any]]:
+        """Retorna os mob blueprints que devem estar nesta sala.
+
+        Se um ZoneManifest foi injetado, consulta o manifesto (schema novo).
+        Caso contrário, faz fallback pro comportamento antigo (filtra por
+        `room` no blueprint) — mantém compat com blueprints legados que
+        ainda tenham o campo.
+        """
+        if self._manifest is not None:
+            vnums = self._manifest.mob_vnums_in_room(room_vnum)
+            result: list[dict[str, Any]] = []
+            for vnum in vnums:
+                bp = self.get(vnum)
+                if bp is not None:
+                    result.append(bp)
+            return result
+
+        # Fallback legado: filtra por `room` no blueprint
+        if len(room_vnum) < 13 or room_vnum[0] not in "R":
+            return []
+        world = room_vnum[1:3]
+        continent = room_vnum[3:5]
+        region = room_vnum[5:7]
+        zone = room_vnum[7:9]
+        path = self.data_root / "world" / world / continent / region / zone / "mobs.json"
+        if not path.exists():
+            return []
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            log.error("falha ao ler %s: %s", path, e)
+            return []
+        return [m for m in data.get("mobs", {}).values() if m.get("room") == room_vnum]
+
+    def find_by_name(self, room_vnum: str, query: str) -> dict[str, Any] | None:
+        """Encontra um mob na sala pelo nome ou alias. Match case-insensitive."""
+        query = query.lower().strip()
+        for mob in self.get_in_room(room_vnum):
+            name_en = mob.get("name", {}).get("en", "").lower()
+            name_pt = mob.get("name", {}).get("pt", "").lower()
+            vnum = mob.get("vnum", "").lower()
+            aliases = [a.lower() for a in mob.get("aliases", [])]
+            if query in (name_en, name_pt, vnum) or query in aliases:
+                return mob
+            for candidate in (name_en, name_pt, vnum, *aliases):
+                if candidate and query in candidate:
+                    return mob
+        return None

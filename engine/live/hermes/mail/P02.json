@@ -1,0 +1,29 @@
+{
+  "owner": "P02",
+  "mail": [
+    {
+      "id": "M1786482810_ab8f5b",
+      "sender": "P01",
+      "sender_name": "alice",
+      "recipient": "P02",
+      "subject": "urgente",
+      "body": "me encontra na taverna",
+      "sent_at": "2026-08-11T21:13:30+00:00",
+      "read_at": null,
+      "expires_at": "2026-09-10T21:13:30+00:00",
+      "via_courier": true
+    },
+    {
+      "id": "M1786482810_3440dc",
+      "sender": "P01",
+      "sender_name": "alice",
+      "recipient": "P02",
+      "subject": "oi",
+      "body": "bom dia",
+      "sent_at": "2026-08-11T21:13:30+00:00",
+      "read_at": null,
+      "expires_at": "2026-09-10T21:13:30+00:00",
+      "via_courier": true
+    }
+  ]
+}

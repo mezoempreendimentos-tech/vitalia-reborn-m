@@ -1,0 +1,143 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "rooms": {
+    "R010101010001": {
+      "vnum": "R010101010001",
+      "name": {
+        "en": "The Void",
+        "pt": "O Vazio"
+      },
+      "description": {
+        "en": "A stone well stands alone in the middle of nothing. There is no sky above it. There is no ground around it — only the suggestion of ground, a kind of pale mist that pretends to be floor. The well is older than anything you can imagine. The rope is new. The bucket is new. Everything else has been here longer than you have. The water inside makes a sound when you listen, but it is not the sound of water. It is the sound of a voice, far away, remembering your name. You can reach down and drink. The water has no temperature. It has no taste. But it has weight — and after the first swallow, you will feel, for a moment, like a thing that has always been here. The well does not care if you drink. It has been waiting for someone who would.",
+        "pt": "Um poço de pedra se ergue sozinho no meio de nada. Não há céu acima dele. Não há chão ao redor — só a sugestão de chão, uma espécie de névoa pálida que finge ser piso. O poço é mais antigo do que qualquer coisa que você possa imaginar. A corda é nova. O balde é novo. Todo o resto está aqui há mais tempo do que você. A água dentro faz um som quando você escuta, mas não é o som de água. É o som de uma voz, longe, lembrando o teu nome. Você pode descer a mão e beber. A água não tem temperatura. Não tem gosto. Mas tem peso — e depois do primeiro gole, você vai se sentir, por um instante, como uma coisa que sempre esteve aqui. O poço não se importa se você bebe. Ele estava esperando por alguém que quisesse."
+      },
+      "exits": {
+        "north": "R010101010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "none",
+          "terrain": "void"
+        },
+        "Spawn": {
+          "is_spawn_point": true,
+          "is_safe": true
+        }
+      }
+    },
+    "R010101010002": {
+      "vnum": "R010101010002",
+      "name": {
+        "en": "The First Shape",
+        "pt": "A Primeira Forma"
+      },
+      "description": {
+        "en": "There is a tree here. It is the only thing you can see. Its trunk is the color of old paper, and its bark smells like rain on hot stones. The tree carries exactly one tangerine. It is ripe. The skin is dimpled, and when the light moves across it, the dimples look almost like the inside of a mouth, smiling. You can move around the tree. The space here allows it — you can walk in circles, you can step back, you can crouch and look up at the single fruit hanging there. The branches move a little, even when you don't. The tangerine has been waiting. If you reach up, it will come away in your hand with the smallest sound — a sound like a kiss, or like a page turning. Take it. Or don't. The tree has more patience than you do.",
+        "pt": "Tem uma árvore aqui. É a única coisa que você consegue ver. O tronco é da cor de papel velho, e a casca tem um cheiro de chuva em pedras quentes. A árvore carrega exatamente uma tangerina. Está madura. A casca é rugosa, e quando a luz passa por cima, as rugosidades parecem quase o interior de uma boca, sorrindo. Você pode se mover ao redor da árvore. O espaço aqui permite — você pode andar em círculos, pode dar um passo pra trás, pode se agachar e olhar pra cima, pra única fruta pendurada ali. Os galhos se mexem um pouco, mesmo quando você não mexe. A tangerina estava esperando. Se você estender a mão, ela vai se soltar na tua mão com o menor dos sons — um som como um beijo, ou como uma página virando. Pegue. Ou não. A árvore tem mais paciência do que você."
+      },
+      "exits": {
+        "south": "R010101010001",
+        "north": "R010101010005",
+        "east": "R010101010003",
+        "west": "R010101010004",
+        "up": "R010101010006"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "none",
+          "terrain": "liminal"
+        }
+      }
+    },
+    "R010101010003": {
+      "vnum": "R010101010003",
+      "name": {
+        "en": "The Shadow Arena",
+        "pt": "A Arena das Sombras"
+      },
+      "description": {
+        "en": "The floor is black glass. The walls are far enough away to be forgotten. The air is full of small, fast things — motes of shadow that don't cast shadows of their own. Some of them are looking at you. Some of them have teeth. This is a place for swinging whatever it is you carry. The shadows will come at you in ones, then in twos, then in groups. They do not speak. They do not bleed. When you hit one, it makes a sound like a book being closed. When you get hit, you feel it in your teeth. The arena watches from the dark beyond the lights. It is patient. It has fought everyone who has ever stood here. Fight it back. Or stand very still and let it decide what you are. There is no third option.",
+        "pt": "O chão é vidro negro. As paredes estão longe o bastante pra serem esquecidas. O ar está cheio de coisas pequenas e rápidas — grãozinhos de sombra que não projetam sombra própria. Alguns estão te olhando. Alguns têm dentes. Este é um lugar pra balançar o que quer que você esteja segurando. As sombras vão vir em uma, depois em duas, depois em grupos. Não falam. Não sangram. Quando você acerta uma, faz um som como um livro sendo fechado. Quando você é acertado, vai sentir nos dentes. A arena observa do escuro além das luzes. É paciente. Já lutou com todo mundo que esteve aqui de pé. Lute de volta. Ou fique parado e deixe ela decidir o que você é. Não tem terceira opção."
+      },
+      "exits": {
+        "west": "R010101010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dark",
+          "weather": "none",
+          "terrain": "shadow"
+        }
+      }
+    },
+    "R010101010004": {
+      "vnum": "R010101010004",
+      "name": {
+        "en": "The Hearth Kitchen",
+        "pt": "A Cozinha do Lar"
+      },
+      "description": {
+        "en": "A long wooden counter. A stone oven, warm. A cutting board with the knife still in it. There is a sack of flour, a bowl of tangerines, a jar of salt, a bottle of something amber that could be oil or could be honey. A frying pan hangs from a hook. Another pan, smaller, hangs beside it. There is a mortar and pestle. There is a ladle. There is a kind of cleaver that has been sharpened so many times the handle is thinner than the blade. Everything is where it was last used. Nothing is missing. There is a recipe in the dust on the counter, written in a hand that does not belong to anyone you know. It is the only writing in this place. The kitchen is waiting for you to do something with what it has. It will not tell you what. You are supposed to find out.",
+        "pt": "Um balcão comprido de madeira. Um forno de pedra, quente. Uma tábua de corte com a faca ainda dentro. Tem um saco de farinha, uma tigela de tangerinas, um pote de sal, uma garrafa de algo âmbar que pode ser óleo ou pode ser mel. Uma frigideira pende de um gancho. Outra frigideira, menor, pende ao lado. Há um almofariz e uma mão de almofariz. Há uma concha. Há uma espécie de cutelo que foi afiado tantas vezes que o cabo é mais fino que a lâmina. Tudo está onde foi usado da última vez. Nada está faltando. Há uma receita na poeira do balcão, escrita numa letra que não pertence a ninguém que você conheça. É a única escrita neste lugar. A cozinha está esperando você fazer algo com o que ela tem. Não vai te dizer o quê. Você que descubra."
+      },
+      "exits": {
+        "east": "R010101010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "warm",
+          "weather": "none",
+          "terrain": "cozinha"
+        }
+      }
+    },
+    "R010101010005": {
+      "vnum": "R010101010005",
+      "name": {
+        "en": "The Whisper Gallery",
+        "pt": "A Galeria dos Sussurros"
+      },
+      "description": {
+        "en": "The room is long, longer than it has any right to be, and the walls are the color of old teeth — yellowed, faintly damp, curved as if listening. The floor is laid in dark river stone, slick underfoot, and at the center sits a low basin of the same black glass you remember from somewhere you have not yet been. The basin holds water you did not pour. When you speak, the water remembers; when you stop, the water finishes your sentence for you, in a voice that is yours and not yours. A small slip of paper, folded twice, is tucked under the lip of the basin. The handwriting on the outside is in three hands, and none of them is yours. The single door in this room has no handle; it waits, like the well did, to be used for the first time. The room is not hot, but it is warm the way the kitchen is warm — it has been keeping something for you.",
+        "pt": "O cômodo é comprido, mais comprido do que tem direito de ser, e as paredes são da cor de dentes velhos — amareladas, levemente úmidas, curvadas como se estivessem escutando. O chão é de pedra de rio escura, escorregadia sob os pés, e no centro se ergue uma bacia baixa do mesmo vidro negro de que você se lembra de algum lugar onde ainda não esteve. A bacia segura água que você não despejou. Quando você fala, a água lembra; quando você para, a água termina a sua frase por você, numa voz que é sua e que não é sua. Um pedacinho de papel, dobrado duas vezes, está encaixado sob a borda da bacia. A letra na parte de fora é de três mãos, e nenhuma delas é a sua. A porta única deste cômodo não tem maçaneta; ela espera, como o poço esperava, pra ser usada pela primeira vez. O cômodo não está quente, mas está morno do jeito que a cozinha está morna — ele estava guardando algo pra você."
+      },
+      "exits": {
+        "south": "R010101010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "none",
+          "terrain": "liminal"
+        }
+      }
+    },
+    "R010101010006": {
+      "vnum": "R010101010006",
+      "name": {
+        "en": "The Arcane Sanctum",
+        "pt": "O Sanctum Arcano"
+      },
+      "description": {
+        "en": "A staircase, narrow as a held breath, climbs up through the dark and ends in a chamber no larger than a closet where someone has been living for a long time. The walls are bare stone, and someone has drawn a circle on the floor in white chalk — the line is patient, the line has been retraced, the line smells of dust and old paper. At the very center of the circle, a thumbprint of water sits on the stone as if the floor is sweating. It is cold and it is good to drink and you cannot tell who poured it. A lectern stands just outside the circle, and a book is open on it to a page that is mostly empty. The room is humming. The room is humming because something in it has not stopped practicing.",
+        "pt": "Uma escada, estreita como um fôlego contido, sobe pelo escuro e termina num cômodo não maior que um armário onde alguém vem morando há muito tempo. As paredes são de pedra nua, e alguém desenhou um círculo no chão com giz branco — a linha é paciente, a linha foi redesenhada, a linha tem cheiro de poeira e papel velho. No exato centro do círculo, uma marca d'água do tamanho de um polegar se assenta na pedra como se o chão estivesse suando. É fria e é bom de beber e você não consegue dizer quem a despejou. Um atril se ergue logo fora do círculo, e um livro está aberto nele numa página que é quase vazia. O cômodo está zumbindo. O cômodo está zumbindo porque algo dentro dele não parou de praticar."
+      },
+      "exits": {
+        "down": "R010101010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "none",
+          "terrain": "stone"
+        }
+      }
+    }
+  }
+}

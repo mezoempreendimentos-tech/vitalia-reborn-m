@@ -1,0 +1,51 @@
+# Aliases para comandos e direções.
+# - [commands]: alias → comando canônico (inglês)
+# - [directions]: alias → direção canônica (north, south, etc)
+
+[commands]
+# look (sem args) — ver a sala
+look = ["olhar", "olha", "l"]
+# examine (com alvo) — descrever mob/node específico
+examine = ["examinar", "exam", "exa", "observar", "observa", "inspecionar", "inspeciona", "ver", "x", "check", "ck"]
+# quit/sair
+quit = ["sair", "q", "bye", "tchau", "exit"]
+# help/ajuda
+help = ["ajuda", "h", "?"]
+# go/ir (movimento)
+go = ["go", "ir", "mover", "andar", "walk", "move", "caminhar", "viajar"]
+# drink/beber — gasta current_resource do node drinkable
+drink = ["beber", "bebe", "tomar", "toma", "hidratar"]
+# eat/comer — come food do inventário (ou do node como fallback)
+eat = ["comer", "come", "morder", "morde", "almoçar", "almocar", "lanche"]
+# attack/atacar — entra em combate persistente
+attack = ["atacar", "ataca", "matar", "mata", "bater", "bate", "golpear", "golpeia", "ferir", "feri", "lutar", "luta", "hit", "kill", "fight", "melee", "duelar", "duela"]
+# flee/fugir — tenta sair do combate (50% chance)
+flee = ["fugir", "foge", "correr", "corre", "escapar", "escapa", "run", "retreat"]
+# surrender/render — se rende (encerra combate sem dano adicional)
+surrender = ["render", "rende", "rendição", "rendicao", "surrender", "desistir", "desiste"]
+# gather/coletar — extrai material de node
+gather = ["coletar", "coleta", "colhe", "colher", "pegar", "pega", "recolher", "recolhe", "gather"]
+# skin/esfolar — extrai material de mob morto
+skin = ["esfolar", "esfola", "descascar", "descascas", "despele", "despela", "skin", "skinning"]
+# craft/forjar/cozinhar — entra em modo forja (stateful)
+craft = ["forjar", "forja", "craftar", "craftear", "cozinhar", "cozinha", "fundir", "fundi", "fazer", "faz", "create", "make"]
+# study/estudar — aprende recipe de um pergaminho no inventário
+study = ["estudar", "estuda", "ler", "leia", "ler receita", "study", "read"]
+# inventory/inventario — mostra o inventário
+inventory = ["inventario", "inventário", "inv", "i", "mochila", "bolso", "bolsos", "bag"]
+# recipes — lista receitas conhecidas
+recipes = ["receitas", "recipe", "livro de receitas", "crafts"]
+# needs/necessidades — mostra sede e fome
+needs = ["necessidades", "status", "fome", "sede", "estado", "saúde", "saude", "vitais", "score", "perícias", "pericias"]
+
+[directions]
+north     = ["north", "n", "norte"]
+south     = ["south", "s", "sul"]
+east      = ["east",  "e", "leste"]
+west      = ["west",  "w", "oeste"]
+up        = ["up",    "u", "cima"]
+down      = ["down",  "d", "baixo"]
+northeast = ["northeast", "ne", "nordeste"]
+northwest = ["northwest", "nw", "noroeste"]
+southeast = ["southeast", "se", "sudeste"]
+southwest = ["southwest", "sw", "sudoeste"]

@@ -1,0 +1,86 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "mobs": {
+    "M010101010001": {
+      "vnum": "M010101010001",
+      "name": {
+        "en": "a shadow wraith",
+        "pt": "um espectro de sombra"
+      },
+      "description": {
+        "en": "A shape that is not quite a shape. It has a head, two arms, a way of moving that pretends to be walking. Its edges fray like black cloth in a wind that is not there. The eyes are the only solid part — two points of cold, watching you the way a dog watches a hand.",
+        "pt": "Uma forma que não é bem uma forma. Tem cabeça, dois braços, um jeito de se mover que finge ser andar. As bordas se desfiam como pano preto num vento que não existe. Os olhos são a única parte sólida — dois pontos de frio, te olhando do jeito que um cachorro olha pra uma mão."
+      },
+      "flavor": {
+        "en": "When you look at it too long, you can see the room behind it through its chest. It does not breathe. It does not blink. It is waiting for the first wrong move the way a cat waits for a mouse to forget where the wall is.",
+        "pt": "Quando você olha tempo demais, dá pra ver o cômodo atrás dele através do peito. Não respira. Não pisca. Está esperando o primeiro movimento errado do jeito que um gato espera um rato esquecer onde está a parede."
+      },
+      "max_hp": 30,
+      "weapon": {
+        "damage_dice": "1d6+2",
+        "damage_type": "shadow",
+        "speed": 4
+      },
+      "armor_class": 1,
+      "xp_reward": 50,
+      "gold_drop": 5,
+      "loot": [],
+      "respawn_ticks": 60,
+      "is_hostile": true,
+      "gather_on_corpse": {
+        "enabled": true,
+        "actions": [
+          {
+            "command": "skin",
+            "tool_required": "knife",
+            "skill_required": "skin",
+            "skill_min": 1,
+            "level_min": 1,
+            "cooldown_ticks": 3,
+            "yields": [
+              {"vnum": "A010101010007", "qty": 1, "chance": 1.0}
+            ]
+          }
+        ]
+      },
+      "aliases": ["espectro", "wraith", "sombra", "shadow", "monstro", "mob", "inimigo"]
+    },
+    "M010101010002": {
+      "vnum": "M010101010002",
+      "name": {
+        "en": "a wraith apprentice",
+        "pt": "um espectro aprendiz"
+      },
+      "description": {
+        "en": "It is smaller than the one in the arena, and less certain. Its edges do not fray so much as smudge, the way a charcoal drawing smudges when a hand rests too long on the page. Its eyes are a dog's, yes, but the dog is younger, and the dog has not yet learned to be afraid of you. It holds a shape in one hand — a curl of shadow, half-formed, like a sentence it has been trying to finish — and when you step into the room, the shape collapses, and the apprentice looks up at you the way a student looks up at the door when the bell rings and the bell has not yet rung.",
+        "pt": "É menor do que o da arena, e menos certo. As bordas não se desfiam tanto quanto se borram, do jeito que um desenho a carvão borra quando uma mão descansa tempo demais na página. Os olhos são de um cachorro, sim, mas o cachorro é mais novo, e o cachorro ainda não aprendeu a ter medo de você. Ele segura uma forma numa das mãos — um caracol de sombra, meio feito, como uma frase que ele vem tentando terminar — e quando você entra no cômodo, a forma desmorona, e o aprendiz olha pra você do jeito que um aluno olha pra porta quando a campainha toca e a campainha ainda não tocou."
+      },
+      "flavor": {
+        "en": "It repeats things. Small things. The chalk circle is drawn over the chalk circle, the word is said over the word. It turns the curl of shadow in its hand, then drops it, then picks it up, then turns it again. When you kill it — and you can kill it; nothing here is permanent — it does not scream. It thanks you, in a voice not yet sure of itself, for finally giving it the answer to a question it had been about to stop asking. The body does not leave a body. The body leaves a circle, drawn on the floor where it stood, in a chalk that was not there before.",
+        "pt": "Ele repete coisas. Coisas pequenas. O círculo de giz é desenhado por cima do círculo de giz, a palavra é dita por cima da palavra. Ele gira o caracol de sombra na mão, depois larga, depois pega de novo, depois gira outra vez. Quando você o mata — e você pode matá-lo; nada aqui é permanente — ele não grita. Ele te agradece, numa voz que ainda não tem certeza de si, por finalmente dar a ele a resposta de uma pergunta que ele estava quase deixando de fazer. O corpo não deixa um corpo. O corpo deixa um círculo, desenhado no chão onde ele estava, num giz que não estava lá antes."
+      },
+      "max_hp": 18,
+      "weapon": {
+        "damage_dice": "1d4+1",
+        "damage_type": "shadow",
+        "speed": 4
+      },
+      "armor_class": 0,
+      "xp_reward": 25,
+      "gold_drop": 3,
+      "loot": [
+        {"vnum": "O010101010009", "qty": 1, "chance": 0.5}
+      ],
+      "respawn_ticks": 45,
+      "is_hostile": true,
+      "gather_on_corpse": {
+        "enabled": false
+      },
+      "aliases": ["aprendiz", "apprentice", "espectro", "wraith", "sombra", "shadow"]
+    }
+  }
+}
