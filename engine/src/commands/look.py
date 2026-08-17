@@ -152,7 +152,7 @@ async def _look_room(session):
         await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
     else:
         await session.write_line(session.t("look.no_weather"))
-    exits = room_data.get("exits", {})
+    exits = session._room_loader.available_exits(room_data)
     if exits:
         exit_names = [session.t(f"direction.{d}") for d in sorted(exits.keys())]
         await session.write_line(f"{session.t('exits.label')} {', '.join(exit_names)}")

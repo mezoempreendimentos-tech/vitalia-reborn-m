@@ -479,6 +479,13 @@ def make_zone(zone: int, cfg: dict) -> dict:
             "lore": cfg["lore"],
         }
     }
+    spawn_entries = [
+        {"vnum": m1, "type": "mob", "rooms": [r(2)], "qty": 1, "respawn_ticks": 55},
+        {"vnum": m2, "type": "mob", "rooms": [r(5)], "qty": 1, "respawn_ticks": 70},
+        {"vnum": n1, "type": "node", "rooms": [r(3)], "qty": 1},
+        {"vnum": station, "type": "node", "rooms": [r(4)], "qty": 1},
+        {"vnum": n2, "type": "node", "rooms": [r(5)], "qty": 1},
+    ]
     # Receita-modelo de arma: permanece no mesmo catálogo zonal e demonstra o
     # contrato de quantidade, categorias globais e estilos conhecidos.
     if zone == 2:
@@ -536,15 +543,99 @@ def make_zone(zone: int, cfg: dict) -> dict:
             },
             "lore": "A espada longa de Sarn não é uma relíquia pronta: é uma técnica aberta aos materiais de todo o mundo e às escolas que o ferreiro aprendeu a respeitar.",
         }
+        city_rooms = [
+            ("Portão do Eixo", "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Omphália como casa."),
+            ("Praça do Eixo Vivo", "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas parecem convergir. Avisos de contratos, funerais e preços disputam as colunas."),
+            ("Fórum das Lanternas", "Lanternas de vidro iluminam os bancos onde a prefeitura de Omphália responde por celeiros, patrulhas e obras diante das guildas."),
+            ("Mercado das Sete Medidas", "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura."),
+            ("Rua dos Ofícios", "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária."),
+            ("Estrada Norte de Omphália", "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas."),
+            ("Armazéns do Rio", "Selos de cera registram origem, peso e destino. Omphália não finge produzir tudo o que consome."),
+            ("Celeiros Comuns", "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões."),
+            ("Casa das Guildas", "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina."),
+            ("Casa dos Juramentos", "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva."),
+            ("Caserna da Muralha", "Escudos se empilham por coorte, não por vaidade. A guarda treina para as ruas e para a horda."),
+            ("Muralha Norte", "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo."),
+            ("Pátio dos Carroceiros", "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda."),
+            ("Estalagem do Retorno", "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno."),
+            ("Pouso dos Recém-chegados", "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Omphália."),
+            ("Santuário das Três Chamas", "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito."),
+            ("Bairro das Famílias", "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar."),
+            ("Jardins de Água Baixa", "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo."),
+            ("Doca das Amarras", "Barcos fluviais descarregam caixas marcadas por zona. Alianças têm cheiro de peixe, alcatrão e madeira."),
+            ("Passagem dos Embaixadores", "Portas laterais levam às estradas regionais. Hospitalidade aqui sempre caminha ao lado de guarda visível."),
+            ("Segunda Forja Comunal", "O terreno aguarda metal, madeira e reagentes. Hoje é um projeto; amanhã pode ser a resposta a uma cidade em crescimento."),
+            ("Anexo dos Celeiros", "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes."),
+            ("Torre da Vigília Norte", "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho."),
+            ("Arquivo das Rotas", "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira."),
+        ]
+        city_exits = {index: {} for index in range(1, 25)}
+        def link(a: int, direction: str, b: int) -> None:
+            reverse = {"north": "south", "south": "north", "east": "west", "west": "east"}[direction]
+            city_exits[a][direction] = r(b)
+            city_exits[b][reverse] = r(a)
+        link(1, "east", 2)
+        link(2, "north", 3)
+        link(2, "east", 4)
+        link(2, "south", 13)
+        link(3, "east", 9)
+        link(3, "west", 7)
+        link(4, "east", 5)
+        link(4, "south", 14)
+        link(5, "north", 6)
+        link(5, "east", 14)
+        link(5, "south", 9)
+        link(6, "east", 12)
+        link(7, "north", 8)
+        link(7, "south", 19)
+        link(8, "east", 17)
+        link(8, "north", 22)
+        link(9, "south", 10)
+        link(9, "east", 21)
+        link(10, "east", 11)
+        link(10, "south", 16)
+        link(11, "north", 12)
+        link(11, "east", 23)
+        link(14, "east", 15)
+        link(15, "north", 16)
+        link(15, "south", 17)
+        link(16, "east", 18)
+        link(17, "south", 18)
+        link(19, "east", 20)
+        link(20, "east", 24)
+        city_exits[6]["north"] = next_entry
+        rooms = {r(index): room(zone, index, name, description, city_exits[index], cfg) for index, (name, description) in enumerate(city_rooms, start=1)}
+        for index, project in {21: "second_forge", 22: "granary_annex", 23: "north_watch", 24: "route_archive"}.items():
+            rooms[r(index)]["requires_project"] = project
+        nodes[n1].update({"name": loc("registro de entregas da Cidadela"), "description": loc("Escribas registram recursos entregues, incluindo a zona de origem."), "room": r(7), "kind": "gatherable", "gather": {"enabled": False}, "aliases": ["entregas", "registro", "armazem"]})
+        nodes[n2].update({"name": loc("quadro de obras públicas"), "description": loc("A prefeitura publica projetos, insumos exigidos e progresso para que os cidadãos acompanhem o que a cidade constrói."), "room": r(3), "kind": "civic_board", "gather": {"enabled": False}, "aliases": ["obras", "projetos", "quadro"]})
+        nodes[station].update({"name": loc("forja da guarda"), "description": loc("Martelos partilhados atendem guarda e cidadãos; defesa também é infraestrutura."), "room": r(5), "tools_provided": ["workknife", "forge_hammer"], "tags": [station_tag, "sarn-craft", "citadel-forge"]})
+        civic_npcs = [
+            (3, "Livia Marro, prefeita de Omphália", "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento.", 3, ["alpha", "mayor", "civic"]),
+            (4, "Orsino das Balanças", "O mestre do mercado sabe quando uma caravana atrasada é acidente e quando é recado político.", 4, ["alpha", "market", "merchant"]),
+            (5, "Maela Ferralta", "A líder das guildas traz cicatrizes de forja e a paciência de quem já viu uma obra morrer por falta de um prego.", 9, ["alpha", "guild", "artisan"]),
+            (6, "Capitão Varo", "O capitão conhece cada guarda e quantas coortes podem marchar sem deixar a muralha vazia.", 11, ["alpha", "guard", "commander"]),
+            (7, "Iria, escriba dos celeiros", "Ela confere selo, peso e origem antes de deixar qualquer saco cruzar os armazéns.", 7, ["civilian", "logistics"]),
+            (8, "Tomas do Retorno", "O estalajadeiro repete apenas as notícias que ajudam alguém a chegar vivo em casa.", 14, ["civilian", "innkeeper"]),
+            (9, "Nessa das Amarras", "A barqueira calcula correnteza, escolta e preço com o mesmo olhar desconfiado.", 19, ["civilian", "trader"]),
+            (10, "Patrulheira Sera", "Sera prefere perguntas a prisões e memória a boatos.", 17, ["guard", "patrol"]),
+            (11, "Irmão Cael", "O guardião não oferece absolvição barata, mas sempre oferece uma chama aos que retornam.", 16, ["civilian", "faith"]),
+            (12, "Davo, mestre carroceiro", "Ele distingue uma roda ruim de uma rota ruim; diz que ambas custam vidas se ignoradas.", 13, ["civilian", "caravan"]),
+        ]
+        for number, name, description, home_index, roles in civic_npcs:
+            mob_vnum = vnum("M", zone, number)
+            mobs[mob_vnum] = {"vnum": mob_vnum, "name": loc(name), "description": loc(description), "aliases": name.lower().replace(",", "").split(), "level": 3 if "alpha" in roles else 2, "health": 74 if "alpha" in roles else 46, "xp": 0, "aggressive": False, "is_hostile": False, "is_npc": True, "home_room": r(home_index), "civic_role": roles, "agenda": {"day": [r(home_index), r(2), r(4) if "market" in roles else r(3)], "night": [r(home_index), r(14) if "civilian" in roles else r(11)]}, "tags": ["sarn", "citadel", f"zone.{zone:02d}", *roles]}
+        spawn_entries = [{"vnum": mob_vnum, "type": "mob", "rooms": [mob["home_room"]], "qty": 1, "respawn_ticks": 40} for mob_vnum, mob in mobs.items() if "citadel" in mob.get("tags", [])] + [{"vnum": n1, "type": "node", "rooms": [r(7)], "qty": 1}, {"vnum": n2, "type": "node", "rooms": [r(3)], "qty": 1}, {"vnum": station, "type": "node", "rooms": [r(5)], "qty": 1}]
     root = WORLD / "01" / "01" / "01" / f"{zone:02d}"
-    write_json(root / "zone.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "zone_description": loc(cfg["lore"]), "region": "Marca de Sarn", "microclimate": cfg["biome"], "spawn_rules": {"respawn_check_interval_seconds": 60, "max_entities_per_room": 10}, "spawn": [{"vnum": m1, "type": "mob", "rooms": [r(2)], "qty": 1, "respawn_ticks": 55}, {"vnum": m2, "type": "mob", "rooms": [r(5)], "qty": 1, "respawn_ticks": 70}, {"vnum": n1, "type": "node", "rooms": [r(3)], "qty": 1}, {"vnum": station, "type": "node", "rooms": [r(4)], "qty": 1}, {"vnum": n2, "type": "node", "rooms": [r(5)], "qty": 1}]})
-    write_json(root / "rooms.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "rooms": rooms})
-    write_json(root / "materials.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "materials": materials})
-    write_json(root / "nodes.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "nodes": nodes})
-    write_json(root / "mobs.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "mobs": mobs})
-    write_json(root / "objects.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "objects": objects})
-    write_json(root / "recipes.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "recipes": recipes})
-    return {"id": zone - 1, "path": path, "vnum_base": f"010101{zone:02d}", "name": cfg["name"], "biome": cfg["biome"], "entry": r(1), "exit": r(6), "region": "Marca de Sarn", "continent": "Thariel"}
+    zone_name = "Omphália" if zone == 2 else cfg["name"]
+    write_json(root / "zone.json", {"zone_path": path, "zone_name": loc(zone_name), "zone_description": loc(cfg["lore"]), "region": "Marca de Sarn", "microclimate": cfg["biome"], "spawn_rules": {"respawn_check_interval_seconds": 60, "max_entities_per_room": 10}, "spawn": spawn_entries})
+    write_json(root / "rooms.json", {"zone_path": path, "zone_name": loc(zone_name), "rooms": rooms})
+    write_json(root / "materials.json", {"zone_path": path, "zone_name": loc(zone_name), "materials": materials})
+    write_json(root / "nodes.json", {"zone_path": path, "zone_name": loc(zone_name), "nodes": nodes})
+    write_json(root / "mobs.json", {"zone_path": path, "zone_name": loc(zone_name), "mobs": mobs})
+    write_json(root / "objects.json", {"zone_path": path, "zone_name": loc(zone_name), "objects": objects})
+    write_json(root / "recipes.json", {"zone_path": path, "zone_name": loc(zone_name), "recipes": recipes})
+    return {"id": zone - 1, "path": path, "vnum_base": f"010101{zone:02d}", "name": zone_name, "biome": cfg["biome"], "entry": r(1), "exit": r(6), "region": "Marca de Sarn", "continent": "Thariel"}
 
 
 def main() -> None:

@@ -28,6 +28,12 @@ const status: MudStatus = {
       effects: [{ id: "miasma_khar", remainingTicks: 3, damageType: "shadow", modifier: -9 }],
       corruption: { amount: 18, expiresAt: 1_726_000_000_000, source: "veio_de_khar" },
     },
+    citadel: {
+      cycle: 42,
+      population: { citizens: 340, morale: 76 },
+      mayor: { name: "Aurelia Varo", legitimacy: 68 },
+      campaign: { status: "mobilizing", target: "marca_de_tior", committed_units: 12 },
+    },
   },
   updatedAt: 1,
 };
@@ -65,6 +71,19 @@ describe("mudProtocol", () => {
       source: "veio_de_khar",
     });
     expect(combat?.effects[0]).toMatchObject({ id: "miasma_khar", damageType: "shadow" });
+  });
+
+  it("preserva o resumo cívico da Cidadela no contrato AET_STATUS", () => {
+    const frame = `${MUD_STATUS_PREFIX}${JSON.stringify(status)}${MUD_STATUS_SUFFIX}`;
+    const result = consumeMudFrames(frame);
+    const citadel = result.statuses[0]?.systems.citadel;
+
+    expect(citadel).toMatchObject({
+      cycle: 42,
+      population: { citizens: 340 },
+      mayor: { name: "Aurelia Varo" },
+      campaign: { status: "mobilizing", committed_units: 12 },
+    });
   });
 
   it("aceita somente comandos JSON seguros e limitados", () => {

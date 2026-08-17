@@ -18,9 +18,10 @@
 | Athena | Intenções de NPC, patrulha e caçadores de recompensa. | `attack`, `room_entered`. |
 | Týr | Reputação, juramentos e facções. | `quest_completed`; reputação persistida. |
 | Kali | Mutações temporárias e expiração. | `death`, `spell_cast`. |
+| Citadel | Logística, obras, Alphas, mercado, relações regionais e hordas agregadas de Omphália. | `resource_delivered`, `citadel_project_completed`, `citadel_leader_changed`, `citadel_horde_mobilized`. |
 
 ## Cobertura vigente
 
-`engine/tests/test_world_expansion.py` contém 16 testes de regressão que validam zonas, VNUMs, conexões, os seis motores da expansão, Hécate com dano real, heranças/vocações, treino, XP e persistência da árvore após reconexão. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, cruza a fronteira inicial do mundo e confirma a entrega de status OSC com vocação progressiva.
+`engine/tests/test_world_expansion.py` contém 26 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação e o estado cívico de Omphália — logística, obras, liderança Alpha, horda e recuperação offline. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
 
 O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.

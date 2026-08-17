@@ -1,8 +1,8 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Portão de Brasa",
-    "en": "Portão de Brasa"
+    "pt": "Omphália",
+    "en": "Omphália"
   },
   "mobs": {
     "M010101020001": {
@@ -57,6 +57,463 @@
         "sarn",
         "hostile",
         "zone.02"
+      ]
+    },
+    "M010101020003": {
+      "vnum": "M010101020003",
+      "name": {
+        "pt": "Livia Marro, prefeita de Omphália",
+        "en": "Livia Marro, prefeita de Omphália"
+      },
+      "description": {
+        "pt": "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento.",
+        "en": "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento."
+      },
+      "aliases": [
+        "livia",
+        "marro",
+        "prefeita",
+        "de",
+        "omphália"
+      ],
+      "level": 3,
+      "health": 74,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020003",
+      "civic_role": [
+        "alpha",
+        "mayor",
+        "civic"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020003",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020003",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "alpha",
+        "mayor",
+        "civic"
+      ]
+    },
+    "M010101020004": {
+      "vnum": "M010101020004",
+      "name": {
+        "pt": "Orsino das Balanças",
+        "en": "Orsino das Balanças"
+      },
+      "description": {
+        "pt": "O mestre do mercado sabe quando uma caravana atrasada é acidente e quando é recado político.",
+        "en": "O mestre do mercado sabe quando uma caravana atrasada é acidente e quando é recado político."
+      },
+      "aliases": [
+        "orsino",
+        "das",
+        "balanças"
+      ],
+      "level": 3,
+      "health": 74,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020004",
+      "civic_role": [
+        "alpha",
+        "market",
+        "merchant"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020004",
+          "R010101020002",
+          "R010101020004"
+        ],
+        "night": [
+          "R010101020004",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "alpha",
+        "market",
+        "merchant"
+      ]
+    },
+    "M010101020005": {
+      "vnum": "M010101020005",
+      "name": {
+        "pt": "Maela Ferralta",
+        "en": "Maela Ferralta"
+      },
+      "description": {
+        "pt": "A líder das guildas traz cicatrizes de forja e a paciência de quem já viu uma obra morrer por falta de um prego.",
+        "en": "A líder das guildas traz cicatrizes de forja e a paciência de quem já viu uma obra morrer por falta de um prego."
+      },
+      "aliases": [
+        "maela",
+        "ferralta"
+      ],
+      "level": 3,
+      "health": 74,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020009",
+      "civic_role": [
+        "alpha",
+        "guild",
+        "artisan"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020009",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020009",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "alpha",
+        "guild",
+        "artisan"
+      ]
+    },
+    "M010101020006": {
+      "vnum": "M010101020006",
+      "name": {
+        "pt": "Capitão Varo",
+        "en": "Capitão Varo"
+      },
+      "description": {
+        "pt": "O capitão conhece cada guarda e quantas coortes podem marchar sem deixar a muralha vazia.",
+        "en": "O capitão conhece cada guarda e quantas coortes podem marchar sem deixar a muralha vazia."
+      },
+      "aliases": [
+        "capitão",
+        "varo"
+      ],
+      "level": 3,
+      "health": 74,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020011",
+      "civic_role": [
+        "alpha",
+        "guard",
+        "commander"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020011",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020011",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "alpha",
+        "guard",
+        "commander"
+      ]
+    },
+    "M010101020007": {
+      "vnum": "M010101020007",
+      "name": {
+        "pt": "Iria, escriba dos celeiros",
+        "en": "Iria, escriba dos celeiros"
+      },
+      "description": {
+        "pt": "Ela confere selo, peso e origem antes de deixar qualquer saco cruzar os armazéns.",
+        "en": "Ela confere selo, peso e origem antes de deixar qualquer saco cruzar os armazéns."
+      },
+      "aliases": [
+        "iria",
+        "escriba",
+        "dos",
+        "celeiros"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020007",
+      "civic_role": [
+        "civilian",
+        "logistics"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020007",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020007",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "logistics"
+      ]
+    },
+    "M010101020008": {
+      "vnum": "M010101020008",
+      "name": {
+        "pt": "Tomas do Retorno",
+        "en": "Tomas do Retorno"
+      },
+      "description": {
+        "pt": "O estalajadeiro repete apenas as notícias que ajudam alguém a chegar vivo em casa.",
+        "en": "O estalajadeiro repete apenas as notícias que ajudam alguém a chegar vivo em casa."
+      },
+      "aliases": [
+        "tomas",
+        "do",
+        "retorno"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020014",
+      "civic_role": [
+        "civilian",
+        "innkeeper"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020014",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020014",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "innkeeper"
+      ]
+    },
+    "M010101020009": {
+      "vnum": "M010101020009",
+      "name": {
+        "pt": "Nessa das Amarras",
+        "en": "Nessa das Amarras"
+      },
+      "description": {
+        "pt": "A barqueira calcula correnteza, escolta e preço com o mesmo olhar desconfiado.",
+        "en": "A barqueira calcula correnteza, escolta e preço com o mesmo olhar desconfiado."
+      },
+      "aliases": [
+        "nessa",
+        "das",
+        "amarras"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020019",
+      "civic_role": [
+        "civilian",
+        "trader"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020019",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020019",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "trader"
+      ]
+    },
+    "M010101020010": {
+      "vnum": "M010101020010",
+      "name": {
+        "pt": "Patrulheira Sera",
+        "en": "Patrulheira Sera"
+      },
+      "description": {
+        "pt": "Sera prefere perguntas a prisões e memória a boatos.",
+        "en": "Sera prefere perguntas a prisões e memória a boatos."
+      },
+      "aliases": [
+        "patrulheira",
+        "sera"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020017",
+      "civic_role": [
+        "guard",
+        "patrol"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020017",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020017",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "guard",
+        "patrol"
+      ]
+    },
+    "M010101020011": {
+      "vnum": "M010101020011",
+      "name": {
+        "pt": "Irmão Cael",
+        "en": "Irmão Cael"
+      },
+      "description": {
+        "pt": "O guardião não oferece absolvição barata, mas sempre oferece uma chama aos que retornam.",
+        "en": "O guardião não oferece absolvição barata, mas sempre oferece uma chama aos que retornam."
+      },
+      "aliases": [
+        "irmão",
+        "cael"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020016",
+      "civic_role": [
+        "civilian",
+        "faith"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020016",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020016",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "faith"
+      ]
+    },
+    "M010101020012": {
+      "vnum": "M010101020012",
+      "name": {
+        "pt": "Davo, mestre carroceiro",
+        "en": "Davo, mestre carroceiro"
+      },
+      "description": {
+        "pt": "Ele distingue uma roda ruim de uma rota ruim; diz que ambas custam vidas se ignoradas.",
+        "en": "Ele distingue uma roda ruim de uma rota ruim; diz que ambas custam vidas se ignoradas."
+      },
+      "aliases": [
+        "davo",
+        "mestre",
+        "carroceiro"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020013",
+      "civic_role": [
+        "civilian",
+        "caravan"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020013",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020013",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "caravan"
       ]
     }
   }

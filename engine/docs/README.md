@@ -1,10 +1,10 @@
 # Documentação do núcleo Aethernus
 
-Esta documentação descreve o runtime Python/Yggdrasil: **14 motores**, vinte zonas públicas, Limbo exclusivo para teste e estado vivo JSON atômico por personagem. Ela complementa a documentação da camada web em [`../../docs/README.md`](../../docs/README.md).
+Esta documentação descreve o runtime Python/Yggdrasil: **15 motores**, vinte zonas públicas, Limbo exclusivo para teste e estado vivo JSON atômico por personagem e por cidade. Ela complementa a documentação da camada web em [`../../docs/README.md`](../../docs/README.md).
 
 | Área | Documento | Conteúdo |
 | --- | --- | --- |
-| Releases | [Changelog do projeto](../../docs/changelog.md) | Marcos da bridge, mundo, progressão, recompensas, grupos e documentação. |
+| Releases | [Changelog do projeto](../../docs/changelog.md) | Marcos da bridge, mundo, progressão, recompensas, Omphália e documentação. |
 | Arquitetura | [Constituição do Yggdrasil](architecture.md) | Visão, topologia, runtime, eventos, VNUMs, persistência e decisões. |
 | Desenvolvimento | [Guia do desenvolvedor](development.md) | Execução isolada e integrada, testes, smoke multiplayer, motores e manutenção. |
 | Gameplay | [Criação, vocações e recompensas](gameplay/character-rewards.md) | Fluxos e contratos de progressão da personagem. |
@@ -12,6 +12,7 @@ Esta documentação descreve o runtime Python/Yggdrasil: **14 motores**, vinte z
 | Gameplay | [Fabricação por categorias](gameplay/crafting-categories.md) | Ingredientes interzonais, slots, proveniência e composição de efeitos. |
 | Gameplay | [Receitas e estilos de fabricação](gameplay/crafting-recipes-and-styles.md) | VNUMs `E`, cobertura de objetos fabricáveis, multiplicadores e escolas de ofício. |
 | Gameplay | [Exemplos da Marca de Sarn](gameplay/sarn-content-examples.md) | Receita, material, objeto e mob canônicos do catálogo reconstruído. |
+| Mundo vivo | [Omphália](design/cidadela-viva.md) | Contrato de cidade-base, logística, governo Alpha, obras, hordas e recuperação offline. |
 | Planejamento | [Expansão do mundo](planning/world-expansion.md) | Catálogo e escopo das vinte zonas públicas. |
 | Mundo | [Cartografia de Aetherion](world/cartografia-de-aetherion.md) | Contrato Mundo → Continente → Região → Zona, Marca de Sarn e regras de conteúdo. |
 | Qualidade | [Cobertura dos motores](quality/engine-coverage.md) | Matriz de testes e responsabilidades dos motores. |

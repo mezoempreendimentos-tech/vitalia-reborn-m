@@ -1218,6 +1218,7 @@ class PlayerSession:
         wallets = load_json("midas/wallets.json", {})
         quests = load_json("moiras/quests.json", {})
         reputations = load_json("tyr/reputation.json", {})
+        citadel = load_json("citadel/sarn.json", {})
         mutation = component_mod.get(self._tag_store, self.entity_id, "Mutation")
         archetype = component_mod.get(self._tag_store, self.entity_id, "Archetype")
         heritage = component_mod.get(self._tag_store, self.entity_id, "Heritage")
@@ -1282,6 +1283,18 @@ class PlayerSession:
                 "factions": {str(name): int(value) for name, value in character_reputations.items()},
                 "mutation": mutation.tags if mutation else {},
                 "combat": {"states": combat_states, "effects": active_effects, "corruption": corruption},
+                "citadel": {
+                    "cityId": str(citadel.get("city_id", "omphalia")),
+                    "name": str(citadel.get("name", "Omphália")),
+                    "cycle": int(citadel.get("cycle", 0)),
+                    "population": citadel.get("population", {}),
+                    "mayor": citadel.get("leaders", {}).get("mayor", {}),
+                    "market": citadel.get("market", {}),
+                    "defense": citadel.get("defense", {}),
+                    "campaign": citadel.get("campaign", {}),
+                    "projects": citadel.get("projects", {}),
+                    "relations": citadel.get("relations", {}),
+                } if isinstance(citadel, dict) else {},
             },
             "updatedAt": int(asyncio.get_running_loop().time() * 1000),
         }

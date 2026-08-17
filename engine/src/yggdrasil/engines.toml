@@ -121,3 +121,15 @@ enabled = true
 critical = false
 on_failure = "log"
 listen_to = ["death", "spell_cast"]
+
+[engines.citadel]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.citadel.config]
+civil_interval_ticks = 12
+offline_cycle_seconds = 300
+max_offline_cycles = 4032
+election_interval_cycles = 96

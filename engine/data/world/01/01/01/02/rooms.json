@@ -1,19 +1,19 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Portão de Brasa",
-    "en": "Portão de Brasa"
+    "pt": "Omphália",
+    "en": "Omphália"
   },
   "rooms": {
     "R010101020001": {
       "vnum": "R010101020001",
       "name": {
-        "pt": "Acesso a Portão de Brasa",
-        "en": "Acesso a Portão de Brasa"
+        "pt": "Portão do Eixo",
+        "en": "Portão do Eixo"
       },
       "description": {
-        "pt": "A muralha de Sarn abre-se numa fenda de pedra escurecida. Carroças passam devagar para não acordar a ferrugem dos gonzos.",
-        "en": "A muralha de Sarn abre-se numa fenda de pedra escurecida. Carroças passam devagar para não acordar a ferrugem dos gonzos."
+        "pt": "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Omphália como casa.",
+        "en": "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Omphália como casa."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -38,12 +38,12 @@
     "R010101020002": {
       "vnum": "R010101020002",
       "name": {
-        "pt": "Memória de Portão de Brasa",
-        "en": "Memória de Portão de Brasa"
+        "pt": "Praça do Eixo Vivo",
+        "en": "Praça do Eixo Vivo"
       },
       "description": {
-        "pt": "Três marcas de mão, queimadas acima da porta, pertencem a famílias que nunca voltaram da primeira guerra do vale.",
-        "en": "Três marcas de mão, queimadas acima da porta, pertencem a famílias que nunca voltaram da primeira guerra do vale."
+        "pt": "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas parecem convergir. Avisos de contratos, funerais e preços disputam as colunas.",
+        "en": "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas parecem convergir. Avisos de contratos, funerais e preços disputam as colunas."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -52,7 +52,8 @@
       "exits": {
         "west": "R010101020001",
         "north": "R010101020003",
-        "east": "R010101020004"
+        "east": "R010101020004",
+        "south": "R010101020013"
       },
       "components": {
         "Environment": {
@@ -70,12 +71,12 @@
     "R010101020003": {
       "vnum": "R010101020003",
       "name": {
-        "pt": "Trabalho de Portão de Brasa",
-        "en": "Trabalho de Portão de Brasa"
+        "pt": "Fórum das Lanternas",
+        "en": "Fórum das Lanternas"
       },
       "description": {
-        "pt": "Junto ao braseiro da guarda, achas de lenha seca são separadas do carvão ruim antes que a patrulha troque de turno.",
-        "en": "Junto ao braseiro da guarda, achas de lenha seca são separadas do carvão ruim antes que a patrulha troque de turno."
+        "pt": "Lanternas de vidro iluminam os bancos onde a prefeitura de Omphália responde por celeiros, patrulhas e obras diante das guildas.",
+        "en": "Lanternas de vidro iluminam os bancos onde a prefeitura de Omphália responde por celeiros, patrulhas e obras diante das guildas."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -83,8 +84,8 @@
       },
       "exits": {
         "south": "R010101020002",
-        "east": "R010101020005",
-        "north": "R010101020007"
+        "east": "R010101020009",
+        "west": "R010101020007"
       },
       "components": {
         "Environment": {
@@ -102,12 +103,12 @@
     "R010101020004": {
       "vnum": "R010101020004",
       "name": {
-        "pt": "Ofício de Portão de Brasa",
-        "en": "Ofício de Portão de Brasa"
+        "pt": "Mercado das Sete Medidas",
+        "en": "Mercado das Sete Medidas"
       },
       "description": {
-        "pt": "A bancada do armeiro guarda rebites, uma lima curta e a disciplina silenciosa de quem remenda muralhas em vez de cantar vitórias.",
-        "en": "A bancada do armeiro guarda rebites, uma lima curta e a disciplina silenciosa de quem remenda muralhas em vez de cantar vitórias."
+        "pt": "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura.",
+        "en": "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -115,7 +116,8 @@
       },
       "exits": {
         "west": "R010101020002",
-        "north": "R010101020006"
+        "east": "R010101020005",
+        "south": "R010101020014"
       },
       "components": {
         "Environment": {
@@ -133,19 +135,22 @@
     "R010101020005": {
       "vnum": "R010101020005",
       "name": {
-        "pt": "Margem de Portão de Brasa",
-        "en": "Margem de Portão de Brasa"
+        "pt": "Rua dos Ofícios",
+        "en": "Rua dos Ofícios"
       },
       "description": {
-        "pt": "Sob a escada de ronda, um cobrador sem brasão mede estrangeiros pelo peso da bolsa e pela pressa dos passos.",
-        "en": "Sob a escada de ronda, um cobrador sem brasão mede estrangeiros pelo peso da bolsa e pela pressa dos passos."
+        "pt": "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária.",
+        "en": "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
         "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
       },
       "exits": {
-        "west": "R010101020003"
+        "west": "R010101020004",
+        "north": "R010101020006",
+        "east": "R010101020014",
+        "south": "R010101020009"
       },
       "components": {
         "Environment": {
@@ -163,21 +168,21 @@
     "R010101020006": {
       "vnum": "R010101020006",
       "name": {
-        "pt": "Estrada de Portão de Brasa",
-        "en": "Estrada de Portão de Brasa"
+        "pt": "Estrada Norte de Omphália",
+        "en": "Estrada Norte de Omphália"
       },
       "description": {
-        "pt": "A rua desce para dentro da cidade, onde o som dos martelos é mais forte do que o sino do portão.",
-        "en": "A rua desce para dentro da cidade, onde o som dos martelos é mais forte do que o sino do portão."
+        "pt": "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas.",
+        "en": "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
         "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
       },
       "exits": {
-        "south": "R010101020004",
-        "north": "R010101030001",
-        "west": "R010101020008"
+        "south": "R010101020005",
+        "east": "R010101020012",
+        "north": "R010101030001"
       },
       "components": {
         "Environment": {
@@ -195,20 +200,21 @@
     "R010101020007": {
       "vnum": "R010101020007",
       "name": {
-        "pt": "Vestígio de Portão de Brasa",
-        "en": "Vestígio de Portão de Brasa"
+        "pt": "Armazéns do Rio",
+        "en": "Armazéns do Rio"
       },
       "description": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Selos de cera registram origem, peso e destino. Omphália não finge produzir tudo o que consome.",
+        "en": "Selos de cera registram origem, peso e destino. Omphália não finge produzir tudo o que consome."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
         "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
       },
       "exits": {
-        "south": "R010101020003",
-        "east": "R010101020008"
+        "east": "R010101020003",
+        "north": "R010101020008",
+        "south": "R010101020019"
       },
       "components": {
         "Environment": {
@@ -226,20 +232,524 @@
     "R010101020008": {
       "vnum": "R010101020008",
       "name": {
-        "pt": "Travessa de Portão de Brasa",
-        "en": "Travessa de Portão de Brasa"
+        "pt": "Celeiros Comuns",
+        "en": "Celeiros Comuns"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Portão de Brasa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Portão de Brasa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões.",
+        "en": "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões."
       },
       "lore": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
         "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
       },
       "exits": {
-        "west": "R010101020007",
-        "east": "R010101020006"
+        "south": "R010101020007",
+        "east": "R010101020017",
+        "north": "R010101020022"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020009": {
+      "vnum": "R010101020009",
+      "name": {
+        "pt": "Casa das Guildas",
+        "en": "Casa das Guildas"
+      },
+      "description": {
+        "pt": "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina.",
+        "en": "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020003",
+        "north": "R010101020005",
+        "south": "R010101020010",
+        "east": "R010101020021"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020010": {
+      "vnum": "R010101020010",
+      "name": {
+        "pt": "Casa dos Juramentos",
+        "en": "Casa dos Juramentos"
+      },
+      "description": {
+        "pt": "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva.",
+        "en": "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "north": "R010101020009",
+        "east": "R010101020011",
+        "south": "R010101020016"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020011": {
+      "vnum": "R010101020011",
+      "name": {
+        "pt": "Caserna da Muralha",
+        "en": "Caserna da Muralha"
+      },
+      "description": {
+        "pt": "Escudos se empilham por coorte, não por vaidade. A guarda treina para as ruas e para a horda.",
+        "en": "Escudos se empilham por coorte, não por vaidade. A guarda treina para as ruas e para a horda."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020010",
+        "north": "R010101020012",
+        "east": "R010101020023"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020012": {
+      "vnum": "R010101020012",
+      "name": {
+        "pt": "Muralha Norte",
+        "en": "Muralha Norte"
+      },
+      "description": {
+        "pt": "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo.",
+        "en": "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020006",
+        "south": "R010101020011"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020013": {
+      "vnum": "R010101020013",
+      "name": {
+        "pt": "Pátio dos Carroceiros",
+        "en": "Pátio dos Carroceiros"
+      },
+      "description": {
+        "pt": "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda.",
+        "en": "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "north": "R010101020002"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020014": {
+      "vnum": "R010101020014",
+      "name": {
+        "pt": "Estalagem do Retorno",
+        "en": "Estalagem do Retorno"
+      },
+      "description": {
+        "pt": "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno.",
+        "en": "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "north": "R010101020004",
+        "west": "R010101020005",
+        "east": "R010101020015"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020015": {
+      "vnum": "R010101020015",
+      "name": {
+        "pt": "Pouso dos Recém-chegados",
+        "en": "Pouso dos Recém-chegados"
+      },
+      "description": {
+        "pt": "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Omphália.",
+        "en": "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Omphália."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020014",
+        "north": "R010101020016",
+        "south": "R010101020017"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020016": {
+      "vnum": "R010101020016",
+      "name": {
+        "pt": "Santuário das Três Chamas",
+        "en": "Santuário das Três Chamas"
+      },
+      "description": {
+        "pt": "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito.",
+        "en": "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "north": "R010101020010",
+        "south": "R010101020015",
+        "east": "R010101020018"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020017": {
+      "vnum": "R010101020017",
+      "name": {
+        "pt": "Bairro das Famílias",
+        "en": "Bairro das Famílias"
+      },
+      "description": {
+        "pt": "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar.",
+        "en": "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020008",
+        "north": "R010101020015",
+        "south": "R010101020018"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020018": {
+      "vnum": "R010101020018",
+      "name": {
+        "pt": "Jardins de Água Baixa",
+        "en": "Jardins de Água Baixa"
+      },
+      "description": {
+        "pt": "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo.",
+        "en": "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020016",
+        "north": "R010101020017"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020019": {
+      "vnum": "R010101020019",
+      "name": {
+        "pt": "Doca das Amarras",
+        "en": "Doca das Amarras"
+      },
+      "description": {
+        "pt": "Barcos fluviais descarregam caixas marcadas por zona. Alianças têm cheiro de peixe, alcatrão e madeira.",
+        "en": "Barcos fluviais descarregam caixas marcadas por zona. Alianças têm cheiro de peixe, alcatrão e madeira."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "north": "R010101020007",
+        "east": "R010101020020"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020020": {
+      "vnum": "R010101020020",
+      "name": {
+        "pt": "Passagem dos Embaixadores",
+        "en": "Passagem dos Embaixadores"
+      },
+      "description": {
+        "pt": "Portas laterais levam às estradas regionais. Hospitalidade aqui sempre caminha ao lado de guarda visível.",
+        "en": "Portas laterais levam às estradas regionais. Hospitalidade aqui sempre caminha ao lado de guarda visível."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020019",
+        "east": "R010101020024"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020021": {
+      "vnum": "R010101020021",
+      "requires_project": "second_forge",
+      "name": {
+        "pt": "Segunda Forja Comunal",
+        "en": "Segunda Forja Comunal"
+      },
+      "description": {
+        "pt": "O terreno aguarda metal, madeira e reagentes. Hoje é um projeto; amanhã pode ser a resposta a uma cidade em crescimento.",
+        "en": "O terreno aguarda metal, madeira e reagentes. Hoje é um projeto; amanhã pode ser a resposta a uma cidade em crescimento."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020009"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020022": {
+      "vnum": "R010101020022",
+      "requires_project": "granary_annex",
+      "name": {
+        "pt": "Anexo dos Celeiros",
+        "en": "Anexo dos Celeiros"
+      },
+      "description": {
+        "pt": "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes.",
+        "en": "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "south": "R010101020008"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020023": {
+      "vnum": "R010101020023",
+      "requires_project": "north_watch",
+      "name": {
+        "pt": "Torre da Vigília Norte",
+        "en": "Torre da Vigília Norte"
+      },
+      "description": {
+        "pt": "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho.",
+        "en": "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020011"
+      },
+      "components": {
+        "Environment": {
+          "light": "smoky",
+          "weather": "ash-dry",
+          "terrain": "cobblestone"
+        },
+        "Lore": {
+          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101020024": {
+      "vnum": "R010101020024",
+      "requires_project": "route_archive",
+      "name": {
+        "pt": "Arquivo das Rotas",
+        "en": "Arquivo das Rotas"
+      },
+      "description": {
+        "pt": "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira.",
+        "en": "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira."
+      },
+      "lore": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "exits": {
+        "west": "R010101020020"
       },
       "components": {
         "Environment": {

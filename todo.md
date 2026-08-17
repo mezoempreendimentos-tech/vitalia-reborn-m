@@ -121,3 +121,22 @@
 - [x] Criar uma receita-modelo de espada longa com cinco barras de metal, madeira, couro e gema, pronta para estilos como élfico.
 - [x] Cobrir receitas, estilos, metadados e efeitos compostos com regressão e smoke multiplayer.
 - [x] Estabilizar a etapa de corrupção de Angra no smoke multiplayer sem reduzir a validação de telemetria e reconexão.
+- [x] Definir o modo de simulação persistente para a Cidadela evoluir sem jogadores conectados.
+- [x] Adaptar o modo de simulação contínua para execução local no notebook, sem dependência de hospedagem paga.
+- [x] Persistir marcos temporais e aplicar recuperação determinística do período offline ao reiniciar o mundo local.
+- [x] Implementar o loop contínuo de mundo para a Cidadela, preparado para execução persistente após a publicação autorizada pelo usuário.
+- [x] Auditar a zona inicial e os motores Athena, Interactions, Midas, Týr e Moiras para reutilizar contratos existentes na Cidadela.
+- [x] Modelar estado vivo de cidadãos, lideranças Alpha, estoque urbano, obras, mercado, eleições e relações entre cidades.
+- [x] Reconstruir a zona inicial como uma Cidadela com bairros, praças, comércio, guarda, guildas, moradia e portões regionais.
+- [x] Criar NPCs cívicos com agendas, liderança dinâmica, patrulhas, produção, consumo e resposta a eventos.
+- [x] Implementar logística de recursos interzonais, obras urbanas e decisões do prefeito que alterem salas e serviços.
+- [x] Implementar diplomacia, comércio e conflito entre cidades com mobilização de hordas baseada em capacidade e estoque.
+- [x] Expor estado da Cidadela em comandos, telemetria e painéis web, com testes e smoke de simulação autônoma.
+- [x] Renomear narrativamente a cidade-base para Omphália, o centro vivo da Marca de Sarn, preservando VNUMs e compatibilidade técnica.
+- [x] Concluir a estabilização do smoke multiplayer após a nova topologia urbana de Omphália.
+- [x] Registrar a auditoria de contratos de Athena, Interactions, Midas, Týr e Moiras reutilizados por Omphália.
+- [x] Integrar rotinas e resposta cívica a eventos, com regressão verificável para NPCs de Omphália.
+- [x] Bloquear e desbloquear efetivamente salas de obras urbanas conforme seus projetos forem concluídos.
+- [x] Estender o smoke multiplayer para confirmar o comando `cidade` e a telemetria `systems.citadel`.
+- [x] Integrar Athena e NPCs de Omphália aos eventos cívicos e às agendas declaradas no runtime.
+- [x] Adicionar regressão de efeito jogável sobre posição e intenção de NPC cívico real de Omphália.

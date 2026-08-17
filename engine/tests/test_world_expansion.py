@@ -20,6 +20,7 @@ from engines.angra import Angra
 from engines.angra.craft import try_craft
 from engines.ares import Ares
 from engines.ares.damage import mitigate_damage
+from engines.citadel import Engine as CitadelEngine
 from engines.hecate import Hecate
 from engines.hecate.mana import init_mana
 from engines.kali import Engine as KaliEngine
@@ -27,11 +28,12 @@ from engines.kairos import Engine as KairosEngine
 from engines.midas import Engine as MidasEngine
 from engines.moiras import Engine as MoirasEngine
 from engines.tyr import Engine as TyrEngine
+from commands.movement import register as register_movement
 from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
 from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
-from yggdrasil import character, heritage, inventory as inv_mod, skills
+from yggdrasil import character, component, heritage, inventory as inv_mod, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
 from yggdrasil.material_loader import MaterialLoader
@@ -112,6 +114,7 @@ class WorldExpansionTests(unittest.TestCase):
                 self.assertTrue(all(not entry.get("allowed_vnums") for entry in recipe["inputs"]))
                 self.assertIn(recipe["default_style"], recipe["styles"])
             if root.name == "02":
+                self.assertGreaterEqual(len(json.loads((root / "rooms.json").read_text(encoding="utf-8"))["rooms"]), 24)
                 sword = recipes["E010101020002"]
                 self.assertEqual([5, 1, 1, 1], [entry["qty"] for entry in sword["inputs"]])
                 self.assertEqual(["metal", "wood", "leather", "gem"], [entry["category"] for entry in sword["inputs"]])
@@ -141,7 +144,7 @@ class WorldExpansionTests(unittest.TestCase):
         recipe_loader = RecipeLoader(data_root)
 
         self.assertIn("01/01/01/21", manifest.all_zones())
-        self.assertEqual("Acesso a Portão de Brasa", room_loader.get("R010101020001")["name"]["pt"])
+        self.assertEqual("Portão do Eixo", room_loader.get("R010101020001")["name"]["pt"])
         self.assertEqual(
             ["N010101210001"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
@@ -627,6 +630,99 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertIn("0 → 1", session.lines[-1])
         asyncio.run(registry.dispatch(session, "treinar survival"))
         self.assertIn("ainda está assimilando", session.lines[-1])
+
+    def test_cidadela_processa_logistica_obras_lideranca_alpha_e_horda_agregada(self) -> None:
+        citadel = CitadelEngine({}, EventBus(), TagStore())
+        food_before = citadel._state["stocks"]["food"]["amount"]
+
+        citadel._advance_cycle(offline=True)
+        self.assertGreaterEqual(citadel._state["stocks"]["food"]["amount"], food_before + 1)
+        self.assertGreater(citadel._state["stocks"]["grain"]["origins"]["Campos de Vey"], 210)
+        self.assertGreater(citadel._state["stocks"]["wood"]["origins"]["Bosque de Tior"], 180)
+        self.assertIn(citadel._state["policy"]["priority"], {"second_forge", "granary_annex", "north_watch"})
+
+        citadel._state["alpha_candidates"]["market"][1]["civic_weight"] = 120
+        citadel._hold_election()
+        self.assertEqual("M010101020009", citadel.leaders()["market"]["npc_vnum"])
+        self.assertTrue(any(event["kind"] == "alpha_succession" for event in citadel._state["recent_events"]))
+
+        citadel._state["relations"]["cratera_de_khar"]["tension"] = 82
+        citadel._advance_defense()
+        self.assertGreaterEqual(citadel.summary()["defense"]["horde_units"], 3)
+        self.assertTrue(any(event["kind"] == "horde_mustered" for event in citadel._state["recent_events"]))
+        citadel._state["relations"]["cratera_de_khar"]["tension"] = 90
+        citadel._advance_defense()
+        self.assertEqual("mobilized", citadel.summary()["campaign"]["status"])
+
+        citadel._state["last_processed_at"] = citadel._now() - citadel.offline_cycle_seconds * 2
+        citadel._persist()
+        restored = CitadelEngine({}, EventBus(), TagStore())
+        asyncio.run(restored.on_start())
+        self.assertGreaterEqual(restored.summary()["cycle"], citadel.summary()["cycle"] + 2)
+
+    def test_cidadela_reage_a_eventos_e_publica_rotinas_civicas(self) -> None:
+        citadel = CitadelEngine({}, EventBus(), TagStore())
+        wood_before = citadel.stocks()["wood"]["amount"]
+        asyncio.run(citadel.on_event({"type": "resource_delivered", "source": "player", "payload": {"category": "wood", "quantity": 7, "origin": "Bosque de Tior"}}))
+        self.assertEqual(wood_before + 7, citadel.stocks()["wood"]["amount"])
+        readiness_before = citadel.summary()["defense"]["readiness"]
+        asyncio.run(citadel.on_event({"type": "attack", "source": "ares", "payload": {"room": "R010101020011"}}))
+        self.assertEqual(readiness_before + 4, citadel.summary()["defense"]["readiness"])
+        citadel._advance_cycle(offline=False)
+        self.assertIn("Capitão Varo", citadel._state["civic_routines"]["patrol"])
+        self.assertIn("civic_response", {event["kind"] for event in citadel._state["recent_events"]})
+
+    def test_athena_move_npcs_civicos_e_responde_a_ataque_em_omphalia(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        livia, varo = "M010101020003", "M010101020006"
+        for entity, room, roles, agenda in (
+            (livia, "R010101020003", ["alpha", "mayor", "civic"], {"day": ["R010101020003", "R010101020002"]}),
+            (varo, "R010101020011", ["alpha", "guard", "commander"], {"day": ["R010101020011", "R010101020002"]}),
+        ):
+            attach(tags, entity, Component(name="Health", tags={"hp": 74, "max_hp": 74}))
+            attach(tags, entity, Component(name="Mob", tags={"civic_role": ",".join(roles), "agenda": json.dumps(agenda)}))
+            attach(tags, entity, Component(name="Position", tags={"room": room, "entered_at": 0}))
+        athena = AthenaEngine({}, bus, tags)
+        asyncio.run(athena.on_tick(4))
+        self.assertEqual("R010101020002", component.get(tags, livia, "Position").get("room"))
+        self.assertEqual("civic_agenda", tags.get(livia, "athena.intent"))
+        asyncio.run(athena.on_event({"type": "attack", "source": "player", "payload": {"room": "R010101020005"}}))
+        self.assertEqual("R010101020005", component.get(tags, varo, "Position").get("room"))
+        self.assertEqual("respond", tags.get(varo, "athena.intent"))
+
+    def test_obras_de_omphalia_bloqueiam_e_liberam_movimento_real(self) -> None:
+        loader = RoomLoader(ENGINE_ROOT / "data")
+        save_json("citadel/sarn.json", {"projects": {"second_forge": {"status": "planned"}}})
+        self.assertFalse(loader.is_available("R010101020021"))
+        self.assertNotIn("east", loader.available_exits(loader.get("R010101020009") or {}))
+
+        class Session:
+            def __init__(self) -> None:
+                self._room_loader, self._tag_store = loader, TagStore()
+                self.entity_id, self.current_room, self._mob_loader, self._node_loader = "PTEST_CITY", "R010101020009", None, None
+                self.lines: list[str] = []
+
+            async def write_line(self, line: str) -> None:
+                self.lines.append(line)
+
+            def t(self, key: str, **kwargs: str) -> str:
+                return key
+
+            def pick(self, value: dict[str, str], _lang: str) -> str:
+                return value.get("pt", "")
+
+            lang = "pt"
+
+        session, registry = Session(), CommandRegistry()
+        register_movement(registry)
+        asyncio.run(registry.dispatch(session, "ir east"))
+        self.assertEqual("R010101020009", session.current_room)
+        self.assertIn("obra urbana", session.lines[-1])
+
+        save_json("citadel/sarn.json", {"projects": {"second_forge": {"status": "complete"}}})
+        self.assertTrue(loader.is_available("R010101020021"))
+        asyncio.run(registry.dispatch(session, "ir east"))
+        self.assertEqual("R010101020021", session.current_room)
 
 
 if __name__ == "__main__":

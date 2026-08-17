@@ -39,7 +39,12 @@ def read_available(client: socket.socket) -> str:
             if not chunk:
                 break
             chunks.append(chunk)
-        except TimeoutError:
+        except (socket.timeout, TimeoutError):
+            # Após receber a resposta de um comando, um intervalo ocioso
+            # encerra a leitura. Antes disso, continuamos até o prazo para
+            # acomodar o handshake e os frames periódicos do mundo.
+            if chunks:
+                break
             continue
     return b"".join(chunks).decode("utf-8", errors="replace")
 
@@ -199,11 +204,18 @@ def main() -> None:
             clients.append(first)
             second, second_output = open_player("PWEB0000000002", "Boreal", "silvano", "arcanist")
             clients.append(second)
-            if "Cratera de Khar" not in first_output or "Portão de Brasa" not in second_output:
+            if "Cratera de Khar" not in first_output or "Portão do Eixo" not in second_output:
                 raise AssertionError(f"As sessões não iniciaram nas salas esperadas da cartografia reconstruída. primeira={first_output!r} segunda={second_output!r}")
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
+            if '"citadel"' not in second_output or '"cityId":"omphalia"' not in second_output:
+                raise AssertionError(f"A telemetria cívica de Omphália não foi enviada à sessão web: {second_output!r}")
+
+            city_output = send_commands(second, "cidade status", "cidade obras")
+            for expected in ("Omphália", "prefeita", "Segunda forja comunal"):
+                if expected not in city_output:
+                    raise AssertionError(f"O comando cidade não expôs o estado urbano esperado {expected!r}: {city_output!r}")
 
             systems_output = send_commands(first, "aceitar first_steps", "jurar dawnwardens")
             for expected in ("Destino aceito", "Juramento firmado", '"systems"', '"dawnwardens":10'):
@@ -219,11 +231,13 @@ def main() -> None:
             clients.append(reconnected)
             assert_corruption_visible(reconnect_output, "após a reconexão")
 
-            moved_output = send_commands(second, "leste", "leste", "norte", "norte", "olhar")
-            if "Bairro dos Caldeireiros" not in moved_output:
+            moved_output = send_commands(second, "leste", "leste", "leste", "olhar")
+            if "Rua dos Ofícios" not in moved_output:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
 
-            craft_output = send_commands(second, "sul", "sul")  # retorna à estação de Portão de Brasa
+            # O percurso acima termina na Rua dos Ofícios, que abriga a forja
+            # comunal de Omphália. Não retornamos ao portão antes de fabricar.
+            craft_output = ""
             # A perícia tem uma rolagem legítima; falhas devolvem os materiais.
             # Cada receita é repetida de forma limitada para que o smoke cubra
             # o resultado persistido, sem alterar a probabilidade do jogo.

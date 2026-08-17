@@ -19,6 +19,7 @@ Componentes criados no spawn:
 """
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -103,6 +104,9 @@ def spawn_mob(
             "xp_reward": int(blueprint.get("xp_reward", 0)),
             "gold_drop": int(blueprint.get("gold_drop", 0)),
             "is_hostile": bool(blueprint.get("is_hostile", True)),
+            "civic_role": ",".join(str(role) for role in blueprint.get("civic_role", [])),
+            "agenda": json.dumps(blueprint.get("agenda", {}), ensure_ascii=False, sort_keys=True),
+            "home_room": str(blueprint.get("home_room", room)),
         }),
     )
 

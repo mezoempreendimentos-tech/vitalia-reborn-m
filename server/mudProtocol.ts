@@ -55,6 +55,18 @@ export type MudStatus = {
       }>;
       corruption?: { amount: number; expiresAt: number; source: string } | null;
     };
+    citadel?: {
+      cityId?: string;
+      name?: string;
+      cycle?: number;
+      population?: { citizens?: number; morale?: number };
+      mayor?: { name?: string; legitimacy?: number };
+      market?: { scarcity?: number };
+      defense?: { garrison?: number; readiness?: number; horde_units?: number };
+      campaign?: { status?: string; target?: string | null; committed_units?: number };
+      projects?: Record<string, { name?: string; status?: string; progress?: number }>;
+      relations?: Record<string, { stance?: string; trust?: number; trade?: number; tension?: number }>;
+    };
   };
   updatedAt: number;
 };

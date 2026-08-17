@@ -1,19 +1,19 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Portão de Brasa",
-    "en": "Portão de Brasa"
+    "pt": "Omphália",
+    "en": "Omphália"
   },
   "nodes": {
     "N010101020001": {
       "vnum": "N010101020001",
       "name": {
-        "pt": "fonte de lenha de braseiro",
-        "en": "fonte de lenha de braseiro"
+        "pt": "registro de entregas da Cidadela",
+        "en": "registro de entregas da Cidadela"
       },
       "description": {
-        "pt": "Junto ao braseiro da guarda, achas de lenha seca são separadas do carvão ruim antes que a patrulha troque de turno.",
-        "en": "Junto ao braseiro da guarda, achas de lenha seca são separadas do carvão ruim antes que a patrulha troque de turno."
+        "pt": "Escribas registram recursos entregues, incluindo a zona de origem.",
+        "en": "Escribas registram recursos entregues, incluindo a zona de origem."
       },
       "flavor": {
         "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -21,83 +21,68 @@
       },
       "kind": "gatherable",
       "resource": "lenha de braseiro",
-      "room": "R010101020003",
+      "room": "R010101020007",
       "gather": {
-        "enabled": true,
-        "material_vnum": "A010101020001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 1,
-        "difficulty": 2,
-        "tool_required": null,
-        "cooldown_ticks": 2
+        "enabled": false
       },
       "regen_ticks": 10,
       "current_resource": 12,
       "current_resource_cap": 12,
       "aliases": [
-        "lenha de braseiro",
-        "recurso",
-        "fonte"
+        "entregas",
+        "registro",
+        "armazem"
       ]
     },
     "N010101020002": {
       "vnum": "N010101020002",
       "name": {
-        "pt": "depósito de fuligem de muralha",
-        "en": "depósito de fuligem de muralha"
+        "pt": "quadro de obras públicas",
+        "en": "quadro de obras públicas"
       },
       "description": {
-        "pt": "Sob a escada de ronda, um cobrador sem brasão mede estrangeiros pelo peso da bolsa e pela pressa dos passos.",
-        "en": "Sob a escada de ronda, um cobrador sem brasão mede estrangeiros pelo peso da bolsa e pela pressa dos passos."
+        "pt": "A prefeitura publica projetos, insumos exigidos e progresso para que os cidadãos acompanhem o que a cidade constrói.",
+        "en": "A prefeitura publica projetos, insumos exigidos e progresso para que os cidadãos acompanhem o que a cidade constrói."
       },
       "flavor": {
         "pt": "Todo recurso de Portão de Brasa cobra atenção antes de render trabalho.",
         "en": "Todo recurso de Portão de Brasa cobra atenção antes de render trabalho."
       },
-      "kind": "gatherable",
+      "kind": "civic_board",
       "resource": "fuligem de muralha",
-      "room": "R010101020005",
+      "room": "R010101020003",
       "gather": {
-        "enabled": true,
-        "material_vnum": "A010101020002",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 1,
-        "difficulty": 3,
-        "tool_required": null,
-        "cooldown_ticks": 3
+        "enabled": false
       },
       "regen_ticks": 12,
       "current_resource": 8,
       "current_resource_cap": 8,
       "aliases": [
-        "fuligem de muralha",
-        "depósito",
-        "material"
+        "obras",
+        "projetos",
+        "quadro"
       ]
     },
     "N010101020003": {
       "vnum": "N010101020003",
       "name": {
-        "pt": "estação de ofício — Portão de Brasa",
-        "en": "estação de ofício — Portão de Brasa"
+        "pt": "forja da guarda",
+        "en": "forja da guarda"
       },
       "description": {
-        "pt": "A bancada do armeiro guarda rebites, uma lima curta e a disciplina silenciosa de quem remenda muralhas em vez de cantar vitórias.",
-        "en": "A bancada do armeiro guarda rebites, uma lima curta e a disciplina silenciosa de quem remenda muralhas em vez de cantar vitórias."
+        "pt": "Martelos partilhados atendem guarda e cidadãos; defesa também é infraestrutura.",
+        "en": "Martelos partilhados atendem guarda e cidadãos; defesa também é infraestrutura."
       },
       "flavor": {
         "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
         "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
       },
       "kind": "station",
-      "room": "R010101020004",
+      "room": "R010101020005",
       "tags": [
         "sarn-station-02",
-        "sarn-craft"
+        "sarn-craft",
+        "citadel-forge"
       ],
       "tools_provided": [
         "workknife",

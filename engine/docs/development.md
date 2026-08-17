@@ -19,10 +19,10 @@ O núcleo é um runtime Python `asyncio` sem dependências externas. Ele pode se
 Rode os comandos a partir da raiz do repositório. A suíte do núcleo verifica o mundo expandido, os motores novos, Hécate, progressão e persistência; o smoke confirma duas identidades concorrentes no mesmo mundo asyncio.
 
 ```bash
-# Núcleo Python: 16 testes de regressão atuais
+# Núcleo Python: 26 testes de regressão atuais
 python3 -m unittest discover -s engine/tests -p 'test_*.py' -v
 
-# Sessões concorrentes, zonas, status OSC e árvore de vocação
+# Sessões concorrentes, Omphália, fabricação, status OSC e reconexão
 python3 scripts/smoke_multiplayer.py
 
 # Camada web e contratos cooperativos
@@ -40,9 +40,9 @@ pnpm build
 
 ## Arquitetura de execução
 
-O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para os 14 motores carregados. O `PlayerSession` aplica a identidade recebida no handshake web, restaura o estado por personagem, processa comandos e emite o frame `ESC]9;AET_STATUS;JSON BEL`. A bridge consome esse frame para alimentar terminal, painéis e presença.
+O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para os 15 motores carregados. O `PlayerSession` aplica a identidade recebida no handshake web, restaura o estado por personagem, processa comandos e emite o frame `ESC]9;AET_STATUS;JSON BEL`. A bridge consome esse frame para alimentar terminal, painéis e presença.
 
-O live state usa `src/shared/live_state.py`: as escritas são atômicas (`arquivo temporário` seguido de `os.replace`) e o caminho da personagem é derivado em `live/players/<entity>.json`. Não escreva JSON de sessão diretamente fora desse helper.
+O live state usa `src/shared/live_state.py`: as escritas são atômicas (`arquivo temporário` seguido de `os.replace`) e o caminho da personagem é derivado em `live/players/<entity>.json`. Omphália usa o mesmo contrato em `live/citadel/sarn.json`, incluindo `last_processed_at` para recuperar de modo determinístico os pulsos offline. Não escreva JSON de sessão ou da cidade diretamente fora desse helper.
 
 ## Progressão e vocações
 
@@ -50,7 +50,7 @@ O catálogo de heranças e vocações reside em `src/yggdrasil/heritage.py`. `sr
 
 ## Mundo e motores
 
-O Limbo continua reservado a ensaios. O conteúdo jogável começa em `R010201010001` (Porta Calcinada) e percorre vinte zonas públicas, detalhadas em [`planning/world-expansion.md`](planning/world-expansion.md). A matriz de responsabilidade dos 14 motores está em [`quality/engine-coverage.md`](quality/engine-coverage.md).
+O Limbo continua reservado a ensaios. O conteúdo jogável começa em `R010101020001` (Portão do Eixo, Omphália) e percorre vinte zonas públicas, detalhadas em [`planning/world-expansion.md`](planning/world-expansion.md). A matriz de responsabilidade dos 15 motores está em [`quality/engine-coverage.md`](quality/engine-coverage.md); o contrato urbano está em [`design/cidadela-viva.md`](design/cidadela-viva.md).
 
 ## Convenções
 
@@ -62,4 +62,4 @@ O Limbo continua reservado a ensaios. O conteúdo jogável começa em `R01020101
 
 ## Documentação relacionada
 
-Leia [`architecture.md`](architecture.md) para decisões e histórico, [`quality/engine-coverage.md`](quality/engine-coverage.md) para responsabilidades de runtime e [`../../docs/gameplay/cooperative-parties.md`](../../docs/gameplay/cooperative-parties.md) para a regra de contratos cooperativos da camada web.
+Leia [`architecture.md`](architecture.md) para decisões e histórico, [`quality/engine-coverage.md`](quality/engine-coverage.md) para responsabilidades de runtime, [`design/cidadela-viva.md`](design/cidadela-viva.md) para Omphália e [`../../docs/gameplay/cooperative-parties.md`](../../docs/gameplay/cooperative-parties.md) para a regra de contratos cooperativos da camada web.

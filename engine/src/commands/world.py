@@ -103,6 +103,77 @@ def register(registry: Any, host: Any = None) -> None:
         labels = {"dawn": "aurora", "day": "dia", "dusk": "crepúsculo", "night": "noite"}
         await session.write_line(f"Kairós marca {labels.get(str(phase), str(phase))} sobre Aethernus.")
 
+    async def city(session: Any, args: list[str]) -> None:
+        from yggdrasil.inventory import Inventory
+        citadel = host.get("citadel") if host else None
+        if not citadel:
+            await session.write_line("A Cidadela ainda não organizou seus registros.")
+            return
+        action = args[0].lower() if args else "status"
+        if action in {"status", "estado", "resumo"}:
+            state = citadel.summary()
+            mayor = state["mayor"]
+            population = state["population"]
+            defense = state["defense"]
+            await session.write_line(f"{state['name']} · ciclo {state['cycle']} · prefeita: {mayor['name']} ({mayor['legitimacy']} de legitimidade).")
+            await session.write_line(f"População: {population['citizens']} · moral: {population['morale']} · escassez: {state['market']['scarcity']:.2f} · guarda: {defense['garrison']}.")
+            campaign = state.get("campaign", {})
+            if campaign.get("status") != "idle":
+                await session.write_line(f"Campanha: {campaign.get('status')} contra {campaign.get('target')} · {campaign.get('committed_units', 0)} coortes agregadas.")
+            return
+        if action in {"recursos", "estoque", "stocks"}:
+            rows = citadel.stocks()
+            await session.write_line(" · ".join(f"{category}: {value['amount']}/{value['target']}" for category, value in rows.items()))
+            return
+        if action in {"lideres", "líderes", "alphas"}:
+            await session.write_line(" · ".join(f"{role}: {leader['name']}" for role, leader in citadel.leaders().items()))
+            return
+        if action in {"obras", "obra", "projetos"}:
+            rows = citadel.summary()["projects"]
+            await session.write_line(" · ".join(f"{project['name']}: {project['status']} ({project['progress']}%)" for project in rows.values()))
+            return
+        if action in {"governo", "prefeitura", "plano"}:
+            state = citadel.summary()
+            policy = getattr(citadel, "_state", {}).get("policy", {})
+            await session.write_line(f"A prefeitura prioriza: {policy.get('priority', 'nenhuma')} desde o ciclo {policy.get('last_decision_cycle', 0)}.")
+            await session.write_line("Lideranças Alpha: " + " · ".join(f"{role}: {leader['name']}" for role, leader in citadel.leaders().items()))
+            return
+        if action in {"rotas", "comercio", "comércio"}:
+            routes = getattr(citadel, "_state", {}).get("trade_routes", {})
+            await session.write_line(" · ".join(f"{route.get('origin', name)}: {route.get('resource')} +{route.get('per_cycle')}/ciclo" for name, route in routes.items() if route.get("active")) or "Nenhuma rota ativa.")
+            return
+        if action in {"entregar", "doar"}:
+            if len(args) < 2 or session._material_loader is None:
+                await session.write_line("Uso: cidade entregar <VNUM do material> [quantidade].")
+                return
+            material_vnum = args[1]
+            quantity = max(1, int(args[2])) if len(args) > 2 and args[2].isdigit() else 1
+            material = session._material_loader.get(material_vnum)
+            category = material.get("category") if isinstance(material, dict) else None
+            if not isinstance(category, str):
+                await session.write_line("A tesouraria só recebe materiais catalogados.")
+                return
+            removed = Inventory.remove_item(session._tag_store, session.entity_id, material_vnum, qty=quantity)
+            if removed != quantity:
+                if removed:
+                    Inventory.add_item(
+                        session._tag_store, session.entity_id, material_vnum, qty=removed,
+                        is_stackable=bool(material.get("is_stackable", False)), object_loader=session._object_loader,
+                    )
+                await session.write_line("Você não possui essa quantidade para entregar.")
+                return
+            origin = material.get("origin", {})
+            source = str(origin.get("zone", "origem desconhecida")) if isinstance(origin, dict) else "origem desconhecida"
+            ok, text = citadel.deposit(category, quantity, source)
+            if not ok:
+                Inventory.add_item(
+                    session._tag_store, session.entity_id, material_vnum, qty=quantity,
+                    is_stackable=bool(material.get("is_stackable", False)), object_loader=session._object_loader,
+                )
+            await session.write_line(text)
+            return
+        await session.write_line("Uso: cidade [status|recursos|lideres|obras|governo|rotas|entregar <VNUM> [quantidade]].")
+
     registry.register("wallet", wallet, aliases=["carteira", "gold", "ouro", "moedas"], domain="world")
     registry.register("buy", buy, aliases=["comprar", "loja"], domain="world")
     registry.register("sell", sell, aliases=["vender"], domain="world")
@@ -112,3 +183,4 @@ def register(registry: Any, host: Any = None) -> None:
     registry.register("pledge", pledge, aliases=["jurar", "juramento"], domain="world")
     registry.register("mutations", mutations, aliases=["mutações", "mutacoes"], domain="world")
     registry.register("time", world_time, aliases=["hora", "tempo", "kairos"], domain="world")
+    registry.register("city", city, aliases=["cidade", "cidadela", "sarn"], domain="world")

@@ -31,6 +31,9 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         if not target_vnum:
             await session.write_line(session.t("move.cant"))
             return
+        if not session._room_loader.is_available(target_vnum):
+            await session.write_line(session._room_loader.unavailable_reason(target_vnum))
+            return
         session.current_room = target_vnum
         position_mod.set_position(session._tag_store, session.entity_id, target_vnum, tick=0)
         direction_name = session.t(f"direction.{direction}")
@@ -55,9 +58,10 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             leave_combat(session._tag_store, session.entity_id)
             await session.write_line(session.t("flee.success"))
             room = session._room_loader.get(session.current_room)
-            if room and room.get("exits"):
-                chosen = random.choice(list(room["exits"].keys()))
-                target_vnum = room["exits"][chosen]
+            exits = session._room_loader.available_exits(room) if room else {}
+            if exits:
+                chosen = random.choice(list(exits.keys()))
+                target_vnum = exits[chosen]
                 session.current_room = target_vnum
                 position_mod.set_position(session._tag_store, session.entity_id, target_vnum, tick=0)
                 dir_name = session.t(f"direction.{chosen}")

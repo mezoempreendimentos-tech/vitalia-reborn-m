@@ -36,7 +36,7 @@ import { Link, useLocation } from "wouter";
 
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
-type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "vocation" | "bounty" | "party";
+type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "citadel" | "vocation" | "bounty" | "party";
 type MudInventoryItem = { name: string; quantity: number; vnum?: string };
 type MudStatus = {
   characterName: string;
@@ -62,10 +62,22 @@ type MudStatus = {
     heritage?: Record<string, unknown>;
     abilities?: Record<string, unknown>;
     vocationTree?: VocationTreeNode[];
+    citadel?: {
+      cityId?: string;
+      name?: string;
+      cycle?: number;
+      population?: { citizens?: number; morale?: number };
+      mayor?: { name?: string; legitimacy?: number };
+      market?: { scarcity?: number };
+      defense?: { garrison?: number; readiness?: number; horde_units?: number };
+      campaign?: { status?: string; target?: string | null; committed_units?: number };
+      projects?: Record<string, { name?: string; status?: string; progress?: number }>;
+      relations?: Record<string, { stance?: string; trust?: number; trade?: number; tension?: number }>;
+    };
   };
   updatedAt: number;
 };
-const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "hora", "ajuda", "sair"];
+const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "cidade", "hora", "ajuda", "sair"];
 
 function cleanTerminalText(value: string) {
   return value.replace(/\r/g, "");
@@ -184,6 +196,32 @@ function SystemsPanel({ status }: { status: MudStatus | null }) {
       </div>
       <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><ScrollText size={12} /> TRAMAS</p>{systems?.quests.length ? systems.quests.map(quest => <div key={quest.id} className="rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5"><p className="text-xs text-slate-200">{questTitle(quest.id)}</p><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">{quest.done ? "CONCLUÍDA" : `PROGRESSO ${quest.progress}`}</p></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>quests</code> para conhecer as tramas disponíveis.</p>}</div>
       <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> FACÇÕES</p>{systems && Object.keys(systems.factions).length ? Object.entries(systems.factions).map(([faction, standing]) => <div key={faction} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{faction}</span><span className="font-mono text-cyan-200">{standing > 0 ? `+${standing}` : standing}</span></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>facções</code> e <code>jurar &lt;nome&gt;</code> para firmar um vínculo.</p>}</div>
+    </div>
+  );
+}
+
+function CitadelPanel({ status }: { status: MudStatus | null }) {
+  const citadel = status?.systems.citadel;
+  const projects = Object.values(citadel?.projects ?? {});
+  const relations = Object.entries(citadel?.relations ?? {}).filter(([id]) => id !== "omphalia" && id !== "cidadela_de_sarn");
+  const campaign = citadel?.campaign;
+  if (!citadel?.cycle) {
+    return <div className="empty-panel"><Landmark size={18} /><span>Omphália se revelará quando o vínculo receber o próximo pulso do mundo.</span></div>;
+  }
+  return (
+    <div className="space-y-5">
+      <div><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> {citadel.name?.toUpperCase() ?? "OMPHÁLIA"}</p><p className="mt-2 text-xs leading-5 text-slate-500">O Umbigo do Mundo: uma cidade que consome, negocia, delibera e guarda seus próprios limites.</p></div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="stat-cell"><span>CICLO</span><strong>{citadel.cycle}</strong></div>
+        <div className="stat-cell"><span>MORAL</span><strong>{citadel.population?.morale ?? "—"}</strong></div>
+        <div className="stat-cell"><span>CIDADÃOS</span><strong>{citadel.population?.citizens ?? "—"}</strong></div>
+        <div className="stat-cell"><span>GUARNIÇÃO</span><strong>{citadel.defense?.garrison ?? "—"}</strong></div>
+      </div>
+      <div className="rounded-xl border border-amber-200/[0.12] bg-amber-300/[0.03] p-3.5"><p className="font-serif text-sm text-amber-100">{citadel.mayor?.name ?? "Prefeitura em transição"}</p><p className="mt-1 font-mono text-[10px] tracking-[.1em] text-slate-500">PREFEITURA · LEGITIMIDADE {citadel.mayor?.legitimacy ?? "—"} · ESCASSEZ {citadel.market?.scarcity?.toFixed(2) ?? "—"}</p></div>
+      {campaign?.status && campaign.status !== "idle" && <div className="rounded-xl border border-red-300/[0.14] bg-red-400/[0.04] p-3"><p className="font-mono text-[10px] tracking-[.13em] text-red-200">CAMPANHA {campaign.status.toUpperCase()}</p><p className="mt-1 text-xs text-slate-300">Contra {campaign.target ?? "fronteira incerta"} · {campaign.committed_units ?? 0} coortes agregadas.</p></div>}
+      <div className="space-y-2"><p className="terminal-label">OBRAS</p>{projects.length ? projects.map((project, index) => <div key={`${project.name}-${index}`} className="rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5"><div className="flex justify-between gap-3 text-xs"><span className="text-slate-200">{project.name}</span><span className="font-mono text-cyan-200">{project.progress ?? 0}%</span></div><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">{project.status?.toUpperCase() ?? "PLANEJADA"}</p></div>) : <p className="text-xs text-slate-500">Nenhuma obra declarada.</p>}</div>
+      <div className="space-y-2"><p className="terminal-label">FRONTEIRAS</p>{relations.map(([name, relation]) => <div key={name} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{name.replaceAll("_", " ")}</span><span className="font-mono text-slate-500">{relation.stance ?? "watch"} · T{relation.trust ?? 0} · X{relation.tension ?? 0}</span></div>)}</div>
+      <p className="font-mono text-[9px] leading-5 tracking-[.08em] text-slate-600">TERMINAL: CIDADE STATUS · CIDADE RECURSOS · CIDADE GOVERNO · CIDADE ROTAS</p>
     </div>
   );
 }
@@ -312,6 +350,7 @@ export default function Game() {
     { id: "map", label: "Mapa", icon: MapIcon },
     { id: "combat", label: "Combate", icon: Swords },
     { id: "systems", label: "Sistemas", icon: Sparkles },
+    { id: "citadel", label: "Cidadela", icon: Landmark },
     { id: "vocation", label: "Vocação", icon: Dna },
     { id: "bounty", label: "Contratos", icon: Crosshair },
     { id: "party", label: "Grupo", icon: UsersRound },
@@ -358,6 +397,7 @@ export default function Game() {
             {tab === "map" && <MapPanel status={status} />}
             {tab === "combat" && <CombatPanel entries={combatLog} />}
             {tab === "systems" && <SystemsPanel status={status} />}
+            {tab === "citadel" && <CitadelPanel status={status} />}
             {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
             {tab === "bounty" && <BountyPanel />}
             {tab === "party" && <PartyPanel />}
