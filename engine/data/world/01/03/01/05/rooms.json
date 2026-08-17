@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/01/05",
+  "zone_name": {
+    "pt": "Arquivo de Osso",
+    "en": "Bone Archive"
+  },
+  "rooms": {
+    "R010301050001": {
+      "vnum": "R010301050001",
+      "name": {
+        "pt": "Limiar — Arquivo de Osso",
+        "en": "Limiar — Bone Archive"
+      },
+      "description": {
+        "pt": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. Este é o limiar de Arquivo de Osso.",
+        "en": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. This is the limiar of Bone Archive."
+      },
+      "exits": {
+        "east": "R010301050002",
+        "south": "R010301040004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "catacomb"
+        }
+      }
+    },
+    "R010301050002": {
+      "vnum": "R010301050002",
+      "name": {
+        "pt": "Caminho Interior — Arquivo de Osso",
+        "en": "Caminho Interior — Bone Archive"
+      },
+      "description": {
+        "pt": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. Este é o caminho interior de Arquivo de Osso.",
+        "en": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. This is the caminho interior of Bone Archive."
+      },
+      "exits": {
+        "east": "R010301050003",
+        "west": "R010301050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "catacomb"
+        }
+      }
+    },
+    "R010301050003": {
+      "vnum": "R010301050003",
+      "name": {
+        "pt": "Santuário Velado — Arquivo de Osso",
+        "en": "Santuário Velado — Bone Archive"
+      },
+      "description": {
+        "pt": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. Este é o santuário velado de Arquivo de Osso.",
+        "en": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. This is the santuário velado of Bone Archive."
+      },
+      "exits": {
+        "east": "R010301050004",
+        "west": "R010301050002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "catacomb"
+        }
+      }
+    },
+    "R010301050004": {
+      "vnum": "R010301050004",
+      "name": {
+        "pt": "Saída Distante — Arquivo de Osso",
+        "en": "Saída Distante — Bone Archive"
+      },
+      "description": {
+        "pt": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. Este é o saída distante de Arquivo de Osso.",
+        "en": "Estantes esculpidas guardam memórias em falanges cuidadosamente catalogadas. This is the saída distante of Bone Archive."
+      },
+      "exits": {
+        "west": "R010301050003",
+        "north": "R010302010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "catacomb"
+        }
+      }
+    }
+  }
+}

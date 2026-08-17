@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010202020001": {
+      "vnum": "N010202020001",
+      "room": "R010202020002",
+      "name": {
+        "pt": "Veio de Mosteiro do Sino Partido",
+        "en": "Broken Bell Monastery vein"
+      },
+      "kind": "resource",
+      "resource": "T010202020001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "limbo": "01/01/01/01",
+  "zones": [
+    {
+      "id": 1,
+      "path": "01/02/01/01",
+      "vnum_base": "01020101",
+      "name": "Porta Calcinada",
+      "biome": "ruins",
+      "entry": "R010201010001",
+      "exit": "R010201010004"
+    },
+    {
+      "id": 2,
+      "path": "01/02/01/02",
+      "vnum_base": "01020102",
+      "name": "Mercado das Lanternas",
+      "biome": "urban",
+      "entry": "R010201020001",
+      "exit": "R010201020004"
+    },
+    {
+      "id": 3,
+      "path": "01/02/01/03",
+      "vnum_base": "01020103",
+      "name": "Jardins de Aster",
+      "biome": "garden",
+      "entry": "R010201030001",
+      "exit": "R010201030004"
+    },
+    {
+      "id": 4,
+      "path": "01/02/01/04",
+      "vnum_base": "01020104",
+      "name": "Pedreira de Vidro",
+      "biome": "quarry",
+      "entry": "R010201040001",
+      "exit": "R010201040004"
+    },
+    {
+      "id": 5,
+      "path": "01/02/01/05",
+      "vnum_base": "01020105",
+      "name": "Pântano de Sal",
+      "biome": "marsh",
+      "entry": "R010201050001",
+      "exit": "R010201050004"
+    },
+    {
+      "id": 6,
+      "path": "01/02/02/01",
+      "vnum_base": "01020201",
+      "name": "Bosque de Vellum",
+      "biome": "forest",
+      "entry": "R010202010001",
+      "exit": "R010202010004"
+    },
+    {
+      "id": 7,
+      "path": "01/02/02/02",
+      "vnum_base": "01020202",
+      "name": "Mosteiro do Sino Partido",
+      "biome": "monastery",
+      "entry": "R010202020001",
+      "exit": "R010202020004"
+    },
+    {
+      "id": 8,
+      "path": "01/02/02/03",
+      "vnum_base": "01020203",
+      "name": "Ravina das Pontes Mortas",
+      "biome": "ravine",
+      "entry": "R010202030001",
+      "exit": "R010202030004"
+    },
+    {
+      "id": 9,
+      "path": "01/02/02/04",
+      "vnum_base": "01020204",
+      "name": "Vila de Ferrugem",
+      "biome": "industrial",
+      "entry": "R010202040001",
+      "exit": "R010202040004"
+    },
+    {
+      "id": 10,
+      "path": "01/02/02/05",
+      "vnum_base": "01020205",
+      "name": "Campos de Íris Cinzenta",
+      "biome": "plains",
+      "entry": "R010202050001",
+      "exit": "R010202050004"
+    },
+    {
+      "id": 11,
+      "path": "01/03/01/01",
+      "vnum_base": "01030101",
+      "name": "Estação Abandonada",
+      "biome": "rail",
+      "entry": "R010301010001",
+      "exit": "R010301010004"
+    },
+    {
+      "id": 12,
+      "path": "01/03/01/02",
+      "vnum_base": "01030102",
+      "name": "Catedral Submersa",
+      "biome": "flooded",
+      "entry": "R010301020001",
+      "exit": "R010301020004"
+    },
+    {
+      "id": 13,
+      "path": "01/03/01/03",
+      "vnum_base": "01030103",
+      "name": "Deserto das Agulhas",
+      "biome": "desert",
+      "entry": "R010301030001",
+      "exit": "R010301030004"
+    },
+    {
+      "id": 14,
+      "path": "01/03/01/04",
+      "vnum_base": "01030104",
+      "name": "Fenda do Trovão",
+      "biome": "storm",
+      "entry": "R010301040001",
+      "exit": "R010301040004"
+    },
+    {
+      "id": 15,
+      "path": "01/03/01/05",
+      "vnum_base": "01030105",
+      "name": "Arquivo de Osso",
+      "biome": "catacomb",
+      "entry": "R010301050001",
+      "exit": "R010301050004"
+    },
+    {
+      "id": 16,
+      "path": "01/03/02/01",
+      "vnum_base": "01030201",
+      "name": "Porto de Nhal",
+      "biome": "coast",
+      "entry": "R010302010001",
+      "exit": "R010302010004"
+    },
+    {
+      "id": 17,
+      "path": "01/03/02/02",
+      "vnum_base": "01030202",
+      "name": "Floresta de Cobre",
+      "biome": "forest",
+      "entry": "R010302020001",
+      "exit": "R010302020004"
+    },
+    {
+      "id": 18,
+      "path": "01/03/02/03",
+      "vnum_base": "01030203",
+      "name": "Observatório de Vael",
+      "biome": "mountain",
+      "entry": "R010302030001",
+      "exit": "R010302030004"
+    },
+    {
+      "id": 19,
+      "path": "01/03/02/04",
+      "vnum_base": "01030204",
+      "name": "Cripta das Marés",
+      "biome": "coast",
+      "entry": "R010302040001",
+      "exit": "R010302040004"
+    },
+    {
+      "id": 20,
+      "path": "01/03/02/05",
+      "vnum_base": "01030205",
+      "name": "Coroa de Khar",
+      "biome": "volcanic",
+      "entry": "R010302050001",
+      "exit": "R010302050004"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Interactions engine config.
+# interval_ticks = a cada N ticks, regenera 1 unidade de current_resource
+# de cada node até o cap.
+
+interval_ticks = 1

@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010302020001": {
+      "vnum": "O010302020001",
+      "name": {
+        "pt": "Relíquia de Floresta de Cobre",
+        "en": "Relic of Copperwood"
+      },
+      "description": {
+        "pt": "Troncos metálicos rangem nomes de viajantes que jamais voltaram.",
+        "en": "Troncos metálicos rangem nomes de viajantes que jamais voltaram."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 24,
+      "stackable": false
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/02/03",
+  "zone_name": {
+    "pt": "Ravina das Pontes Mortas",
+    "en": "Deadbridge Ravine"
+  },
+  "zone_description": {
+    "pt": "Pontes de corda conduzem a margens que tentam se afastar.",
+    "en": "Pontes de corda conduzem a margens que tentam se afastar."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010202030001",
+      "type": "mob",
+      "rooms": [
+        "R010202030003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010202030001",
+      "type": "node",
+      "rooms": [
+        "R010202030002"
+      ],
+      "qty": 1
+    }
+  ]
+}

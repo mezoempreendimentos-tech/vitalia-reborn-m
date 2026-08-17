@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/01/02",
+  "zone_name": {
+    "pt": "Catedral Submersa",
+    "en": "Sunken Cathedral"
+  },
+  "rooms": {
+    "R010301020001": {
+      "vnum": "R010301020001",
+      "name": {
+        "pt": "Limiar — Catedral Submersa",
+        "en": "Limiar — Sunken Cathedral"
+      },
+      "description": {
+        "pt": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. Este é o limiar de Catedral Submersa.",
+        "en": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. This is the limiar of Sunken Cathedral."
+      },
+      "exits": {
+        "east": "R010301020002",
+        "south": "R010301010004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "flooded"
+        }
+      }
+    },
+    "R010301020002": {
+      "vnum": "R010301020002",
+      "name": {
+        "pt": "Caminho Interior — Catedral Submersa",
+        "en": "Caminho Interior — Sunken Cathedral"
+      },
+      "description": {
+        "pt": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. Este é o caminho interior de Catedral Submersa.",
+        "en": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. This is the caminho interior of Sunken Cathedral."
+      },
+      "exits": {
+        "east": "R010301020003",
+        "west": "R010301020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "flooded"
+        }
+      }
+    },
+    "R010301020003": {
+      "vnum": "R010301020003",
+      "name": {
+        "pt": "Santuário Velado — Catedral Submersa",
+        "en": "Santuário Velado — Sunken Cathedral"
+      },
+      "description": {
+        "pt": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. Este é o santuário velado de Catedral Submersa.",
+        "en": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. This is the santuário velado of Sunken Cathedral."
+      },
+      "exits": {
+        "east": "R010301020004",
+        "west": "R010301020002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "flooded"
+        }
+      }
+    },
+    "R010301020004": {
+      "vnum": "R010301020004",
+      "name": {
+        "pt": "Saída Distante — Catedral Submersa",
+        "en": "Saída Distante — Sunken Cathedral"
+      },
+      "description": {
+        "pt": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. Este é o saída distante de Catedral Submersa.",
+        "en": "A nave de pedra respira em bolhas lentas e guarda um altar sem santos. This is the saída distante of Sunken Cathedral."
+      },
+      "exits": {
+        "west": "R010301020003",
+        "north": "R010301030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "flooded"
+        }
+      }
+    }
+  }
+}

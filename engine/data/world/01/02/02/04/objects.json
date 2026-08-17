@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010202040001": {
+      "vnum": "O010202040001",
+      "name": {
+        "pt": "Relíquia de Vila de Ferrugem",
+        "en": "Relic of Rust Village"
+      },
+      "description": {
+        "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está.",
+        "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 16,
+      "stackable": false
+    }
+  }
+}

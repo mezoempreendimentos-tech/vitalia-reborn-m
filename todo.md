@@ -1,0 +1,94 @@
+# Project TODO
+
+- [x] Auditar o servidor Python Aethernus, suas mensagens de sessão e os protocolos atuais de telnet.
+- [x] Definir um contrato JSON de WebSocket entre o cliente web, a bridge Node.js e o processo Python.
+- [x] Modelar a persistência de perfis de personagem vinculados ao usuário do Manus OAuth.
+- [x] Implementar a bridge Node.js que inicia, supervisiona e encerra sessões isoladas do processo Python.
+- [x] Implementar o gateway WebSocket autenticado para I/O bidirecional do MUD.
+- [x] Implementar procedimentos tRPC para perfil de personagem, dados iniciais do mundo e jogadores conectados.
+- [x] Criar testes Vitest para o protocolo de mensagens, serialização ANSI/MUDCOLOR e regras de sessão.
+- [x] Criar landing page de Aethernus com lore, estado de jogadores conectados e acesso autenticado ao jogo.
+- [x] Construir terminal responsivo em dark mode com fonte monoespaçada, parsing ANSI/MUDCOLOR e rolagem de saída.
+- [x] Implementar entrada de comandos com envio por Enter, histórico navegável e autocompletar básico.
+- [x] Implementar painel de status em tempo real com HP, mana, stamina, nível, XP e localização.
+- [x] Implementar painéis por abas ou redimensionáveis para inventário, minimapa textual e log de combate.
+- [x] Implementar estados de conexão, reconexão, carregamento, erro e encerramento de sessão.
+- [x] Validar a interface em desktop e dispositivo móvel, corrigindo problemas visuais e funcionais.
+- [x] Registrar a arquitetura, as limitações de implantação e o procedimento de publicação.
+- [x] Gerar, revisar e aplicar a migration do perfil de personagem vinculado ao OAuth.
+- [x] Corrigir o registro incompatível dos comandos Jordh que bloqueava a inicialização do núcleo Python.
+- [x] Validar uma sessão autenticada ao vivo, incluindo o terminal, o status em tempo real e os painéis em desktop e mobile.
+- [x] Inventariar todos os motores, módulos, zonas, manifestos, testes e pendências documentadas do núcleo Aethernus.
+- [x] Formalizar a tabela de VNUMs e reservar o Limbo exclusivamente para testes, sem progressão principal.
+- [x] Consolidar uma matriz explícita entre o roadmap e os motores efetivamente entregues, identificando qualquer lacuna remanescente.
+- [x] Criar e conectar vinte zonas de jogo distintas, com salas, exits, entidades, recursos e progressão coerente.
+- [x] Estender os comandos, os dados de mundo e os painéis web para expor os novos sistemas ao jogador.
+- [x] Criar testes de integridade para VNUMs, conexões entre zonas, carregamento de dados e fluxos dos novos motores.
+- [x] Validar cenários multiplayer assíncronos, incluindo sessões concorrentes e estado compartilhado do mundo.
+- [x] Documentar o catálogo de zonas, sistemas implementados, progressão e operação da expansão.
+- [x] Criar testes funcionais dedicados para cada motor da expansão, incluindo Athena, e registrar a cobertura por sistema.
+- [x] Criar painéis web para quests, facções, mutações, economia e ciclo temporal, conectados à sessão real de jogo.
+- [x] Adicionar smoke checks ponta a ponta para os novos comandos e sistemas expostos ao jogador.
+- [x] Auditar o repositório Vitalia Reborn e registrar uma matriz de compatibilidade com o Aethernus.
+- [x] Adaptar comandos de jogador compatíveis, incluindo informações, comunicação, progresso e administração de personagem.
+- [x] Implementar raças, classes, habilidades e curva de XP progressiva preservando os contratos do Aethernus.
+- [x] Implementar IA de caçadores de recompensa com alvos, avaliação de força, progressão e comportamento assíncrono seguro.
+- [x] Revisar o motor Hécate e corrigir a aplicação de dano, custo, alvo, efeitos e feedback de magias.
+- [x] Criar testes de integração para raças, classes, XP, skills, IA caçadora e Hécate.
+- [x] Adicionar testes de integração para heranças, vocações, curva de XP, level up e habilidades, incluindo proficiência e recarga.
+- [x] Expor os novos estados de personagem e combate no terminal e nos painéis web.
+- [x] Documentar a proveniência das adaptações e os sistemas efetivamente incorporados.
+- [x] Auditar o perfil persistente, o estado de herança/vocação, Athena e os componentes atuais do terminal.
+- [x] Projetar o fluxo de criação de personagem com nome, herança, vocação, confirmação e compatibilidade com OAuth.
+- [x] Criar persistência de criação concluída e procedimentos para leitura e atualização segura do perfil jogável.
+- [x] Implementar contratos de recompensa vinculados a caçadores, alvos, recompensas e conclusão por jogador.
+- [x] Implementar placar interativo com pontuação de caçadas, progressão, filtros e atualização periódica.
+- [x] Criar tela guiada de criação de personagem antes da primeira sessão no mundo.
+- [x] Criar árvore visual de vocação com técnicas, pré-requisitos, estados bloqueados e progressão da personagem.
+- [x] Criar painel de contratos e placar navegável dentro da interface do jogo.
+- [x] Adicionar testes de criação, contratos, placar e persistência multiplayer.
+- [x] Validar visualmente os novos fluxos em desktop e mobile e documentar a expansão.
+- [x] Implementar filtros reais de placar por período, herança e vocação no backend e na interface.
+- [x] Vincular cada nó da árvore de vocação a pré-requisitos e desbloqueios persistidos da personagem.
+- [x] Cobrir os procedimentos de criação e contratos com testes automatizados de regras e persistência.
+- [x] Verificar e registrar as interfaces de vocação e contratos/placar em desktop e mobile.
+- [x] Adicionar integração de persistência para criação, contratos, placar e reconexão da árvore de vocação.
+- [x] Estender o smoke concorrente para verificar os dados de vocação enviados na sessão web.
+- [x] Cobrir contratos e placar com duas identidades autenticadas concorrentes.
+- [x] Auditar as lacunas atuais de cooperação multiplayer, notificações e progressão após o marco de recompensas.
+- [x] Modelar grupos cooperativos persistentes para contratos, com criação, entrada, saída e autoria do líder.
+- [x] Implementar compartilhamento seguro de contrato e crédito de recompensa entre integrantes elegíveis de um grupo.
+- [x] Exibir presença e estado do grupo na interface do jogo sem interromper o terminal.
+- [x] Adicionar testes de persistência, isolamento e concorrência para grupos e contratos cooperativos.
+- [x] Validar visualmente os fluxos cooperativos em desktop e mobile e documentar o marco.
+- [x] Criar e aplicar a migration de grupos, membros e contratos cooperativos com proteção contra resgates concorrentes.
+- [x] Inventariar documentos de produto, arquitetura, validação e operação existentes no repositório.
+- [x] Criar a estrutura de pastas de documentação e realocar os arquivos para seus domínios corretos.
+- [x] Atualizar todas as referências internas afetadas pela reorganização documental.
+- [x] Validar a documentação organizada e registrar um índice de navegação.
+- [x] Executar verificação pós-reorganização de caminhos antigos e links relativos antes do checkpoint.
+- [x] Auditar os documentos históricos do núcleo contra a arquitetura, os motores e os testes atuais.
+- [x] Atualizar arquitetura, guia de desenvolvimento e cobertura de motores com o estado atual do runtime.
+- [x] Atualizar o README do núcleo e os índices documentais com caminhos e operação vigentes.
+- [x] Validar referências documentais e os comandos de execução descritos antes do checkpoint.
+- [x] Atualizar os índices `engine/docs/README.md` e `docs/README.md` com o estado operacional atual do núcleo.
+- [x] Reexecutar a verificação de links após sincronizar os índices documentais.
+- [x] Inventariar checkpoints e marcos recentes para definir as releases do changelog.
+- [x] Redigir changelog detalhado por release com alterações, impacto e validação.
+- [x] Vincular o changelog aos índices de documentação web e do núcleo.
+- [x] Validar links e consistência cronológica antes do checkpoint.
+- [x] Auditar o catálogo de motores e identificar lacunas de integração, eventos e testes.
+- [x] Evoluir Angra com estados hostis e efeitos de corrupção rastreáveis pelo runtime.
+- [x] Evoluir Ares com resolução de dano consistente, mitigação e telemetria de combate.
+- [x] Evoluir Hécate com custo, recarga, efeitos persistentes e contrajogo por resistência.
+- [x] Integrar os efeitos de Angra, Ares e Hécate aos comandos, status WebSocket e persistência viva.
+- [x] Cobrir as novas regras com testes unitários, regressões de núcleo e smoke multiplayer.
+- [x] Documentar os contratos ampliados dos motores e validar os fluxos antes do checkpoint.
+- [x] Implementar corrupção persistida de Angra, com aplicação, expiração, efeitos e testes determinísticos.
+- [x] Expor no frame `AET_STATUS` a telemetria ou os efeitos relevantes de Angra com cobertura de protocolo.
+- [x] Validar corrupção de Angra pelo caminho real de persistência e reconexão da sessão.
+- [x] Cobrir o schema e a leitura de `AET_STATUS` para corrupção e efeitos de combate no protocolo web.
+- [x] Executar smoke/E2E de risco ambiental de Angra até o cliente e após reconexão.
+- [ ] Sincronizar a versão validada do Aethernus para o repertório local do usuário.
+- [ ] Inicializar e publicar o repertório local no GitHub.
+- [ ] Verificar a sincronização local e a publicação remota.

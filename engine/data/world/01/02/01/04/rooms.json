@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/01/04",
+  "zone_name": {
+    "pt": "Pedreira de Vidro",
+    "en": "Glass Quarry"
+  },
+  "rooms": {
+    "R010201040001": {
+      "vnum": "R010201040001",
+      "name": {
+        "pt": "Limiar — Pedreira de Vidro",
+        "en": "Limiar — Glass Quarry"
+      },
+      "description": {
+        "pt": "A rocha translúcida canta quando os cinzéis acertam a veia certa. Este é o limiar de Pedreira de Vidro.",
+        "en": "A rocha translúcida canta quando os cinzéis acertam a veia certa. This is the limiar of Glass Quarry."
+      },
+      "exits": {
+        "east": "R010201040002",
+        "south": "R010201030004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "quarry"
+        }
+      }
+    },
+    "R010201040002": {
+      "vnum": "R010201040002",
+      "name": {
+        "pt": "Caminho Interior — Pedreira de Vidro",
+        "en": "Caminho Interior — Glass Quarry"
+      },
+      "description": {
+        "pt": "A rocha translúcida canta quando os cinzéis acertam a veia certa. Este é o caminho interior de Pedreira de Vidro.",
+        "en": "A rocha translúcida canta quando os cinzéis acertam a veia certa. This is the caminho interior of Glass Quarry."
+      },
+      "exits": {
+        "east": "R010201040003",
+        "west": "R010201040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "quarry"
+        }
+      }
+    },
+    "R010201040003": {
+      "vnum": "R010201040003",
+      "name": {
+        "pt": "Santuário Velado — Pedreira de Vidro",
+        "en": "Santuário Velado — Glass Quarry"
+      },
+      "description": {
+        "pt": "A rocha translúcida canta quando os cinzéis acertam a veia certa. Este é o santuário velado de Pedreira de Vidro.",
+        "en": "A rocha translúcida canta quando os cinzéis acertam a veia certa. This is the santuário velado of Glass Quarry."
+      },
+      "exits": {
+        "east": "R010201040004",
+        "west": "R010201040002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "quarry"
+        }
+      }
+    },
+    "R010201040004": {
+      "vnum": "R010201040004",
+      "name": {
+        "pt": "Saída Distante — Pedreira de Vidro",
+        "en": "Saída Distante — Glass Quarry"
+      },
+      "description": {
+        "pt": "A rocha translúcida canta quando os cinzéis acertam a veia certa. Este é o saída distante de Pedreira de Vidro.",
+        "en": "A rocha translúcida canta quando os cinzéis acertam a veia certa. This is the saída distante of Glass Quarry."
+      },
+      "exits": {
+        "west": "R010201040003",
+        "north": "R010201050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "quarry"
+        }
+      }
+    }
+  }
+}

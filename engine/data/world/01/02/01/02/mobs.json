@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010201020001": {
+      "vnum": "M010201020001",
+      "room": "R010201020003",
+      "name": {
+        "pt": "Guardião de Mercado das Lanternas",
+        "en": "Guardian of Lantern Market"
+      },
+      "level": 2,
+      "health": 48,
+      "xp": 11,
+      "aggressive": false
+    }
+  }
+}

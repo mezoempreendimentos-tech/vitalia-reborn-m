@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010201030001": {
+      "vnum": "N010201030001",
+      "room": "R010201030002",
+      "name": {
+        "pt": "Veio de Jardins de Aster",
+        "en": "Aster Gardens vein"
+      },
+      "kind": "resource",
+      "resource": "T010201030001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

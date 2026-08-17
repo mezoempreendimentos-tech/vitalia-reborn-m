@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "version": "2026-08-13",
+    "description": "Jordh — tabela de plant lifecycle (timings em DIAS in-world). Cada kind tem growth/mature/wither timing + harvest yield.",
+    "rule": "growth_days = dias até mature. mature_duration_days = dias mature antes de wither. harvest_yield é o material_vnum que o player recebe no harvest (1 unidade). Com season de 52 dias, growth=3+mature=5 = 8 dias ≈ 15% de uma season."
+  },
+  "crop": {
+    "growth_days": 3,
+    "mature_duration_days": 5,
+    "harvest_yield": "A010101010008",
+    "valid_seeds": ["A010101010008"]
+  },
+  "tree": {
+    "growth_days": 10,
+    "mature_duration_days": 20,
+    "harvest_yield": "A010101010008",
+    "valid_seeds": ["A010101010008"]
+  }
+}

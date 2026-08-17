@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/01/05",
+  "zone_name": {
+    "pt": "Pântano de Sal",
+    "en": "Salt Marsh"
+  },
+  "rooms": {
+    "R010201050001": {
+      "vnum": "R010201050001",
+      "name": {
+        "pt": "Limiar — Pântano de Sal",
+        "en": "Limiar — Salt Marsh"
+      },
+      "description": {
+        "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. Este é o limiar de Pântano de Sal.",
+        "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. This is the limiar of Salt Marsh."
+      },
+      "exits": {
+        "east": "R010201050002",
+        "south": "R010201040004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "marsh"
+        }
+      }
+    },
+    "R010201050002": {
+      "vnum": "R010201050002",
+      "name": {
+        "pt": "Caminho Interior — Pântano de Sal",
+        "en": "Caminho Interior — Salt Marsh"
+      },
+      "description": {
+        "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. Este é o caminho interior de Pântano de Sal.",
+        "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. This is the caminho interior of Salt Marsh."
+      },
+      "exits": {
+        "east": "R010201050003",
+        "west": "R010201050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "marsh"
+        }
+      }
+    },
+    "R010201050003": {
+      "vnum": "R010201050003",
+      "name": {
+        "pt": "Santuário Velado — Pântano de Sal",
+        "en": "Santuário Velado — Salt Marsh"
+      },
+      "description": {
+        "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. Este é o santuário velado de Pântano de Sal.",
+        "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. This is the santuário velado of Salt Marsh."
+      },
+      "exits": {
+        "east": "R010201050004",
+        "west": "R010201050002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "marsh"
+        }
+      }
+    },
+    "R010201050004": {
+      "vnum": "R010201050004",
+      "name": {
+        "pt": "Saída Distante — Pântano de Sal",
+        "en": "Saída Distante — Salt Marsh"
+      },
+      "description": {
+        "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. Este é o saída distante de Pântano de Sal.",
+        "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais. This is the saída distante of Salt Marsh."
+      },
+      "exits": {
+        "west": "R010201050003",
+        "north": "R010202010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "marsh"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010201040001": {
+      "vnum": "M010201040001",
+      "room": "R010201040003",
+      "name": {
+        "pt": "Guardião de Pedreira de Vidro",
+        "en": "Guardian of Glass Quarry"
+      },
+      "level": 4,
+      "health": 64,
+      "xp": 17,
+      "aggressive": false
+    }
+  }
+}

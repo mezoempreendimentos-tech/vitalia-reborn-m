@@ -1,0 +1,1 @@
+ALTER TABLE `parties` ADD `memberCount` int DEFAULT 1 NOT NULL;

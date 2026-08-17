@@ -1,0 +1,369 @@
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+import { trpc } from "@/lib/trpc";
+import { BountyPanel } from "@/components/BountyPanel";
+import { CharacterCreation } from "@/components/CharacterCreation";
+import { PartyPanel } from "@/components/PartyPanel";
+import { VocationTree, type VocationTreeNode } from "@/components/VocationTree";
+import { parseAnsiRuns } from "../lib/ansi";
+import {
+  ArrowLeft,
+  BookOpen,
+  ChevronRight,
+  Circle,
+  Clock3,
+  Crosshair,
+  Coins,
+  Dna,
+  HeartPulse,
+  Landmark,
+  LogOut,
+  Map as MapIcon,
+  Package,
+  UsersRound,
+  Send,
+  Shield,
+  Sparkles,
+  ScrollText,
+  Swords,
+  UserRound,
+  Wifi,
+  WifiOff,
+  Zap,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation } from "wouter";
+
+type ConnectionState = "connecting" | "connected" | "closed" | "error";
+type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
+type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "vocation" | "bounty" | "party";
+type MudInventoryItem = { name: string; quantity: number; vnum?: string };
+type MudStatus = {
+  characterName: string;
+  characterKey: string;
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  stamina: number;
+  maxStamina: number;
+  level: number;
+  xp: number;
+  xpToNext: number;
+  location: { id: string; name: string; exits: string[] };
+  inventory: MudInventoryItem[];
+  systems: {
+    wallet: number;
+    timePhase: string;
+    className: string;
+    quests: Array<{ id: string; progress: number; done: boolean }>;
+    factions: Record<string, number>;
+    mutation: { name?: string; expires_at?: number };
+    heritage?: Record<string, unknown>;
+    abilities?: Record<string, unknown>;
+    vocationTree?: VocationTreeNode[];
+  };
+  updatedAt: number;
+};
+const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "hora", "ajuda", "sair"];
+
+function cleanTerminalText(value: string) {
+  return value.replace(/\r/g, "");
+}
+
+function extractPreviewSession() {
+  const stored = sessionStorage.getItem("manus-cookie") ?? "";
+  const match = stored.match(/(?:^|[;\s])app_session_id=([^;\s]+)/);
+  return match?.[1] ?? "";
+}
+
+function meterPercent(value?: number, total?: number) {
+  if (!value || !total) return 0;
+  return Math.max(0, Math.min(100, Math.round((value / total) * 100)));
+}
+
+function Meter({ label, value, total, tone }: { label: string; value?: number; total?: number; tone: "red" | "cyan" | "gold" }) {
+  const percentage = meterPercent(value, total);
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between text-[10px] tracking-[0.16em] text-slate-400">
+        <span>{label}</span>
+        <span className="font-mono text-slate-200">{value ?? "—"}<span className="text-slate-600">/{total ?? "—"}</span></span>
+      </div>
+      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+        <div className={`h-full rounded-full transition-[width] duration-500 meter-${tone}`} style={{ width: `${percentage}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function StatusPanel({ status }: { status: MudStatus | null }) {
+  return (
+    <div className="space-y-6">
+      <div className="terminal-label">ESSÊNCIA</div>
+      <div className="rounded-xl border border-white/[0.06] bg-white/[0.025] p-4">
+        <div className="mb-4 flex items-center gap-3">
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-amber-300/10 text-amber-200"><UserRound size={17} /></div>
+          <div className="min-w-0">
+            <p className="truncate font-serif text-lg text-stone-100">{status?.characterName ?? "Conectando"}</p>
+            <p className="font-mono text-[10px] tracking-[0.12em] text-slate-500">{status ? `NÍVEL ${status.level}` : "VÍNCULO DO ÉTER"}</p>
+          </div>
+        </div>
+        <div className="space-y-3.5">
+          <Meter label="VITALIDADE" value={status?.hp} total={status?.maxHp} tone="red" />
+          <Meter label="ÉTER" value={status?.mana} total={status?.maxMana} tone="cyan" />
+          <Meter label="FÔLEGO" value={status?.stamina} total={status?.maxStamina} tone="gold" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="stat-cell"><span>XP ATUAL</span><strong>{status?.xp ?? "—"}</strong></div>
+        <div className="stat-cell"><span>PRÓXIMO</span><strong>{status?.xpToNext ?? "—"}</strong></div>
+      </div>
+      <div className="terminal-label">LOCALIZAÇÃO</div>
+      <div className="rounded-xl border border-white/[0.06] bg-white/[0.025] p-4">
+        <p className="mb-1 flex items-center gap-2 text-xs text-amber-100"><MapIcon size={13} className="text-cyan-300" /> {status?.location.name ?? "Atravessando o limiar"}</p>
+        <p className="font-mono text-[10px] tracking-[0.12em] text-slate-500">{status?.location.id ?? "R—"}</p>
+      </div>
+    </div>
+  );
+}
+
+function InventoryPanel({ inventory }: { inventory?: MudInventoryItem[] }) {
+  return (
+    <div className="space-y-4">
+      <div><p className="terminal-label">INVENTÁRIO</p><p className="mt-2 text-xs leading-5 text-slate-500">Objetos carregados por sua personagem nesta sessão.</p></div>
+      {inventory?.length ? inventory.map((item, index) => (
+        <div key={`${item.vnum}-${index}`} className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5">
+          <span className="flex min-w-0 items-center gap-2 text-xs text-slate-200"><Package size={13} className="shrink-0 text-amber-300" /><span className="truncate">{item.name}</span></span>
+          <span className="font-mono text-[11px] text-slate-500">×{item.quantity}</span>
+        </div>
+      )) : <div className="empty-panel"><Package size={18} /><span>Seu inventário será revelado após o primeiro estado do mundo.</span></div>}
+    </div>
+  );
+}
+
+function MapPanel({ status }: { status: MudStatus | null }) {
+  const directions = ["norte", "oeste", "leste", "sul"];
+  return (
+    <div className="space-y-5">
+      <div><p className="terminal-label">CARTOGRAFIA</p><p className="mt-2 text-xs leading-5 text-slate-500">Leitura textual das saídas reconhecidas na sala atual.</p></div>
+      <div className="map-grid rounded-xl border border-white/[0.06] bg-black/20 p-5">
+        {directions.map(direction => {
+          const open = status?.location.exits.some(exitName => exitName.toLowerCase().includes(direction));
+          return <div key={direction} className={`map-node map-${direction} ${open ? "map-open" : ""}`}><span>{direction.slice(0, 1).toUpperCase()}</span></div>;
+        })}
+        <div className="map-core"><Circle size={9} fill="currentColor" /> VOCÊ</div>
+      </div>
+      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">Saídas: {status?.location.exits.length ? status.location.exits.join(" · ") : "nenhuma identificada"}</p>
+    </div>
+  );
+}
+
+function CombatPanel({ entries }: { entries: string[] }) {
+  return (
+    <div className="space-y-4">
+      <div><p className="terminal-label">CRÔNICA DE COMBATE</p><p className="mt-2 text-xs leading-5 text-slate-500">Registros extraídos da narrativa viva do mundo.</p></div>
+      {entries.length ? <div className="space-y-2">{entries.map((entry, index) => <p key={`${entry}-${index}`} className="rounded-lg border border-red-300/[0.08] bg-red-300/[0.025] px-3 py-2 font-mono text-[11px] leading-5 text-red-100/80">{entry}</p>)}</div> : <div className="empty-panel"><Swords size={18} /><span>Nenhum confronto registrado nesta sessão.</span></div>}
+    </div>
+  );
+}
+
+function SystemsPanel({ status }: { status: MudStatus | null }) {
+  const systems = status?.systems;
+  const phaseLabels: Record<string, string> = { dawn: "Aurora", day: "Dia", dusk: "Crepúsculo", night: "Noite" };
+  const questTitles: Record<string, string> = { first_steps: "Primeiros passos", witness_of_steel: "Testemunha do aço", hands_of_the_land: "Mãos da terra" };
+  const questTitle = (id: string) => questTitles[id] ?? id.replaceAll("_", " ");
+  return (
+    <div className="space-y-5">
+      <div><p className="terminal-label">SISTEMAS VIVOS</p><p className="mt-2 text-xs leading-5 text-slate-500">Estado sincronizado dos motores que moldam sua jornada.</p></div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="stat-cell"><span className="flex items-center gap-1"><Coins size={10} /> COBRE</span><strong>{systems?.wallet ?? "—"}</strong></div>
+        <div className="stat-cell"><span className="flex items-center gap-1"><Clock3 size={10} /> KAIRÓS</span><strong>{systems ? phaseLabels[systems.timePhase] ?? systems.timePhase : "—"}</strong></div>
+        <div className="stat-cell"><span className="flex items-center gap-1"><BookOpen size={10} /> CAMINHO</span><strong className="truncate text-[11px]">{systems?.className ?? "errante"}</strong></div>
+        <div className="stat-cell"><span className="flex items-center gap-1"><Dna size={10} /> MUTAÇÃO</span><strong className="truncate text-[11px]">{systems?.mutation.name ?? "latente"}</strong></div>
+      </div>
+      <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><ScrollText size={12} /> TRAMAS</p>{systems?.quests.length ? systems.quests.map(quest => <div key={quest.id} className="rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5"><p className="text-xs text-slate-200">{questTitle(quest.id)}</p><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">{quest.done ? "CONCLUÍDA" : `PROGRESSO ${quest.progress}`}</p></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>quests</code> para conhecer as tramas disponíveis.</p>}</div>
+      <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> FACÇÕES</p>{systems && Object.keys(systems.factions).length ? Object.entries(systems.factions).map(([faction, standing]) => <div key={faction} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{faction}</span><span className="font-mono text-cyan-200">{standing > 0 ? `+${standing}` : standing}</span></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>facções</code> e <code>jurar &lt;nome&gt;</code> para firmar um vínculo.</p>}</div>
+    </div>
+  );
+}
+
+export default function Game() {
+  const { user, loading, isAuthenticated, logout } = useAuth();
+  const profile = trpc.character.me.useQuery(undefined, { enabled: isAuthenticated });
+  const [, navigate] = useLocation();
+  const [connection, setConnection] = useState<ConnectionState>("connecting");
+  const [terminal, setTerminal] = useState<TerminalLine[]>([]);
+  const [status, setStatus] = useState<MudStatus | null>(null);
+  const [command, setCommand] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [tab, setTab] = useState<Tab>("status");
+  const [combatLog, setCombatLog] = useState<string[]>([]);
+  const wsRef = useRef<WebSocket | null>(null);
+  const outputRef = useRef<HTMLDivElement | null>(null);
+  const lineId = useRef(0);
+  const reconnectTimer = useRef<number | null>(null);
+  const attempts = useRef(0);
+
+  const addLines = (raw: string, kind: TerminalLine["kind"] = "world") => {
+    const lines = cleanTerminalText(raw).split("\n").filter(line => line.trim().length > 0);
+    if (!lines.length) return;
+    setTerminal(previous => [...previous, ...lines.map(text => ({ id: ++lineId.current, text, kind }))].slice(-500));
+    const combat = lines.filter(line => /atinge|ataque|ataca|combate|dano|morre|foge|luta/i.test(line));
+    if (combat.length) setCombatLog(previous => [...previous, ...combat].slice(-24));
+  };
+
+  useEffect(() => {
+    outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior: "smooth" });
+  }, [terminal]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !user || !profile.data?.creationComplete) return;
+    let disposed = false;
+
+    const connect = () => {
+      if (disposed) return;
+      setConnection("connecting");
+      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+      const token = extractPreviewSession();
+      const query = token ? `?session=${encodeURIComponent(token)}` : "";
+      const socket = new WebSocket(`${protocol}://${window.location.host}/api/mud${query}`);
+      wsRef.current = socket;
+
+      socket.onopen = () => {
+        attempts.current = 0;
+        console.info("[Aethernus] WebSocket conectado.");
+      };
+      socket.onmessage = event => {
+        const message = JSON.parse(event.data) as { type: string; output?: string; status?: MudStatus; state?: ConnectionState; reason?: string };
+        if (message.type === "output" && message.output) addLines(message.output);
+        if (message.type === "status" && message.status) setStatus(message.status);
+        if (message.type === "connection" && message.state) {
+          setConnection(message.state);
+          if (message.reason) addLines(`[sistema] ${message.reason}`, "system");
+        }
+      };
+      socket.onerror = () => {
+        console.warn("[Aethernus] Falha de WebSocket.");
+        setConnection("error");
+      };
+      socket.onclose = event => {
+        console.warn(`[Aethernus] WebSocket encerrado (${event.code}).`);
+        if (disposed) return;
+        setConnection("closed");
+        if (attempts.current < 3) {
+          const delay = 800 * (attempts.current + 1);
+          attempts.current += 1;
+          reconnectTimer.current = window.setTimeout(connect, delay);
+        }
+      };
+    };
+
+    connect();
+    return () => {
+      disposed = true;
+      if (reconnectTimer.current) window.clearTimeout(reconnectTimer.current);
+      wsRef.current?.close();
+    };
+  }, [isAuthenticated, user?.id, profile.data?.creationComplete]);
+
+  const completion = useMemo(() => {
+    const query = command.trim().toLowerCase();
+    return query ? MUD_COMMAND_HINTS.find(hint => hint.startsWith(query) && hint !== query) : undefined;
+  }, [command]);
+
+  const sendCommand = () => {
+    const value = command.trim();
+    if (!value || wsRef.current?.readyState !== WebSocket.OPEN) return;
+    wsRef.current.send(JSON.stringify({ type: "command", command: value }));
+    addLines(`> ${value}`, "command");
+    setHistory(previous => [value, ...previous.filter(item => item !== value)].slice(0, 60));
+    setHistoryIndex(-1);
+    setCommand("");
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") { event.preventDefault(); sendCommand(); }
+    if (event.key === "Tab" && completion) { event.preventDefault(); setCommand(completion); }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = Math.min(historyIndex + 1, history.length - 1);
+      if (next >= 0) { setHistoryIndex(next); setCommand(history[next]); }
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      const next = historyIndex - 1;
+      setHistoryIndex(next);
+      setCommand(next >= 0 ? history[next] : "");
+    }
+  };
+
+  if (loading) return <div className="game-loader">Despertando o limiar…</div>;
+  if (!isAuthenticated) {
+    return <div className="game-loader space-y-5"><Shield className="text-amber-200" /><p>O mundo só se abre para uma identidade vinculada.</p><button className="aether-button" onClick={() => startLogin()}>ENTRAR COM MANUS</button></div>;
+  }
+  if (profile.isLoading) return <div className="game-loader">Consultando o seu vínculo com o mundo…</div>;
+  if (!profile.data?.creationComplete) return <CharacterCreation onComplete={() => void profile.refetch()} />;
+
+  const tabs: { id: Tab; label: string; icon: typeof HeartPulse }[] = [
+    { id: "status", label: "Status", icon: HeartPulse },
+    { id: "inventory", label: "Inventário", icon: Package },
+    { id: "map", label: "Mapa", icon: MapIcon },
+    { id: "combat", label: "Combate", icon: Swords },
+    { id: "systems", label: "Sistemas", icon: Sparkles },
+    { id: "vocation", label: "Vocação", icon: Dna },
+    { id: "bounty", label: "Contratos", icon: Crosshair },
+    { id: "party", label: "Grupo", icon: UsersRound },
+  ];
+
+  return (
+    <main className="game-shell">
+      <header className="game-topbar">
+        <div className="flex items-center gap-4">
+          <Link href="/" className="topbar-back" aria-label="Voltar à página inicial"><ArrowLeft size={16} /></Link>
+          <div><p className="brand-wordmark">AETHERNUS</p><p className="brand-subtitle">LIMIAR DO ÉTER</p></div>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className={`connection-pill connection-${connection}`}><span className="connection-dot" />{connection === "connected" ? "MUNDO VIVO" : connection === "connecting" ? "VINCULANDO" : "DESCONECTADO"}</span>
+          <button className="topbar-user" onClick={async () => { await logout(); navigate("/"); }} title="Encerrar sessão"><span className="hidden sm:inline">{user?.name ?? "Viajante"}</span><LogOut size={14} /></button>
+        </div>
+      </header>
+
+      <section className="game-stage">
+        <div className="terminal-window">
+          <div className="terminal-header">
+            <div className="flex items-center gap-2"><span className="terminal-orb" /><span>CONSOLE · {status?.location.name?.toUpperCase() ?? "YGGDRASIL"}</span></div>
+            <div className="flex items-center gap-2 text-slate-600"><Wifi size={12} /> WS/UTF-8</div>
+          </div>
+          <div ref={outputRef} className="terminal-output" aria-live="polite">
+            {terminal.length ? terminal.map(line => <p key={line.id} className={`terminal-line terminal-line-${line.kind}`}>{parseAnsiRuns(line.text).map((run, index) => <span key={`${line.id}-${index}`} style={run.style}>{run.text}</span>)}</p>) : <div className="terminal-wait"><Sparkles size={15} /> O éter se organiza ao redor do seu vínculo…</div>}
+          </div>
+          <div className="terminal-input-wrap">
+            <span className="input-glyph"><ChevronRight size={17} /></span>
+            <input value={command} onChange={event => setCommand(event.target.value)} onKeyDown={handleKeyDown} autoFocus disabled={connection !== "connected"} placeholder={connection === "connected" ? "escreva um comando" : "aguarde a conexão com o mundo"} aria-label="Comando do MUD" />
+            {completion && <button type="button" className="completion" onClick={() => setCommand(completion)}><span>TAB</span>{completion}</button>}
+            <button type="button" className="send-command" onClick={sendCommand} disabled={connection !== "connected"} aria-label="Enviar comando"><Send size={16} /></button>
+          </div>
+          <div className="terminal-footer"><span>↑↓ HISTÓRICO</span><span>TAB COMPLETAR</span><span>ENTER ENVIAR</span></div>
+        </div>
+
+        <aside className="game-sidebar">
+          <div className="sidebar-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+            {tabs.map(item => { const Icon = item.icon; return <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}><Icon size={14} /><span>{item.label}</span></button>; })}
+          </div>
+          <div className="sidebar-content">
+            {tab === "status" && <StatusPanel status={status} />}
+            {tab === "inventory" && <InventoryPanel inventory={status?.inventory} />}
+            {tab === "map" && <MapPanel status={status} />}
+            {tab === "combat" && <CombatPanel entries={combatLog} />}
+            {tab === "systems" && <SystemsPanel status={status} />}
+            {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
+            {tab === "bounty" && <BountyPanel />}
+            {tab === "party" && <PartyPanel />}
+          </div>
+        </aside>
+      </section>
+    </main>
+  );
+}

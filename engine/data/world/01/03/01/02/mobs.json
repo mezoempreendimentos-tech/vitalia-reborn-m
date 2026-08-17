@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010301020001": {
+      "vnum": "M010301020001",
+      "room": "R010301020003",
+      "name": {
+        "pt": "Guardião de Catedral Submersa",
+        "en": "Guardian of Sunken Cathedral"
+      },
+      "level": 12,
+      "health": 128,
+      "xp": 41,
+      "aggressive": false
+    }
+  }
+}

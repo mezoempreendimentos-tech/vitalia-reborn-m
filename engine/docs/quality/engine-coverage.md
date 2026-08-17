@@ -1,0 +1,26 @@
+# Cobertura e responsabilidade dos motores
+
+> **Última sincronização:** 2026-08-17. O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para habilitação, eventos extras e política de fallback.
+
+| Motor | Responsabilidade atual | Evento ou estado relevante |
+| --- | --- | --- |
+| Tlaloc | Clima e ambiente. | Estado ambiental por tick. |
+| Ares | Combate, dano e integração de efeitos mágicos. | `attack`, `state_change`, `spell_cast`. |
+| Izanami | Morte, corpo, alma e estado fantasma. | `death`. |
+| Interactions | Nós interagíveis e regeneração. | Estado de nós por tick. |
+| Angra | Coleta, crafting, checks de habilidade e XP de uso. | Dados de inventário e habilidade. |
+| Hermes | Canais, correio, idioma e mensageiro. | `player_message`. |
+| Hécate | Conjuração, alvo hostil, dano/DoT e salvaguardas. | `cast_attempt`. |
+| Jordh | Calendário, estações, luas, cultivo e solo. | Estado mundial por tick. |
+| Kairós | Fases temporais determinísticas. | Fase global e `time_phase`. |
+| Midas | Carteira de cobre e economia local. | `quest_completed`; estado persistido. |
+| Moiras | Quests, aceite e progresso por eventos. | `room_entered`, `death`, `gather_success`. |
+| Athena | Intenções de NPC, patrulha e caçadores de recompensa. | `attack`, `room_entered`. |
+| Týr | Reputação, juramentos e facções. | `quest_completed`; reputação persistida. |
+| Kali | Mutações temporárias e expiração. | `death`, `spell_cast`. |
+
+## Cobertura vigente
+
+`engine/tests/test_world_expansion.py` contém 16 testes de regressão que validam zonas, VNUMs, conexões, os seis motores da expansão, Hécate com dano real, heranças/vocações, treino, XP e persistência da árvore após reconexão. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, cruza a fronteira inicial do mundo e confirma a entrega de status OSC com vocação progressiva.
+
+O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.

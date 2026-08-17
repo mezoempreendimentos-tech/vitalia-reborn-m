@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/02/03",
+  "zone_name": {
+    "pt": "Ravina das Pontes Mortas",
+    "en": "Deadbridge Ravine"
+  },
+  "rooms": {
+    "R010202030001": {
+      "vnum": "R010202030001",
+      "name": {
+        "pt": "Limiar — Ravina das Pontes Mortas",
+        "en": "Limiar — Deadbridge Ravine"
+      },
+      "description": {
+        "pt": "Pontes de corda conduzem a margens que tentam se afastar. Este é o limiar de Ravina das Pontes Mortas.",
+        "en": "Pontes de corda conduzem a margens que tentam se afastar. This is the limiar of Deadbridge Ravine."
+      },
+      "exits": {
+        "east": "R010202030002",
+        "south": "R010202020004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ravine"
+        }
+      }
+    },
+    "R010202030002": {
+      "vnum": "R010202030002",
+      "name": {
+        "pt": "Caminho Interior — Ravina das Pontes Mortas",
+        "en": "Caminho Interior — Deadbridge Ravine"
+      },
+      "description": {
+        "pt": "Pontes de corda conduzem a margens que tentam se afastar. Este é o caminho interior de Ravina das Pontes Mortas.",
+        "en": "Pontes de corda conduzem a margens que tentam se afastar. This is the caminho interior of Deadbridge Ravine."
+      },
+      "exits": {
+        "east": "R010202030003",
+        "west": "R010202030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ravine"
+        }
+      }
+    },
+    "R010202030003": {
+      "vnum": "R010202030003",
+      "name": {
+        "pt": "Santuário Velado — Ravina das Pontes Mortas",
+        "en": "Santuário Velado — Deadbridge Ravine"
+      },
+      "description": {
+        "pt": "Pontes de corda conduzem a margens que tentam se afastar. Este é o santuário velado de Ravina das Pontes Mortas.",
+        "en": "Pontes de corda conduzem a margens que tentam se afastar. This is the santuário velado of Deadbridge Ravine."
+      },
+      "exits": {
+        "east": "R010202030004",
+        "west": "R010202030002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ravine"
+        }
+      }
+    },
+    "R010202030004": {
+      "vnum": "R010202030004",
+      "name": {
+        "pt": "Saída Distante — Ravina das Pontes Mortas",
+        "en": "Saída Distante — Deadbridge Ravine"
+      },
+      "description": {
+        "pt": "Pontes de corda conduzem a margens que tentam se afastar. Este é o saída distante de Ravina das Pontes Mortas.",
+        "en": "Pontes de corda conduzem a margens que tentam se afastar. This is the saída distante of Deadbridge Ravine."
+      },
+      "exits": {
+        "west": "R010202030003",
+        "north": "R010202040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "ravine"
+        }
+      }
+    }
+  }
+}

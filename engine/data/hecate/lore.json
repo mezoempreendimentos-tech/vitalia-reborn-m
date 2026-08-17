@@ -1,0 +1,181 @@
+{
+  "_about": "Tabela canônica de templates de lore para Hécate. Cada chave é um i18n key, EN/PT correspondentes em data/i18n/pt_manifest.json + player.py. Estrutura: outcomes > (1|2|3|3+_generic) > (element_key ou combo_key) > {target|self} ou template direto.",
+
+  "_element_to_category": {
+    "ignis": "fire",
+    "incendium": "fire",
+    "pyra": "fire",
+    "aer": "wind",
+    "ventus": "wind",
+    "caligo": "wind",
+    "terra": "earth",
+    "humus": "earth",
+    "petra": "earth",
+    "aqua": "water",
+    "marina": "water",
+    "unda": "water",
+    "glacies": "ice",
+    "gelu": "ice",
+    "nix": "ice",
+    "fulmen": "lightning",
+    "tempestas": "lightning",
+    "fulgor": "lightning"
+  },
+
+  "_combo_3": {
+    "ignis_aer_terra": "fireball",
+    "aqua_aer_glacies": "blizzard",
+    "aer_aqua_fulmen": "thunderstorm",
+    "ignis_aqua_terra": "steam_burst",
+    "ignis_glacies_terra": "meteoric_strike",
+    "ignis_fulmen_aer": "firestorm",
+    "aqua_glacies_aer": "frozen_wind"
+  },
+
+  "outcomes": {
+    "hit_1": {
+      "fire": {
+        "target": "hecate.lore.hit.fire.target",
+        "self":   "hecate.lore.hit.fire.self"
+      },
+      "air": {
+        "target": "hecate.lore.hit.wind.target",
+        "self":   "hecate.lore.hit.wind.self"
+      },
+      "earth": {
+        "target": "hecate.lore.hit.earth.target",
+        "self":   "hecate.lore.hit.earth.self"
+      },
+      "water": {
+        "target": "hecate.lore.hit.water.target",
+        "self":   "hecate.lore.hit.water.self"
+      },
+      "ice": {
+        "target": "hecate.lore.hit.ice.target",
+        "self":   "hecate.lore.hit.ice.self"
+      },
+      "lightning": {
+        "target": "hecate.lore.hit.lightning.target",
+        "self":   "hecate.lore.hit.lightning.self"
+      }
+    },
+
+    "hit_2": {
+      "fire_wind": {
+        "target": "hecate.lore.hit.fire_wind.target",
+        "self":   "hecate.lore.hit.fire_wind.self"
+      },
+      "fire_earth": {
+        "target": "hecate.lore.hit.fire_earth.target",
+        "self":   "hecate.lore.hit.fire_earth.self"
+      },
+      "fire_water": {
+        "target": "hecate.lore.hit.fire_water.target",
+        "self":   "hecate.lore.hit.fire_water.self"
+      },
+      "fire_ice": {
+        "target": "hecate.lore.hit.fire_ice.target",
+        "self":   "hecate.lore.hit.fire_ice.self"
+      },
+      "fire_lightning": {
+        "target": "hecate.lore.hit.fire_lightning.target",
+        "self":   "hecate.lore.hit.fire_lightning.self"
+      },
+      "wind_earth": {
+        "target": "hecate.lore.hit.wind_earth.target",
+        "self":   "hecate.lore.hit.wind_earth.self"
+      },
+      "wind_water": {
+        "target": "hecate.lore.hit.wind_water.target",
+        "self":   "hecate.lore.hit.wind_water.self"
+      },
+      "wind_ice": {
+        "target": "hecate.lore.hit.wind_ice.target",
+        "self":   "hecate.lore.hit.wind_ice.self"
+      },
+      "wind_lightning": {
+        "target": "hecate.lore.hit.wind_lightning.target",
+        "self":   "hecate.lore.hit.wind_lightning.self"
+      },
+      "earth_water": {
+        "target": "hecate.lore.hit.earth_water.target",
+        "self":   "hecate.lore.hit.earth_water.self"
+      },
+      "earth_ice": {
+        "target": "hecate.lore.hit.earth_ice.target",
+        "self":   "hecate.lore.hit.earth_ice.self"
+      },
+      "earth_lightning": {
+        "target": "hecate.lore.hit.earth_lightning.target",
+        "self":   "hecate.lore.hit.earth_lightning.self"
+      },
+      "water_ice": {
+        "target": "hecate.lore.hit.water_ice.target",
+        "self":   "hecate.lore.hit.water_ice.self"
+      },
+      "water_lightning": {
+        "target": "hecate.lore.hit.water_lightning.target",
+        "self":   "hecate.lore.hit.water_lightning.self"
+      },
+      "ice_lightning": {
+        "target": "hecate.lore.hit.ice_lightning.target",
+        "self":   "hecate.lore.hit.ice_lightning.self"
+      }
+    },
+
+    "hit_3": {
+      "fireball": {
+        "target": "hecate.lore.hit.fireball.target",
+        "self":   "hecate.lore.hit.fireball.self"
+      },
+      "blizzard": {
+        "target": "hecate.lore.hit.blizzard.target",
+        "self":   "hecate.lore.hit.blizzard.self"
+      },
+      "thunderstorm": {
+        "target": "hecate.lore.hit.thunderstorm.target",
+        "self":   "hecate.lore.hit.thunderstorm.self"
+      },
+      "steam_burst": {
+        "target": "hecate.lore.hit.steam_burst.target",
+        "self":   "hecate.lore.hit.steam_burst.self"
+      },
+      "meteoric_strike": {
+        "target": "hecate.lore.hit.meteoric_strike.target",
+        "self":   "hecate.lore.hit.meteoric_strike.self"
+      },
+      "firestorm": {
+        "target": "hecate.lore.hit.firestorm.target",
+        "self":   "hecate.lore.hit.firestorm.self"
+      },
+      "frozen_wind": {
+        "target": "hecate.lore.hit.frozen_wind.target",
+        "self":   "hecate.lore.hit.frozen_wind.self"
+      }
+    },
+
+    "hit_3plus_generic": {
+      "target": "hecate.lore.hit.composite.target",
+      "self":   "hecate.lore.hit.composite.self"
+    },
+
+    "save": {
+      "fire":     "hecate.lore.save.fire",
+      "air":      "hecate.lore.save.wind",
+      "earth":    "hecate.lore.save.earth",
+      "water":    "hecate.lore.save.water",
+      "ice":      "hecate.lore.save.ice",
+      "lightning":"hecate.lore.save.lightning"
+    }
+  },
+
+  "room": {
+    "fire":      "hecate.lore.room.fire",
+    "air":       "hecate.lore.room.wind",
+    "earth":     "hecate.lore.room.earth",
+    "water":     "hecate.lore.room.water",
+    "ice":       "hecate.lore.room.ice",
+    "lightning": "hecate.lore.room.lightning",
+    "composite": "hecate.lore.room.composite"
+  }
+}

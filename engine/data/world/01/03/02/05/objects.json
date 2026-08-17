@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010302050001": {
+      "vnum": "O010302050001",
+      "name": {
+        "pt": "Relíquia de Coroa de Khar",
+        "en": "Relic of Crown of Khar"
+      },
+      "description": {
+        "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino.",
+        "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 27,
+      "stackable": false
+    }
+  }
+}

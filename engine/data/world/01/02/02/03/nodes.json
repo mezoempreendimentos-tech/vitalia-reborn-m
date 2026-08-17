@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010202030001": {
+      "vnum": "N010202030001",
+      "room": "R010202030002",
+      "name": {
+        "pt": "Veio de Ravina das Pontes Mortas",
+        "en": "Deadbridge Ravine vein"
+      },
+      "kind": "resource",
+      "resource": "T010202030001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

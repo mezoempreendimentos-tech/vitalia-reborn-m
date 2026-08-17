@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010302040001": {
+      "vnum": "O010302040001",
+      "name": {
+        "pt": "Relíquia de Cripta das Marés",
+        "en": "Relic of Tide Crypt"
+      },
+      "description": {
+        "pt": "As sepulturas só abrem quando o mar decide contar uma verdade.",
+        "en": "As sepulturas só abrem quando o mar decide contar uma verdade."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 26,
+      "stackable": false
+    }
+  }
+}

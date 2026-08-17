@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/02/03",
+  "zone_name": {
+    "pt": "Observatório de Vael",
+    "en": "Vael Observatory"
+  },
+  "rooms": {
+    "R010302030001": {
+      "vnum": "R010302030001",
+      "name": {
+        "pt": "Limiar — Observatório de Vael",
+        "en": "Limiar — Vael Observatory"
+      },
+      "description": {
+        "pt": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. Este é o limiar de Observatório de Vael.",
+        "en": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. This is the limiar of Vael Observatory."
+      },
+      "exits": {
+        "east": "R010302030002",
+        "south": "R010302020004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "mountain"
+        }
+      }
+    },
+    "R010302030002": {
+      "vnum": "R010302030002",
+      "name": {
+        "pt": "Caminho Interior — Observatório de Vael",
+        "en": "Caminho Interior — Vael Observatory"
+      },
+      "description": {
+        "pt": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. Este é o caminho interior de Observatório de Vael.",
+        "en": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. This is the caminho interior of Vael Observatory."
+      },
+      "exits": {
+        "east": "R010302030003",
+        "west": "R010302030001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "mountain"
+        }
+      }
+    },
+    "R010302030003": {
+      "vnum": "R010302030003",
+      "name": {
+        "pt": "Santuário Velado — Observatório de Vael",
+        "en": "Santuário Velado — Vael Observatory"
+      },
+      "description": {
+        "pt": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. Este é o santuário velado de Observatório de Vael.",
+        "en": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. This is the santuário velado of Vael Observatory."
+      },
+      "exits": {
+        "east": "R010302030004",
+        "west": "R010302030002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "mountain"
+        }
+      }
+    },
+    "R010302030004": {
+      "vnum": "R010302030004",
+      "name": {
+        "pt": "Saída Distante — Observatório de Vael",
+        "en": "Saída Distante — Vael Observatory"
+      },
+      "description": {
+        "pt": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. Este é o saída distante de Observatório de Vael.",
+        "en": "Lentes antigas observam as luas como se elas fossem observadoras em retorno. This is the saída distante of Vael Observatory."
+      },
+      "exits": {
+        "west": "R010302030003",
+        "north": "R010302040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "mountain"
+        }
+      }
+    }
+  }
+}

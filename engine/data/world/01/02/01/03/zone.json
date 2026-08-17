@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/01/03",
+  "zone_name": {
+    "pt": "Jardins de Aster",
+    "en": "Aster Gardens"
+  },
+  "zone_description": {
+    "pt": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo.",
+    "en": "Muros vivos protegem sementes que só germinam quando alguém esquece o próprio medo."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010201030001",
+      "type": "mob",
+      "rooms": [
+        "R010201030003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010201030001",
+      "type": "node",
+      "rooms": [
+        "R010201030002"
+      ],
+      "qty": 1
+    }
+  ]
+}

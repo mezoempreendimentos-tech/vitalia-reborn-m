@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010201010001": {
+      "vnum": "T010201010001",
+      "name": {
+        "pt": "Essência de Porta Calcinada",
+        "en": "Essence of Calcinated Gate"
+      },
+      "category": "resource",
+      "quality": 1,
+      "weight": 1,
+      "value": 4,
+      "stackable": true
+    }
+  }
+}

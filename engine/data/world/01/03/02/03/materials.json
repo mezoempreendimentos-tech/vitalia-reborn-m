@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010302030001": {
+      "vnum": "T010302030001",
+      "name": {
+        "pt": "Essência de Observatório de Vael",
+        "en": "Essence of Vael Observatory"
+      },
+      "category": "resource",
+      "quality": 4,
+      "weight": 1,
+      "value": 21,
+      "stackable": true
+    }
+  }
+}

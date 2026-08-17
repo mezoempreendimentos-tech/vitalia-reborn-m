@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010202050001": {
+      "vnum": "N010202050001",
+      "room": "R010202050002",
+      "name": {
+        "pt": "Veio de Campos de Íris Cinzenta",
+        "en": "Grey Iris Fields vein"
+      },
+      "kind": "resource",
+      "resource": "T010202050001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

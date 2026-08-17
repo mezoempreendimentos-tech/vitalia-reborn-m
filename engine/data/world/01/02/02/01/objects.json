@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010202010001": {
+      "vnum": "O010202010001",
+      "name": {
+        "pt": "Relíquia de Bosque de Vellum",
+        "en": "Relic of Vellum Grove"
+      },
+      "description": {
+        "pt": "As folhas carregam inscrições que se reorganizam com o vento.",
+        "en": "As folhas carregam inscrições que se reorganizam com o vento."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 13,
+      "stackable": false
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "zone_path": "01/03/02/05",
+  "zone_name": {
+    "pt": "Coroa de Khar",
+    "en": "Crown of Khar"
+  },
+  "rooms": {
+    "R010302050001": {
+      "vnum": "R010302050001",
+      "name": {
+        "pt": "Limiar — Coroa de Khar",
+        "en": "Limiar — Crown of Khar"
+      },
+      "description": {
+        "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. Este é o limiar de Coroa de Khar.",
+        "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. This is the limiar of Crown of Khar."
+      },
+      "exits": {
+        "east": "R010302050002",
+        "south": "R010302040004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "volcanic"
+        }
+      }
+    },
+    "R010302050002": {
+      "vnum": "R010302050002",
+      "name": {
+        "pt": "Caminho Interior — Coroa de Khar",
+        "en": "Caminho Interior — Crown of Khar"
+      },
+      "description": {
+        "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. Este é o caminho interior de Coroa de Khar.",
+        "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. This is the caminho interior of Crown of Khar."
+      },
+      "exits": {
+        "east": "R010302050003",
+        "west": "R010302050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "volcanic"
+        }
+      }
+    },
+    "R010302050003": {
+      "vnum": "R010302050003",
+      "name": {
+        "pt": "Santuário Velado — Coroa de Khar",
+        "en": "Santuário Velado — Crown of Khar"
+      },
+      "description": {
+        "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. Este é o santuário velado de Coroa de Khar.",
+        "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. This is the santuário velado of Crown of Khar."
+      },
+      "exits": {
+        "east": "R010302050004",
+        "west": "R010302050002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "volcanic"
+        }
+      }
+    },
+    "R010302050004": {
+      "vnum": "R010302050004",
+      "name": {
+        "pt": "Saída Distante — Coroa de Khar",
+        "en": "Saída Distante — Crown of Khar"
+      },
+      "description": {
+        "pt": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. Este é o saída distante de Coroa de Khar.",
+        "en": "No topo do mundo conhecido, a pedra quente espera quem quiser definir o próximo reino. This is the saída distante of Crown of Khar."
+      },
+      "exits": {
+        "west": "R010302050003"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "volcanic"
+        }
+      }
+    }
+  }
+}

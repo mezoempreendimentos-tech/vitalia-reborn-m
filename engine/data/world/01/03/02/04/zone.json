@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/03/02/04",
+  "zone_name": {
+    "pt": "Cripta das Marés",
+    "en": "Tide Crypt"
+  },
+  "zone_description": {
+    "pt": "As sepulturas só abrem quando o mar decide contar uma verdade.",
+    "en": "As sepulturas só abrem quando o mar decide contar uma verdade."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010302040001",
+      "type": "mob",
+      "rooms": [
+        "R010302040003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010302040001",
+      "type": "node",
+      "rooms": [
+        "R010302040002"
+      ],
+      "qty": 1
+    }
+  ]
+}

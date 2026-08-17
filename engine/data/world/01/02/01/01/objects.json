@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010201010001": {
+      "vnum": "O010201010001",
+      "name": {
+        "pt": "Relíquia de Porta Calcinada",
+        "en": "Relic of Calcinated Gate"
+      },
+      "description": {
+        "pt": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu.",
+        "en": "A primeira cidade sobreviveu ao fogo, mas suas pedras ainda lembram cada nome que perdeu."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 8,
+      "stackable": false
+    }
+  }
+}

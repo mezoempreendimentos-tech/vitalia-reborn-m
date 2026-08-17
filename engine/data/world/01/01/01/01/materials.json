@@ -1,0 +1,639 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "materials": {
+    "A010101010001": {
+      "vnum": "A010101010001",
+      "name": {
+        "en": "copper",
+        "pt": "cobre"
+      },
+      "name_plural": {
+        "en": "coppers",
+        "pt": "cobres"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 5,
+        "magic": 0
+      },
+      "weight": 8,
+      "value": 10,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Warm to the touch, even when it isn't. It bends before you ask, dents before you swing. The first metal anyone ever held — and the one most likely to be left behind.",
+        "pt": "Quente ao toque, mesmo quando não está. Dobra antes que você peça, amassa antes que você balance. O primeiro metal que alguém segurou — e o mais fácil de deixar para trás."
+      }
+    },
+    "A010101010002": {
+      "vnum": "A010101010002",
+      "name": {
+        "en": "tin",
+        "pt": "estanho"
+      },
+      "name_plural": {
+        "en": "tins",
+        "pt": "estanhhos"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 3,
+        "magic": 0
+      },
+      "weight": 6,
+      "value": 8,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Light enough to forget you are carrying it. It rings when you tap it — a thin sound, like a small bell that has given up on being heard.",
+        "pt": "Leve o bastante pra você esquecer que está carregando. Toca quando bate — um som fino, como um sininho que desistiu de ser ouvido."
+      }
+    },
+    "A010101010003": {
+      "vnum": "A010101010003",
+      "name": {
+        "en": "iron",
+        "pt": "ferro"
+      },
+      "name_plural": {
+        "en": "irons",
+        "pt": "ferros"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 8,
+        "magic": 0
+      },
+      "weight": 12,
+      "value": 15,
+      "is_stackable": true,
+      "flavor": {
+        "en": "The metal that does not need a story. It is here. It will hold. It has held a thousand times before, and it will hold a thousand times after. It does not ask for thanks.",
+        "pt": "O metal que não precisa de história. Está aqui. Vai aguentar. Já aguentou mil vezes antes, e vai aguentar mil vezes depois. Não pede agradecimento."
+      }
+    },
+    "A010101010004": {
+      "vnum": "A010101010004",
+      "name": {
+        "en": "steel",
+        "pt": "aço"
+      },
+      "name_plural": {
+        "en": "steels",
+        "pt": "aços"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 12,
+        "magic": 0
+      },
+      "weight": 10,
+      "value": 50,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Iron that has been asked to be more. It holds an edge longer than the arm that swung it. If you listen, just after the hammer falls, it hums for a moment — the sound of a thing that has decided to keep its shape.",
+        "pt": "Ferro que foi pedido pra ser mais. Mantém o fio mais tempo que o braço que o brandiu. Se você escutar, bem depois do martelo cair, ele zumbe por um instante — o som de uma coisa que decidiu manter a sua forma."
+      }
+    },
+    "A010101010005": {
+      "vnum": "A010101010005",
+      "name": {
+        "en": "mithril",
+        "pt": "mithrill"
+      },
+      "name_plural": {
+        "en": "mithrils",
+        "pt": "mithrills"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 18,
+        "magic": 1
+      },
+      "weight": 5,
+      "value": 500,
+      "is_stackable": true,
+      "flavor": {
+        "en": "It does not reflect the light. It makes its own. The first time you hold it, your hand feels lighter than the hand. Some say it sings in the dark. Some say it is the dark, listening back.",
+        "pt": "Não reflete a luz. Faz a sua. Na primeira vez que você segura, sua mão fica mais leve que a mão. Alguns dizem que ele canta no escuro. Alguns dizem que ele é o escuro, escutando de volta."
+      }
+    },
+    "A010101010006": {
+      "vnum": "A010101010006",
+      "name": {
+        "en": "oak wood",
+        "pt": "carvalho"
+      },
+      "name_plural": {
+        "en": "oak woods",
+        "pt": "carvalhos"
+      },
+      "category": "wood",
+      "effects": {},
+      "weight": 3,
+      "value": 5,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Cut from a tree that took longer to grow than you have been alive. It remembers the handle it used to be. It will remember the next one too.",
+        "pt": "Corte de uma árvore que levou mais tempo pra crescer do que você viveu. Lembra do cabo que já foi. Vai lembrar do próximo também."
+      }
+    },
+    "A010101010007": {
+      "vnum": "A010101010007",
+      "name": {
+        "en": "leather",
+        "pt": "couro"
+      },
+      "name_plural": {
+        "en": "leathers",
+        "pt": "couros"
+      },
+      "category": "leather",
+      "effects": {
+        "defense": 5
+      },
+      "weight": 4,
+      "value": 8,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Skin that decided to become something else. Soft enough to wear next to a wound, tough enough to take the next one. It smells faintly of the animal it used to be, no matter how long ago.",
+        "pt": "Pele que decidiu virar outra coisa. Macia o bastante pra usar ao lado de um ferimento, dura o bastante pra aguentar o próximo. Cheira um pouco ao animal que foi, não importa quão longe."
+      }
+    },
+    "A010101010008": {
+      "vnum": "A010101010008",
+      "name": {
+        "en": "tangerine",
+        "pt": "tangerina"
+      },
+      "name_plural": {
+        "en": "tangerines",
+        "pt": "tangerinas"
+      },
+      "category": "fruit",
+      "tags": [
+        "food"
+      ],
+      "satiety": 33,
+      "effects": {
+        "hp_bonus": 10
+      },
+      "quality": 0,
+      "weight": 1,
+      "value": 2,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Sun-bright, dimpled, easy to peel in three strips if you know the trick. It smells like an afternoon that has not happened yet. Eating one makes you feel, briefly, like someone who is allowed to be hungry.",
+        "pt": "Cor de sol, rugosa, fácil de descascar em três tiras se você souber o truque. Cheira a uma tarde que ainda não aconteceu. Comer uma faz você se sentir, brevemente, como alguém que tem permissão de estar com fome."
+      }
+    },
+    "A010101010009": {
+      "vnum": "A010101010009",
+      "name": {
+        "en": "strawberry",
+        "pt": "morango"
+      },
+      "name_plural": {
+        "en": "strawberries",
+        "pt": "morangos"
+      },
+      "category": "fruit",
+      "tags": [
+        "food"
+      ],
+      "satiety": 33,
+      "effects": {
+        "mp_bonus": 5
+      },
+      "quality": 0,
+      "weight": 1,
+      "value": 3,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Small, red, the color of a small lie or a small promise. It stains the fingers before it stains the tongue. The first bite is the only bite that matters.",
+        "pt": "Pequeno, vermelho, da cor de uma mentirinha ou de uma promessa pequena. Mancha os dedos antes de manchar a língua. A primeira mordida é a única que importa."
+      }
+    },
+    "A010101010010": {
+      "vnum": "A010101010010",
+      "name": {
+        "en": "flour",
+        "pt": "farinha"
+      },
+      "name_plural": {
+        "en": "flours",
+        "pt": "farinhas"
+      },
+      "category": "grain",
+      "effects": {},
+      "quality": 0,
+      "weight": 1,
+      "value": 1,
+      "is_stackable": true,
+      "flavor": {
+        "en": "It was a grain once. It will be bread soon. For now it is the patience between the two — fine, white, and lighter than the wind that almost stirred it.",
+        "pt": "Já foi grão. Vai ser pão logo. Por enquanto é a paciência entre os dois — fina, branca, mais leve que o vento que quase a levantou."
+      }
+    },
+    "A010101010011": {
+      "vnum": "A010101010011",
+      "name": {
+        "en": "water",
+        "pt": "água"
+      },
+      "name_plural": {
+        "en": "waters",
+        "pt": "águas"
+      },
+      "category": "liquid",
+      "effects": {
+        "thirst_restore": 30
+      },
+      "quality": 0,
+      "weight": 1,
+      "value": 0,
+      "is_stackable": true,
+      "flavor": {
+        "en": "It does not know what it is for, but it is ready for all of it. Cold at the well, warm in the mouth, gone before you remember drinking. The most honest thing in the Limbo.",
+        "pt": "Não sabe pra que serve, mas tá pronta pra tudo. Fria no poço, morna na boca, acabada antes que você lembre de beber. A coisa mais honesta do Limbo."
+      }
+    },
+    "A010101010012": {
+      "vnum": "A010101010012",
+      "name": {
+        "en": "elven tangerine",
+        "pt": "tangerina élfica"
+      },
+      "name_plural": {
+        "en": "elven tangerines",
+        "pt": "tangerinas élficas"
+      },
+      "category": "fruit",
+      "tags": [
+        "food"
+      ],
+      "satiety": 50,
+      "effects": {
+        "hp_bonus": 10
+      },
+      "quality": 3,
+      "weight": 1,
+      "value": 20,
+      "is_stackable": true,
+      "flavor": {
+        "en": "The peel is the color of an idea you have not had yet. It does not need to be peeled at all — the whole fruit, eaten at once, tastes like a morning that took longer to arrive than the one you woke up to.",
+        "pt": "A casca é da cor de uma ideia que você ainda não teve. Não precisa ser descascada — a fruta inteira, comida de uma vez, tem gosto de uma manhã que demorou mais pra chegar do que aquela em que você acordou."
+      }
+    },
+    "A010101010013": {
+      "vnum": "A010101010013",
+      "name": {
+        "en": "elven strawberry",
+        "pt": "morango élfico"
+      },
+      "name_plural": {
+        "en": "elven strawberries",
+        "pt": "morangos élficos"
+      },
+      "category": "fruit",
+      "tags": [
+        "food"
+      ],
+      "satiety": 50,
+      "effects": {
+        "mp_bonus": 5
+      },
+      "quality": 3,
+      "weight": 1,
+      "value": 30,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Smaller than the kind that grows in fields. The seeds are arranged like a small choir, all facing slightly different directions. It stains the fingers a color that does not exist in the mortal palette.",
+        "pt": "Menor que o tipo que cresce nos campos. As sementes estão arranjadas como um pequeno coro, todas viradas pra direções ligeiramente diferentes. Mancha os dedos de uma cor que não existe na paleta mortal."
+      }
+    },
+    "A010101010014": {
+      "vnum": "A010101010014",
+      "name": {
+        "en": "elven flour",
+        "pt": "farinha élfica"
+      },
+      "name_plural": {
+        "en": "elven flours",
+        "pt": "farinhas élficas"
+      },
+      "category": "grain",
+      "effects": {},
+      "quality": 2,
+      "weight": 1,
+      "value": 12,
+      "is_stackable": true,
+      "flavor": {
+        "en": "Ground from grain that sang while it grew. The bag weighs less than it should. If you listen, you can hear it settle, the way a memory settles when you are not paying attention to it.",
+        "pt": "Moída de grão que cantou enquanto crescia. O saco pesa menos do que deveria. Se você escuta, dá pra ouvir acomodar, do jeito que uma memória acomoda quando você não está prestando atenção nela."
+      }
+    },
+    "A010101020001": {
+      "vnum": "A010101020001",
+      "name": {
+        "en": "a phoenix feather",
+        "pt": "uma pena de fênix"
+      },
+      "name_plural": {
+        "en": "phoenix feathers",
+        "pt": "pena de fênixs"
+      },
+      "description": {
+        "en": "A rare catalyst for ignis.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de ignis.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.ignis.t2",
+        "consumable"
+      ],
+      "weight": 1,
+      "value": 100,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020002": {
+      "vnum": "A010101020002",
+      "name": {
+        "en": "a phoenix heart",
+        "pt": "uma coração de fênix"
+      },
+      "name_plural": {
+        "en": "phoenix hearts",
+        "pt": "coração de fênixs"
+      },
+      "description": {
+        "en": "A rare catalyst for ignis.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de ignis.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.ignis.t3",
+        "consumable"
+      ],
+      "weight": 5,
+      "value": 500,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020003": {
+      "vnum": "A010101020003",
+      "name": {
+        "en": "a hawk eye",
+        "pt": "uma olho de falcão"
+      },
+      "name_plural": {
+        "en": "hawk eyes",
+        "pt": "olho de falcãos"
+      },
+      "description": {
+        "en": "A rare catalyst for aer.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de aer.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.aer.t2",
+        "consumable"
+      ],
+      "weight": 1,
+      "value": 120,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020004": {
+      "vnum": "A010101020004",
+      "name": {
+        "en": "a storm breath",
+        "pt": "uma suspiro de tempestade"
+      },
+      "name_plural": {
+        "en": "storm breaths",
+        "pt": "suspiro de tempestades"
+      },
+      "description": {
+        "en": "A rare catalyst for aer.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de aer.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.aer.t3",
+        "consumable"
+      ],
+      "weight": 3,
+      "value": 600,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020005": {
+      "vnum": "A010101020005",
+      "name": {
+        "en": "a ancient pebble",
+        "pt": "uma seixo antigo"
+      },
+      "name_plural": {
+        "en": "ancient pebbles",
+        "pt": "seixo antigos"
+      },
+      "description": {
+        "en": "A rare catalyst for terra.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de terra.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.terra.t2",
+        "consumable"
+      ],
+      "weight": 2,
+      "value": 100,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020006": {
+      "vnum": "A010101020006",
+      "name": {
+        "en": "a mountain heart",
+        "pt": "uma coração da montanha"
+      },
+      "name_plural": {
+        "en": "mountain hearts",
+        "pt": "coração da montanhas"
+      },
+      "description": {
+        "en": "A rare catalyst for terra.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de terra.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.terra.t3",
+        "consumable"
+      ],
+      "weight": 8,
+      "value": 500,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020007": {
+      "vnum": "A010101020007",
+      "name": {
+        "en": "a mermaid tear",
+        "pt": "uma lágrima de sereia"
+      },
+      "name_plural": {
+        "en": "mermaid tears",
+        "pt": "lágrima de sereias"
+      },
+      "description": {
+        "en": "A rare catalyst for aqua.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de aqua.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.aqua.t2",
+        "consumable"
+      ],
+      "weight": 1,
+      "value": 150,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020008": {
+      "vnum": "A010101020008",
+      "name": {
+        "en": "a leviathan blood",
+        "pt": "uma sangue de leviatã"
+      },
+      "name_plural": {
+        "en": "leviathan bloods",
+        "pt": "sangue de leviatãs"
+      },
+      "description": {
+        "en": "A rare catalyst for aqua.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de aqua.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.aqua.t3",
+        "consumable"
+      ],
+      "weight": 4,
+      "value": 700,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020009": {
+      "vnum": "A010101020009",
+      "name": {
+        "en": "a eternal flake",
+        "pt": "uma floco eterno"
+      },
+      "name_plural": {
+        "en": "eternal flakes",
+        "pt": "floco eternos"
+      },
+      "description": {
+        "en": "A rare catalyst for glacies.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de glacies.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.glacies.t2",
+        "consumable"
+      ],
+      "weight": 1,
+      "value": 120,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020010": {
+      "vnum": "A010101020010",
+      "name": {
+        "en": "a Ymir's tooth",
+        "pt": "uma dente de Ymir"
+      },
+      "name_plural": {
+        "en": "Ymir's tooths",
+        "pt": "dente de Ymirs"
+      },
+      "description": {
+        "en": "A rare catalyst for glacies.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de glacies.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.glacies.t3",
+        "consumable"
+      ],
+      "weight": 6,
+      "value": 600,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020011": {
+      "vnum": "A010101020011",
+      "name": {
+        "en": "a eagle talon",
+        "pt": "uma garra de águia"
+      },
+      "name_plural": {
+        "en": "eagle talons",
+        "pt": "garra de águias"
+      },
+      "description": {
+        "en": "A rare catalyst for fulmen.t2 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de fulmen.t2. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.fulmen.t2",
+        "consumable"
+      ],
+      "weight": 1,
+      "value": 130,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    },
+    "A010101020012": {
+      "vnum": "A010101020012",
+      "name": {
+        "en": "a dragon gland",
+        "pt": "uma glândula de dragão"
+      },
+      "name_plural": {
+        "en": "dragon glands",
+        "pt": "glândula de dragãos"
+      },
+      "description": {
+        "en": "A rare catalyst for fulmen.t3 spells. Pulses faintly with arcane potential.",
+        "pt": "Um catalisador raro para magias de fulmen.t3. Pulsa fracamente com potencial arcano."
+      },
+      "category": "reagent",
+      "tags": [
+        "catalyst.fulmen.t3",
+        "consumable"
+      ],
+      "weight": 5,
+      "value": 800,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {}
+    }
+  }
+}

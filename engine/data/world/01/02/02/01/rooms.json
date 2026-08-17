@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/02/01",
+  "zone_name": {
+    "pt": "Bosque de Vellum",
+    "en": "Vellum Grove"
+  },
+  "rooms": {
+    "R010202010001": {
+      "vnum": "R010202010001",
+      "name": {
+        "pt": "Limiar — Bosque de Vellum",
+        "en": "Limiar — Vellum Grove"
+      },
+      "description": {
+        "pt": "As folhas carregam inscrições que se reorganizam com o vento. Este é o limiar de Bosque de Vellum.",
+        "en": "As folhas carregam inscrições que se reorganizam com o vento. This is the limiar of Vellum Grove."
+      },
+      "exits": {
+        "east": "R010202010002",
+        "south": "R010201050004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010202010002": {
+      "vnum": "R010202010002",
+      "name": {
+        "pt": "Caminho Interior — Bosque de Vellum",
+        "en": "Caminho Interior — Vellum Grove"
+      },
+      "description": {
+        "pt": "As folhas carregam inscrições que se reorganizam com o vento. Este é o caminho interior de Bosque de Vellum.",
+        "en": "As folhas carregam inscrições que se reorganizam com o vento. This is the caminho interior of Vellum Grove."
+      },
+      "exits": {
+        "east": "R010202010003",
+        "west": "R010202010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010202010003": {
+      "vnum": "R010202010003",
+      "name": {
+        "pt": "Santuário Velado — Bosque de Vellum",
+        "en": "Santuário Velado — Vellum Grove"
+      },
+      "description": {
+        "pt": "As folhas carregam inscrições que se reorganizam com o vento. Este é o santuário velado de Bosque de Vellum.",
+        "en": "As folhas carregam inscrições que se reorganizam com o vento. This is the santuário velado of Vellum Grove."
+      },
+      "exits": {
+        "east": "R010202010004",
+        "west": "R010202010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    },
+    "R010202010004": {
+      "vnum": "R010202010004",
+      "name": {
+        "pt": "Saída Distante — Bosque de Vellum",
+        "en": "Saída Distante — Vellum Grove"
+      },
+      "description": {
+        "pt": "As folhas carregam inscrições que se reorganizam com o vento. Este é o saída distante de Bosque de Vellum.",
+        "en": "As folhas carregam inscrições que se reorganizam com o vento. This is the saída distante of Vellum Grove."
+      },
+      "exits": {
+        "west": "R010202010003",
+        "north": "R010202020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "forest"
+        }
+      }
+    }
+  }
+}

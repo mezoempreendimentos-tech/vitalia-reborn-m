@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010201010001": {
+      "vnum": "N010201010001",
+      "room": "R010201010002",
+      "name": {
+        "pt": "Veio de Porta Calcinada",
+        "en": "Calcinated Gate vein"
+      },
+      "kind": "resource",
+      "resource": "T010201010001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

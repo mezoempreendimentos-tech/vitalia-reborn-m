@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010302010001": {
+      "vnum": "T010302010001",
+      "name": {
+        "pt": "Essência de Porto de Nhal",
+        "en": "Essence of Nhal Harbor"
+      },
+      "category": "resource",
+      "quality": 4,
+      "weight": 1,
+      "value": 19,
+      "stackable": true
+    }
+  }
+}

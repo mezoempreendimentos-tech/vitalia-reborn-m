@@ -1,0 +1,8 @@
+{
+  "_doc": "Hécate — 3 adverbs. sala e área são o mesmo (não conseguimos definir área específica em MUD).",
+  "adverbs": {
+    "self":   { "name_en": "self",   "name_pt": "em si",  "scope": "caster",  "cost": 0  },
+    "target": { "name_en": "target", "name_pt": "no alvo","scope": "single",  "cost": 5  },
+    "room":   { "name_en": "room",   "name_pt": "na sala","scope": "room",    "cost": 15 }
+  }
+}

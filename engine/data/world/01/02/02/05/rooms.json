@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/02/02/05",
+  "zone_name": {
+    "pt": "Campos de Íris Cinzenta",
+    "en": "Grey Iris Fields"
+  },
+  "rooms": {
+    "R010202050001": {
+      "vnum": "R010202050001",
+      "name": {
+        "pt": "Limiar — Campos de Íris Cinzenta",
+        "en": "Limiar — Grey Iris Fields"
+      },
+      "description": {
+        "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil. Este é o limiar de Campos de Íris Cinzenta.",
+        "en": "Flores pálidas viram o rosto para quem carrega um segredo útil. This is the limiar of Grey Iris Fields."
+      },
+      "exits": {
+        "east": "R010202050002",
+        "south": "R010202040004"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "plains"
+        }
+      }
+    },
+    "R010202050002": {
+      "vnum": "R010202050002",
+      "name": {
+        "pt": "Caminho Interior — Campos de Íris Cinzenta",
+        "en": "Caminho Interior — Grey Iris Fields"
+      },
+      "description": {
+        "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil. Este é o caminho interior de Campos de Íris Cinzenta.",
+        "en": "Flores pálidas viram o rosto para quem carrega um segredo útil. This is the caminho interior of Grey Iris Fields."
+      },
+      "exits": {
+        "east": "R010202050003",
+        "west": "R010202050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "plains"
+        }
+      }
+    },
+    "R010202050003": {
+      "vnum": "R010202050003",
+      "name": {
+        "pt": "Santuário Velado — Campos de Íris Cinzenta",
+        "en": "Santuário Velado — Grey Iris Fields"
+      },
+      "description": {
+        "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil. Este é o santuário velado de Campos de Íris Cinzenta.",
+        "en": "Flores pálidas viram o rosto para quem carrega um segredo útil. This is the santuário velado of Grey Iris Fields."
+      },
+      "exits": {
+        "east": "R010202050004",
+        "west": "R010202050002"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "plains"
+        }
+      }
+    },
+    "R010202050004": {
+      "vnum": "R010202050004",
+      "name": {
+        "pt": "Saída Distante — Campos de Íris Cinzenta",
+        "en": "Saída Distante — Grey Iris Fields"
+      },
+      "description": {
+        "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil. Este é o saída distante de Campos de Íris Cinzenta.",
+        "en": "Flores pálidas viram o rosto para quem carrega um segredo útil. This is the saída distante of Grey Iris Fields."
+      },
+      "exits": {
+        "west": "R010202050003",
+        "north": "R010301010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "bright",
+          "weather": "dynamic",
+          "terrain": "plains"
+        }
+      }
+    }
+  }
+}

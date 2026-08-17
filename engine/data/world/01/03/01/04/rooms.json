@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/01/04",
+  "zone_name": {
+    "pt": "Fenda do Trovão",
+    "en": "Thunder Rift"
+  },
+  "rooms": {
+    "R010301040001": {
+      "vnum": "R010301040001",
+      "name": {
+        "pt": "Limiar — Fenda do Trovão",
+        "en": "Limiar — Thunder Rift"
+      },
+      "description": {
+        "pt": "Cada trovão abre por instantes um caminho que não estava ali. Este é o limiar de Fenda do Trovão.",
+        "en": "Cada trovão abre por instantes um caminho que não estava ali. This is the limiar of Thunder Rift."
+      },
+      "exits": {
+        "east": "R010301040002",
+        "south": "R010301030004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "storm"
+        }
+      }
+    },
+    "R010301040002": {
+      "vnum": "R010301040002",
+      "name": {
+        "pt": "Caminho Interior — Fenda do Trovão",
+        "en": "Caminho Interior — Thunder Rift"
+      },
+      "description": {
+        "pt": "Cada trovão abre por instantes um caminho que não estava ali. Este é o caminho interior de Fenda do Trovão.",
+        "en": "Cada trovão abre por instantes um caminho que não estava ali. This is the caminho interior of Thunder Rift."
+      },
+      "exits": {
+        "east": "R010301040003",
+        "west": "R010301040001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "storm"
+        }
+      }
+    },
+    "R010301040003": {
+      "vnum": "R010301040003",
+      "name": {
+        "pt": "Santuário Velado — Fenda do Trovão",
+        "en": "Santuário Velado — Thunder Rift"
+      },
+      "description": {
+        "pt": "Cada trovão abre por instantes um caminho que não estava ali. Este é o santuário velado de Fenda do Trovão.",
+        "en": "Cada trovão abre por instantes um caminho que não estava ali. This is the santuário velado of Thunder Rift."
+      },
+      "exits": {
+        "east": "R010301040004",
+        "west": "R010301040002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "storm"
+        }
+      }
+    },
+    "R010301040004": {
+      "vnum": "R010301040004",
+      "name": {
+        "pt": "Saída Distante — Fenda do Trovão",
+        "en": "Saída Distante — Thunder Rift"
+      },
+      "description": {
+        "pt": "Cada trovão abre por instantes um caminho que não estava ali. Este é o saída distante de Fenda do Trovão.",
+        "en": "Cada trovão abre por instantes um caminho que não estava ali. This is the saída distante of Thunder Rift."
+      },
+      "exits": {
+        "west": "R010301040003",
+        "north": "R010301050001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "storm"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010202040001": {
+      "vnum": "M010202040001",
+      "room": "R010202040003",
+      "name": {
+        "pt": "Guardião de Vila de Ferrugem",
+        "en": "Guardian of Rust Village"
+      },
+      "level": 9,
+      "health": 104,
+      "xp": 32,
+      "aggressive": false
+    }
+  }
+}

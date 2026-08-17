@@ -1,0 +1,97 @@
+{
+  "zone_path": "01/03/01/01",
+  "zone_name": {
+    "pt": "Estação Abandonada",
+    "en": "Abandoned Station"
+  },
+  "rooms": {
+    "R010301010001": {
+      "vnum": "R010301010001",
+      "name": {
+        "pt": "Limiar — Estação Abandonada",
+        "en": "Limiar — Abandoned Station"
+      },
+      "description": {
+        "pt": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. Este é o limiar de Estação Abandonada.",
+        "en": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. This is the limiar of Abandoned Station."
+      },
+      "exits": {
+        "east": "R010301010002",
+        "south": "R010202050004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "rail"
+        }
+      }
+    },
+    "R010301010002": {
+      "vnum": "R010301010002",
+      "name": {
+        "pt": "Caminho Interior — Estação Abandonada",
+        "en": "Caminho Interior — Abandoned Station"
+      },
+      "description": {
+        "pt": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. Este é o caminho interior de Estação Abandonada.",
+        "en": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. This is the caminho interior of Abandoned Station."
+      },
+      "exits": {
+        "east": "R010301010003",
+        "west": "R010301010001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "rail"
+        }
+      }
+    },
+    "R010301010003": {
+      "vnum": "R010301010003",
+      "name": {
+        "pt": "Santuário Velado — Estação Abandonada",
+        "en": "Santuário Velado — Abandoned Station"
+      },
+      "description": {
+        "pt": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. Este é o santuário velado de Estação Abandonada.",
+        "en": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. This is the santuário velado of Abandoned Station."
+      },
+      "exits": {
+        "east": "R010301010004",
+        "west": "R010301010002"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "rail"
+        }
+      }
+    },
+    "R010301010004": {
+      "vnum": "R010301010004",
+      "name": {
+        "pt": "Saída Distante — Estação Abandonada",
+        "en": "Saída Distante — Abandoned Station"
+      },
+      "description": {
+        "pt": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. Este é o saída distante de Estação Abandonada.",
+        "en": "Trilhos enterrados apontam para partidas que foram adiadas por séculos. This is the saída distante of Abandoned Station."
+      },
+      "exits": {
+        "west": "R010301010003",
+        "north": "R010301020001"
+      },
+      "components": {
+        "Environment": {
+          "light": "dim",
+          "weather": "dynamic",
+          "terrain": "rail"
+        }
+      }
+    }
+  }
+}

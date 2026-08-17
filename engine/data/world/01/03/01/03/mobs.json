@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010301030001": {
+      "vnum": "M010301030001",
+      "room": "R010301030003",
+      "name": {
+        "pt": "Guardião de Deserto das Agulhas",
+        "en": "Guardian of Needle Desert"
+      },
+      "level": 13,
+      "health": 136,
+      "xp": 44,
+      "aggressive": false
+    }
+  }
+}

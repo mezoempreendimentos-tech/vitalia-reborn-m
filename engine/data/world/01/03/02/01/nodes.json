@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010302010001": {
+      "vnum": "N010302010001",
+      "room": "R010302010002",
+      "name": {
+        "pt": "Veio de Porto de Nhal",
+        "en": "Nhal Harbor vein"
+      },
+      "kind": "resource",
+      "resource": "T010302010001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

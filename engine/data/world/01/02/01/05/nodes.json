@@ -1,0 +1,16 @@
+{
+  "nodes": {
+    "N010201050001": {
+      "vnum": "N010201050001",
+      "room": "R010201050002",
+      "name": {
+        "pt": "Veio de Pântano de Sal",
+        "en": "Salt Marsh vein"
+      },
+      "kind": "resource",
+      "resource": "T010201050001",
+      "max_resource": 8,
+      "current_resource": 100
+    }
+  }
+}

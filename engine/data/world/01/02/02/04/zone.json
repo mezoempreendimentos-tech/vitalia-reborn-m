@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/02/04",
+  "zone_name": {
+    "pt": "Vila de Ferrugem",
+    "en": "Rust Village"
+  },
+  "zone_description": {
+    "pt": "Toda porta tem a mesma chave, mas ninguém admite onde ela está.",
+    "en": "Toda porta tem a mesma chave, mas ninguém admite onde ela está."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010202040001",
+      "type": "mob",
+      "rooms": [
+        "R010202040003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010202040001",
+      "type": "node",
+      "rooms": [
+        "R010202040002"
+      ],
+      "qty": 1
+    }
+  ]
+}

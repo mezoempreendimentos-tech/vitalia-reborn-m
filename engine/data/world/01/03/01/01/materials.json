@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010301010001": {
+      "vnum": "T010301010001",
+      "name": {
+        "pt": "Essência de Estação Abandonada",
+        "en": "Essence of Abandoned Station"
+      },
+      "category": "resource",
+      "quality": 3,
+      "weight": 1,
+      "value": 14,
+      "stackable": true
+    }
+  }
+}

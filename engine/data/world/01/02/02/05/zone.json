@@ -1,0 +1,34 @@
+{
+  "zone_path": "01/02/02/05",
+  "zone_name": {
+    "pt": "Campos de Íris Cinzenta",
+    "en": "Grey Iris Fields"
+  },
+  "zone_description": {
+    "pt": "Flores pálidas viram o rosto para quem carrega um segredo útil.",
+    "en": "Flores pálidas viram o rosto para quem carrega um segredo útil."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 8
+  },
+  "spawn": [
+    {
+      "vnum": "M010202050001",
+      "type": "mob",
+      "rooms": [
+        "R010202050003"
+      ],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010202050001",
+      "type": "node",
+      "rooms": [
+        "R010202050002"
+      ],
+      "qty": 1
+    }
+  ]
+}

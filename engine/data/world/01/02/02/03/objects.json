@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010202030001": {
+      "vnum": "O010202030001",
+      "name": {
+        "pt": "Relíquia de Ravina das Pontes Mortas",
+        "en": "Relic of Deadbridge Ravine"
+      },
+      "description": {
+        "pt": "Pontes de corda conduzem a margens que tentam se afastar.",
+        "en": "Pontes de corda conduzem a margens que tentam se afastar."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 15,
+      "stackable": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_doc": "Hécate — 6 elementos × 3 tiers = 18 entries. Nomes latinos canônicos + PT alias. t1 = base (free study), t2 = raro (catalisador), t3 = lendário (catalisador).",
+  "elements": {
+    "ignis.t1":   { "name_en": "ignis",   "name_pt": "fogo",   "element": "fire",    "tier": 1, "base_cost": 8  },
+    "ignis.t2":   { "name_en": "incendium","name_pt": "chama",  "element": "fire",    "tier": 2, "base_cost": 12 },
+    "ignis.t3":   { "name_en": "pyra",    "name_pt": "inferno","element": "fire",    "tier": 3, "base_cost": 18 },
+
+    "aer.t1":     { "name_en": "aer",     "name_pt": "ar",     "element": "air",     "tier": 1, "base_cost": 4  },
+    "aer.t2":     { "name_en": "ventus",  "name_pt": "vento",  "element": "air",     "tier": 2, "base_cost": 7  },
+    "aer.t3":     { "name_en": "caligo",  "name_pt": "névoa",  "element": "air",     "tier": 3, "base_cost": 12 },
+
+    "terra.t1":   { "name_en": "terra",   "name_pt": "terra",  "element": "earth",   "tier": 1, "base_cost": 6  },
+    "terra.t2":   { "name_en": "humus",   "name_pt": "barro",  "element": "earth",   "tier": 2, "base_cost": 10 },
+    "terra.t3":   { "name_en": "cautes",  "name_pt": "rocha",  "element": "earth",   "tier": 3, "base_cost": 15 },
+
+    "aqua.t1":    { "name_en": "aqua",    "name_pt": "água",   "element": "water",   "tier": 1, "base_cost": 5  },
+    "aqua.t2":    { "name_en": "unda",    "name_pt": "onda",   "element": "water",   "tier": 2, "base_cost": 8  },
+    "aqua.t3":    { "name_en": "abyssus", "name_pt": "abismo", "element": "water",   "tier": 3, "base_cost": 13 },
+
+    "glacies.t1": { "name_en": "glacies", "name_pt": "gelo",   "element": "ice",     "tier": 1, "base_cost": 7  },
+    "glacies.t2": { "name_en": "gelu",    "name_pt": "frio",   "element": "ice",     "tier": 2, "base_cost": 11 },
+    "glacies.t3": { "name_en": "hiems",   "name_pt": "inverno","element": "ice",     "tier": 3, "base_cost": 16 },
+
+    "fulmen.t1":  { "name_en": "fulmen",  "name_pt": "raio",   "element": "lightning","tier": 1, "base_cost": 9  },
+    "fulmen.t2":  { "name_en": "fulgor",  "name_pt": "relâmpago","element": "lightning","tier": 2, "base_cost": 13 },
+    "fulmen.t3":  { "name_en": "keraunos","name_pt": "trovão", "element": "lightning","tier": 3, "base_cost": 19 }
+  }
+}

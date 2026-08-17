@@ -1,0 +1,67 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "zone_description": {
+    "en": "The Limbo is a testing ground — a place where things exist in isolation, each one waiting to be used for the first time. The air here does not remember yesterday. The walls, when there are walls, do not remember the room beside them. It is a workshop that has not yet decided what it is building.",
+    "pt": "O Limbo é um campo de testes — um lugar onde as coisas existem isoladas, cada uma esperando ser usada pela primeira vez. O ar aqui não lembra de ontem. As paredes, quando há paredes, não lembram do cômodo ao lado. É uma oficina que ainda não decidiu o que está construindo."
+  },
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101010001",
+      "type": "mob",
+      "rooms": ["R010101010003"],
+      "qty": 1,
+      "respawn_ticks": 60
+    },
+    {
+      "vnum": "M010101010002",
+      "type": "mob",
+      "rooms": ["R010101010006"],
+      "qty": 1,
+      "respawn_ticks": 45
+    },
+    {
+      "vnum": "N010101010001",
+      "type": "node",
+      "rooms": ["R010101010001"],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101010002",
+      "type": "node",
+      "rooms": ["R010101010002", "R010101010004"],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101010004",
+      "type": "node",
+      "rooms": ["R010101010002", "R010101010004"],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101010003",
+      "type": "node",
+      "rooms": ["R010101010001", "R010101010004"],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101010005",
+      "type": "node",
+      "rooms": ["R010101010005"],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101010006",
+      "type": "node",
+      "rooms": ["R010101010006"],
+      "qty": 1
+    }
+  ]
+}

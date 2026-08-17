@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/01",
+  "zone_name": {
+    "en": "The Limbo",
+    "pt": "O Limbo"
+  },
+  "recipes": {
+    "fruit_tart": {
+      "id": "fruit_tart",
+      "name": {"en": "Fruit Tart", "pt": "Torta de Frutas"},
+      "name_template": {
+        "en": "{primary_fruit} Tart",
+        "pt": "Torta de {primary_fruit} e {secondary_fruit}"
+      },
+      "description_template": {
+        "en": "A tart made of {grain_1} and {primary_fruit}, with a small, deliberate splash of {secondary_fruit}. The kind of thing you bake when you want to prove a kitchen still works.",
+        "pt": "Uma torta feita de {grain_1} e {primary_fruit}, com um toque pequeno e deliberado de {secondary_fruit}. O tipo de coisa que se faz quando se quer provar que uma cozinha ainda funciona."
+      },
+      "skill_required": "cook",
+      "skill_min": 0,
+      "level_min": 1,
+      "difficulty": 1,
+      "tool_required": "pan",
+      "station_required": "oven",
+      "food": true,
+      "satiety": 100,
+      "bonus_ticks": 20,
+      "inputs": [
+        {"slot": "grain_1", "category": "grain", "qty": 1, "label_pt": "base de farinha", "label_en": "grain base", "weight": 0.1},
+        {"slot": "primary_fruit", "category": "fruit", "qty": 1, "label_pt": "fruta principal", "label_en": "primary fruit", "weight": 1.0},
+        {"slot": "secondary_fruit", "category": "fruit", "qty": 1, "label_pt": "fruta secundária", "label_en": "secondary fruit", "weight": 0.5}
+      ],
+      "primary_slot": "primary_fruit",
+      "output": {"vnum": "O010101010004", "qty": 1}
+    },
+    "elven_fruit_tart": {
+      "id": "elven_fruit_tart",
+      "name": {"en": "Elven Fruit Tart", "pt": "Torta Élfica de Frutas"},
+      "name_template": {
+        "en": "Elven {primary_fruit} Tart",
+        "pt": "Torta Élfica de {primary_fruit} e {secondary_fruit}"
+      },
+      "description_template": {
+        "en": "A tart made by hands that had time. The grain is fine enough to forget it was ever ground. The {primary_fruit} sits in the center like a thing that knew it would be there. The {secondary_fruit} is a kindness on top. It hums, faintly, when you cut it. The kind of thing that remembers the people who will eat it.",
+        "pt": "Uma torta feita por mãos que tiveram tempo. O grão é fino o bastante pra você esquecer que foi moído. O {primary_fruit} jaz no centro como uma coisa que sabia que estaria ali. O {secondary_fruit} é uma gentileza por cima. Ela zumbe, de leve, quando você a corta. O tipo de coisa que lembra das pessoas que vão comê-la."
+      },
+      "skill_required": "cook",
+      "skill_min": 25,
+      "level_min": 5,
+      "difficulty": 5,
+      "tool_required": "pan",
+      "station_required": "oven",
+      "food": true,
+      "satiety": 150,
+      "bonus_ticks": 40,
+      "inputs": [
+        {"slot": "grain_1", "category": "grain", "qty": 1, "label_pt": "farinha élfica", "label_en": "elven grain", "weight": 1.0, "quality_bonus": 0.1},
+        {"slot": "primary_fruit", "category": "fruit", "qty": 1, "label_pt": "fruta élfica principal", "label_en": "elven primary fruit", "weight": 2.0, "quality_bonus": 0.2},
+        {"slot": "secondary_fruit", "category": "fruit", "qty": 1, "label_pt": "fruta élfica secundária", "label_en": "elven secondary fruit", "weight": 1.0, "quality_bonus": 0.2}
+      ],
+      "primary_slot": "primary_fruit",
+      "output": {"vnum": "O010101010004", "qty": 1}
+    }
+  }
+}

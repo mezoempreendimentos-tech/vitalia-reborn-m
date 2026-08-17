@@ -1,0 +1,8 @@
+# Angra — motor de gather + craft (modelo v0.1)
+# xp_per_success: XP ganho em sucesso normal
+# xp_per_critical: XP ganho em sucesso crítico (roll <= skill*0.25)
+# xp_per_narrow: XP ganho em sucesso apertado (roll > skill mas < skill+25)
+
+xp_per_success = 10
+xp_per_critical = 30
+xp_per_narrow = 6

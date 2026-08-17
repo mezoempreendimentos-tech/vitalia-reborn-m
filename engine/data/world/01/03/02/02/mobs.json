@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010302020001": {
+      "vnum": "M010302020001",
+      "room": "R010302020003",
+      "name": {
+        "pt": "Guardião de Floresta de Cobre",
+        "en": "Guardian of Copperwood"
+      },
+      "level": 17,
+      "health": 168,
+      "xp": 56,
+      "aggressive": false
+    }
+  }
+}

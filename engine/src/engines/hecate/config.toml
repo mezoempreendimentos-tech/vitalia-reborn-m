@@ -1,0 +1,29 @@
+# Hécate — motor de magia arcana (v0.2.x, slice 1)
+#
+# Modelo procedural: verb (intent) + element(s) (substância) + adverb (scope).
+# Cada entry em effects.json é (verb, element_tier) → effect_kind + params.
+#
+# Custos balanceados pra v0.2: 1-elem spell ~13-22 MP, 2-elem ~25-40 MP,
+# 3+ elem escala com stacking multiplier. Tier multiplica o efeito base.
+
+# --- Mana pool / regen ---
+mp_max = 100
+mp_init = 100
+mp_regen_per_tick = 2
+position_regen_mod = { standing = 1.0, sitting = 1.25, resting = 1.5, sleeping = 2.0 }
+
+# --- Cooldown ---
+cooldown_divisor = 15
+cooldown_global_min = 1
+
+# --- Fizzle (definido em código; valores pra display/som) ---
+fizzle_chance_3plus = 0.05
+
+# --- Verb costs base ---
+verb_base_cost = { cast = 5, evoke = 8, abjure = 7, enchant = 6, illude = 6, divine = 4, necromance = 7, transmute = 7 }
+
+# --- Adverb costs ---
+adverb_cost = { self = 0, target = 5, room = 15 }
+
+# --- Tier multiplier (em cima do effect entry) ---
+tier_factor = { t1 = 1.0, t2 = 1.5, t3 = 2.0 }

@@ -1,0 +1,215 @@
+"""Comandos de look / examine."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from yggdrasil import component as component_mod
+from yggdrasil import inventory as inv_mod
+from commands.registry import CommandRegistry
+from yggdrasil.mob_spawn import is_mob_alive
+
+if TYPE_CHECKING:
+    from yggdrasil.engine_host import EngineHost
+
+
+def _find_inventory_item(session, query: str) -> dict | None:
+    """Procura um item no inventário do player (body + containers) por nome/alias.
+
+    Returns um dict com bp (blueprint), vnum, qty, is_crafted, is_stackable,
+    name_dict (usa crafted_name se for crafted), desc_dict.
+    """
+    if not query or session._object_loader is None:
+        return None
+    from yggdrasil import inventory as inv
+    from yggdrasil import component as component_mod
+    import json as _json
+    inv_data = inv.Inventory._inv(session._tag_store, session.entity_id)
+    if inv_data is None:
+        return None
+    # Carrega CraftedItems pra nome dinâmico
+    crafted_map: dict[str, dict] = {}
+    ci_comp = component_mod.get(session._tag_store, session.entity_id, "CraftedItems")
+    if ci_comp is not None:
+        try:
+            for ci in _json.loads(ci_comp.tags.get("items", "") or "[]"):
+                cid = ci.get("crafted_id", "")
+                if cid:
+                    crafted_map[cid] = ci
+        except Exception:
+            pass
+    q = query.lower()
+    for it in inv_data.get("items", []):
+        vnum = it.get("vnum", "")
+        bp_obj = session._object_loader.get(vnum)
+        bp_mat = None
+        if bp_obj is None and session._material_loader is not None:
+            bp_mat = session._material_loader.get(vnum)
+        bp = bp_obj or bp_mat
+        if bp is None:
+            continue
+        crafted_id = it.get("crafted_id")
+        crafted = crafted_map.get(crafted_id) if crafted_id else None
+        if crafted and crafted.get("name"):
+            cn = crafted["name"]
+            name_dict = cn if isinstance(cn, dict) else {"en": str(cn), "pt": str(cn)}
+        else:
+            name_dict = bp.get("name", {})
+        if isinstance(name_dict, dict):
+            name_en = name_dict.get("en", "").lower()
+            name_pt = name_dict.get("pt", "").lower()
+        else:
+            name_en = str(name_dict).lower()
+            name_pt = ""
+        aliases = [a.lower() for a in bp.get("aliases", [])]
+        if (q == name_en or q == name_pt or q == vnum.lower() or q in aliases
+                or (name_en and q in name_en)
+                or (name_pt and q in name_pt)):
+            if crafted and crafted.get("description"):
+                cd = crafted["description"]
+                desc_dict = cd if isinstance(cd, dict) else {"en": str(cd), "pt": str(cd)}
+            else:
+                desc_dict = bp.get("description", {})
+            return {"bp": bp, "vnum": vnum, "qty": int(it.get("qty", 1)),
+                    "is_crafted": bool(crafted_id),
+                    "is_stackable": it.get("is_stackable", True),
+                    "name_dict": name_dict, "desc_dict": desc_dict}
+    return None
+
+
+def _describe_target(session, room_vnum: str, query: str):
+    if not query:
+        return None
+    if session._mob_loader is not None:
+        bp = session._mob_loader.find_by_name(room_vnum, query)
+        if bp is not None and is_mob_alive(session._tag_store, bp.get("vnum", "")):
+            health = component_mod.get(session._tag_store, bp.get("vnum", ""), "Health")
+            return {
+                "type": "mob", "vnum": bp.get("vnum", ""),
+                "name": bp.get("name", {}), "description": bp.get("description", {}),
+                "flavor": bp.get("flavor", {}),
+                "hp": int(health.get("hp", 0)) if health else 0,
+                "max_hp": int(health.get("max_hp", 0)) if health else 0,
+                "is_hostile": True,
+            }
+    if session._node_loader is not None:
+        bp = session._node_loader.find_by_name(room_vnum, query)
+        if bp is not None:
+            return {
+                "type": "node", "vnum": bp.get("vnum", ""),
+                "name": bp.get("name", {}), "description": bp.get("description", {}),
+                "flavor": bp.get("flavor", {}),
+                "kind": bp.get("kind", ""),
+                "resource": bp.get("resource", ""),
+            }
+    # Inventário: mob/node não acharam, tenta no inv do player
+    found = _find_inventory_item(session, query)
+    if found is not None:
+        bp = found["bp"]
+        # Se _find_inventory_item retornou name_dict/desc_dict (de crafted), usa.
+        # Senão, usa o blueprint.
+        return {
+            "type": "item", "vnum": found["vnum"],
+            "name": found.get("name_dict") or bp.get("name", {}),
+            "description": found.get("desc_dict") or bp.get("description", {}),
+            "flavor": bp.get("flavor", {}),
+            "category": bp.get("category", "?"),
+            "is_crafted": found["is_crafted"],
+            "qty": found["qty"],
+        }
+    return None
+
+
+async def _look_room(session):
+    room_data = session._room_loader.get(session.current_room)
+    if room_data is None:
+        await session.write_line(session.t("room.not_found"))
+        return
+    name = session.pick(room_data.get("name", {}), session.lang)
+    desc = session.pick(room_data.get("description", {}), session.lang)
+    await session.write_line(session.t("look.header", name=name))
+    await session.write_line(session.t("look.body", description=desc))
+    # Mobs
+    if session._mob_loader is not None:
+        for mob_bp in session._mob_loader.get_in_room(session.current_room):
+            vnum = mob_bp.get("vnum", "")
+            if is_mob_alive(session._tag_store, vnum):
+                mob_name = session.pick(mob_bp.get("name", {}), session.lang)
+                # Defensivo: Health pode ser None se mob acabou de morrer
+                health = component_mod.get(session._tag_store, vnum, "Health")
+                hp = int(health.get("hp", 0)) if health is not None else 0
+                max_hp = int(health.get("max_hp", 1)) if health is not None else 1
+                await session.write_line(
+                    session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
+                )
+    # Nodes
+    if session._node_loader is not None:
+        for n in session._node_loader.get_in_room(session.current_room):
+            nname = session.pick(n.get("name", {}), session.lang)
+            await session.write_line(session.t("look.node_line", name=nname))
+    # Env / exits
+    env = component_mod.get(session._tag_store, session.current_room, "Environment")
+    if env and "weather" in env.tags:
+        await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
+    else:
+        await session.write_line(session.t("look.no_weather"))
+    exits = room_data.get("exits", {})
+    if exits:
+        exit_names = [session.t(f"direction.{d}") for d in sorted(exits.keys())]
+        await session.write_line(f"{session.t('exits.label')} {', '.join(exit_names)}")
+    else:
+        await session.write_line(session.t("exits.none"))
+
+
+def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> None:
+    """Registra os comandos de observação: look (sala), examine (alvo)."""
+    async def cmd_look(session, args):
+        """Descreve a sala atual: nome, descrição, saídas, mobs, nodes, corpses, players."""
+        if args:
+            return await cmd_examine(session, args)
+        return await _look_room(session)
+
+    async def cmd_examine(session, args):
+        """Examina um alvo da sala (mob, node, item, player) com detalhe extra."""
+        if not args:
+            await session.write_line(session.t("examine.no_target"))
+            return
+        query = " ".join(args)
+        target = _describe_target(session, session.current_room, query)
+        if target is None:
+            await session.write_line(session.t("examine.not_found", query=query))
+            return
+        tname = session.pick(target.get("name", {}), session.lang)
+        tdesc = session.pick(target.get("description", {}), session.lang)
+        tflavor = session.pick(target.get("flavor", {}), session.lang)
+        if target["type"] == "mob":
+            await session.write_line(session.t("examine.mob_header", name=tname))
+            await session.write_line(session.t("examine.mob_body", description=tdesc))
+            await session.write_line(
+                session.t("examine.mob_status", hp=target.get("hp", 0), max_hp=target.get("max_hp", 1))
+            )
+            if target.get("is_hostile"):
+                await session.write_line(session.t("examine.mob_hostile"))
+        elif target["type"] == "item":
+            # Item do inventário
+            crafted_tag = " (crafted)" if target.get("is_crafted") else ""
+            await session.write_line(session.t("examine.item_header", name=tname, qty=target.get("qty", 1)) + crafted_tag)
+            if tdesc:
+                await session.write_line(session.t("examine.item_body", description=tdesc))
+            # Categoria + vnum (debug info)
+            cat = target.get("category", "?")
+            vnum = target.get("vnum", "")
+            await session.write_line(session.t("examine.item_meta", category=cat, vnum=vnum))
+        else:
+            await session.write_line(session.t("examine.node_header", name=tname))
+            await session.write_line(session.t("examine.node_body", description=tdesc))
+            kind_text = session.t(f"examine.kind_{target.get('kind', 'unknown')}")
+            if target.get("resource"):
+                await session.write_line(
+                    session.t("examine.node_resource", kind=kind_text, resource=target["resource"])
+                )
+        if tflavor:
+            await session.write_line(session.t("examine.flavor", flavor=tflavor))
+
+    registry.register("look", cmd_look, aliases=["look"], domain="info")
+    registry.register("examine", cmd_examine, aliases=["examine"], domain="info")
+

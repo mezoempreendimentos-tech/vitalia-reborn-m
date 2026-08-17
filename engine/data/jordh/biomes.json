@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "version": "2026-08-14",
+    "description": "Jordh — tabela declarativa de biomas (Slice E1). 6 high-level (parent) + estrutura pra subbiomas (variações). Modificadores compostos no regen: weather × soil × season × biome.",
+    "rule": "Cada biome tem modifiers per-kind (well/tree/crop regen, soil recovery) + weather_tendency (probabilidade de cada weather). Subbiomas herdam modifiers do parent mas podem sobrescrever. Componente Biome vai no ROOM, não no node (region-based)."
+  },
+  "biomes": {
+    "plains": {
+      "display_en": "plains",
+      "display_pt": "planícies",
+      "lore_name": "Taren",
+      "feeling": "acolhedor, aberto, default",
+      "modifiers": {
+        "well_regen": 1.0,
+        "tree_regen": 1.0,
+        "crop_regen": 1.0,
+        "soil_recovery": 1.0,
+        "weather_tendency": {"clear": 0.6, "rain": 0.2, "storm": 0.05, "fog": 0.15}
+      }
+    },
+    "desert": {
+      "display_en": "desert",
+      "display_pt": "deserto",
+      "lore_name": "Seren",
+      "feeling": "arid, clear sky, rare rain",
+      "modifiers": {
+        "well_regen": 0.4,
+        "tree_regen": 0.5,
+        "crop_regen": 0.6,
+        "soil_recovery": 0.3,
+        "weather_tendency": {"clear": 0.85, "rain": 0.05, "storm": 0.05, "fog": 0.05}
+      }
+    },
+    "marsh": {
+      "display_en": "marsh",
+      "display_pt": "pântano",
+      "lore_name": "Mirel",
+      "feeling": "wet, slow growth, fog",
+      "modifiers": {
+        "well_regen": 1.8,
+        "tree_regen": 0.7,
+        "crop_regen": 0.6,
+        "soil_recovery": 1.3,
+        "weather_tendency": {"clear": 0.25, "rain": 0.45, "storm": 0.05, "fog": 0.25}
+      }
+    },
+    "tundra": {
+      "display_en": "tundra",
+      "display_pt": "tundra",
+      "lore_name": "Sker",
+      "feeling": "cold, eternal winter, no growth",
+      "modifiers": {
+        "well_regen": 0.8,
+        "tree_regen": 0.2,
+        "crop_regen": 0.0,
+        "soil_recovery": 0.0,
+        "weather_tendency": {"clear": 0.4, "rain": 0.0, "storm": 0.3, "fog": 0.3}
+      }
+    },
+    "forest": {
+      "display_en": "forest",
+      "display_pt": "floresta",
+      "lore_name": "Voren",
+      "feeling": "dense, dark, aggressive growth",
+      "modifiers": {
+        "well_regen": 1.2,
+        "tree_regen": 1.5,
+        "crop_regen": 1.1,
+        "soil_recovery": 1.1,
+        "weather_tendency": {"clear": 0.3, "rain": 0.4, "storm": 0.15, "fog": 0.15}
+      }
+    },
+    "highlands": {
+      "display_en": "highlands",
+      "display_pt": "montanhas",
+      "lore_name": "Aeren",
+      "feeling": "high, thin air, moons close",
+      "modifiers": {
+        "well_regen": 0.9,
+        "tree_regen": 0.7,
+        "crop_regen": 0.5,
+        "soil_recovery": 0.6,
+        "weather_tendency": {"clear": 0.5, "rain": 0.2, "storm": 0.25, "fog": 0.05}
+      }
+    }
+  },
+  "subbiomes": {
+    "forest.tropical": {
+      "parent": "forest",
+      "display_en": "tropical forest",
+      "display_pt": "floresta tropical",
+      "modifiers": {
+        "well_regen": 1.5,
+        "tree_regen": 1.8,
+        "crop_regen": 1.4,
+        "soil_recovery": 1.4
+      }
+    },
+    "desert.dunes": {
+      "parent": "desert",
+      "display_en": "sand dunes",
+      "display_pt": "dunas de areia",
+      "modifiers": {
+        "well_regen": 0.2,
+        "tree_regen": 0.3,
+        "crop_regen": 0.4,
+        "soil_recovery": 0.2
+      }
+    },
+    "tundra.glacier": {
+      "parent": "tundra",
+      "display_en": "glacier",
+      "display_pt": "geleira",
+      "modifiers": {
+        "well_regen": 1.5,
+        "tree_regen": 0.0,
+        "crop_regen": 0.0,
+        "soil_recovery": 0.0
+      }
+    }
+  }
+}

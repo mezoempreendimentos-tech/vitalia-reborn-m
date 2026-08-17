@@ -1,0 +1,19 @@
+{
+  "objects": {
+    "O010201050001": {
+      "vnum": "O010201050001",
+      "name": {
+        "pt": "Relíquia de Pântano de Sal",
+        "en": "Relic of Salt Marsh"
+      },
+      "description": {
+        "pt": "Água rasa, sal negro e vozes que oferecem atalhos caros demais.",
+        "en": "Água rasa, sal negro e vozes que oferecem atalhos caros demais."
+      },
+      "category": "lore",
+      "weight": 1,
+      "value": 12,
+      "stackable": false
+    }
+  }
+}

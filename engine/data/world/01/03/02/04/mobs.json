@@ -1,0 +1,16 @@
+{
+  "mobs": {
+    "M010302040001": {
+      "vnum": "M010302040001",
+      "room": "R010302040003",
+      "name": {
+        "pt": "Guardião de Cripta das Marés",
+        "en": "Guardian of Tide Crypt"
+      },
+      "level": 19,
+      "health": 184,
+      "xp": 62,
+      "aggressive": false
+    }
+  }
+}

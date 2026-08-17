@@ -1,0 +1,30 @@
+# Jordh — motor de ecossistema & world state (v0.2 REBUILT)
+#
+# Modelo (binding input, confirmado pelo arquiteto):
+#   - 1 tick = 3s real-time (default TickGenerator)
+#   - 20 ticks = 1 hora in-world
+#   - 24 horas = 1 dia in-world (480 ticks)
+#   - 28 dias = 1 mês in-world (13.440 ticks)
+#   - 13 meses = 1 ano in-world (364 dias, 174.720 ticks)
+#   - 7 seasons × 52 dias cada (alinha com ano: 7 × 52 = 364)
+#   - 2 luas: Vael (28d cycle) + Dusca (35d cycle, offset 14)
+#   - 8 fases canônicas das luas
+#
+# Day/night: 20 ticks/h × 24h/d = 480 ticks/d
+# Daylight: 06:00 (dawn, tick 120) → 18:00 (dusk, tick 360)
+# Night: 18:00 (dusk) → 06:00 (next day, tick 480)
+#
+# Slices:
+#   1. Cycle de tempo + 2 luas (delivered)
+#   2. Weather reaction
+#   3. Plant lifecycle (timings em DIAS)
+#   4. Soil depletion
+#   5. Seasonal effects
+#   6. Comandos + polish
+
+ticks_per_hour = 20
+hours_per_day = 24
+days_per_month = 28
+months_per_year = 13
+days_per_season = 52
+room_vnum = "R010101010001"

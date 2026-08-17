@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "T010201030001": {
+      "vnum": "T010201030001",
+      "name": {
+        "pt": "Essência de Jardins de Aster",
+        "en": "Essence of Aster Gardens"
+      },
+      "category": "resource",
+      "quality": 1,
+      "weight": 1,
+      "value": 6,
+      "stackable": true
+    }
+  }
+}
