@@ -13,6 +13,15 @@
 | `0.5.0-cooperative-parties` | 2026-08-17 | `1f6971d` | Círculos cooperativos e contratos compartilhados. |
 | `0.5.1-documentation-structure` | 2026-08-17 | `b48d817` | Reorganização dos domínios documentais. |
 | `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
+| `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
+
+## `0.6.0-combat-engines` — Angra, Ares e Hécate aprofundados
+
+**Mudanças arquiteturais.** Ares passou a concentrar a resolução de dano em uma trilha auditável: armadura para dano físico, resistência elemental limitada a 80%, escudos declarativos por `absorb_dice` e lifesteal. A penalidade de corrupção de Angra reduz a resistência de forma limitada e previsível. Hécate agora bloqueia conjuração sob silêncio, aplica saves que reduzem dano e persiste efeitos que declaram modificadores, armadura, resistência e absorção.
+
+**Gameplay e protocolo.** Angra normaliza eventos de coleta, esfolamento e forja; o veio da Coroa de Khar tornou-se coletável e aplica corrupção ambiental persistente. A sessão serializa `systems.combat` em `AET_STATUS`, incluindo estados, efeitos e a corrupção ativa, com o contrato TypeScript correspondente no servidor web.
+
+**Validação.** As regressões cobrem mitigação, escudo, silêncio, telemetria, expiração e persistência. O smoke de duas identidades percorre as zonas públicas até a Coroa de Khar, coleta o veio, confirma a corrupção no cliente e a verifica novamente após reconectar. A entrega passou por 22 testes Python, 15 Vitest, checagem de tipos e build de produção.
 
 ## `0.5.2-core-docs-sync` — documentação do núcleo sincronizada
 
