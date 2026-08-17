@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "mobs": {
+    "M010101140001": {
+      "vnum": "M010101140001",
+      "name": {
+        "pt": "monja do herbário",
+        "en": "monja do herbário"
+      },
+      "description": {
+        "pt": "Ela pesa remédio e intenção na mesma balança.",
+        "en": "Ela pesa remédio e intenção na mesma balança."
+      },
+      "aliases": [
+        "monja",
+        "do",
+        "herbário"
+      ],
+      "level": 14,
+      "health": 147,
+      "xp": 62,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.14"
+      ]
+    },
+    "M010101140002": {
+      "vnum": "M010101140002",
+      "name": {
+        "pt": "penitente de capuz",
+        "en": "penitente de capuz"
+      },
+      "description": {
+        "pt": "A penitência dele começa sempre na bolsa dos outros.",
+        "en": "A penitência dele começa sempre na bolsa dos outros."
+      },
+      "aliases": [
+        "penitente",
+        "de",
+        "capuz"
+      ],
+      "level": 15,
+      "health": 180,
+      "xp": 79,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.14"
+      ]
+    }
+  }
+}

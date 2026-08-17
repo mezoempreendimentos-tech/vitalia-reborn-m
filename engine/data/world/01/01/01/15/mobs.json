@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "mobs": {
+    "M010101150001": {
+      "vnum": "M010101150001",
+      "name": {
+        "pt": "restauradora de orsen",
+        "en": "restauradora de orsen"
+      },
+      "description": {
+        "pt": "Ela sabe quais rachaduras são antigas e quais foram feitas por ganância.",
+        "en": "Ela sabe quais rachaduras são antigas e quais foram feitas por ganância."
+      },
+      "aliases": [
+        "restauradora",
+        "de",
+        "orsen"
+      ],
+      "level": 15,
+      "health": 155,
+      "xp": 66,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.15"
+      ]
+    },
+    "M010101150002": {
+      "vnum": "M010101150002",
+      "name": {
+        "pt": "escavador de túmulos",
+        "en": "escavador de túmulos"
+      },
+      "description": {
+        "pt": "Ele chama saque de pesquisa quando há luz suficiente para ser visto.",
+        "en": "Ele chama saque de pesquisa quando há luz suficiente para ser visto."
+      },
+      "aliases": [
+        "escavador",
+        "de",
+        "túmulos"
+      ],
+      "level": 16,
+      "health": 190,
+      "xp": 84,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.15"
+      ]
+    }
+  }
+}

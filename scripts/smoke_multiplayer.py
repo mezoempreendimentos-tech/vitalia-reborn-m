@@ -44,6 +44,15 @@ def read_available(client: socket.socket) -> str:
     return b"".join(chunks).decode("utf-8", errors="replace")
 
 
+def send_commands(client: socket.socket, *commands: str) -> str:
+    """Envia ações uma a uma para não depender do agrupamento de pacotes TCP."""
+    output: list[str] = []
+    for command in commands:
+        client.sendall(f"{command}\n".encode("utf-8"))
+        output.append(read_available(client))
+    return "".join(output)
+
+
 def open_player(character_key: str, display_name: str, heritage: str, vocation: str) -> tuple[socket.socket, str]:
     client = socket.create_connection(("127.0.0.1", PORT), timeout=2)
     preamble = json.dumps({"characterKey": character_key, "displayName": display_name, "heritage": heritage, "vocation": vocation}, ensure_ascii=False)
@@ -53,7 +62,7 @@ def open_player(character_key: str, display_name: str, heritage: str, vocation: 
 
 
 def assert_corruption_visible(output: str, stage: str) -> None:
-    required = ('"corrupted"', '"corruption"', '"amount":12', '"source":"veio_de_khar"')
+    required = ('"corrupted"', '"corruption"', '"amount":12', '"source":"obsidiana_de_khar"')
     for expected in required:
         if expected not in output:
             raise AssertionError(f"A corrupção de Angra não chegou ao cliente em {stage}: faltou {expected!r}; saída={output!r}")
@@ -61,6 +70,33 @@ def assert_corruption_visible(output: str, stage: str) -> None:
 
 def main() -> None:
     with tempfile.TemporaryDirectory() as live_root:
+        players_dir = Path(live_root) / "players"
+        players_dir.mkdir(parents=True, exist_ok=True)
+        (players_dir / "PWEB0000000001.json").write_text(json.dumps({
+            "current_room": "R010101210003",
+            "tags": {
+                "component.Character.level": 20,
+                "component.Character.xp": 0.0,
+                "component.Skills.gather": 100,
+                "component.Skills.xp_gather": 0.0,
+                "component.Skills.recipes_known": "",
+                "component.Inventory.body_slots": 10,
+                "component.Inventory.body_weight": 50.0,
+                "component.Inventory.body_weight_current": 0.0,
+                "component.Inventory.items": "",
+                "component.Inventory.containers": "",
+                "component.CraftedItems.items": "",
+                "component.Health.hp": 100,
+                "component.Health.max_hp": 100,
+                "component.Health.regen": 0,
+                "component.Mana.mp": 100,
+                "component.Mana.max_mp": 100,
+                "component.Mana.regen": 0,
+                "component.Stamina.stamina": 100,
+                "component.Stamina.max_stamina": 100,
+                "component.Stamina.regen": 1,
+            },
+        }), encoding="utf-8")
         env = {**os.environ, "YGGDRASIL_TELNET_HOST": "127.0.0.1", "YGGDRASIL_TELNET_PORT": str(PORT), "YGGDRASIL_TICK_SECONDS": "0.4", "AETHERNUS_LIVE_ROOT": live_root}
         process = subprocess.Popen([sys.executable, "engine/main.py"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         clients: list[socket.socket] = []
@@ -70,28 +106,20 @@ def main() -> None:
             clients.append(first)
             second, second_output = open_player("PWEB0000000002", "Boreal", "silvano", "arcanist")
             clients.append(second)
-            if "Porta Calcinada" not in first_output or "Porta Calcinada" not in second_output:
-                raise AssertionError(f"As sessões não iniciaram na zona pública de entrada. primeira={first_output!r} segunda={second_output!r}")
+            if "Cratera de Khar" not in first_output or "Portão de Brasa" not in second_output:
+                raise AssertionError(f"As sessões não iniciaram nas salas esperadas da cartografia reconstruída. primeira={first_output!r} segunda={second_output!r}")
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
-            first.sendall(b"leste\nleste\nleste\nnorte\nolhar\n")
-            time.sleep(0.25)
-            moved_output = read_available(first)
-            if "Mercado das Lanternas" not in moved_output:
+            moved_output = send_commands(second, "leste", "leste", "norte", "norte", "olhar")
+            if "Bairro dos Caldeireiros" not in moved_output:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
-            first.sendall("aceitar first_steps\njurar dawnwardens\ncarteira\nhora\nmutações\n".encode("utf-8"))
-            systems_output = read_available(first)
+            systems_output = send_commands(first, "aceitar first_steps", "jurar dawnwardens", "carteira", "hora", "mutações")
             for expected in ("Destino aceito", "Juramento firmado", "Você carrega", "Kairós marca", "Mutação:", '"systems"', '"dawnwardens":10'):
                 if expected not in systems_output:
                     raise AssertionError(f"O fluxo de sistemas não expôs {expected!r}: {systems_output!r}")
 
-            # A travessia anterior já colocou Aurora na segunda zona. Cada trecho
-            # seguinte percorre três salas a leste e a transição norte; de 2 a 20
-            # há dezoito transições. O veio corrompido fica na segunda sala de Khar.
-            route_to_khar = ("leste\nleste\nleste\nnorte\n" * 18) + "leste\ncoletar\nolhar\n"
-            first.sendall(route_to_khar.encode("utf-8"))
-            corruption_output = read_available(first)
+            corruption_output = send_commands(first, "coletar", "olhar")
             assert_corruption_visible(corruption_output, "após a coleta na Coroa de Khar")
 
             first.close()

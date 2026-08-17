@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "materials": {
+    "A010101080001": {
+      "vnum": "A010101080001",
+      "name": {
+        "pt": "calcário de liga",
+        "en": "calcário de liga"
+      },
+      "name_plural": {
+        "pt": "calcário de liga",
+        "en": "calcário de liga"
+      },
+      "category": "mineral",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "weight": 1,
+      "value": 20,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.08",
+        "resource.mineral"
+      ],
+      "flavor": {
+        "pt": "Pedra calcária densa, moída para argamassa e fornos.",
+        "en": "Pedra calcária densa, moída para argamassa e fornos."
+      }
+    },
+    "A010101080002": {
+      "vnum": "A010101080002",
+      "name": {
+        "pt": "pó de mica",
+        "en": "pó de mica"
+      },
+      "name_plural": {
+        "pt": "pó de mica",
+        "en": "pó de mica"
+      },
+      "category": "reagent",
+      "effects": {
+        "magic": 1
+      },
+      "weight": 1,
+      "value": 20,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.08",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pó brilhante que se fixa em juntas e pigmentos de proteção.",
+        "en": "Pó brilhante que se fixa em juntas e pigmentos de proteção."
+      }
+    },
+    "A010101080003": {
+      "vnum": "A010101080003",
+      "name": {
+        "pt": "cal apagada",
+        "en": "cal apagada"
+      },
+      "name_plural": {
+        "pt": "cal apagada",
+        "en": "cal apagada"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 20,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.08",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Cal preparada no abrigo da pedreira, pronta para mistura controlada.",
+        "en": "Cal preparada no abrigo da pedreira, pronta para mistura controlada."
+      }
+    }
+  }
+}

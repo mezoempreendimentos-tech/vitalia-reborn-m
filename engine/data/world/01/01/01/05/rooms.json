@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "rooms": {
+    "R010101050001": {
+      "vnum": "R010101050001",
+      "name": {
+        "pt": "Acesso a Cais de Vareta",
+        "en": "Acesso a Cais de Vareta"
+      },
+      "description": {
+        "pt": "Estacas tortas sustentam o cais acima do Sarna, e cada uma traz cortes de faca marcando cheias que ninguém quer ver de novo.",
+        "en": "Estacas tortas sustentam o cais acima do Sarna, e cada uma traz cortes de faca marcando cheias que ninguém quer ver de novo."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "east": "R010101050002",
+        "south": "R010101040006"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050002": {
+      "vnum": "R010101050002",
+      "name": {
+        "pt": "Memória de Cais de Vareta",
+        "en": "Memória de Cais de Vareta"
+      },
+      "description": {
+        "pt": "A vareta de medição do rio fica presa a um poste; marinheiros a consultam antes de consultar o céu.",
+        "en": "A vareta de medição do rio fica presa a um poste; marinheiros a consultam antes de consultar o céu."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "west": "R010101050001",
+        "north": "R010101050003",
+        "east": "R010101050004"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050003": {
+      "vnum": "R010101050003",
+      "name": {
+        "pt": "Trabalho de Cais de Vareta",
+        "en": "Trabalho de Cais de Vareta"
+      },
+      "description": {
+        "pt": "Num varal de rede, filetes de peixe de corrente recebem sal fino e paciência antes de seguir para as carroças.",
+        "en": "Num varal de rede, filetes de peixe de corrente recebem sal fino e paciência antes de seguir para as carroças."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "south": "R010101050002",
+        "east": "R010101050005",
+        "north": "R010101050007"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050004": {
+      "vnum": "R010101050004",
+      "name": {
+        "pt": "Ofício de Cais de Vareta",
+        "en": "Ofício de Cais de Vareta"
+      },
+      "description": {
+        "pt": "A mesa de cura tem ganchos, faca curta e salmoura renovada a cada amanhecer por regra do sindicato.",
+        "en": "A mesa de cura tem ganchos, faca curta e salmoura renovada a cada amanhecer por regra do sindicato."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "west": "R010101050002",
+        "north": "R010101050006"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050005": {
+      "vnum": "R010101050005",
+      "name": {
+        "pt": "Margem de Cais de Vareta",
+        "en": "Margem de Cais de Vareta"
+      },
+      "description": {
+        "pt": "Um saqueador de margem conhece os horários das barcaças e chama a maré de cúmplice.",
+        "en": "Um saqueador de margem conhece os horários das barcaças e chama a maré de cúmplice."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "west": "R010101050003"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050006": {
+      "vnum": "R010101050006",
+      "name": {
+        "pt": "Estrada de Cais de Vareta",
+        "en": "Estrada de Cais de Vareta"
+      },
+      "description": {
+        "pt": "A estrada de aterro se abre para os salgueiros baixos que acompanham a várzea.",
+        "en": "A estrada de aterro se abre para os salgueiros baixos que acompanham a várzea."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "south": "R010101050004",
+        "north": "R010101060001",
+        "west": "R010101050008"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050007": {
+      "vnum": "R010101050007",
+      "name": {
+        "pt": "Vestígio de Cais de Vareta",
+        "en": "Vestígio de Cais de Vareta"
+      },
+      "description": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "south": "R010101050003",
+        "east": "R010101050008"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101050008": {
+      "vnum": "R010101050008",
+      "name": {
+        "pt": "Travessa de Cais de Vareta",
+        "en": "Travessa de Cais de Vareta"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Cais de Vareta à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Cais de Vareta à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "exits": {
+        "west": "R010101050007",
+        "east": "R010101050006"
+      },
+      "components": {
+        "Environment": {
+          "light": "overcast",
+          "weather": "river-mist",
+          "terrain": "wet-wood"
+        },
+        "Lore": {
+          "hint": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

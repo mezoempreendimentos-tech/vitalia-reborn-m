@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "objects": {
+    "O010101190001": {
+      "vnum": "O010101190001",
+      "name": {
+        "pt": "pingente da vigia",
+        "en": "pingente da vigia"
+      },
+      "description": {
+        "pt": "Pingente simples que guarda uma pérola cinzenta em madeira de mar.",
+        "en": "Pingente simples que guarda uma pérola cinzenta em madeira de mar."
+      },
+      "category": "trinket",
+      "effects": {
+        "magic": 3
+      },
+      "weight": 1,
+      "value": 107,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.19"
+      ]
+    },
+    "O010101190002": {
+      "vnum": "O010101190002",
+      "name": {
+        "pt": "caderno de ofício — Enseada da Vigia",
+        "en": "caderno de ofício — Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Anotações de Enseada da Vigia descrevem como transformar recursos locais em pingente da vigia sem desperdiçar material.",
+        "en": "Anotações de Enseada da Vigia descrevem como transformar recursos locais em pingente da vigia sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_19_oficio",
+      "weight": 1,
+      "value": 94,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.19"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "objects": {
+    "O010101170001": {
+      "vnum": "O010101170001",
+      "name": {
+        "pt": "corda de teral",
+        "en": "corda de teral"
+      },
+      "description": {
+        "pt": "Corda de cânhamo tratada para travessias, carga e resgate.",
+        "en": "Corda de cânhamo tratada para travessias, carga e resgate."
+      },
+      "category": "utility",
+      "effects": {
+        "carry_bonus": 2
+      },
+      "weight": 1,
+      "value": 97,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.17"
+      ]
+    },
+    "O010101170002": {
+      "vnum": "O010101170002",
+      "name": {
+        "pt": "caderno de ofício — Garganta de Teral",
+        "en": "caderno de ofício — Garganta de Teral"
+      },
+      "description": {
+        "pt": "Anotações de Garganta de Teral descrevem como transformar recursos locais em corda de teral sem desperdiçar material.",
+        "en": "Anotações de Garganta de Teral descrevem como transformar recursos locais em corda de teral sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_17_oficio",
+      "weight": 1,
+      "value": 86,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.17"
+      ]
+    }
+  }
+}

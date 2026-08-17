@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "recipes": {
+    "sarn_07_oficio": {
+      "id": "sarn_07_oficio",
+      "vnum": "E010101070001",
+      "name": {
+        "pt": "cabo de tior",
+        "en": "cabo de tior"
+      },
+      "description_template": {
+        "pt": "Cabo bem talhado que estabiliza lâminas e ferramentas.",
+        "en": "Cabo bem talhado que estabiliza lâminas e ferramentas."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 6,
+      "difficulty": 4,
+      "station_required": "sarn-station-07",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "wood",
+          "qty": 1,
+          "label_pt": "madeira de tior",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101070001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "seiva de tior",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101070002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "cordão de oficina",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101070003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101070001",
+        "qty": 1
+      },
+      "lore": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+    }
+  }
+}

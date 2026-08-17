@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "nodes": {
+    "N010101100001": {
+      "vnum": "N010101100001",
+      "name": {
+        "pt": "fonte de pele de enguia",
+        "en": "fonte de pele de enguia"
+      },
+      "description": {
+        "pt": "Peles de enguia são raspadas e lavadas em barris, até que o couro fino aceite costura sem rasgar.",
+        "en": "Peles de enguia são raspadas e lavadas em barris, até que o couro fino aceite costura sem rasgar."
+      },
+      "flavor": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "kind": "gatherable",
+      "resource": "pele de enguia",
+      "room": "R010101100003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101100001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 9,
+        "difficulty": 6,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 18,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "pele de enguia",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101100002": {
+      "vnum": "N010101100002",
+      "name": {
+        "pt": "depósito de osso de enguia",
+        "en": "depósito de osso de enguia"
+      },
+      "description": {
+        "pt": "Um pescador de anzol rouba redes e culpa os peixes quando alguém o pega.",
+        "en": "Um pescador de anzol rouba redes e culpa os peixes quando alguém o pega."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Ponte de Lodo cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Ponte de Lodo cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "osso de enguia",
+      "room": "R010101100005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101100002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 9,
+        "difficulty": 7,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 20,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "osso de enguia",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101100003": {
+      "vnum": "N010101100003",
+      "name": {
+        "pt": "estação de ofício — Ponte de Lodo",
+        "en": "estação de ofício — Ponte de Lodo"
+      },
+      "description": {
+        "pt": "O curtume abre suas janelas para o rio, porque a vila prefere o cheiro forte ao couro malfeito.",
+        "en": "O curtume abre suas janelas para o rio, porque a vila prefere o cheiro forte ao couro malfeito."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101100004",
+      "tags": [
+        "sarn-station-10",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101100003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "ponte de lodo"
+      ],
+      "current_resource": 100
+    }
+  }
+}

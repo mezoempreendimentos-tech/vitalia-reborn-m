@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "nodes": {
+    "N010101070001": {
+      "vnum": "N010101070001",
+      "name": {
+        "pt": "fonte de madeira de tior",
+        "en": "fonte de madeira de tior"
+      },
+      "description": {
+        "pt": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta.",
+        "en": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta."
+      },
+      "flavor": {
+        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
+        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+      },
+      "kind": "gatherable",
+      "resource": "madeira de tior",
+      "room": "R010101070003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101070001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 6,
+        "difficulty": 4,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 15,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "madeira de tior",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101070002": {
+      "vnum": "N010101070002",
+      "name": {
+        "pt": "depósito de seiva de tior",
+        "en": "depósito de seiva de tior"
+      },
+      "description": {
+        "pt": "Um javali de casca ronda a clareira, atraído pelo cheiro da seiva aberta.",
+        "en": "Um javali de casca ronda a clareira, atraído pelo cheiro da seiva aberta."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Bosque de Tior cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Bosque de Tior cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "seiva de tior",
+      "room": "R010101070005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101070002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 6,
+        "difficulty": 5,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 17,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "seiva de tior",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101070003": {
+      "vnum": "N010101070003",
+      "name": {
+        "pt": "estação de ofício — Bosque de Tior",
+        "en": "estação de ofício — Bosque de Tior"
+      },
+      "description": {
+        "pt": "O cavalete de corte tem serra de arco e cunhas guardadas sob lona para que a umidade não lhes roube o fio.",
+        "en": "O cavalete de corte tem serra de arco e cunhas guardadas sob lona para que a umidade não lhes roube o fio."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101070004",
+      "tags": [
+        "sarn-station-07",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101070003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "bosque de tior"
+      ],
+      "current_resource": 100
+    }
+  }
+}

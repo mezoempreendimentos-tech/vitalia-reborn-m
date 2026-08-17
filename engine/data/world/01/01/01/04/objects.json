@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "objects": {
+    "O010101040001": {
+      "vnum": "O010101040001",
+      "name": {
+        "pt": "atadura de linho",
+        "en": "atadura de linho"
+      },
+      "description": {
+        "pt": "Faixa de linho encerada para curativos de marcha.",
+        "en": "Faixa de linho encerada para curativos de marcha."
+      },
+      "category": "medical",
+      "effects": {
+        "hp_bonus": 3
+      },
+      "weight": 1,
+      "value": 32,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.04"
+      ]
+    },
+    "O010101040002": {
+      "vnum": "O010101040002",
+      "name": {
+        "pt": "caderno de ofício — Feira das Sete Amarras",
+        "en": "caderno de ofício — Feira das Sete Amarras"
+      },
+      "description": {
+        "pt": "Anotações de Feira das Sete Amarras descrevem como transformar recursos locais em atadura de linho sem desperdiçar material.",
+        "en": "Anotações de Feira das Sete Amarras descrevem como transformar recursos locais em atadura de linho sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_04_oficio",
+      "weight": 1,
+      "value": 34,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.04"
+      ]
+    }
+  }
+}

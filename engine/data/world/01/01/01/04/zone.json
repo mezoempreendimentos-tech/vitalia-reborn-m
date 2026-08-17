@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "zone_description": {
+    "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
+    "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "market",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101040001",
+      "type": "mob",
+      "rooms": [
+        "R010101040002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101040002",
+      "type": "mob",
+      "rooms": [
+        "R010101040005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101040001",
+      "type": "node",
+      "rooms": [
+        "R010101040003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101040003",
+      "type": "node",
+      "rooms": [
+        "R010101040004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101040002",
+      "type": "node",
+      "rooms": [
+        "R010101040005"
+      ],
+      "qty": 1
+    }
+  ]
+}

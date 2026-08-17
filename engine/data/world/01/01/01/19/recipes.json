@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "recipes": {
+    "sarn_19_oficio": {
+      "id": "sarn_19_oficio",
+      "vnum": "E010101190001",
+      "name": {
+        "pt": "pingente da vigia",
+        "en": "pingente da vigia"
+      },
+      "description_template": {
+        "pt": "Pingente simples que guarda uma pérola cinzenta em madeira de mar.",
+        "en": "Pingente simples que guarda uma pérola cinzenta em madeira de mar."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 18,
+      "difficulty": 10,
+      "station_required": "sarn-station-19",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "gem",
+          "qty": 1,
+          "label_pt": "pérola cinzenta",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101190001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "wood",
+          "qty": 1,
+          "label_pt": "madeira de naufrágio",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101190002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pó de concha",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101190003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101190001",
+        "qty": 1
+      },
+      "lore": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+    }
+  }
+}

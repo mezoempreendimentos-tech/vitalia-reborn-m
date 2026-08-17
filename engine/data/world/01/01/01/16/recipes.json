@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "recipes": {
+    "sarn_16_oficio": {
+      "id": "sarn_16_oficio",
+      "vnum": "E010101160001",
+      "name": {
+        "pt": "verniz de viga",
+        "en": "verniz de viga"
+      },
+      "description_template": {
+        "pt": "Verniz espesso que protege equipamento contra água e sal.",
+        "en": "Verniz espesso que protege equipamento contra água e sal."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 15,
+      "difficulty": 9,
+      "station_required": "sarn-station-16",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "resina de viga",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101160001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "wood",
+          "qty": 1,
+          "label_pt": "casca de viga",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101160002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "óleo de noz",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101160003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101160001",
+        "qty": 1
+      },
+      "lore": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+    }
+  }
+}

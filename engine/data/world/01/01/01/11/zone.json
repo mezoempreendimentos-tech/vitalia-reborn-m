@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "zone_description": {
+    "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+    "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "plains",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101110001",
+      "type": "mob",
+      "rooms": [
+        "R010101110002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101110002",
+      "type": "mob",
+      "rooms": [
+        "R010101110005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101110001",
+      "type": "node",
+      "rooms": [
+        "R010101110003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101110003",
+      "type": "node",
+      "rooms": [
+        "R010101110004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101110002",
+      "type": "node",
+      "rooms": [
+        "R010101110005"
+      ],
+      "qty": 1
+    }
+  ]
+}

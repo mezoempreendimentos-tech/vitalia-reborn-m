@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "recipes": {
+    "sarn_20_oficio": {
+      "id": "sarn_20_oficio",
+      "vnum": "E010101200001",
+      "name": {
+        "pt": "lente de dhor",
+        "en": "lente de dhor"
+      },
+      "description_template": {
+        "pt": "Lente polida que revela linhas de luz onde outros veem apenas noite.",
+        "en": "Lente polida que revela linhas de luz onde outros veem apenas noite."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 19,
+      "difficulty": 10,
+      "station_required": "sarn-station-20",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "crystal",
+          "qty": 1,
+          "label_pt": "vidro-estelar",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101200001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pó de meteorito",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101200002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "resina ótica",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101200003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101200001",
+        "qty": 1
+      },
+      "lore": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+    }
+  }
+}

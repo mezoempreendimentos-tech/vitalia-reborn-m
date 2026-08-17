@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "mobs": {
+    "M010101160001": {
+      "vnum": "M010101160001",
+      "name": {
+        "pt": "coletora de resina",
+        "en": "coletora de resina"
+      },
+      "description": {
+        "pt": "Ela escuta a mata antes de fazer qualquer corte.",
+        "en": "Ela escuta a mata antes de fazer qualquer corte."
+      },
+      "aliases": [
+        "coletora",
+        "de",
+        "resina"
+      ],
+      "level": 16,
+      "health": 163,
+      "xp": 70,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.16"
+      ]
+    },
+    "M010101160002": {
+      "vnum": "M010101160002",
+      "name": {
+        "pt": "aranha de resina",
+        "en": "aranha de resina"
+      },
+      "description": {
+        "pt": "As patas deixam brilho no chão antes que os olhos a encontrem.",
+        "en": "As patas deixam brilho no chão antes que os olhos a encontrem."
+      },
+      "aliases": [
+        "aranha",
+        "de",
+        "resina"
+      ],
+      "level": 17,
+      "health": 200,
+      "xp": 89,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.16"
+      ]
+    }
+  }
+}

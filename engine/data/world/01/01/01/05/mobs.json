@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "mobs": {
+    "M010101050001": {
+      "vnum": "M010101050001",
+      "name": {
+        "pt": "barqueira de vareta",
+        "en": "barqueira de vareta"
+      },
+      "description": {
+        "pt": "Ela mede o rio por cor e não por número.",
+        "en": "Ela mede o rio por cor e não por número."
+      },
+      "aliases": [
+        "barqueira",
+        "de",
+        "vareta"
+      ],
+      "level": 5,
+      "health": 75,
+      "xp": 26,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.05"
+      ]
+    },
+    "M010101050002": {
+      "vnum": "M010101050002",
+      "name": {
+        "pt": "saqueador de margem",
+        "en": "saqueador de margem"
+      },
+      "description": {
+        "pt": "Ele esconde a faca onde os remos não alcançam.",
+        "en": "Ele esconde a faca onde os remos não alcançam."
+      },
+      "aliases": [
+        "saqueador",
+        "de",
+        "margem"
+      ],
+      "level": 6,
+      "health": 90,
+      "xp": 34,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.05"
+      ]
+    }
+  }
+}

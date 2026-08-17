@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "objects": {
+    "O010101090001": {
+      "vnum": "O010101090001",
+      "name": {
+        "pt": "tocha de turfa",
+        "en": "tocha de turfa"
+      },
+      "description": {
+        "pt": "Tocha lenta, feita para neblina e trilha encharcada.",
+        "en": "Tocha lenta, feita para neblina e trilha encharcada."
+      },
+      "category": "utility",
+      "effects": {
+        "warmth": 2
+      },
+      "weight": 1,
+      "value": 57,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.09"
+      ]
+    },
+    "O010101090002": {
+      "vnum": "O010101090002",
+      "name": {
+        "pt": "caderno de ofício — Pântano de Neral",
+        "en": "caderno de ofício — Pântano de Neral"
+      },
+      "description": {
+        "pt": "Anotações de Pântano de Neral descrevem como transformar recursos locais em tocha de turfa sem desperdiçar material.",
+        "en": "Anotações de Pântano de Neral descrevem como transformar recursos locais em tocha de turfa sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_09_oficio",
+      "weight": 1,
+      "value": 54,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.09"
+      ]
+    }
+  }
+}

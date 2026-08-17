@@ -106,6 +106,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "craft.error.no_tool": "[EN-TBD] Você precisa de uma ferramenta: {tool}.\r\n",
         "craft.error.skill_too_low": "[EN-TBD] Você precisa de {skill} {level} para forjar esta receita.\r\n",
         "craft.error.wrong_category": "[EN-TBD] {vnum} não é da categoria {cat}.\r\n",
+        "craft.error.wrong_material": "[EN-TBD] {vnum} não é um recurso aceito nesta receita regional.\r\n",
         "craft.from_station": "[EN-TBD] (usando estação: {station})\r\n",
         "craft.list_header": "[EN-TBD] Receitas disponíveis:\r\n",
         "craft.list_line": "  {num}. {name} (id: {id})\r\n",
@@ -534,6 +535,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "craft.error.no_tool": "Você precisa de uma ferramenta: {tool}.\r\n",
         "craft.error.skill_too_low": "Você precisa de {skill} {level} para forjar esta receita.\r\n",
         "craft.error.wrong_category": "{vnum} não é da categoria {cat}.\r\n",
+        "craft.error.wrong_material": "{vnum} não é um recurso aceito nesta receita regional.\r\n",
         "craft.from_station": "(usando estação: {station})\r\n",
         "craft.list_header": "Receitas disponíveis:\r\n",
         "craft.list_line": "  {num}. {name} (id: {id})\r\n",
@@ -961,7 +963,7 @@ class PlayerSession:
         session_registry: "SessionRegistry | None" = None,
         hermes: "Hermes | None" = None,
         default_lang: str = "pt",
-        spawn_room: str = "R010201010001",
+        spawn_room: str = "R010101020001",
     ) -> None:
         self.reader = reader
         self.writer = writer

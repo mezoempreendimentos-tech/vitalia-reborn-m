@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "zone_description": {
+    "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+    "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "mountain-pass",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101120001",
+      "type": "mob",
+      "rooms": [
+        "R010101120002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101120002",
+      "type": "mob",
+      "rooms": [
+        "R010101120005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101120001",
+      "type": "node",
+      "rooms": [
+        "R010101120003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101120003",
+      "type": "node",
+      "rooms": [
+        "R010101120004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101120002",
+      "type": "node",
+      "rooms": [
+        "R010101120005"
+      ],
+      "qty": 1
+    }
+  ]
+}

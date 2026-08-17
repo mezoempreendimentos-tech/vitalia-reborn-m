@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "materials": {
+    "A010101090001": {
+      "vnum": "A010101090001",
+      "name": {
+        "pt": "junco de neral",
+        "en": "junco de neral"
+      },
+      "name_plural": {
+        "pt": "junco de neral",
+        "en": "junco de neral"
+      },
+      "category": "fiber",
+      "effects": {
+        "water_resist": 1
+      },
+      "weight": 1,
+      "value": 22,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.09",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Fibra úmida e resistente, usada em cestaria, pavio e cobertura.",
+        "en": "Fibra úmida e resistente, usada em cestaria, pavio e cobertura."
+      }
+    },
+    "A010101090002": {
+      "vnum": "A010101090002",
+      "name": {
+        "pt": "turfa de neral",
+        "en": "turfa de neral"
+      },
+      "name_plural": {
+        "pt": "turfa de neral",
+        "en": "turfa de neral"
+      },
+      "category": "fuel",
+      "effects": {
+        "craft_power": 1
+      },
+      "weight": 1,
+      "value": 22,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.09",
+        "resource.fuel"
+      ],
+      "flavor": {
+        "pt": "Combustível escuro prensado acima da linha da água.",
+        "en": "Combustível escuro prensado acima da linha da água."
+      }
+    },
+    "A010101090003": {
+      "vnum": "A010101090003",
+      "name": {
+        "pt": "resina de pântano",
+        "en": "resina de pântano"
+      },
+      "name_plural": {
+        "pt": "resina de pântano",
+        "en": "resina de pântano"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 22,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.09",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Resina espessa que protege fibra contra água e apodrecimento.",
+        "en": "Resina espessa que protege fibra contra água e apodrecimento."
+      }
+    }
+  }
+}

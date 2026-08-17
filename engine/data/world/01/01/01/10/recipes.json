@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "recipes": {
+    "sarn_10_oficio": {
+      "id": "sarn_10_oficio",
+      "vnum": "E010101100001",
+      "name": {
+        "pt": "bolsa impermeável",
+        "en": "bolsa impermeável"
+      },
+      "description_template": {
+        "pt": "Bolsa de couro de enguia selada para viagem fluvial.",
+        "en": "Bolsa de couro de enguia selada para viagem fluvial."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 9,
+      "difficulty": 6,
+      "station_required": "sarn-station-10",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "leather",
+          "qty": 1,
+          "label_pt": "pele de enguia",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101100001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "component",
+          "qty": 1,
+          "label_pt": "osso de enguia",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101100002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "tanino de margem",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101100003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101100001",
+        "qty": 1
+      },
+      "lore": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+    }
+  }
+}

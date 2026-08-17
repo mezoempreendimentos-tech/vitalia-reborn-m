@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "recipes": {
+    "sarn_14_oficio": {
+      "id": "sarn_14_oficio",
+      "vnum": "E010101140001",
+      "name": {
+        "pt": "cataplasma de alva",
+        "en": "cataplasma de alva"
+      },
+      "description_template": {
+        "pt": "Compressa de ervas que reduz dor depois de travessia ou combate.",
+        "en": "Compressa de ervas que reduz dor depois de travessia ou combate."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 13,
+      "difficulty": 8,
+      "station_required": "sarn-station-14",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "herb",
+          "qty": 1,
+          "label_pt": "sálvia de sino",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101140001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pétala de alva",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101140002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "água benta de alva",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101140003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101140001",
+        "qty": 1
+      },
+      "lore": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+    }
+  }
+}

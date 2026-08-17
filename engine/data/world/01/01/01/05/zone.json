@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "zone_description": {
+    "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+    "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "river_dock",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101050001",
+      "type": "mob",
+      "rooms": [
+        "R010101050002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101050002",
+      "type": "mob",
+      "rooms": [
+        "R010101050005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101050001",
+      "type": "node",
+      "rooms": [
+        "R010101050003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101050003",
+      "type": "node",
+      "rooms": [
+        "R010101050004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101050002",
+      "type": "node",
+      "rooms": [
+        "R010101050005"
+      ],
+      "qty": 1
+    }
+  ]
+}

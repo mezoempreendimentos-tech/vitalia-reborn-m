@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "objects": {
+    "O010101100001": {
+      "vnum": "O010101100001",
+      "name": {
+        "pt": "bolsa impermeável",
+        "en": "bolsa impermeável"
+      },
+      "description": {
+        "pt": "Bolsa de couro de enguia selada para viagem fluvial.",
+        "en": "Bolsa de couro de enguia selada para viagem fluvial."
+      },
+      "category": "container",
+      "effects": {
+        "water_resist": 2
+      },
+      "weight": 1,
+      "value": 62,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.10"
+      ]
+    },
+    "O010101100002": {
+      "vnum": "O010101100002",
+      "name": {
+        "pt": "caderno de ofício — Ponte de Lodo",
+        "en": "caderno de ofício — Ponte de Lodo"
+      },
+      "description": {
+        "pt": "Anotações de Ponte de Lodo descrevem como transformar recursos locais em bolsa impermeável sem desperdiçar material.",
+        "en": "Anotações de Ponte de Lodo descrevem como transformar recursos locais em bolsa impermeável sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_10_oficio",
+      "weight": 1,
+      "value": 58,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.10"
+      ]
+    }
+  }
+}

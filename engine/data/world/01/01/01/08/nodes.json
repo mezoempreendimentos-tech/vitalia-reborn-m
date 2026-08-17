@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "nodes": {
+    "N010101080001": {
+      "vnum": "N010101080001",
+      "name": {
+        "pt": "fonte de calcário de liga",
+        "en": "fonte de calcário de liga"
+      },
+      "description": {
+        "pt": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa.",
+        "en": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa."
+      },
+      "flavor": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "kind": "gatherable",
+      "resource": "calcário de liga",
+      "room": "R010101080003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101080001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 7,
+        "difficulty": 5,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 16,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "calcário de liga",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101080002": {
+      "vnum": "N010101080002",
+      "name": {
+        "pt": "depósito de pó de mica",
+        "en": "depósito de pó de mica"
+      },
+      "description": {
+        "pt": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam.",
+        "en": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Pedreira da Lua Baixa cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Pedreira da Lua Baixa cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "pó de mica",
+      "room": "R010101080005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101080002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 7,
+        "difficulty": 6,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 18,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "pó de mica",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101080003": {
+      "vnum": "N010101080003",
+      "name": {
+        "pt": "estação de ofício — Pedreira da Lua Baixa",
+        "en": "estação de ofício — Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos.",
+        "en": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101080004",
+      "tags": [
+        "sarn-station-08",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101080003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "pedreira da lua baixa"
+      ],
+      "current_resource": 100
+    }
+  }
+}

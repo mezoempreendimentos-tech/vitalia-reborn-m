@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "rooms": {
+    "R010101060001": {
+      "vnum": "R010101060001",
+      "name": {
+        "pt": "Acesso a Várzea de Salgueiros",
+        "en": "Acesso a Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "A terra cede levemente sob as botas e devolve água clara entre os talos; os salgueiros inclinam-se para ouvir o rio.",
+        "en": "A terra cede levemente sob as botas e devolve água clara entre os talos; os salgueiros inclinam-se para ouvir o rio."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "east": "R010101060002",
+        "south": "R010101050006"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060002": {
+      "vnum": "R010101060002",
+      "name": {
+        "pt": "Memória de Várzea de Salgueiros",
+        "en": "Memória de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Pequenas comportas de madeira repartem a cheia por campos que só existem porque alguém acorda cedo para abri-las.",
+        "en": "Pequenas comportas de madeira repartem a cheia por campos que só existem porque alguém acorda cedo para abri-las."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "west": "R010101060001",
+        "north": "R010101060003",
+        "east": "R010101060004"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060003": {
+      "vnum": "R010101060003",
+      "name": {
+        "pt": "Trabalho de Várzea de Salgueiros",
+        "en": "Trabalho de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha.",
+        "en": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "south": "R010101060002",
+        "east": "R010101060005",
+        "north": "R010101060007"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060004": {
+      "vnum": "R010101060004",
+      "name": {
+        "pt": "Ofício de Várzea de Salgueiros",
+        "en": "Ofício de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Um moinho de pedal foi erguido sobre pedra baixa; sua roda trabalha devagar para não arrancar a margem.",
+        "en": "Um moinho de pedal foi erguido sobre pedra baixa; sua roda trabalha devagar para não arrancar a margem."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "west": "R010101060002",
+        "north": "R010101060006"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060005": {
+      "vnum": "R010101060005",
+      "name": {
+        "pt": "Margem de Várzea de Salgueiros",
+        "en": "Margem de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Um cão-lama fareja os cestos de colheita e os passos de quem se afasta da estrada seca.",
+        "en": "Um cão-lama fareja os cestos de colheita e os passos de quem se afasta da estrada seca."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "west": "R010101060003"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060006": {
+      "vnum": "R010101060006",
+      "name": {
+        "pt": "Estrada de Várzea de Salgueiros",
+        "en": "Estrada de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "O terreno sobe junto a uma linha de árvores, onde a água perde espaço para raízes profundas.",
+        "en": "O terreno sobe junto a uma linha de árvores, onde a água perde espaço para raízes profundas."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "south": "R010101060004",
+        "north": "R010101070001",
+        "west": "R010101060008"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060007": {
+      "vnum": "R010101060007",
+      "name": {
+        "pt": "Vestígio de Várzea de Salgueiros",
+        "en": "Vestígio de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "south": "R010101060003",
+        "east": "R010101060008"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101060008": {
+      "vnum": "R010101060008",
+      "name": {
+        "pt": "Travessa de Várzea de Salgueiros",
+        "en": "Travessa de Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Várzea de Salgueiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Várzea de Salgueiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "exits": {
+        "west": "R010101060007",
+        "east": "R010101060006"
+      },
+      "components": {
+        "Environment": {
+          "light": "soft-day",
+          "weather": "river-humid",
+          "terrain": "wet-meadow"
+        },
+        "Lore": {
+          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

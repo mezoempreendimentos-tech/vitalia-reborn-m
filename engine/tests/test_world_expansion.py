@@ -17,6 +17,7 @@ sys.path.insert(0, str(ENGINE_ROOT / "src"))
 
 from engines.athena import Engine as AthenaEngine
 from engines.angra import Angra
+from engines.angra.craft import try_craft
 from engines.ares import Ares
 from engines.ares.damage import mitigate_damage
 from engines.hecate import Hecate
@@ -33,11 +34,17 @@ from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, heritage, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
+from yggdrasil.material_loader import MaterialLoader
+from yggdrasil.node_loader import NodeLoader
+from yggdrasil.object_loader import ObjectLoader
+from yggdrasil.recipe_loader import RecipeLoader
+from yggdrasil.room_loader import RoomLoader
 from yggdrasil.tag_store import TagStore
+from yggdrasil.zone_manifest import ZoneManifest
 
 
 WORLD_ROOT = ENGINE_ROOT / "data" / "world"
-VNUM = re.compile(r"^[RMNOT]01\d{2}\d{2}\d{2}\d{4}$")
+VNUM = re.compile(r"^[RMONAES]01\d{2}\d{2}\d{2}\d{4}$")
 
 
 class WorldExpansionTests(unittest.TestCase):
@@ -49,17 +56,25 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual(20, len(zones))
         self.assertEqual("01/01/01/01", self.manifest["limbo"])
         self.assertEqual(20, len({zone["path"] for zone in zones}))
+        self.assertEqual(
+            [f"01/01/01/{zone:02d}" for zone in range(2, 22)],
+            [zone["path"] for zone in zones],
+        )
+        self.assertTrue(all(zone["continent"] == "Thariel" for zone in zones))
+        self.assertTrue(all(zone["region"] == "Marca de Sarn" for zone in zones))
 
     def test_zone_rooms_use_valid_vnums_and_have_bidirectional_paths(self) -> None:
         all_rooms: dict[str, dict] = {}
         for zone in self.manifest["zones"]:
             path = WORLD_ROOT / zone["path"] / "rooms.json"
             rooms = json.loads(path.read_text(encoding="utf-8"))["rooms"]
-            self.assertEqual(4, len(rooms))
+            self.assertGreaterEqual(len(rooms), 8)
             all_rooms.update(rooms)
             for room_vnum in rooms:
                 self.assertRegex(room_vnum, VNUM)
                 self.assertNotEqual("R010101010001", room_vnum)
+                self.assertIn("lore", rooms[room_vnum])
+                self.assertIn("Environment", rooms[room_vnum]["components"])
 
         inverse = {"north": "south", "south": "north", "east": "west", "west": "east"}
         for room_vnum, room in all_rooms.items():
@@ -70,10 +85,90 @@ class WorldExpansionTests(unittest.TestCase):
     def test_every_zone_has_content_and_spawn_manifest(self) -> None:
         for zone in self.manifest["zones"]:
             root = WORLD_ROOT / zone["path"]
-            for filename in ("zone.json", "objects.json", "materials.json", "nodes.json", "mobs.json"):
+            for filename in ("zone.json", "objects.json", "materials.json", "nodes.json", "mobs.json", "recipes.json"):
                 self.assertTrue((root / filename).exists(), f"{zone['path']} sem {filename}")
             spawn = json.loads((root / "zone.json").read_text(encoding="utf-8"))["spawn"]
             self.assertEqual({"mob", "node"}, {entry["type"] for entry in spawn})
+            materials = json.loads((root / "materials.json").read_text(encoding="utf-8"))["materials"]
+            self.assertGreaterEqual(len(materials), 3)
+            for material_vnum, material in materials.items():
+                self.assertRegex(material_vnum, VNUM)
+                self.assertEqual("A", material_vnum[0])
+                self.assertTrue(material.get("category"))
+                self.assertIn("flavor", material)
+                self.assertTrue(material.get("tags"))
+            recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))["recipes"]
+            self.assertEqual(1, len(recipes))
+            recipe = next(iter(recipes.values()))
+            self.assertRegex(recipe["vnum"], VNUM)
+            self.assertEqual("E", recipe["vnum"][0])
+            self.assertEqual(3, len(recipe["inputs"]))
+            self.assertTrue(all(entry.get("allowed_vnums") for entry in recipe["inputs"]))
+            nodes = json.loads((root / "nodes.json").read_text(encoding="utf-8"))["nodes"]
+            self.assertTrue({"gatherable", "station"}.issubset({node["kind"] for node in nodes.values()}))
+            if root.name == "21":
+                corruption_nodes = [node for node in nodes.values() if node.get("angra_corruption")]
+                self.assertEqual(1, len(corruption_nodes))
+                self.assertEqual(12, corruption_nodes[0]["angra_corruption"]["amount"])
+                self.assertEqual("obsidiana_de_khar", corruption_nodes[0]["angra_corruption"]["source"])
+
+    def test_carregadores_resolvem_conteudo_na_arvore_vnum_da_marca_de_sarn(self) -> None:
+        data_root = ENGINE_ROOT / "data"
+        manifest = ZoneManifest.load_all(data_root)
+        room_loader = RoomLoader(data_root)
+        node_loader = NodeLoader(data_root, manifest=manifest)
+        material_loader = MaterialLoader(data_root)
+        object_loader = ObjectLoader(data_root)
+        recipe_loader = RecipeLoader(data_root)
+
+        self.assertIn("01/01/01/21", manifest.all_zones())
+        self.assertEqual("Acesso a Portão de Brasa", room_loader.get("R010101020001")["name"]["pt"])
+        self.assertEqual(
+            ["N010101210001"],
+            [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
+        )
+        self.assertEqual("crystal", material_loader.get("A010101210001")["category"])
+        self.assertEqual("kit de vigia", object_loader.get("O010101020001")["name"]["pt"])
+
+        recipe = recipe_loader.get("sarn_02_oficio")
+        self.assertIsNotNone(recipe)
+        self.assertEqual("E010101020001", recipe["vnum"])
+        self.assertEqual("O010101020001", recipe["output"]["vnum"])
+
+    def test_receita_regional_rejeita_material_de_outra_zona_da_mesma_categoria(self) -> None:
+        tags, player = TagStore(), "PTEST_REGIONAL_CRAFT"
+        character.init_character(tags, player)
+        skills.init_skills(tags, player)
+
+        recipe = {
+            "id": "kit_vigia", "level_min": 1, "skill_required": "craft", "skill_min": 0,
+            "difficulty": 1, "station_required": "sarn-station-02", "tool_required": "workknife",
+            "inputs": [{"slot": "madeira", "category": "wood", "qty": 1, "allowed_vnums": ["A010101020001"]}],
+            "primary_slot": "madeira", "output": {"vnum": "O010101020001", "qty": 1},
+        }
+
+        class RecipeLoader:
+            def get(self, recipe_id: str) -> dict | None:
+                return recipe if recipe_id == "kit_vigia" else None
+
+        class MaterialLoader:
+            def get(self, material_vnum: str) -> dict | None:
+                if material_vnum in {"A010101020001", "A010101030001"}:
+                    return {"vnum": material_vnum, "category": "wood", "name": {"pt": "madeira"}}
+                return None
+
+        class Nodes:
+            def get_in_room(self, room_vnum: str) -> list[dict]:
+                return [{"kind": "station", "tags": ["sarn-station-02"], "tools_provided": ["workknife"]}]
+
+        result = try_craft(
+            tags, player, "kit_vigia", {"madeira": "A010101030001"}, "R010101020004",
+            node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=MaterialLoader(), object_loader=None,
+            skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
+        )
+
+        self.assertEqual("wrong_material", result["reason"])
+        self.assertEqual(["A010101020001"], result["allowed_vnums"])
 
     def test_midas_persiste_carteira_por_personagem(self) -> None:
         bus, tags = EventBus(), TagStore()
@@ -106,7 +201,7 @@ class WorldExpansionTests(unittest.TestCase):
 
     def test_athena_define_intencao_para_npc_posicionado(self) -> None:
         tags = TagStore()
-        attach(tags, "MTEST_GUARD", Component(name="Position", tags={"room": "R010201000001"}))
+        attach(tags, "MTEST_GUARD", Component(name="Position", tags={"room": "R010101020001"}))
         athena = AthenaEngine({"decision_interval_ticks": 4}, EventBus(), tags)
         asyncio.run(athena.on_tick(4))
         self.assertEqual("guard", tags.get("MTEST_GUARD", "athena.intent"))
@@ -153,10 +248,10 @@ class WorldExpansionTests(unittest.TestCase):
         tags, bus = TagStore(), EventBus()
         caster, hostile = "PTEST_MAGO", "MTEST_ALVO"
         attach(tags, caster, Component(name="Health", tags={"hp": 30, "max_hp": 30}))
-        attach(tags, caster, Component(name="Position", tags={"room": "R010201000001"}))
+        attach(tags, caster, Component(name="Position", tags={"room": "R010101020001"}))
         init_mana(tags, caster, max_mp=80)
         attach(tags, hostile, Component(name="Health", tags={"hp": 30, "max_hp": 30}))
-        attach(tags, hostile, Component(name="Position", tags={"room": "R010201000001"}))
+        attach(tags, hostile, Component(name="Position", tags={"room": "R010101020001"}))
         attach(tags, hostile, Component(name="Mob", tags={"is_hostile": True}))
 
         async def cast() -> None:
@@ -211,7 +306,7 @@ class WorldExpansionTests(unittest.TestCase):
             await angra.emit_result(
                 "craft_success", "PTEST_ARTESAO",
                 {"ok": True, "recipe_id": "iron_blade", "xp_gained": 3},
-                tick=42, context={"room": "R010201010001"},
+                tick=42, context={"room": "R010101020001"},
             )
             await angra.emit_result("craft_success", "PTEST_ARTESAO", {"ok": False})
 
@@ -219,7 +314,7 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual(1, len(observed))
         self.assertEqual("PTEST_ARTESAO", observed[0]["payload"]["actor"])
         self.assertEqual("iron_blade", observed[0]["payload"]["recipe_id"])
-        self.assertEqual("R010201010001", observed[0]["payload"]["room"])
+        self.assertEqual("R010101020001", observed[0]["payload"]["room"])
 
     def test_angra_corrupcao_persiste_expira_e_reduz_resistencia_sem_criar_vulnerabilidade(self) -> None:
         tags, player = TagStore(), "PTEST_CORRUPTED"
@@ -287,7 +382,7 @@ class WorldExpansionTests(unittest.TestCase):
         original = PlayerSession.__new__(PlayerSession)
         original.web_session = {"characterKey": character_key}
         original.entity_id = character_key
-        original.current_room = "R010302050002"
+        original.current_room = "R010101210002"
         original._tag_store = original_tags
 
         async def persist() -> None:
@@ -301,12 +396,12 @@ class WorldExpansionTests(unittest.TestCase):
         reconnected._tag_store = TagStore()
         reconnected._tag_store._tags["PTEST_PRE_HANDSHAKE"] = {}
         reconnected.entity_id = "PTEST_PRE_HANDSHAKE"
-        reconnected.current_room = "R010201010001"
+        reconnected.current_room = "R010101020001"
         reconnected._session_registry = None
         reconnected.web_session = None
         reconnected._enable_web_session(json.dumps({"characterKey": character_key}))
 
-        self.assertEqual("R010302050002", reconnected.current_room)
+        self.assertEqual("R010101210002", reconnected.current_room)
         self.assertEqual(18, int(reconnected._tag_store.get(character_key, "component.AngraCorruption.amount")))
         self.assertTrue(reconnected._tag_store.get(character_key, "component.States.corrupted"))
 

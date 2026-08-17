@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "materials": {
+    "A010101040001": {
+      "vnum": "A010101040001",
+      "name": {
+        "pt": "fibra de linho",
+        "en": "fibra de linho"
+      },
+      "name_plural": {
+        "pt": "fibra de linho",
+        "en": "fibra de linho"
+      },
+      "category": "fiber",
+      "effects": {
+        "craft_precision": 1
+      },
+      "weight": 1,
+      "value": 12,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.04",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Fio vegetal limpo, adequado para bandagens, cordões e trama leve.",
+        "en": "Fio vegetal limpo, adequado para bandagens, cordões e trama leve."
+      }
+    },
+    "A010101040002": {
+      "vnum": "A010101040002",
+      "name": {
+        "pt": "cera de abelha",
+        "en": "cera de abelha"
+      },
+      "name_plural": {
+        "pt": "cera de abelha",
+        "en": "cera de abelha"
+      },
+      "category": "reagent",
+      "effects": {
+        "water_resist": 1
+      },
+      "weight": 1,
+      "value": 12,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.04",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Cera amarela que protege costura e sela embalagens de viagem.",
+        "en": "Cera amarela que protege costura e sela embalagens de viagem."
+      }
+    },
+    "A010101040003": {
+      "vnum": "A010101040003",
+      "name": {
+        "pt": "linha de cânhamo",
+        "en": "linha de cânhamo"
+      },
+      "name_plural": {
+        "pt": "linha de cânhamo",
+        "en": "linha de cânhamo"
+      },
+      "category": "fiber",
+      "effects": {},
+      "weight": 1,
+      "value": 12,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.04",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Linha comum mantida em estoque pelo tear da feira.",
+        "en": "Linha comum mantida em estoque pelo tear da feira."
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "mobs": {
+    "M010101090001": {
+      "vnum": "M010101090001",
+      "name": {
+        "pt": "barqueiro de estacas",
+        "en": "barqueiro de estacas"
+      },
+      "description": {
+        "pt": "Ele conhece a estrada por memória de pés que não voltaram.",
+        "en": "Ele conhece a estrada por memória de pés que não voltaram."
+      },
+      "aliases": [
+        "barqueiro",
+        "de",
+        "estacas"
+      ],
+      "level": 9,
+      "health": 107,
+      "xp": 42,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.09"
+      ]
+    },
+    "M010101090002": {
+      "vnum": "M010101090002",
+      "name": {
+        "pt": "sanguessuga de lodo",
+        "en": "sanguessuga de lodo"
+      },
+      "description": {
+        "pt": "Grande demais para caber numa história confortável.",
+        "en": "Grande demais para caber numa história confortável."
+      },
+      "aliases": [
+        "sanguessuga",
+        "de",
+        "lodo"
+      ],
+      "level": 10,
+      "health": 130,
+      "xp": 54,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.09"
+      ]
+    }
+  }
+}

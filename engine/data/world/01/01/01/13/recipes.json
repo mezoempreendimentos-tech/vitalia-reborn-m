@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "recipes": {
+    "sarn_13_oficio": {
+      "id": "sarn_13_oficio",
+      "vnum": "E010101130001",
+      "name": {
+        "pt": "cunha de ferro",
+        "en": "cunha de ferro"
+      },
+      "description_template": {
+        "pt": "Cunha de ferro rubro para abrir pedra, madeira e passagem.",
+        "en": "Cunha de ferro rubro para abrir pedra, madeira e passagem."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 12,
+      "difficulty": 7,
+      "station_required": "sarn-station-13",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "metal",
+          "qty": 1,
+          "label_pt": "ferro rubro",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101130001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pó de hematita",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101130002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "água de calha",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101130003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101130001",
+        "qty": 1
+      },
+      "lore": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+    }
+  }
+}

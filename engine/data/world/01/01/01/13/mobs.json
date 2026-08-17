@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "mobs": {
+    "M010101130001": {
+      "vnum": "M010101130001",
+      "name": {
+        "pt": "mineira da veia",
+        "en": "mineira da veia"
+      },
+      "description": {
+        "pt": "Ela risca a parede e sabe se a montanha está cansada.",
+        "en": "Ela risca a parede e sabe se a montanha está cansada."
+      },
+      "aliases": [
+        "mineira",
+        "da",
+        "veia"
+      ],
+      "level": 13,
+      "health": 139,
+      "xp": 58,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.13"
+      ]
+    },
+    "M010101130002": {
+      "vnum": "M010101130002",
+      "name": {
+        "pt": "rato de mina",
+        "en": "rato de mina"
+      },
+      "description": {
+        "pt": "Olhos pequenos, dentes honestos e fome sem contrato.",
+        "en": "Olhos pequenos, dentes honestos e fome sem contrato."
+      },
+      "aliases": [
+        "rato",
+        "de",
+        "mina"
+      ],
+      "level": 14,
+      "health": 170,
+      "xp": 74,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.13"
+      ]
+    }
+  }
+}

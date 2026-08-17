@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/02",
+  "zone_name": {
+    "pt": "Portão de Brasa",
+    "en": "Portão de Brasa"
+  },
+  "mobs": {
+    "M010101020001": {
+      "vnum": "M010101020001",
+      "name": {
+        "pt": "guarda de brasa",
+        "en": "guarda de brasa"
+      },
+      "description": {
+        "pt": "Uma sentinela de Sarn que sabe a diferença entre fome e ameaça.",
+        "en": "Uma sentinela de Sarn que sabe a diferença entre fome e ameaça."
+      },
+      "aliases": [
+        "guarda",
+        "de",
+        "brasa"
+      ],
+      "level": 2,
+      "health": 51,
+      "xp": 14,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.02"
+      ]
+    },
+    "M010101020002": {
+      "vnum": "M010101020002",
+      "name": {
+        "pt": "cobrador sem brasão",
+        "en": "cobrador sem brasão"
+      },
+      "description": {
+        "pt": "Ele chama de pedágio o que os outros chamam de extorsão.",
+        "en": "Ele chama de pedágio o que os outros chamam de extorsão."
+      },
+      "aliases": [
+        "cobrador",
+        "sem",
+        "brasão"
+      ],
+      "level": 3,
+      "health": 60,
+      "xp": 19,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.02"
+      ]
+    }
+  }
+}

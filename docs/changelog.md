@@ -14,6 +14,15 @@
 | `0.5.1-documentation-structure` | 2026-08-17 | `b48d817` | Reorganização dos domínios documentais. |
 | `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
 | `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
+| `0.7.0-sarn-world-reconstruction` | 2026-08-17 | pendente | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
+
+## `0.7.0-sarn-world-reconstruction` — reconstrução da Marca de Sarn
+
+**Cartografia e VNUM.** O mundo público passou a obedecer ao contrato `Mundo → Continente → Região → Zona`: as vinte zonas habitáveis ocupam `01/01/01/02` a `01/01/01/21`, sob o mundo `01`, o continente Thariel e a região Marca de Sarn. O Limbo permanece isolado em `01/01/01/01` para testes. As salas, materiais, objetos, nós, mobs, receitas e spawns receberam VNUMs correspondentes, e a sessão nasce no Portão de Brasa.
+
+**Conteúdo e economia.** Cada zona possui oito salas ligadas de forma bidirecional, uma ecologia local, recursos, estação de ofício e uma receita regional. As descrições contêm campos `lore` curtos e contextuais em vez de explicação expositiva. Materiais agora têm origem rastreável, categoria econômica, tags e funções concretas na receita de sua zona; a fabricação exige os VNUMs autorizados pelo projeto, impedindo a troca por um material apenas semelhante de outra área. A Cratera de Khar voltou a expor obsidiana coletável com corrupção ambiental declarativa.
+
+**Integração e validação.** O smoke multiplayer foi refeito para a nova topologia, incluindo travessia inicial, coleta na Cratera de Khar, corrupção e reconexão. Há cobertura explícita para os carregadores de salas, nós, materiais, objetos e receitas na árvore `01/01/01/<ZZ>`. A bateria final aprovou 24 testes Python, smoke multiplayer, 15 Vitest, checagem TypeScript e build de produção.
 
 ## `0.6.0-combat-engines` — Angra, Ares e Hécate aprofundados
 

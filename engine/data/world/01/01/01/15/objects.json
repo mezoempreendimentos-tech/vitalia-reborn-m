@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "objects": {
+    "O010101150001": {
+      "vnum": "O010101150001",
+      "name": {
+        "pt": "selo de mosaico",
+        "en": "selo de mosaico"
+      },
+      "description": {
+        "pt": "Pequeno selo de tessela e argila que carrega uma imagem incompleta.",
+        "en": "Pequeno selo de tessela e argila que carrega uma imagem incompleta."
+      },
+      "category": "trinket",
+      "effects": {
+        "magic": 2
+      },
+      "weight": 1,
+      "value": 87,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.15"
+      ]
+    },
+    "O010101150002": {
+      "vnum": "O010101150002",
+      "name": {
+        "pt": "caderno de ofício — Ruínas de Orsen",
+        "en": "caderno de ofício — Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Anotações de Ruínas de Orsen descrevem como transformar recursos locais em selo de mosaico sem desperdiçar material.",
+        "en": "Anotações de Ruínas de Orsen descrevem como transformar recursos locais em selo de mosaico sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_15_oficio",
+      "weight": 1,
+      "value": 78,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.15"
+      ]
+    }
+  }
+}

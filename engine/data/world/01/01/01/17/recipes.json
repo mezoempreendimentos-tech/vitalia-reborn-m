@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "recipes": {
+    "sarn_17_oficio": {
+      "id": "sarn_17_oficio",
+      "vnum": "E010101170001",
+      "name": {
+        "pt": "corda de teral",
+        "en": "corda de teral"
+      },
+      "description_template": {
+        "pt": "Corda de cânhamo tratada para travessias, carga e resgate.",
+        "en": "Corda de cânhamo tratada para travessias, carga e resgate."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 16,
+      "difficulty": 9,
+      "station_required": "sarn-station-17",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "cânhamo de penhasco",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101170001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "metal",
+          "qty": 1,
+          "label_pt": "gancho de ferro gasto",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101170002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "piche de corda",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101170003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101170001",
+        "qty": 1
+      },
+      "lore": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+    }
+  }
+}

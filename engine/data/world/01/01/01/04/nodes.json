@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "nodes": {
+    "N010101040001": {
+      "vnum": "N010101040001",
+      "name": {
+        "pt": "fonte de fibra de linho",
+        "en": "fonte de fibra de linho"
+      },
+      "description": {
+        "pt": "Fardos de linho recém-lavado secam no varal de uma tecelã que conta fios como quem conta dívidas.",
+        "en": "Fardos de linho recém-lavado secam no varal de uma tecelã que conta fios como quem conta dívidas."
+      },
+      "flavor": {
+        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
+        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+      },
+      "kind": "gatherable",
+      "resource": "fibra de linho",
+      "room": "R010101040003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101040001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 3,
+        "difficulty": 3,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 12,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "fibra de linho",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101040002": {
+      "vnum": "N010101040002",
+      "name": {
+        "pt": "depósito de cera de abelha",
+        "en": "depósito de cera de abelha"
+      },
+      "description": {
+        "pt": "Um passador de fichas ronda as bancas procurando quem troque mercadoria por promessas de ganho fácil.",
+        "en": "Um passador de fichas ronda as bancas procurando quem troque mercadoria por promessas de ganho fácil."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Feira das Sete Amarras cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Feira das Sete Amarras cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "cera de abelha",
+      "room": "R010101040005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101040002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 3,
+        "difficulty": 4,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 14,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "cera de abelha",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101040003": {
+      "vnum": "N010101040003",
+      "name": {
+        "pt": "estação de ofício — Feira das Sete Amarras",
+        "en": "estação de ofício — Feira das Sete Amarras"
+      },
+      "description": {
+        "pt": "O tear de amostra aceita reparos rápidos; a lançadeira só obedece a mãos que não puxam contra a trama.",
+        "en": "O tear de amostra aceita reparos rápidos; a lançadeira só obedece a mãos que não puxam contra a trama."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101040004",
+      "tags": [
+        "sarn-station-04",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101040003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "feira das sete amarras"
+      ],
+      "current_resource": 100
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "rooms": {
+    "R010101140001": {
+      "vnum": "R010101140001",
+      "name": {
+        "pt": "Acesso a Mosteiro de Alva Funda",
+        "en": "Acesso a Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Os terraços do mosteiro seguram ervas e neblina na mesma medida; sinos baixos contam o tempo em vez de anunciá-lo.",
+        "en": "Os terraços do mosteiro seguram ervas e neblina na mesma medida; sinos baixos contam o tempo em vez de anunciá-lo."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "east": "R010101140002",
+        "south": "R010101130006"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140002": {
+      "vnum": "R010101140002",
+      "name": {
+        "pt": "Memória de Mosteiro de Alva Funda",
+        "en": "Memória de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "No pátio, uma bacia sem água reflete estrelas mesmo de dia quando a porta da capela fica aberta.",
+        "en": "No pátio, uma bacia sem água reflete estrelas mesmo de dia quando a porta da capela fica aberta."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "west": "R010101140001",
+        "north": "R010101140003",
+        "east": "R010101140004"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140003": {
+      "vnum": "R010101140003",
+      "name": {
+        "pt": "Trabalho de Mosteiro de Alva Funda",
+        "en": "Trabalho de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo.",
+        "en": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "south": "R010101140002",
+        "east": "R010101140005",
+        "north": "R010101140007"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140004": {
+      "vnum": "R010101140004",
+      "name": {
+        "pt": "Ofício de Mosteiro de Alva Funda",
+        "en": "Ofício de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "O herbário tem pilão de pedra, gaze limpa e prateleiras onde cada frasco traz data, estação e quem o fechou.",
+        "en": "O herbário tem pilão de pedra, gaze limpa e prateleiras onde cada frasco traz data, estação e quem o fechou."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "west": "R010101140002",
+        "north": "R010101140006"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140005": {
+      "vnum": "R010101140005",
+      "name": {
+        "pt": "Margem de Mosteiro de Alva Funda",
+        "en": "Margem de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Um penitente de capuz recolhe ervas proibidas e acusa os outros de blasfêmia antes que façam perguntas.",
+        "en": "Um penitente de capuz recolhe ervas proibidas e acusa os outros de blasfêmia antes que façam perguntas."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "west": "R010101140003"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140006": {
+      "vnum": "R010101140006",
+      "name": {
+        "pt": "Estrada de Mosteiro de Alva Funda",
+        "en": "Estrada de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "A escadaria quebrada desce para as ruínas do aqueduto de Orsen.",
+        "en": "A escadaria quebrada desce para as ruínas do aqueduto de Orsen."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "south": "R010101140004",
+        "north": "R010101150001",
+        "west": "R010101140008"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140007": {
+      "vnum": "R010101140007",
+      "name": {
+        "pt": "Vestígio de Mosteiro de Alva Funda",
+        "en": "Vestígio de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "south": "R010101140003",
+        "east": "R010101140008"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101140008": {
+      "vnum": "R010101140008",
+      "name": {
+        "pt": "Travessa de Mosteiro de Alva Funda",
+        "en": "Travessa de Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Mosteiro de Alva Funda à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Mosteiro de Alva Funda à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "exits": {
+        "west": "R010101140007",
+        "east": "R010101140006"
+      },
+      "components": {
+        "Environment": {
+          "light": "dawn",
+          "weather": "thin-cold",
+          "terrain": "stone-terrace"
+        },
+        "Lore": {
+          "hint": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "materials": {
+    "A010101200001": {
+      "vnum": "A010101200001",
+      "name": {
+        "pt": "vidro-estelar",
+        "en": "vidro-estelar"
+      },
+      "name_plural": {
+        "pt": "vidro-estelar",
+        "en": "vidro-estelar"
+      },
+      "category": "crystal",
+      "effects": {
+        "magic": 3
+      },
+      "weight": 1,
+      "value": 44,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.20",
+        "resource.crystal"
+      ],
+      "flavor": {
+        "pt": "Fragmento de lente antiga que refrata luz em linhas muito nítidas.",
+        "en": "Fragmento de lente antiga que refrata luz em linhas muito nítidas."
+      }
+    },
+    "A010101200002": {
+      "vnum": "A010101200002",
+      "name": {
+        "pt": "pó de meteorito",
+        "en": "pó de meteorito"
+      },
+      "name_plural": {
+        "pt": "pó de meteorito",
+        "en": "pó de meteorito"
+      },
+      "category": "reagent",
+      "effects": {
+        "fire_resist": 1,
+        "magic": 1
+      },
+      "weight": 1,
+      "value": 44,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.20",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pó escuro guardado em frasco de vidro grosso.",
+        "en": "Pó escuro guardado em frasco de vidro grosso."
+      }
+    },
+    "A010101200003": {
+      "vnum": "A010101200003",
+      "name": {
+        "pt": "resina ótica",
+        "en": "resina ótica"
+      },
+      "name_plural": {
+        "pt": "resina ótica",
+        "en": "resina ótica"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 44,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.20",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Resina transparente usada para fixar lente e aro sem turvar o foco.",
+        "en": "Resina transparente usada para fixar lente e aro sem turvar o foco."
+      }
+    }
+  }
+}

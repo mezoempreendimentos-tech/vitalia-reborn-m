@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "mobs": {
+    "M010101060001": {
+      "vnum": "M010101060001",
+      "name": {
+        "pt": "lavradora de comporta",
+        "en": "lavradora de comporta"
+      },
+      "description": {
+        "pt": "Ela conhece a ordem dos canais como uma oração.",
+        "en": "Ela conhece a ordem dos canais como uma oração."
+      },
+      "aliases": [
+        "lavradora",
+        "de",
+        "comporta"
+      ],
+      "level": 6,
+      "health": 83,
+      "xp": 30,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.06"
+      ]
+    },
+    "M010101060002": {
+      "vnum": "M010101060002",
+      "name": {
+        "pt": "cão-lama",
+        "en": "cão-lama"
+      },
+      "description": {
+        "pt": "Um animal magro que aprendeu a caçar na água rasa.",
+        "en": "Um animal magro que aprendeu a caçar na água rasa."
+      },
+      "aliases": [
+        "cão-lama"
+      ],
+      "level": 7,
+      "health": 100,
+      "xp": 39,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.06"
+      ]
+    }
+  }
+}

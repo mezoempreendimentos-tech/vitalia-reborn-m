@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "materials": {
+    "A010101140001": {
+      "vnum": "A010101140001",
+      "name": {
+        "pt": "sálvia de sino",
+        "en": "sálvia de sino"
+      },
+      "name_plural": {
+        "pt": "sálvia de sino",
+        "en": "sálvia de sino"
+      },
+      "category": "herb",
+      "effects": {
+        "heal_power": 2
+      },
+      "weight": 1,
+      "value": 32,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.14",
+        "resource.herb"
+      ],
+      "flavor": {
+        "pt": "Erva aromática de altitude, secada à sombra para conservar o óleo.",
+        "en": "Erva aromática de altitude, secada à sombra para conservar o óleo."
+      }
+    },
+    "A010101140002": {
+      "vnum": "A010101140002",
+      "name": {
+        "pt": "pétala de alva",
+        "en": "pétala de alva"
+      },
+      "name_plural": {
+        "pt": "pétala de alva",
+        "en": "pétala de alva"
+      },
+      "category": "reagent",
+      "effects": {
+        "magic": 1
+      },
+      "weight": 1,
+      "value": 32,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.14",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pétala pálida usada em infusões que acalmam febre e pânico.",
+        "en": "Pétala pálida usada em infusões que acalmam febre e pânico."
+      }
+    },
+    "A010101140003": {
+      "vnum": "A010101140003",
+      "name": {
+        "pt": "água benta de alva",
+        "en": "água benta de alva"
+      },
+      "name_plural": {
+        "pt": "água benta de alva",
+        "en": "água benta de alva"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 32,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.14",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Água preparada pelos monges para unguentos e cataplasmas.",
+        "en": "Água preparada pelos monges para unguentos e cataplasmas."
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "zone_description": {
+    "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
+    "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "observatory",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101200001",
+      "type": "mob",
+      "rooms": [
+        "R010101200002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101200002",
+      "type": "mob",
+      "rooms": [
+        "R010101200005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101200001",
+      "type": "node",
+      "rooms": [
+        "R010101200003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101200003",
+      "type": "node",
+      "rooms": [
+        "R010101200004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101200002",
+      "type": "node",
+      "rooms": [
+        "R010101200005"
+      ],
+      "qty": 1
+    }
+  ]
+}

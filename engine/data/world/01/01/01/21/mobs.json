@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "mobs": {
+    "M010101210001": {
+      "vnum": "M010101210001",
+      "name": {
+        "pt": "geóloga de khar",
+        "en": "geóloga de khar"
+      },
+      "description": {
+        "pt": "Ela anota tremores sem prometer que saberá o que eles significam.",
+        "en": "Ela anota tremores sem prometer que saberá o que eles significam."
+      },
+      "aliases": [
+        "geóloga",
+        "de",
+        "khar"
+      ],
+      "level": 21,
+      "health": 203,
+      "xp": 90,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.21"
+      ]
+    },
+    "M010101210002": {
+      "vnum": "M010101210002",
+      "name": {
+        "pt": "devoto de cinza",
+        "en": "devoto de cinza"
+      },
+      "description": {
+        "pt": "Ele oferece revelação com uma mão e brasa com a outra.",
+        "en": "Ele oferece revelação com uma mão e brasa com a outra."
+      },
+      "aliases": [
+        "devoto",
+        "de",
+        "cinza"
+      ],
+      "level": 22,
+      "health": 250,
+      "xp": 114,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.21"
+      ]
+    }
+  }
+}

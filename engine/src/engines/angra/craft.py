@@ -215,6 +215,18 @@ def try_craft(
                 "reason": "bad_material",
                 "vnum": chosen_vnum,
             }
+        # Uma receita regional pode aceitar uma categoria ampla, mas ainda assim
+        # exigir uma proveniência precisa.  Isso impede que qualquer "metal" ou
+        # "fibra" do mundo substitua o recurso que dá identidade ao ofício local.
+        allowed_vnums = {str(vnum) for vnum in inp.get("allowed_vnums", [])}
+        if allowed_vnums and chosen_vnum not in allowed_vnums:
+            return {
+                "ok": False,
+                "reason": "wrong_material",
+                "vnum": chosen_vnum,
+                "slot": slot,
+                "allowed_vnums": sorted(allowed_vnums),
+            }
         # Categoria confere
         cat = inp.get("category", "any")
         bp = material_loader.get(chosen_vnum)

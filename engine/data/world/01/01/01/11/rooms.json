@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "rooms": {
+    "R010101110001": {
+      "vnum": "R010101110001",
+      "name": {
+        "pt": "Acesso a Campos de Avelã",
+        "en": "Acesso a Campos de Avelã"
+      },
+      "description": {
+        "pt": "A pradaria se abre em curvas baixas, pontuada por moitas de avelã e colmeias que parecem pequenas torres de palha.",
+        "en": "A pradaria se abre em curvas baixas, pontuada por moitas de avelã e colmeias que parecem pequenas torres de palha."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "east": "R010101110002",
+        "south": "R010101100006"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110002": {
+      "vnum": "R010101110002",
+      "name": {
+        "pt": "Memória de Campos de Avelã",
+        "en": "Memória de Campos de Avelã"
+      },
+      "description": {
+        "pt": "Uma pedra de divisa traz três nomes de famílias e um quarto nome riscado com tanta força que a letra virou cicatriz.",
+        "en": "Uma pedra de divisa traz três nomes de famílias e um quarto nome riscado com tanta força que a letra virou cicatriz."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "west": "R010101110001",
+        "north": "R010101110003",
+        "east": "R010101110004"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110003": {
+      "vnum": "R010101110003",
+      "name": {
+        "pt": "Trabalho de Campos de Avelã",
+        "en": "Trabalho de Campos de Avelã"
+      },
+      "description": {
+        "pt": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores.",
+        "en": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "south": "R010101110002",
+        "east": "R010101110005",
+        "north": "R010101110007"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110004": {
+      "vnum": "R010101110004",
+      "name": {
+        "pt": "Ofício de Campos de Avelã",
+        "en": "Ofício de Campos de Avelã"
+      },
+      "description": {
+        "pt": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos.",
+        "en": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "west": "R010101110002",
+        "north": "R010101110006"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110005": {
+      "vnum": "R010101110005",
+      "name": {
+        "pt": "Margem de Campos de Avelã",
+        "en": "Margem de Campos de Avelã"
+      },
+      "description": {
+        "pt": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo.",
+        "en": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "west": "R010101110003"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110006": {
+      "vnum": "R010101110006",
+      "name": {
+        "pt": "Estrada de Campos de Avelã",
+        "en": "Estrada de Campos de Avelã"
+      },
+      "description": {
+        "pt": "A trilha ganha altura, o capim dá lugar a pedra e o Passo de Rask aparece como uma dobra cinzenta ao longe.",
+        "en": "A trilha ganha altura, o capim dá lugar a pedra e o Passo de Rask aparece como uma dobra cinzenta ao longe."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "south": "R010101110004",
+        "north": "R010101120001",
+        "west": "R010101110008"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110007": {
+      "vnum": "R010101110007",
+      "name": {
+        "pt": "Vestígio de Campos de Avelã",
+        "en": "Vestígio de Campos de Avelã"
+      },
+      "description": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "south": "R010101110003",
+        "east": "R010101110008"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101110008": {
+      "vnum": "R010101110008",
+      "name": {
+        "pt": "Travessa de Campos de Avelã",
+        "en": "Travessa de Campos de Avelã"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Campos de Avelã à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Campos de Avelã à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "exits": {
+        "west": "R010101110007",
+        "east": "R010101110006"
+      },
+      "components": {
+        "Environment": {
+          "light": "golden",
+          "weather": "open-wind",
+          "terrain": "grassland"
+        },
+        "Lore": {
+          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

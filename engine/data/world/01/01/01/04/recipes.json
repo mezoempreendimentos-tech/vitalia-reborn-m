@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "recipes": {
+    "sarn_04_oficio": {
+      "id": "sarn_04_oficio",
+      "vnum": "E010101040001",
+      "name": {
+        "pt": "atadura de linho",
+        "en": "atadura de linho"
+      },
+      "description_template": {
+        "pt": "Faixa de linho encerada para curativos de marcha.",
+        "en": "Faixa de linho encerada para curativos de marcha."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 3,
+      "difficulty": 3,
+      "station_required": "sarn-station-04",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "fibra de linho",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101040001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "cera de abelha",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101040002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "linha de cânhamo",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101040003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101040001",
+        "qty": 1
+      },
+      "lore": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+    }
+  }
+}

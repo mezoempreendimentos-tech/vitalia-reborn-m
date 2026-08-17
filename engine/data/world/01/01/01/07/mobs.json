@@ -1,0 +1,62 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "mobs": {
+    "M010101070001": {
+      "vnum": "M010101070001",
+      "name": {
+        "pt": "lenhador juramentado",
+        "en": "lenhador juramentado"
+      },
+      "description": {
+        "pt": "Ele conta árvores cortadas e tempestades sobrevividas na mesma voz.",
+        "en": "Ele conta árvores cortadas e tempestades sobrevividas na mesma voz."
+      },
+      "aliases": [
+        "lenhador",
+        "juramentado"
+      ],
+      "level": 7,
+      "health": 91,
+      "xp": 34,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.07"
+      ]
+    },
+    "M010101070002": {
+      "vnum": "M010101070002",
+      "name": {
+        "pt": "javali de casca",
+        "en": "javali de casca"
+      },
+      "description": {
+        "pt": "A lama seca no dorso parece armadura até ele avançar.",
+        "en": "A lama seca no dorso parece armadura até ele avançar."
+      },
+      "aliases": [
+        "javali",
+        "de",
+        "casca"
+      ],
+      "level": 8,
+      "health": 110,
+      "xp": 44,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.07"
+      ]
+    }
+  }
+}

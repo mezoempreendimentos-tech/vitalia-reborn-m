@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/03",
+  "zone_name": {
+    "pt": "Bairro dos Caldeireiros",
+    "en": "Bairro dos Caldeireiros"
+  },
+  "zone_description": {
+    "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
+    "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "industrial",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101030001",
+      "type": "mob",
+      "rooms": [
+        "R010101030002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101030002",
+      "type": "mob",
+      "rooms": [
+        "R010101030005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101030001",
+      "type": "node",
+      "rooms": [
+        "R010101030003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101030003",
+      "type": "node",
+      "rooms": [
+        "R010101030004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101030002",
+      "type": "node",
+      "rooms": [
+        "R010101030005"
+      ],
+      "qty": 1
+    }
+  ]
+}

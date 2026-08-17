@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "recipes": {
+    "sarn_21_oficio": {
+      "id": "sarn_21_oficio",
+      "vnum": "E010101210001",
+      "name": {
+        "pt": "lâmina de obsidiana",
+        "en": "lâmina de obsidiana"
+      },
+      "description_template": {
+        "pt": "Lâmina curta e precisa, que exige cuidado de quem a carrega.",
+        "en": "Lâmina curta e precisa, que exige cuidado de quem a carrega."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 20,
+      "difficulty": 10,
+      "station_required": "sarn-station-21",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "crystal",
+          "qty": 1,
+          "label_pt": "obsidiana de khar",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101210001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "cinza de khar",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101210002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "areia vulcânica",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101210003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101210001",
+        "qty": 1
+      },
+      "lore": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+    }
+  }
+}

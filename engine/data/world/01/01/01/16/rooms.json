@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "rooms": {
+    "R010101160001": {
+      "vnum": "R010101160001",
+      "name": {
+        "pt": "Acesso a Mata de Viga Negra",
+        "en": "Acesso a Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "A mata fecha a estrada sob troncos de casca escura; a resina pinga lenta e faz o ar cheirar a chuva presa.",
+        "en": "A mata fecha a estrada sob troncos de casca escura; a resina pinga lenta e faz o ar cheirar a chuva presa."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "east": "R010101160002",
+        "south": "R010101150006"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160002": {
+      "vnum": "R010101160002",
+      "name": {
+        "pt": "Memória de Mata de Viga Negra",
+        "en": "Memória de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "Vigas antigas, trazidas do aqueduto, foram fincadas entre raízes como se alguém tivesse tentado construir uma porta para fora da floresta.",
+        "en": "Vigas antigas, trazidas do aqueduto, foram fincadas entre raízes como se alguém tivesse tentado construir uma porta para fora da floresta."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "west": "R010101160001",
+        "north": "R010101160003",
+        "east": "R010101160004"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160003": {
+      "vnum": "R010101160003",
+      "name": {
+        "pt": "Trabalho de Mata de Viga Negra",
+        "en": "Trabalho de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "A resina de viga negra é recolhida em copos de barro, sem ferir o corte que a árvore já decidiu oferecer.",
+        "en": "A resina de viga negra é recolhida em copos de barro, sem ferir o corte que a árvore já decidiu oferecer."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "south": "R010101160002",
+        "east": "R010101160005",
+        "north": "R010101160007"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160004": {
+      "vnum": "R010101160004",
+      "name": {
+        "pt": "Ofício de Mata de Viga Negra",
+        "en": "Ofício de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "Um abrigo de coletores guarda panelas de redução e filtros de pano, todos escurecidos pelo mesmo verniz.",
+        "en": "Um abrigo de coletores guarda panelas de redução e filtros de pano, todos escurecidos pelo mesmo verniz."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "west": "R010101160002",
+        "north": "R010101160006"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160005": {
+      "vnum": "R010101160005",
+      "name": {
+        "pt": "Margem de Mata de Viga Negra",
+        "en": "Margem de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "Uma aranha de resina tece fios grossos entre os troncos e espera que a pressa faça o resto.",
+        "en": "Uma aranha de resina tece fios grossos entre os troncos e espera que a pressa faça o resto."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "west": "R010101160003"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160006": {
+      "vnum": "R010101160006",
+      "name": {
+        "pt": "Estrada de Mata de Viga Negra",
+        "en": "Estrada de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "O mato termina abruptamente no corte de pedra da Garganta de Teral.",
+        "en": "O mato termina abruptamente no corte de pedra da Garganta de Teral."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "south": "R010101160004",
+        "north": "R010101170001",
+        "west": "R010101160008"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160007": {
+      "vnum": "R010101160007",
+      "name": {
+        "pt": "Vestígio de Mata de Viga Negra",
+        "en": "Vestígio de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "south": "R010101160003",
+        "east": "R010101160008"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101160008": {
+      "vnum": "R010101160008",
+      "name": {
+        "pt": "Travessa de Mata de Viga Negra",
+        "en": "Travessa de Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Mata de Viga Negra à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Mata de Viga Negra à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+        "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+      },
+      "exits": {
+        "west": "R010101160007",
+        "east": "R010101160006"
+      },
+      "components": {
+        "Environment": {
+          "light": "green-dim",
+          "weather": "resin-rain",
+          "terrain": "rooted-wood"
+        },
+        "Lore": {
+          "hint": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

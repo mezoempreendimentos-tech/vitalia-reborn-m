@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "materials": {
+    "A010101050001": {
+      "vnum": "A010101050001",
+      "name": {
+        "pt": "peixe de corrente",
+        "en": "peixe de corrente"
+      },
+      "name_plural": {
+        "pt": "peixe de corrente",
+        "en": "peixe de corrente"
+      },
+      "category": "food",
+      "effects": {
+        "satiety": 5
+      },
+      "weight": 1,
+      "value": 14,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.05",
+        "resource.food"
+      ],
+      "flavor": {
+        "pt": "Carne firme de peixe do Sarna, pescada antes do degelo.",
+        "en": "Carne firme de peixe do Sarna, pescada antes do degelo."
+      }
+    },
+    "A010101050002": {
+      "vnum": "A010101050002",
+      "name": {
+        "pt": "sal de barcaça",
+        "en": "sal de barcaça"
+      },
+      "name_plural": {
+        "pt": "sal de barcaça",
+        "en": "sal de barcaça"
+      },
+      "category": "mineral",
+      "effects": {
+        "preservation": 1
+      },
+      "weight": 1,
+      "value": 14,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.05",
+        "resource.mineral"
+      ],
+      "flavor": {
+        "pt": "Cristais guardados em barril seco para não virar lama de porão.",
+        "en": "Cristais guardados em barril seco para não virar lama de porão."
+      }
+    },
+    "A010101050003": {
+      "vnum": "A010101050003",
+      "name": {
+        "pt": "salmoura de cais",
+        "en": "salmoura de cais"
+      },
+      "name_plural": {
+        "pt": "salmoura de cais",
+        "en": "salmoura de cais"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 14,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.05",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Salmoura de trabalho que a mesa de cura repõe sem cobrar.",
+        "en": "Salmoura de trabalho que a mesa de cura repõe sem cobrar."
+      }
+    }
+  }
+}

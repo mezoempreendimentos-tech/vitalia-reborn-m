@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "recipes": {
+    "sarn_08_oficio": {
+      "id": "sarn_08_oficio",
+      "vnum": "E010101080001",
+      "name": {
+        "pt": "argamassa de vigia",
+        "en": "argamassa de vigia"
+      },
+      "description_template": {
+        "pt": "Mistura de reparo para muralha, abrigo e fundação de campo.",
+        "en": "Mistura de reparo para muralha, abrigo e fundação de campo."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 7,
+      "difficulty": 5,
+      "station_required": "sarn-station-08",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "mineral",
+          "qty": 1,
+          "label_pt": "calcário de liga",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101080001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pó de mica",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101080002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "cal apagada",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101080003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101080001",
+        "qty": 1
+      },
+      "lore": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+    }
+  }
+}

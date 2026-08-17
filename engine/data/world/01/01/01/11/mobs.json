@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "mobs": {
+    "M010101110001": {
+      "vnum": "M010101110001",
+      "name": {
+        "pt": "apicultora de avelã",
+        "en": "apicultora de avelã"
+      },
+      "description": {
+        "pt": "Ela chama cada enxame pelo humor, nunca pelo número.",
+        "en": "Ela chama cada enxame pelo humor, nunca pelo número."
+      },
+      "aliases": [
+        "apicultora",
+        "de",
+        "avelã"
+      ],
+      "level": 11,
+      "health": 123,
+      "xp": 50,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.11"
+      ]
+    },
+    "M010101110002": {
+      "vnum": "M010101110002",
+      "name": {
+        "pt": "ladrão de colmeia",
+        "en": "ladrão de colmeia"
+      },
+      "description": {
+        "pt": "A fumaça esconde o rosto, mas não o cheiro de medo.",
+        "en": "A fumaça esconde o rosto, mas não o cheiro de medo."
+      },
+      "aliases": [
+        "ladrão",
+        "de",
+        "colmeia"
+      ],
+      "level": 12,
+      "health": 150,
+      "xp": 64,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.11"
+      ]
+    }
+  }
+}

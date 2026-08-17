@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "rooms": {
+    "R010101190001": {
+      "vnum": "R010101190001",
+      "name": {
+        "pt": "Acesso a Enseada da Vigia",
+        "en": "Acesso a Enseada da Vigia"
+      },
+      "description": {
+        "pt": "A enseada se esconde entre falésias baixas, cheia de madeira de naufrágio e ondas que não batem duas vezes no mesmo lugar.",
+        "en": "A enseada se esconde entre falésias baixas, cheia de madeira de naufrágio e ondas que não batem duas vezes no mesmo lugar."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "east": "R010101190002",
+        "south": "R010101180006"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190002": {
+      "vnum": "R010101190002",
+      "name": {
+        "pt": "Memória de Enseada da Vigia",
+        "en": "Memória de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "A torre de vigia perdeu o telhado, mas a escada ainda aponta para um horizonte onde ninguém gosta de ficar sozinho.",
+        "en": "A torre de vigia perdeu o telhado, mas a escada ainda aponta para um horizonte onde ninguém gosta de ficar sozinho."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "west": "R010101190001",
+        "north": "R010101190003",
+        "east": "R010101190004"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190003": {
+      "vnum": "R010101190003",
+      "name": {
+        "pt": "Trabalho de Enseada da Vigia",
+        "en": "Trabalho de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Conchas de pérola cinzenta são abertas na maré baixa, quando a espuma recua e revela bolsões de areia dura.",
+        "en": "Conchas de pérola cinzenta são abertas na maré baixa, quando a espuma recua e revela bolsões de areia dura."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "south": "R010101190002",
+        "east": "R010101190005",
+        "north": "R010101190007"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190004": {
+      "vnum": "R010101190004",
+      "name": {
+        "pt": "Ofício de Enseada da Vigia",
+        "en": "Ofício de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Uma bancada de lapidação usa pedra úmida e pano de vela para polir pérolas sem matar seu brilho frio.",
+        "en": "Uma bancada de lapidação usa pedra úmida e pano de vela para polir pérolas sem matar seu brilho frio."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "west": "R010101190002",
+        "north": "R010101190006"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190005": {
+      "vnum": "R010101190005",
+      "name": {
+        "pt": "Margem de Enseada da Vigia",
+        "en": "Margem de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Um saqueador de naufrágio procura caixotes fechados e trata os mortos do mar como atraso de trabalho.",
+        "en": "Um saqueador de naufrágio procura caixotes fechados e trata os mortos do mar como atraso de trabalho."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "west": "R010101190003"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190006": {
+      "vnum": "R010101190006",
+      "name": {
+        "pt": "Estrada de Enseada da Vigia",
+        "en": "Estrada de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "O caminho sobe por degraus estreitos até a trilha seca do Observatório de Dhor.",
+        "en": "O caminho sobe por degraus estreitos até a trilha seca do Observatório de Dhor."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "south": "R010101190004",
+        "north": "R010101200001",
+        "west": "R010101190008"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190007": {
+      "vnum": "R010101190007",
+      "name": {
+        "pt": "Vestígio de Enseada da Vigia",
+        "en": "Vestígio de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "south": "R010101190003",
+        "east": "R010101190008"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101190008": {
+      "vnum": "R010101190008",
+      "name": {
+        "pt": "Travessa de Enseada da Vigia",
+        "en": "Travessa de Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Enseada da Vigia à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Enseada da Vigia à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "exits": {
+        "west": "R010101190007",
+        "east": "R010101190006"
+      },
+      "components": {
+        "Environment": {
+          "light": "stormy",
+          "weather": "salt-wind",
+          "terrain": "sea-cliff"
+        },
+        "Lore": {
+          "hint": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

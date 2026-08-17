@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "objects": {
+    "O010101140001": {
+      "vnum": "O010101140001",
+      "name": {
+        "pt": "cataplasma de alva",
+        "en": "cataplasma de alva"
+      },
+      "description": {
+        "pt": "Compressa de ervas que reduz dor depois de travessia ou combate.",
+        "en": "Compressa de ervas que reduz dor depois de travessia ou combate."
+      },
+      "category": "medical",
+      "effects": {
+        "hp_bonus": 5
+      },
+      "weight": 1,
+      "value": 82,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.14"
+      ]
+    },
+    "O010101140002": {
+      "vnum": "O010101140002",
+      "name": {
+        "pt": "caderno de ofício — Mosteiro de Alva Funda",
+        "en": "caderno de ofício — Mosteiro de Alva Funda"
+      },
+      "description": {
+        "pt": "Anotações de Mosteiro de Alva Funda descrevem como transformar recursos locais em cataplasma de alva sem desperdiçar material.",
+        "en": "Anotações de Mosteiro de Alva Funda descrevem como transformar recursos locais em cataplasma de alva sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_14_oficio",
+      "weight": 1,
+      "value": 74,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.14"
+      ]
+    }
+  }
+}

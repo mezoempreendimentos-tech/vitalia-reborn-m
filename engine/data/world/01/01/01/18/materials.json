@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "materials": {
+    "A010101180001": {
+      "vnum": "A010101180001",
+      "name": {
+        "pt": "sal de véu",
+        "en": "sal de véu"
+      },
+      "name_plural": {
+        "pt": "sal de véu",
+        "en": "sal de véu"
+      },
+      "category": "mineral",
+      "effects": {
+        "preservation": 2
+      },
+      "weight": 1,
+      "value": 40,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.18",
+        "resource.mineral"
+      ],
+      "flavor": {
+        "pt": "Sal branco de lagoa, valorizado por pureza e secagem lenta.",
+        "en": "Sal branco de lagoa, valorizado por pureza e secagem lenta."
+      }
+    },
+    "A010101180002": {
+      "vnum": "A010101180002",
+      "name": {
+        "pt": "alga de névoa",
+        "en": "alga de névoa"
+      },
+      "name_plural": {
+        "pt": "alga de névoa",
+        "en": "alga de névoa"
+      },
+      "category": "reagent",
+      "effects": {
+        "water_resist": 1
+      },
+      "weight": 1,
+      "value": 40,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.18",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Alga clara recolhida nas paredes dos tanques ao amanhecer.",
+        "en": "Alga clara recolhida nas paredes dos tanques ao amanhecer."
+      }
+    },
+    "A010101180003": {
+      "vnum": "A010101180003",
+      "name": {
+        "pt": "água-mãe",
+        "en": "água-mãe"
+      },
+      "name_plural": {
+        "pt": "água-mãe",
+        "en": "água-mãe"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 40,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.18",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Salmoura concentrada mantida na casa de evaporação.",
+        "en": "Salmoura concentrada mantida na casa de evaporação."
+      }
+    }
+  }
+}

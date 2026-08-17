@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "rooms": {
+    "R010101120001": {
+      "vnum": "R010101120001",
+      "name": {
+        "pt": "Acesso a Passo de Rask",
+        "en": "Acesso a Passo de Rask"
+      },
+      "description": {
+        "pt": "O caminho de mula recorta a encosta em curvas pequenas; olhar para baixo é ver o vale inteiro fingindo ser quieto.",
+        "en": "O caminho de mula recorta a encosta em curvas pequenas; olhar para baixo é ver o vale inteiro fingindo ser quieto."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "east": "R010101120002",
+        "south": "R010101110006"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120002": {
+      "vnum": "R010101120002",
+      "name": {
+        "pt": "Memória de Passo de Rask",
+        "en": "Memória de Passo de Rask"
+      },
+      "description": {
+        "pt": "Montes de pedra empilhada marcam os trechos onde a neve costuma esconder o chão antes de esconder os viajantes.",
+        "en": "Montes de pedra empilhada marcam os trechos onde a neve costuma esconder o chão antes de esconder os viajantes."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "west": "R010101120001",
+        "north": "R010101120003",
+        "east": "R010101120004"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120003": {
+      "vnum": "R010101120003",
+      "name": {
+        "pt": "Trabalho de Passo de Rask",
+        "en": "Trabalho de Passo de Rask"
+      },
+      "description": {
+        "pt": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo.",
+        "en": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "south": "R010101120002",
+        "east": "R010101120005",
+        "north": "R010101120007"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120004": {
+      "vnum": "R010101120004",
+      "name": {
+        "pt": "Ofício de Passo de Rask",
+        "en": "Ofício de Passo de Rask"
+      },
+      "description": {
+        "pt": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios.",
+        "en": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "west": "R010101120002",
+        "north": "R010101120006"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120005": {
+      "vnum": "R010101120005",
+      "name": {
+        "pt": "Margem de Passo de Rask",
+        "en": "Margem de Passo de Rask"
+      },
+      "description": {
+        "pt": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais.",
+        "en": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "west": "R010101120003"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120006": {
+      "vnum": "R010101120006",
+      "name": {
+        "pt": "Estrada de Passo de Rask",
+        "en": "Estrada de Passo de Rask"
+      },
+      "description": {
+        "pt": "A trilha perde luz ao entrar nas bocas de mina que sustentam a Veia Rubra.",
+        "en": "A trilha perde luz ao entrar nas bocas de mina que sustentam a Veia Rubra."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "south": "R010101120004",
+        "north": "R010101130001",
+        "west": "R010101120008"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120007": {
+      "vnum": "R010101120007",
+      "name": {
+        "pt": "Vestígio de Passo de Rask",
+        "en": "Vestígio de Passo de Rask"
+      },
+      "description": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "south": "R010101120003",
+        "east": "R010101120008"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101120008": {
+      "vnum": "R010101120008",
+      "name": {
+        "pt": "Travessa de Passo de Rask",
+        "en": "Travessa de Passo de Rask"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Passo de Rask à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Passo de Rask à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "exits": {
+        "west": "R010101120007",
+        "east": "R010101120006"
+      },
+      "components": {
+        "Environment": {
+          "light": "clear",
+          "weather": "high-wind",
+          "terrain": "scree"
+        },
+        "Lore": {
+          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

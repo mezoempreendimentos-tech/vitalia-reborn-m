@@ -1,0 +1,258 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "rooms": {
+    "R010101210001": {
+      "vnum": "R010101210001",
+      "name": {
+        "pt": "Acesso a Cratera de Khar",
+        "en": "Acesso a Cratera de Khar"
+      },
+      "description": {
+        "pt": "A cratera respira por fendas de cinza; cada expiração aquece a pedra e torna o horizonte mais vermelho por um instante.",
+        "en": "A cratera respira por fendas de cinza; cada expiração aquece a pedra e torna o horizonte mais vermelho por um instante."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "east": "R010101210002",
+        "south": "R010101200006"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210002": {
+      "vnum": "R010101210002",
+      "name": {
+        "pt": "Memória de Cratera de Khar",
+        "en": "Memória de Cratera de Khar"
+      },
+      "description": {
+        "pt": "Uma coluna de basalto traz nomes riscados por expedições diferentes, e todos param antes de escrever o último espaço vazio.",
+        "en": "Uma coluna de basalto traz nomes riscados por expedições diferentes, e todos param antes de escrever o último espaço vazio."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "west": "R010101210001",
+        "north": "R010101210003",
+        "east": "R010101210004"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210003": {
+      "vnum": "R010101210003",
+      "name": {
+        "pt": "Trabalho de Cratera de Khar",
+        "en": "Trabalho de Cratera de Khar"
+      },
+      "description": {
+        "pt": "Obsidiana de khar é recolhida onde a lava antiga esfriou em lâminas; o brilho negro devolve rostos que não parecem exatamente certos.",
+        "en": "Obsidiana de khar é recolhida onde a lava antiga esfriou em lâminas; o brilho negro devolve rostos que não parecem exatamente certos."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "south": "R010101210002",
+        "east": "R010101210005",
+        "north": "R010101210007"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210004": {
+      "vnum": "R010101210004",
+      "name": {
+        "pt": "Ofício de Cratera de Khar",
+        "en": "Ofício de Cratera de Khar"
+      },
+      "description": {
+        "pt": "A mesa de lapidação fica atrás de escudo de pedra, com tenazes, areia seca e um balde que nunca deve receber água demais.",
+        "en": "A mesa de lapidação fica atrás de escudo de pedra, com tenazes, areia seca e um balde que nunca deve receber água demais."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "west": "R010101210002",
+        "north": "R010101210006"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210005": {
+      "vnum": "R010101210005",
+      "name": {
+        "pt": "Margem de Cratera de Khar",
+        "en": "Margem de Cratera de Khar"
+      },
+      "description": {
+        "pt": "Um devoto de cinza carrega queimaduras antigas como títulos e tenta oferecer aos viajantes uma parte da cratera.",
+        "en": "Um devoto de cinza carrega queimaduras antigas como títulos e tenta oferecer aos viajantes uma parte da cratera."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "west": "R010101210003"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210006": {
+      "vnum": "R010101210006",
+      "name": {
+        "pt": "Estrada de Cratera de Khar",
+        "en": "Estrada de Cratera de Khar"
+      },
+      "description": {
+        "pt": "A borda de Khar não leva adiante: ela obriga cada viajante a escolher entre retornar transformado ou não retornar.",
+        "en": "A borda de Khar não leva adiante: ela obriga cada viajante a escolher entre retornar transformado ou não retornar."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "south": "R010101210004",
+        "west": "R010101210008"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210007": {
+      "vnum": "R010101210007",
+      "name": {
+        "pt": "Vestígio de Cratera de Khar",
+        "en": "Vestígio de Cratera de Khar"
+      },
+      "description": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "south": "R010101210003",
+        "east": "R010101210008"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101210008": {
+      "vnum": "R010101210008",
+      "name": {
+        "pt": "Travessa de Cratera de Khar",
+        "en": "Travessa de Cratera de Khar"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Cratera de Khar à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Cratera de Khar à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+        "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+      },
+      "exits": {
+        "west": "R010101210007",
+        "east": "R010101210006"
+      },
+      "components": {
+        "Environment": {
+          "light": "ember-glow",
+          "weather": "sulfur-wind",
+          "terrain": "volcanic-ash"
+        },
+        "Lore": {
+          "hint": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

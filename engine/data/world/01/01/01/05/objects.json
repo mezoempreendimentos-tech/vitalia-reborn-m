@@ -1,0 +1,53 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "objects": {
+    "O010101050001": {
+      "vnum": "O010101050001",
+      "name": {
+        "pt": "peixe curado",
+        "en": "peixe curado"
+      },
+      "description": {
+        "pt": "Provisão salgada que aguenta estrada, chuva e conversa longa.",
+        "en": "Provisão salgada que aguenta estrada, chuva e conversa longa."
+      },
+      "category": "food",
+      "effects": {
+        "satiety": 18,
+        "hp_bonus": 1
+      },
+      "weight": 1,
+      "value": 37,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.05"
+      ]
+    },
+    "O010101050002": {
+      "vnum": "O010101050002",
+      "name": {
+        "pt": "caderno de ofício — Cais de Vareta",
+        "en": "caderno de ofício — Cais de Vareta"
+      },
+      "description": {
+        "pt": "Anotações de Cais de Vareta descrevem como transformar recursos locais em peixe curado sem desperdiçar material.",
+        "en": "Anotações de Cais de Vareta descrevem como transformar recursos locais em peixe curado sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_05_oficio",
+      "weight": 1,
+      "value": 38,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.05"
+      ]
+    }
+  }
+}

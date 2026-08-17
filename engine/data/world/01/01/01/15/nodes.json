@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "nodes": {
+    "N010101150001": {
+      "vnum": "N010101150001",
+      "name": {
+        "pt": "fonte de tessela de orsen",
+        "en": "fonte de tessela de orsen"
+      },
+      "description": {
+        "pt": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho.",
+        "en": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho."
+      },
+      "flavor": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "kind": "gatherable",
+      "resource": "tessela de orsen",
+      "room": "R010101150003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101150001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 14,
+        "difficulty": 8,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 23,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "tessela de orsen",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101150002": {
+      "vnum": "N010101150002",
+      "name": {
+        "pt": "depósito de argila de junta",
+        "en": "depósito de argila de junta"
+      },
+      "description": {
+        "pt": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica.",
+        "en": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Ruínas de Orsen cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Ruínas de Orsen cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "argila de junta",
+      "room": "R010101150005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101150002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 14,
+        "difficulty": 9,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 25,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "argila de junta",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101150003": {
+      "vnum": "N010101150003",
+      "name": {
+        "pt": "estação de ofício — Ruínas de Orsen",
+        "en": "estação de ofício — Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado.",
+        "en": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101150004",
+      "tags": [
+        "sarn-station-15",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101150003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "ruínas de orsen"
+      ],
+      "current_resource": 100
+    }
+  }
+}

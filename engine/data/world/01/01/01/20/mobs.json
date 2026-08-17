@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "mobs": {
+    "M010101200001": {
+      "vnum": "M010101200001",
+      "name": {
+        "pt": "astrônoma de dhor",
+        "en": "astrônoma de dhor"
+      },
+      "description": {
+        "pt": "Ela prefere uma pergunta medida a uma resposta vendida.",
+        "en": "Ela prefere uma pergunta medida a uma resposta vendida."
+      },
+      "aliases": [
+        "astrônoma",
+        "de",
+        "dhor"
+      ],
+      "level": 20,
+      "health": 195,
+      "xp": 86,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.20"
+      ]
+    },
+    "M010101200002": {
+      "vnum": "M010101200002",
+      "name": {
+        "pt": "colecionador de órbitas",
+        "en": "colecionador de órbitas"
+      },
+      "description": {
+        "pt": "Ele confunde raridade com direito de possuir.",
+        "en": "Ele confunde raridade com direito de possuir."
+      },
+      "aliases": [
+        "colecionador",
+        "de",
+        "órbitas"
+      ],
+      "level": 21,
+      "health": 240,
+      "xp": 109,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.20"
+      ]
+    }
+  }
+}

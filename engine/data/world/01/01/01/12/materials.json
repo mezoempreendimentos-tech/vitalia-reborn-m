@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "materials": {
+    "A010101120001": {
+      "vnum": "A010101120001",
+      "name": {
+        "pt": "minério de cobre",
+        "en": "minério de cobre"
+      },
+      "name_plural": {
+        "pt": "minério de cobre",
+        "en": "minério de cobre"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 1
+      },
+      "weight": 1,
+      "value": 28,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.12",
+        "resource.metal"
+      ],
+      "flavor": {
+        "pt": "Minério bruto de veios altos, rico em cobre e pobre em pressa.",
+        "en": "Minério bruto de veios altos, rico em cobre e pobre em pressa."
+      }
+    },
+    "A010101120002": {
+      "vnum": "A010101120002",
+      "name": {
+        "pt": "sal de montanha",
+        "en": "sal de montanha"
+      },
+      "name_plural": {
+        "pt": "sal de montanha",
+        "en": "sal de montanha"
+      },
+      "category": "mineral",
+      "effects": {
+        "stamina": 1
+      },
+      "weight": 1,
+      "value": 28,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.12",
+        "resource.mineral"
+      ],
+      "flavor": {
+        "pt": "Sal seco encontrado entre fissuras onde a água já não chega.",
+        "en": "Sal seco encontrado entre fissuras onde a água já não chega."
+      }
+    },
+    "A010101120003": {
+      "vnum": "A010101120003",
+      "name": {
+        "pt": "carvão de altura",
+        "en": "carvão de altura"
+      },
+      "name_plural": {
+        "pt": "carvão de altura",
+        "en": "carvão de altura"
+      },
+      "category": "fuel",
+      "effects": {},
+      "weight": 1,
+      "value": 28,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.12",
+        "resource.fuel"
+      ],
+      "flavor": {
+        "pt": "Carvão leve, guardado contra o vento na bigorna do passo.",
+        "en": "Carvão leve, guardado contra o vento na bigorna do passo."
+      }
+    }
+  }
+}

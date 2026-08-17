@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "materials": {
+    "A010101060001": {
+      "vnum": "A010101060001",
+      "name": {
+        "pt": "cevada de várzea",
+        "en": "cevada de várzea"
+      },
+      "name_plural": {
+        "pt": "cevada de várzea",
+        "en": "cevada de várzea"
+      },
+      "category": "grain",
+      "effects": {
+        "satiety": 3
+      },
+      "weight": 1,
+      "value": 16,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.06",
+        "resource.grain"
+      ],
+      "flavor": {
+        "pt": "Grão úmido e doce, seco em lotes pequenos para não mofar.",
+        "en": "Grão úmido e doce, seco em lotes pequenos para não mofar."
+      }
+    },
+    "A010101060002": {
+      "vnum": "A010101060002",
+      "name": {
+        "pt": "junco de margem",
+        "en": "junco de margem"
+      },
+      "name_plural": {
+        "pt": "junco de margem",
+        "en": "junco de margem"
+      },
+      "category": "fiber",
+      "effects": {
+        "craft_precision": 1
+      },
+      "weight": 1,
+      "value": 16,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.06",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Junco flexível para cestos, esteiras e ataduras rústicas.",
+        "en": "Junco flexível para cestos, esteiras e ataduras rústicas."
+      }
+    },
+    "A010101060003": {
+      "vnum": "A010101060003",
+      "name": {
+        "pt": "água de sarna",
+        "en": "água de sarna"
+      },
+      "name_plural": {
+        "pt": "água de sarna",
+        "en": "água de sarna"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 16,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.06",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Água filtrada pela roda do moinho e mantida em jarro coberto.",
+        "en": "Água filtrada pela roda do moinho e mantida em jarro coberto."
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "rooms": {
+    "R010101100001": {
+      "vnum": "R010101100001",
+      "name": {
+        "pt": "Acesso a Ponte de Lodo",
+        "en": "Acesso a Ponte de Lodo"
+      },
+      "description": {
+        "pt": "A ponte de pedra baixa não atravessa o lodo: ela o convence a passar por baixo, tijolo por tijolo.",
+        "en": "A ponte de pedra baixa não atravessa o lodo: ela o convence a passar por baixo, tijolo por tijolo."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "east": "R010101100002",
+        "south": "R010101090006"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100002": {
+      "vnum": "R010101100002",
+      "name": {
+        "pt": "Memória de Ponte de Lodo",
+        "en": "Memória de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "No parapeito, crianças deixam conchas rachadas para lembrar quem perdeu barco na última cheia.",
+        "en": "No parapeito, crianças deixam conchas rachadas para lembrar quem perdeu barco na última cheia."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "west": "R010101100001",
+        "north": "R010101100003",
+        "east": "R010101100004"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100003": {
+      "vnum": "R010101100003",
+      "name": {
+        "pt": "Trabalho de Ponte de Lodo",
+        "en": "Trabalho de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "Peles de enguia são raspadas e lavadas em barris, até que o couro fino aceite costura sem rasgar.",
+        "en": "Peles de enguia são raspadas e lavadas em barris, até que o couro fino aceite costura sem rasgar."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "south": "R010101100002",
+        "east": "R010101100005",
+        "north": "R010101100007"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100004": {
+      "vnum": "R010101100004",
+      "name": {
+        "pt": "Ofício de Ponte de Lodo",
+        "en": "Ofício de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "O curtume abre suas janelas para o rio, porque a vila prefere o cheiro forte ao couro malfeito.",
+        "en": "O curtume abre suas janelas para o rio, porque a vila prefere o cheiro forte ao couro malfeito."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "west": "R010101100002",
+        "north": "R010101100006"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100005": {
+      "vnum": "R010101100005",
+      "name": {
+        "pt": "Margem de Ponte de Lodo",
+        "en": "Margem de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "Um pescador de anzol rouba redes e culpa os peixes quando alguém o pega.",
+        "en": "Um pescador de anzol rouba redes e culpa os peixes quando alguém o pega."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "west": "R010101100003"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100006": {
+      "vnum": "R010101100006",
+      "name": {
+        "pt": "Estrada de Ponte de Lodo",
+        "en": "Estrada de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "Depois da ponte, o chão endurece e os campos de avelã começam a desenhar linhas verdes.",
+        "en": "Depois da ponte, o chão endurece e os campos de avelã começam a desenhar linhas verdes."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "south": "R010101100004",
+        "north": "R010101110001",
+        "west": "R010101100008"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100007": {
+      "vnum": "R010101100007",
+      "name": {
+        "pt": "Vestígio de Ponte de Lodo",
+        "en": "Vestígio de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "south": "R010101100003",
+        "east": "R010101100008"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101100008": {
+      "vnum": "R010101100008",
+      "name": {
+        "pt": "Travessa de Ponte de Lodo",
+        "en": "Travessa de Ponte de Lodo"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Ponte de Lodo à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Ponte de Lodo à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+        "en": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando."
+      },
+      "exits": {
+        "west": "R010101100007",
+        "east": "R010101100006"
+      },
+      "components": {
+        "Environment": {
+          "light": "cloudy",
+          "weather": "river-wind",
+          "terrain": "mudstone"
+        },
+        "Lore": {
+          "hint": "A primeira pedra da ponte veio de uma casa engolida pelo rio; por isso, ninguém atravessa assoviando.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

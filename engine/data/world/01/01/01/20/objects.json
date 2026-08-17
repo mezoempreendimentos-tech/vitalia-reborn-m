@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "objects": {
+    "O010101200001": {
+      "vnum": "O010101200001",
+      "name": {
+        "pt": "lente de dhor",
+        "en": "lente de dhor"
+      },
+      "description": {
+        "pt": "Lente polida que revela linhas de luz onde outros veem apenas noite.",
+        "en": "Lente polida que revela linhas de luz onde outros veem apenas noite."
+      },
+      "category": "trinket",
+      "effects": {
+        "magic": 4
+      },
+      "weight": 1,
+      "value": 112,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.20"
+      ]
+    },
+    "O010101200002": {
+      "vnum": "O010101200002",
+      "name": {
+        "pt": "caderno de ofício — Observatório de Dhor",
+        "en": "caderno de ofício — Observatório de Dhor"
+      },
+      "description": {
+        "pt": "Anotações de Observatório de Dhor descrevem como transformar recursos locais em lente de dhor sem desperdiçar material.",
+        "en": "Anotações de Observatório de Dhor descrevem como transformar recursos locais em lente de dhor sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_20_oficio",
+      "weight": 1,
+      "value": 98,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.20"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "objects": {
+    "O010101180001": {
+      "vnum": "O010101180001",
+      "name": {
+        "pt": "mistura de conservação",
+        "en": "mistura de conservação"
+      },
+      "description": {
+        "pt": "Sal e alga preparados para conservar alimento e curativo.",
+        "en": "Sal e alga preparados para conservar alimento e curativo."
+      },
+      "category": "utility",
+      "effects": {
+        "preservation": 3
+      },
+      "weight": 1,
+      "value": 102,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.18"
+      ]
+    },
+    "O010101180002": {
+      "vnum": "O010101180002",
+      "name": {
+        "pt": "caderno de ofício — Salinas do Véu",
+        "en": "caderno de ofício — Salinas do Véu"
+      },
+      "description": {
+        "pt": "Anotações de Salinas do Véu descrevem como transformar recursos locais em mistura de conservação sem desperdiçar material.",
+        "en": "Anotações de Salinas do Véu descrevem como transformar recursos locais em mistura de conservação sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_18_oficio",
+      "weight": 1,
+      "value": 90,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.18"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "materials": {
+    "A010101150001": {
+      "vnum": "A010101150001",
+      "name": {
+        "pt": "tessela de orsen",
+        "en": "tessela de orsen"
+      },
+      "name_plural": {
+        "pt": "tessela de orsen",
+        "en": "tessela de orsen"
+      },
+      "category": "ceramic",
+      "effects": {
+        "magic": 1
+      },
+      "weight": 1,
+      "value": 34,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.15",
+        "resource.ceramic"
+      ],
+      "flavor": {
+        "pt": "Fragmento de mosaico antigo, útil como pigmento, ficha ou amuleto.",
+        "en": "Fragmento de mosaico antigo, útil como pigmento, ficha ou amuleto."
+      }
+    },
+    "A010101150002": {
+      "vnum": "A010101150002",
+      "name": {
+        "pt": "argila de junta",
+        "en": "argila de junta"
+      },
+      "name_plural": {
+        "pt": "argila de junta",
+        "en": "argila de junta"
+      },
+      "category": "mineral",
+      "effects": {
+        "craft_precision": 1
+      },
+      "weight": 1,
+      "value": 34,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.15",
+        "resource.mineral"
+      ],
+      "flavor": {
+        "pt": "Argila fina retirada das bases úmidas do aqueduto.",
+        "en": "Argila fina retirada das bases úmidas do aqueduto."
+      }
+    },
+    "A010101150003": {
+      "vnum": "A010101150003",
+      "name": {
+        "pt": "cal de restauro",
+        "en": "cal de restauro"
+      },
+      "name_plural": {
+        "pt": "cal de restauro",
+        "en": "cal de restauro"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 34,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.15",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pasta de cal reservada para encaixar sem apagar a história.",
+        "en": "Pasta de cal reservada para encaixar sem apagar a história."
+      }
+    }
+  }
+}

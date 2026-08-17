@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "zone_description": {
+    "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+    "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "rocky-coast",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101190001",
+      "type": "mob",
+      "rooms": [
+        "R010101190002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101190002",
+      "type": "mob",
+      "rooms": [
+        "R010101190005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101190001",
+      "type": "node",
+      "rooms": [
+        "R010101190003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101190003",
+      "type": "node",
+      "rooms": [
+        "R010101190004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101190002",
+      "type": "node",
+      "rooms": [
+        "R010101190005"
+      ],
+      "qty": 1
+    }
+  ]
+}

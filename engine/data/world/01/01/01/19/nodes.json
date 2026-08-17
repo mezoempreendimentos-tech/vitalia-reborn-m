@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "nodes": {
+    "N010101190001": {
+      "vnum": "N010101190001",
+      "name": {
+        "pt": "fonte de pérola cinzenta",
+        "en": "fonte de pérola cinzenta"
+      },
+      "description": {
+        "pt": "Conchas de pérola cinzenta são abertas na maré baixa, quando a espuma recua e revela bolsões de areia dura.",
+        "en": "Conchas de pérola cinzenta são abertas na maré baixa, quando a espuma recua e revela bolsões de areia dura."
+      },
+      "flavor": {
+        "pt": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias.",
+        "en": "A vigia toca sino em dia limpo apenas quando um navio que não deveria existir cruza a linha das falésias."
+      },
+      "kind": "gatherable",
+      "resource": "pérola cinzenta",
+      "room": "R010101190003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101190001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 18,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 27,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "pérola cinzenta",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101190002": {
+      "vnum": "N010101190002",
+      "name": {
+        "pt": "depósito de madeira de naufrágio",
+        "en": "depósito de madeira de naufrágio"
+      },
+      "description": {
+        "pt": "Um saqueador de naufrágio procura caixotes fechados e trata os mortos do mar como atraso de trabalho.",
+        "en": "Um saqueador de naufrágio procura caixotes fechados e trata os mortos do mar como atraso de trabalho."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Enseada da Vigia cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Enseada da Vigia cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "madeira de naufrágio",
+      "room": "R010101190005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101190002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 18,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 29,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "madeira de naufrágio",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101190003": {
+      "vnum": "N010101190003",
+      "name": {
+        "pt": "estação de ofício — Enseada da Vigia",
+        "en": "estação de ofício — Enseada da Vigia"
+      },
+      "description": {
+        "pt": "Uma bancada de lapidação usa pedra úmida e pano de vela para polir pérolas sem matar seu brilho frio.",
+        "en": "Uma bancada de lapidação usa pedra úmida e pano de vela para polir pérolas sem matar seu brilho frio."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101190004",
+      "tags": [
+        "sarn-station-19",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101190003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "enseada da vigia"
+      ],
+      "current_resource": 100
+    }
+  }
+}

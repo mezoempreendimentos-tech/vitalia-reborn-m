@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/02",
+  "zone_name": {
+    "pt": "Portão de Brasa",
+    "en": "Portão de Brasa"
+  },
+  "objects": {
+    "O010101020001": {
+      "vnum": "O010101020001",
+      "name": {
+        "pt": "kit de vigia",
+        "en": "kit de vigia"
+      },
+      "description": {
+        "pt": "Uma bolsa de lenha tratada e unguento; feito para quem precisa continuar no posto.",
+        "en": "Uma bolsa de lenha tratada e unguento; feito para quem precisa continuar no posto."
+      },
+      "category": "provision",
+      "effects": {
+        "hp_bonus": 2
+      },
+      "weight": 1,
+      "value": 22,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.02"
+      ]
+    },
+    "O010101020002": {
+      "vnum": "O010101020002",
+      "name": {
+        "pt": "caderno de ofício — Portão de Brasa",
+        "en": "caderno de ofício — Portão de Brasa"
+      },
+      "description": {
+        "pt": "Anotações de Portão de Brasa descrevem como transformar recursos locais em kit de vigia sem desperdiçar material.",
+        "en": "Anotações de Portão de Brasa descrevem como transformar recursos locais em kit de vigia sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_02_oficio",
+      "weight": 1,
+      "value": 26,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.02"
+      ]
+    }
+  }
+}

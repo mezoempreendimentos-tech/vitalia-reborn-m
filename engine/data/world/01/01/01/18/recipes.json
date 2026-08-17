@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "recipes": {
+    "sarn_18_oficio": {
+      "id": "sarn_18_oficio",
+      "vnum": "E010101180001",
+      "name": {
+        "pt": "mistura de conservação",
+        "en": "mistura de conservação"
+      },
+      "description_template": {
+        "pt": "Sal e alga preparados para conservar alimento e curativo.",
+        "en": "Sal e alga preparados para conservar alimento e curativo."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 17,
+      "difficulty": 10,
+      "station_required": "sarn-station-18",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "mineral",
+          "qty": 1,
+          "label_pt": "sal de véu",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101180001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "alga de névoa",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101180002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "água-mãe",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101180003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101180001",
+        "qty": 1
+      },
+      "lore": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+    }
+  }
+}

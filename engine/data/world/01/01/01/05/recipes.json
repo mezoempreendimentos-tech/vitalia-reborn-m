@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "recipes": {
+    "sarn_05_oficio": {
+      "id": "sarn_05_oficio",
+      "vnum": "E010101050001",
+      "name": {
+        "pt": "peixe curado",
+        "en": "peixe curado"
+      },
+      "description_template": {
+        "pt": "Provisão salgada que aguenta estrada, chuva e conversa longa.",
+        "en": "Provisão salgada que aguenta estrada, chuva e conversa longa."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 4,
+      "difficulty": 3,
+      "station_required": "sarn-station-05",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "food",
+          "qty": 1,
+          "label_pt": "peixe de corrente",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101050001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "mineral",
+          "qty": 1,
+          "label_pt": "sal de barcaça",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101050002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "salmoura de cais",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101050003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101050001",
+        "qty": 1
+      },
+      "lore": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+    }
+  }
+}

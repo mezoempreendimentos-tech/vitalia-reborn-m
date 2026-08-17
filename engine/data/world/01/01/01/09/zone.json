@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "zone_description": {
+    "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+    "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "marsh",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101090001",
+      "type": "mob",
+      "rooms": [
+        "R010101090002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101090002",
+      "type": "mob",
+      "rooms": [
+        "R010101090005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101090001",
+      "type": "node",
+      "rooms": [
+        "R010101090003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101090003",
+      "type": "node",
+      "rooms": [
+        "R010101090004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101090002",
+      "type": "node",
+      "rooms": [
+        "R010101090005"
+      ],
+      "qty": 1
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "recipes": {
+    "sarn_12_oficio": {
+      "id": "sarn_12_oficio",
+      "vnum": "E010101120001",
+      "name": {
+        "pt": "fivela de mula",
+        "en": "fivela de mula"
+      },
+      "description_template": {
+        "pt": "Fivela de cobre resistente a carga e mudança de clima.",
+        "en": "Fivela de cobre resistente a carga e mudança de clima."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 11,
+      "difficulty": 7,
+      "station_required": "sarn-station-12",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "metal",
+          "qty": 1,
+          "label_pt": "minério de cobre",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101120001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "mineral",
+          "qty": 1,
+          "label_pt": "sal de montanha",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101120002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "fuel",
+          "qty": 1,
+          "label_pt": "carvão de altura",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101120003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101120001",
+        "qty": 1
+      },
+      "lore": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+    }
+  }
+}

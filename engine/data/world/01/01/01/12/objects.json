@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "objects": {
+    "O010101120001": {
+      "vnum": "O010101120001",
+      "name": {
+        "pt": "fivela de mula",
+        "en": "fivela de mula"
+      },
+      "description": {
+        "pt": "Fivela de cobre resistente a carga e mudança de clima.",
+        "en": "Fivela de cobre resistente a carga e mudança de clima."
+      },
+      "category": "component",
+      "effects": {
+        "carry_bonus": 1
+      },
+      "weight": 1,
+      "value": 72,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.12"
+      ]
+    },
+    "O010101120002": {
+      "vnum": "O010101120002",
+      "name": {
+        "pt": "caderno de ofício — Passo de Rask",
+        "en": "caderno de ofício — Passo de Rask"
+      },
+      "description": {
+        "pt": "Anotações de Passo de Rask descrevem como transformar recursos locais em fivela de mula sem desperdiçar material.",
+        "en": "Anotações de Passo de Rask descrevem como transformar recursos locais em fivela de mula sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_12_oficio",
+      "weight": 1,
+      "value": 66,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.12"
+      ]
+    }
+  }
+}

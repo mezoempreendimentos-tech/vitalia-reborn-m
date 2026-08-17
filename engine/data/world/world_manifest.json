@@ -1,186 +1,249 @@
 {
-  "version": 1,
+  "version": 2,
+  "world": {
+    "id": "01",
+    "name": "Aetherion",
+    "systems": [
+      "time",
+      "seasons"
+    ]
+  },
+  "continents": [
+    {
+      "id": "01",
+      "name": "Thariel",
+      "season_profile": "coast-to-highland"
+    }
+  ],
+  "regions": [
+    {
+      "id": "01",
+      "continent": "01",
+      "name": "Marca de Sarn",
+      "macroclimate": "river-valley-coast-highland"
+    }
+  ],
   "limbo": "01/01/01/01",
   "zones": [
     {
       "id": 1,
-      "path": "01/02/01/01",
-      "vnum_base": "01020101",
-      "name": "Porta Calcinada",
-      "biome": "ruins",
-      "entry": "R010201010001",
-      "exit": "R010201010004"
+      "path": "01/01/01/02",
+      "vnum_base": "01010102",
+      "name": "Portão de Brasa",
+      "biome": "urban_gate",
+      "entry": "R010101020001",
+      "exit": "R010101020006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 2,
-      "path": "01/02/01/02",
-      "vnum_base": "01020102",
-      "name": "Mercado das Lanternas",
-      "biome": "urban",
-      "entry": "R010201020001",
-      "exit": "R010201020004"
+      "path": "01/01/01/03",
+      "vnum_base": "01010103",
+      "name": "Bairro dos Caldeireiros",
+      "biome": "industrial",
+      "entry": "R010101030001",
+      "exit": "R010101030006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 3,
-      "path": "01/02/01/03",
-      "vnum_base": "01020103",
-      "name": "Jardins de Aster",
-      "biome": "garden",
-      "entry": "R010201030001",
-      "exit": "R010201030004"
+      "path": "01/01/01/04",
+      "vnum_base": "01010104",
+      "name": "Feira das Sete Amarras",
+      "biome": "market",
+      "entry": "R010101040001",
+      "exit": "R010101040006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 4,
-      "path": "01/02/01/04",
-      "vnum_base": "01020104",
-      "name": "Pedreira de Vidro",
-      "biome": "quarry",
-      "entry": "R010201040001",
-      "exit": "R010201040004"
+      "path": "01/01/01/05",
+      "vnum_base": "01010105",
+      "name": "Cais de Vareta",
+      "biome": "river_dock",
+      "entry": "R010101050001",
+      "exit": "R010101050006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 5,
-      "path": "01/02/01/05",
-      "vnum_base": "01020105",
-      "name": "Pântano de Sal",
-      "biome": "marsh",
-      "entry": "R010201050001",
-      "exit": "R010201050004"
+      "path": "01/01/01/06",
+      "vnum_base": "01010106",
+      "name": "Várzea de Salgueiros",
+      "biome": "floodplain",
+      "entry": "R010101060001",
+      "exit": "R010101060006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 6,
-      "path": "01/02/02/01",
-      "vnum_base": "01020201",
-      "name": "Bosque de Vellum",
-      "biome": "forest",
-      "entry": "R010202010001",
-      "exit": "R010202010004"
+      "path": "01/01/01/07",
+      "vnum_base": "01010107",
+      "name": "Bosque de Tior",
+      "biome": "temperate_forest",
+      "entry": "R010101070001",
+      "exit": "R010101070006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 7,
-      "path": "01/02/02/02",
-      "vnum_base": "01020202",
-      "name": "Mosteiro do Sino Partido",
-      "biome": "monastery",
-      "entry": "R010202020001",
-      "exit": "R010202020004"
+      "path": "01/01/01/08",
+      "vnum_base": "01010108",
+      "name": "Pedreira da Lua Baixa",
+      "biome": "quarry",
+      "entry": "R010101080001",
+      "exit": "R010101080006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 8,
-      "path": "01/02/02/03",
-      "vnum_base": "01020203",
-      "name": "Ravina das Pontes Mortas",
-      "biome": "ravine",
-      "entry": "R010202030001",
-      "exit": "R010202030004"
+      "path": "01/01/01/09",
+      "vnum_base": "01010109",
+      "name": "Pântano de Neral",
+      "biome": "marsh",
+      "entry": "R010101090001",
+      "exit": "R010101090006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 9,
-      "path": "01/02/02/04",
-      "vnum_base": "01020204",
-      "name": "Vila de Ferrugem",
-      "biome": "industrial",
-      "entry": "R010202040001",
-      "exit": "R010202040004"
+      "path": "01/01/01/10",
+      "vnum_base": "01010110",
+      "name": "Ponte de Lodo",
+      "biome": "river-village",
+      "entry": "R010101100001",
+      "exit": "R010101100006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 10,
-      "path": "01/02/02/05",
-      "vnum_base": "01020205",
-      "name": "Campos de Íris Cinzenta",
+      "path": "01/01/01/11",
+      "vnum_base": "01010111",
+      "name": "Campos de Avelã",
       "biome": "plains",
-      "entry": "R010202050001",
-      "exit": "R010202050004"
+      "entry": "R010101110001",
+      "exit": "R010101110006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 11,
-      "path": "01/03/01/01",
-      "vnum_base": "01030101",
-      "name": "Estação Abandonada",
-      "biome": "rail",
-      "entry": "R010301010001",
-      "exit": "R010301010004"
+      "path": "01/01/01/12",
+      "vnum_base": "01010112",
+      "name": "Passo de Rask",
+      "biome": "mountain-pass",
+      "entry": "R010101120001",
+      "exit": "R010101120006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 12,
-      "path": "01/03/01/02",
-      "vnum_base": "01030102",
-      "name": "Catedral Submersa",
-      "biome": "flooded",
-      "entry": "R010301020001",
-      "exit": "R010301020004"
+      "path": "01/01/01/13",
+      "vnum_base": "01010113",
+      "name": "Mina da Veia Rubra",
+      "biome": "mine",
+      "entry": "R010101130001",
+      "exit": "R010101130006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 13,
-      "path": "01/03/01/03",
-      "vnum_base": "01030103",
-      "name": "Deserto das Agulhas",
-      "biome": "desert",
-      "entry": "R010301030001",
-      "exit": "R010301030004"
+      "path": "01/01/01/14",
+      "vnum_base": "01010114",
+      "name": "Mosteiro de Alva Funda",
+      "biome": "monastery",
+      "entry": "R010101140001",
+      "exit": "R010101140006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 14,
-      "path": "01/03/01/04",
-      "vnum_base": "01030104",
-      "name": "Fenda do Trovão",
-      "biome": "storm",
-      "entry": "R010301040001",
-      "exit": "R010301040004"
+      "path": "01/01/01/15",
+      "vnum_base": "01010115",
+      "name": "Ruínas de Orsen",
+      "biome": "ancient-ruins",
+      "entry": "R010101150001",
+      "exit": "R010101150006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 15,
-      "path": "01/03/01/05",
-      "vnum_base": "01030105",
-      "name": "Arquivo de Osso",
-      "biome": "catacomb",
-      "entry": "R010301050001",
-      "exit": "R010301050004"
+      "path": "01/01/01/16",
+      "vnum_base": "01010116",
+      "name": "Mata de Viga Negra",
+      "biome": "dark-forest",
+      "entry": "R010101160001",
+      "exit": "R010101160006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 16,
-      "path": "01/03/02/01",
-      "vnum_base": "01030201",
-      "name": "Porto de Nhal",
-      "biome": "coast",
-      "entry": "R010302010001",
-      "exit": "R010302010004"
+      "path": "01/01/01/17",
+      "vnum_base": "01010117",
+      "name": "Garganta de Teral",
+      "biome": "canyon",
+      "entry": "R010101170001",
+      "exit": "R010101170006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 17,
-      "path": "01/03/02/02",
-      "vnum_base": "01030202",
-      "name": "Floresta de Cobre",
-      "biome": "forest",
-      "entry": "R010302020001",
-      "exit": "R010302020004"
+      "path": "01/01/01/18",
+      "vnum_base": "01010118",
+      "name": "Salinas do Véu",
+      "biome": "salt-marsh",
+      "entry": "R010101180001",
+      "exit": "R010101180006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 18,
-      "path": "01/03/02/03",
-      "vnum_base": "01030203",
-      "name": "Observatório de Vael",
-      "biome": "mountain",
-      "entry": "R010302030001",
-      "exit": "R010302030004"
+      "path": "01/01/01/19",
+      "vnum_base": "01010119",
+      "name": "Enseada da Vigia",
+      "biome": "rocky-coast",
+      "entry": "R010101190001",
+      "exit": "R010101190006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 19,
-      "path": "01/03/02/04",
-      "vnum_base": "01030204",
-      "name": "Cripta das Marés",
-      "biome": "coast",
-      "entry": "R010302040001",
-      "exit": "R010302040004"
+      "path": "01/01/01/20",
+      "vnum_base": "01010120",
+      "name": "Observatório de Dhor",
+      "biome": "observatory",
+      "entry": "R010101200001",
+      "exit": "R010101200006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     },
     {
       "id": 20,
-      "path": "01/03/02/05",
-      "vnum_base": "01030205",
-      "name": "Coroa de Khar",
+      "path": "01/01/01/21",
+      "vnum_base": "01010121",
+      "name": "Cratera de Khar",
       "biome": "volcanic",
-      "entry": "R010302050001",
-      "exit": "R010302050004"
+      "entry": "R010101210001",
+      "exit": "R010101210006",
+      "region": "Marca de Sarn",
+      "continent": "Thariel"
     }
   ]
 }

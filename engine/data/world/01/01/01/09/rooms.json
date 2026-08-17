@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "rooms": {
+    "R010101090001": {
+      "vnum": "R010101090001",
+      "name": {
+        "pt": "Acesso a Pântano de Neral",
+        "en": "Acesso a Pântano de Neral"
+      },
+      "description": {
+        "pt": "A passarela de madeira afunda em pontos conhecidos, e a névoa deixa cada passo parecer uma escolha feita tarde demais.",
+        "en": "A passarela de madeira afunda em pontos conhecidos, e a névoa deixa cada passo parecer uma escolha feita tarde demais."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "east": "R010101090002",
+        "south": "R010101080006"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090002": {
+      "vnum": "R010101090002",
+      "name": {
+        "pt": "Memória de Pântano de Neral",
+        "en": "Memória de Pântano de Neral"
+      },
+      "description": {
+        "pt": "Estacas de osso marcam a parte firme; alguém pendura fitas novas nelas sempre que a água toma uma velha.",
+        "en": "Estacas de osso marcam a parte firme; alguém pendura fitas novas nelas sempre que a água toma uma velha."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "west": "R010101090001",
+        "north": "R010101090003",
+        "east": "R010101090004"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090003": {
+      "vnum": "R010101090003",
+      "name": {
+        "pt": "Trabalho de Pântano de Neral",
+        "en": "Trabalho de Pântano de Neral"
+      },
+      "description": {
+        "pt": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação.",
+        "en": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "south": "R010101090002",
+        "east": "R010101090005",
+        "north": "R010101090007"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090004": {
+      "vnum": "R010101090004",
+      "name": {
+        "pt": "Ofício de Pântano de Neral",
+        "en": "Ofício de Pântano de Neral"
+      },
+      "description": {
+        "pt": "Uma prensa de turfa, coberta por lona encerada, transforma fibra e lama em briquetes que queimam sem pressa.",
+        "en": "Uma prensa de turfa, coberta por lona encerada, transforma fibra e lama em briquetes que queimam sem pressa."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "west": "R010101090002",
+        "north": "R010101090006"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090005": {
+      "vnum": "R010101090005",
+      "name": {
+        "pt": "Margem de Pântano de Neral",
+        "en": "Margem de Pântano de Neral"
+      },
+      "description": {
+        "pt": "Uma sanguessuga de lodo espera onde a passarela está mais bonita do que deveria estar.",
+        "en": "Uma sanguessuga de lodo espera onde a passarela está mais bonita do que deveria estar."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "west": "R010101090003"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090006": {
+      "vnum": "R010101090006",
+      "name": {
+        "pt": "Estrada de Pântano de Neral",
+        "en": "Estrada de Pântano de Neral"
+      },
+      "description": {
+        "pt": "A névoa se rompe junto a um aterro de pedra que leva à antiga ponte do lodo.",
+        "en": "A névoa se rompe junto a um aterro de pedra que leva à antiga ponte do lodo."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "south": "R010101090004",
+        "north": "R010101100001",
+        "west": "R010101090008"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090007": {
+      "vnum": "R010101090007",
+      "name": {
+        "pt": "Vestígio de Pântano de Neral",
+        "en": "Vestígio de Pântano de Neral"
+      },
+      "description": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "south": "R010101090003",
+        "east": "R010101090008"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101090008": {
+      "vnum": "R010101090008",
+      "name": {
+        "pt": "Travessa de Pântano de Neral",
+        "en": "Travessa de Pântano de Neral"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Pântano de Neral à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Pântano de Neral à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "exits": {
+        "west": "R010101090007",
+        "east": "R010101090006"
+      },
+      "components": {
+        "Environment": {
+          "light": "murky",
+          "weather": "cold-fog",
+          "terrain": "peat-marsh"
+        },
+        "Lore": {
+          "hint": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

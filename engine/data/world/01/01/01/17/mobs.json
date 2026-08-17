@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "mobs": {
+    "M010101170001": {
+      "vnum": "M010101170001",
+      "name": {
+        "pt": "cordeiro de teral",
+        "en": "cordeiro de teral"
+      },
+      "description": {
+        "pt": "O artesão fala baixo, mas seus nós são respostas completas.",
+        "en": "O artesão fala baixo, mas seus nós são respostas completas."
+      },
+      "aliases": [
+        "cordeiro",
+        "de",
+        "teral"
+      ],
+      "level": 17,
+      "health": 171,
+      "xp": 74,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.17"
+      ]
+    },
+    "M010101170002": {
+      "vnum": "M010101170002",
+      "name": {
+        "pt": "saqueador de penhasco",
+        "en": "saqueador de penhasco"
+      },
+      "description": {
+        "pt": "Ele sempre oferece ajuda depois de cortar a corda.",
+        "en": "Ele sempre oferece ajuda depois de cortar a corda."
+      },
+      "aliases": [
+        "saqueador",
+        "de",
+        "penhasco"
+      ],
+      "level": 18,
+      "health": 210,
+      "xp": 94,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.17"
+      ]
+    }
+  }
+}

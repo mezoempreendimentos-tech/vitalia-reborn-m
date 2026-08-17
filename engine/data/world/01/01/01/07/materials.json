@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "materials": {
+    "A010101070001": {
+      "vnum": "A010101070001",
+      "name": {
+        "pt": "madeira de tior",
+        "en": "madeira de tior"
+      },
+      "name_plural": {
+        "pt": "madeira de tior",
+        "en": "madeira de tior"
+      },
+      "category": "wood",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "weight": 1,
+      "value": 18,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.07",
+        "resource.wood"
+      ],
+      "flavor": {
+        "pt": "Madeira reta, boa para cabos, escudos leves e traves.",
+        "en": "Madeira reta, boa para cabos, escudos leves e traves."
+      }
+    },
+    "A010101070002": {
+      "vnum": "A010101070002",
+      "name": {
+        "pt": "seiva de tior",
+        "en": "seiva de tior"
+      },
+      "name_plural": {
+        "pt": "seiva de tior",
+        "en": "seiva de tior"
+      },
+      "category": "reagent",
+      "effects": {
+        "heal_power": 1
+      },
+      "weight": 1,
+      "value": 18,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.07",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Seiva âmbar que endurece depressa fora da casca.",
+        "en": "Seiva âmbar que endurece depressa fora da casca."
+      }
+    },
+    "A010101070003": {
+      "vnum": "A010101070003",
+      "name": {
+        "pt": "cordão de oficina",
+        "en": "cordão de oficina"
+      },
+      "name_plural": {
+        "pt": "cordão de oficina",
+        "en": "cordão de oficina"
+      },
+      "category": "fiber",
+      "effects": {},
+      "weight": 1,
+      "value": 18,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.07",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Cordão de tração mantido no cavalete por quem trabalha no bosque.",
+        "en": "Cordão de tração mantido no cavalete por quem trabalha no bosque."
+      }
+    }
+  }
+}

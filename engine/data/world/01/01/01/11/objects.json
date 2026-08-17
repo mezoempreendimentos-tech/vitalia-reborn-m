@@ -1,0 +1,53 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "objects": {
+    "O010101110001": {
+      "vnum": "O010101110001",
+      "name": {
+        "pt": "pastilha de mel",
+        "en": "pastilha de mel"
+      },
+      "description": {
+        "pt": "Doce compacto que devolve fôlego em subida longa.",
+        "en": "Doce compacto que devolve fôlego em subida longa."
+      },
+      "category": "food",
+      "effects": {
+        "satiety": 14,
+        "hp_bonus": 3
+      },
+      "weight": 1,
+      "value": 67,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.11"
+      ]
+    },
+    "O010101110002": {
+      "vnum": "O010101110002",
+      "name": {
+        "pt": "caderno de ofício — Campos de Avelã",
+        "en": "caderno de ofício — Campos de Avelã"
+      },
+      "description": {
+        "pt": "Anotações de Campos de Avelã descrevem como transformar recursos locais em pastilha de mel sem desperdiçar material.",
+        "en": "Anotações de Campos de Avelã descrevem como transformar recursos locais em pastilha de mel sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_11_oficio",
+      "weight": 1,
+      "value": 62,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.11"
+      ]
+    }
+  }
+}

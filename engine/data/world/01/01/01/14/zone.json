@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/14",
+  "zone_name": {
+    "pt": "Mosteiro de Alva Funda",
+    "en": "Mosteiro de Alva Funda"
+  },
+  "zone_description": {
+    "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+    "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "monastery",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101140001",
+      "type": "mob",
+      "rooms": [
+        "R010101140002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101140002",
+      "type": "mob",
+      "rooms": [
+        "R010101140005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101140001",
+      "type": "node",
+      "rooms": [
+        "R010101140003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101140003",
+      "type": "node",
+      "rooms": [
+        "R010101140004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101140002",
+      "type": "node",
+      "rooms": [
+        "R010101140005"
+      ],
+      "qty": 1
+    }
+  ]
+}

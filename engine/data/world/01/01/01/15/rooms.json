@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "rooms": {
+    "R010101150001": {
+      "vnum": "R010101150001",
+      "name": {
+        "pt": "Acesso a Ruínas de Orsen",
+        "en": "Acesso a Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Arcos quebrados atravessam a encosta como costelas; a água ainda escolhe alguns deles para continuar seu caminho.",
+        "en": "Arcos quebrados atravessam a encosta como costelas; a água ainda escolhe alguns deles para continuar seu caminho."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "east": "R010101150002",
+        "south": "R010101140006"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150002": {
+      "vnum": "R010101150002",
+      "name": {
+        "pt": "Memória de Ruínas de Orsen",
+        "en": "Memória de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Um mosaico de peixes azuis permanece inteiro num trecho onde todo o resto caiu, embora ninguém se lembre de um mar tão perto.",
+        "en": "Um mosaico de peixes azuis permanece inteiro num trecho onde todo o resto caiu, embora ninguém se lembre de um mar tão perto."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "west": "R010101150001",
+        "north": "R010101150003",
+        "east": "R010101150004"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150003": {
+      "vnum": "R010101150003",
+      "name": {
+        "pt": "Trabalho de Ruínas de Orsen",
+        "en": "Trabalho de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho.",
+        "en": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "south": "R010101150002",
+        "east": "R010101150005",
+        "north": "R010101150007"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150004": {
+      "vnum": "R010101150004",
+      "name": {
+        "pt": "Ofício de Ruínas de Orsen",
+        "en": "Ofício de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado.",
+        "en": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "west": "R010101150002",
+        "north": "R010101150006"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150005": {
+      "vnum": "R010101150005",
+      "name": {
+        "pt": "Margem de Ruínas de Orsen",
+        "en": "Margem de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica.",
+        "en": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "west": "R010101150003"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150006": {
+      "vnum": "R010101150006",
+      "name": {
+        "pt": "Estrada de Ruínas de Orsen",
+        "en": "Estrada de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Raízes grossas tomam a estrada onde a mata de Viga Negra começa a engolir o aqueduto.",
+        "en": "Raízes grossas tomam a estrada onde a mata de Viga Negra começa a engolir o aqueduto."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "south": "R010101150004",
+        "north": "R010101160001",
+        "west": "R010101150008"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150007": {
+      "vnum": "R010101150007",
+      "name": {
+        "pt": "Vestígio de Ruínas de Orsen",
+        "en": "Vestígio de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "south": "R010101150003",
+        "east": "R010101150008"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101150008": {
+      "vnum": "R010101150008",
+      "name": {
+        "pt": "Travessa de Ruínas de Orsen",
+        "en": "Travessa de Ruínas de Orsen"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Ruínas de Orsen à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Ruínas de Orsen à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+      },
+      "exits": {
+        "west": "R010101150007",
+        "east": "R010101150006"
+      },
+      "components": {
+        "Environment": {
+          "light": "broken-sun",
+          "weather": "dripping",
+          "terrain": "aqueduct"
+        },
+        "Lore": {
+          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

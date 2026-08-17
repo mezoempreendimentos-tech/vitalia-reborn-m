@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "zone_description": {
+    "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+    "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "quarry",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101080001",
+      "type": "mob",
+      "rooms": [
+        "R010101080002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101080002",
+      "type": "mob",
+      "rooms": [
+        "R010101080005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101080001",
+      "type": "node",
+      "rooms": [
+        "R010101080003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101080003",
+      "type": "node",
+      "rooms": [
+        "R010101080004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101080002",
+      "type": "node",
+      "rooms": [
+        "R010101080005"
+      ],
+      "qty": 1
+    }
+  ]
+}

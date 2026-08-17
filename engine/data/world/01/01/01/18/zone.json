@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "zone_description": {
+    "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+    "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "salt-marsh",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101180001",
+      "type": "mob",
+      "rooms": [
+        "R010101180002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101180002",
+      "type": "mob",
+      "rooms": [
+        "R010101180005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101180001",
+      "type": "node",
+      "rooms": [
+        "R010101180003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101180003",
+      "type": "node",
+      "rooms": [
+        "R010101180004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101180002",
+      "type": "node",
+      "rooms": [
+        "R010101180005"
+      ],
+      "qty": 1
+    }
+  ]
+}

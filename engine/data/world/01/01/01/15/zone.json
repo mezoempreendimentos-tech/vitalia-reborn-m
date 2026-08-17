@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/15",
+  "zone_name": {
+    "pt": "Ruínas de Orsen",
+    "en": "Ruínas de Orsen"
+  },
+  "zone_description": {
+    "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+    "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "ancient-ruins",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101150001",
+      "type": "mob",
+      "rooms": [
+        "R010101150002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101150002",
+      "type": "mob",
+      "rooms": [
+        "R010101150005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101150001",
+      "type": "node",
+      "rooms": [
+        "R010101150003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101150003",
+      "type": "node",
+      "rooms": [
+        "R010101150004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101150002",
+      "type": "node",
+      "rooms": [
+        "R010101150005"
+      ],
+      "qty": 1
+    }
+  ]
+}

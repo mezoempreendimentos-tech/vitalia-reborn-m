@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "nodes": {
+    "N010101130001": {
+      "vnum": "N010101130001",
+      "name": {
+        "pt": "fonte de ferro rubro",
+        "en": "fonte de ferro rubro"
+      },
+      "description": {
+        "pt": "Veios de ferro rubro atravessam a parede como nervos expostos, exigindo golpe paciente para não contaminar a carga.",
+        "en": "Veios de ferro rubro atravessam a parede como nervos expostos, exigindo golpe paciente para não contaminar a carga."
+      },
+      "flavor": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "kind": "gatherable",
+      "resource": "ferro rubro",
+      "room": "R010101130003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101130001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 12,
+        "difficulty": 7,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 21,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "ferro rubro",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101130002": {
+      "vnum": "N010101130002",
+      "name": {
+        "pt": "depósito de pó de hematita",
+        "en": "depósito de pó de hematita"
+      },
+      "description": {
+        "pt": "Um rato de mina rói sacos de minério e dentes de quem encurrala sua ninhada.",
+        "en": "Um rato de mina rói sacos de minério e dentes de quem encurrala sua ninhada."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Mina da Veia Rubra cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Mina da Veia Rubra cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "pó de hematita",
+      "room": "R010101130005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101130002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 12,
+        "difficulty": 8,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 23,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "pó de hematita",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101130003": {
+      "vnum": "N010101130003",
+      "name": {
+        "pt": "estação de ofício — Mina da Veia Rubra",
+        "en": "estação de ofício — Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "O separador de minério usa calha e ímã; ninguém trabalha nele sem lavar as mãos primeiro.",
+        "en": "O separador de minério usa calha e ímã; ninguém trabalha nele sem lavar as mãos primeiro."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101130004",
+      "tags": [
+        "sarn-station-13",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101130003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "mina da veia rubra"
+      ],
+      "current_resource": 100
+    }
+  }
+}

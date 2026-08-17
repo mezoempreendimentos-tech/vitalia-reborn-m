@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "mobs": {
+    "M010101080001": {
+      "vnum": "M010101080001",
+      "name": {
+        "pt": "pedreira da lua",
+        "en": "pedreira da lua"
+      },
+      "description": {
+        "pt": "O mestre de turno conversa com a pedra antes de escolher onde bater.",
+        "en": "O mestre de turno conversa com a pedra antes de escolher onde bater."
+      },
+      "aliases": [
+        "pedreira",
+        "da",
+        "lua"
+      ],
+      "level": 8,
+      "health": 99,
+      "xp": 38,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.08"
+      ]
+    },
+    "M010101080002": {
+      "vnum": "M010101080002",
+      "name": {
+        "pt": "ladrão de dinamite",
+        "en": "ladrão de dinamite"
+      },
+      "description": {
+        "pt": "Ele confunde coragem com não saber quando correr.",
+        "en": "Ele confunde coragem com não saber quando correr."
+      },
+      "aliases": [
+        "ladrão",
+        "de",
+        "dinamite"
+      ],
+      "level": 9,
+      "health": 120,
+      "xp": 49,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.08"
+      ]
+    }
+  }
+}

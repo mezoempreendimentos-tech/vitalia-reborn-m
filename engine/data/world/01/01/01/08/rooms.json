@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "rooms": {
+    "R010101080001": {
+      "vnum": "R010101080001",
+      "name": {
+        "pt": "Acesso a Pedreira da Lua Baixa",
+        "en": "Acesso a Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "A pedreira abre a encosta em degraus, todos pálidos sob o sol, como se a montanha tivesse sido cortada em páginas.",
+        "en": "A pedreira abre a encosta em degraus, todos pálidos sob o sol, como se a montanha tivesse sido cortada em páginas."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "east": "R010101080002",
+        "south": "R010101070006"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080002": {
+      "vnum": "R010101080002",
+      "name": {
+        "pt": "Memória de Pedreira da Lua Baixa",
+        "en": "Memória de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "No paredão principal, um veio em forma de lua foi deixado intacto por ordem de um mestre cuja placa já perdeu as letras.",
+        "en": "No paredão principal, um veio em forma de lua foi deixado intacto por ordem de um mestre cuja placa já perdeu as letras."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "west": "R010101080001",
+        "north": "R010101080003",
+        "east": "R010101080004"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080003": {
+      "vnum": "R010101080003",
+      "name": {
+        "pt": "Trabalho de Pedreira da Lua Baixa",
+        "en": "Trabalho de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa.",
+        "en": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "south": "R010101080002",
+        "east": "R010101080005",
+        "north": "R010101080007"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080004": {
+      "vnum": "R010101080004",
+      "name": {
+        "pt": "Ofício de Pedreira da Lua Baixa",
+        "en": "Ofício de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos.",
+        "en": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "west": "R010101080002",
+        "north": "R010101080006"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080005": {
+      "vnum": "R010101080005",
+      "name": {
+        "pt": "Margem de Pedreira da Lua Baixa",
+        "en": "Margem de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam.",
+        "en": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "west": "R010101080003"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080006": {
+      "vnum": "R010101080006",
+      "name": {
+        "pt": "Estrada de Pedreira da Lua Baixa",
+        "en": "Estrada de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Uma escada de pedra conduz a passagens mais escuras, de onde sopra o ar de Rask.",
+        "en": "Uma escada de pedra conduz a passagens mais escuras, de onde sopra o ar de Rask."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "south": "R010101080004",
+        "north": "R010101090001",
+        "west": "R010101080008"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080007": {
+      "vnum": "R010101080007",
+      "name": {
+        "pt": "Vestígio de Pedreira da Lua Baixa",
+        "en": "Vestígio de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "south": "R010101080003",
+        "east": "R010101080008"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101080008": {
+      "vnum": "R010101080008",
+      "name": {
+        "pt": "Travessa de Pedreira da Lua Baixa",
+        "en": "Travessa de Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Pedreira da Lua Baixa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Pedreira da Lua Baixa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "exits": {
+        "west": "R010101080007",
+        "east": "R010101080006"
+      },
+      "components": {
+        "Environment": {
+          "light": "pale",
+          "weather": "stone-dust",
+          "terrain": "limestone-slope"
+        },
+        "Lore": {
+          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

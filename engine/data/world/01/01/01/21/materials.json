@@ -1,0 +1,89 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "materials": {
+    "A010101210001": {
+      "vnum": "A010101210001",
+      "name": {
+        "pt": "obsidiana de khar",
+        "en": "obsidiana de khar"
+      },
+      "name_plural": {
+        "pt": "obsidiana de khar",
+        "en": "obsidiana de khar"
+      },
+      "category": "crystal",
+      "effects": {
+        "damage": 3,
+        "magic": 1
+      },
+      "weight": 1,
+      "value": 46,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.21",
+        "resource.crystal"
+      ],
+      "flavor": {
+        "pt": "Vidro vulcânico de aresta viva, instável junto a fontes de calor intenso.",
+        "en": "Vidro vulcânico de aresta viva, instável junto a fontes de calor intenso."
+      }
+    },
+    "A010101210002": {
+      "vnum": "A010101210002",
+      "name": {
+        "pt": "cinza de khar",
+        "en": "cinza de khar"
+      },
+      "name_plural": {
+        "pt": "cinza de khar",
+        "en": "cinza de khar"
+      },
+      "category": "reagent",
+      "effects": {
+        "fire_resist": 2
+      },
+      "weight": 1,
+      "value": 46,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.21",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Cinza mineral recolhida em frasco selado para não contaminar provisões.",
+        "en": "Cinza mineral recolhida em frasco selado para não contaminar provisões."
+      }
+    },
+    "A010101210003": {
+      "vnum": "A010101210003",
+      "name": {
+        "pt": "areia vulcânica",
+        "en": "areia vulcânica"
+      },
+      "name_plural": {
+        "pt": "areia vulcânica",
+        "en": "areia vulcânica"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 46,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.21",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Areia de lapidação mantida seca sob a proteção de pedra.",
+        "en": "Areia de lapidação mantida seca sob a proteção de pedra."
+      }
+    }
+  }
+}

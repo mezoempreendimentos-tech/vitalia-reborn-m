@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/03",
+  "zone_name": {
+    "pt": "Bairro dos Caldeireiros",
+    "en": "Bairro dos Caldeireiros"
+  },
+  "materials": {
+    "A010101030001": {
+      "vnum": "A010101030001",
+      "name": {
+        "pt": "apara de cobre",
+        "en": "apara de cobre"
+      },
+      "name_plural": {
+        "pt": "apara de cobre",
+        "en": "apara de cobre"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 1
+      },
+      "weight": 1,
+      "value": 10,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.03",
+        "resource.metal"
+      ],
+      "flavor": {
+        "pt": "Cobre reaproveitável, ainda marcado pelo martelo de outra vida.",
+        "en": "Cobre reaproveitável, ainda marcado pelo martelo de outra vida."
+      }
+    },
+    "A010101030002": {
+      "vnum": "A010101030002",
+      "name": {
+        "pt": "carvão de fole",
+        "en": "carvão de fole"
+      },
+      "name_plural": {
+        "pt": "carvão de fole",
+        "en": "carvão de fole"
+      },
+      "category": "fuel",
+      "effects": {
+        "craft_power": 1
+      },
+      "weight": 1,
+      "value": 10,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.03",
+        "resource.fuel"
+      ],
+      "flavor": {
+        "pt": "Carvão miúdo, escolhido para manter o calor sem rachar peças finas.",
+        "en": "Carvão miúdo, escolhido para manter o calor sem rachar peças finas."
+      }
+    },
+    "A010101030003": {
+      "vnum": "A010101030003",
+      "name": {
+        "pt": "fluxo de estanho",
+        "en": "fluxo de estanho"
+      },
+      "name_plural": {
+        "pt": "fluxo de estanho",
+        "en": "fluxo de estanho"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 10,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.03",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Um pó de liga usado em pouca quantidade e sob muita vigilância.",
+        "en": "Um pó de liga usado em pouca quantidade e sob muita vigilância."
+      }
+    }
+  }
+}

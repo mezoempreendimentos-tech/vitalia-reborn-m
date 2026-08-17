@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "mobs": {
+    "M010101190001": {
+      "vnum": "M010101190001",
+      "name": {
+        "pt": "vigia sem telhado",
+        "en": "vigia sem telhado"
+      },
+      "description": {
+        "pt": "Ela registra navios que ninguém no porto admite ter visto.",
+        "en": "Ela registra navios que ninguém no porto admite ter visto."
+      },
+      "aliases": [
+        "vigia",
+        "sem",
+        "telhado"
+      ],
+      "level": 19,
+      "health": 187,
+      "xp": 82,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.19"
+      ]
+    },
+    "M010101190002": {
+      "vnum": "M010101190002",
+      "name": {
+        "pt": "saqueador de naufrágio",
+        "en": "saqueador de naufrágio"
+      },
+      "description": {
+        "pt": "Ele sabe o valor de um caixote, mas não o peso de um nome.",
+        "en": "Ele sabe o valor de um caixote, mas não o peso de um nome."
+      },
+      "aliases": [
+        "saqueador",
+        "de",
+        "naufrágio"
+      ],
+      "level": 20,
+      "health": 230,
+      "xp": 104,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.19"
+      ]
+    }
+  }
+}

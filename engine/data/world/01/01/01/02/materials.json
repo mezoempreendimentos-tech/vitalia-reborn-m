@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/02",
+  "zone_name": {
+    "pt": "Portão de Brasa",
+    "en": "Portão de Brasa"
+  },
+  "materials": {
+    "A010101020001": {
+      "vnum": "A010101020001",
+      "name": {
+        "pt": "lenha de braseiro",
+        "en": "lenha de braseiro"
+      },
+      "name_plural": {
+        "pt": "lenha de braseiro",
+        "en": "lenha de braseiro"
+      },
+      "category": "wood",
+      "effects": {
+        "warmth": 1
+      },
+      "weight": 1,
+      "value": 8,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.02",
+        "resource.wood"
+      ],
+      "flavor": {
+        "pt": "Madeira de poda urbana, seca pela fumaça das rondas.",
+        "en": "Madeira de poda urbana, seca pela fumaça das rondas."
+      }
+    },
+    "A010101020002": {
+      "vnum": "A010101020002",
+      "name": {
+        "pt": "fuligem de muralha",
+        "en": "fuligem de muralha"
+      },
+      "name_plural": {
+        "pt": "fuligem de muralha",
+        "en": "fuligem de muralha"
+      },
+      "category": "reagent",
+      "effects": {
+        "fire_resist": 1
+      },
+      "weight": 1,
+      "value": 8,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.02",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pó negro recolhido onde o primeiro incêndio não conseguiu alcançar.",
+        "en": "Pó negro recolhido onde o primeiro incêndio não conseguiu alcançar."
+      }
+    },
+    "A010101020003": {
+      "vnum": "A010101020003",
+      "name": {
+        "pt": "óleo de dobradiça",
+        "en": "óleo de dobradiça"
+      },
+      "name_plural": {
+        "pt": "óleo de dobradiça",
+        "en": "óleo de dobradiça"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 8,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.02",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "O óleo espesso mantém o ferro em movimento, mesmo no inverno.",
+        "en": "O óleo espesso mantém o ferro em movimento, mesmo no inverno."
+      }
+    }
+  }
+}

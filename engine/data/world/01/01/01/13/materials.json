@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "materials": {
+    "A010101130001": {
+      "vnum": "A010101130001",
+      "name": {
+        "pt": "ferro rubro",
+        "en": "ferro rubro"
+      },
+      "name_plural": {
+        "pt": "ferro rubro",
+        "en": "ferro rubro"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 2
+      },
+      "weight": 1,
+      "value": 30,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.13",
+        "resource.metal"
+      ],
+      "flavor": {
+        "pt": "Minério ferruginoso de cor intensa, próprio para liga de ferramenta.",
+        "en": "Minério ferruginoso de cor intensa, próprio para liga de ferramenta."
+      }
+    },
+    "A010101130002": {
+      "vnum": "A010101130002",
+      "name": {
+        "pt": "pó de hematita",
+        "en": "pó de hematita"
+      },
+      "name_plural": {
+        "pt": "pó de hematita",
+        "en": "pó de hematita"
+      },
+      "category": "reagent",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "weight": 1,
+      "value": 30,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.13",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pó mineral separado do minério limpo e usado em têmpera.",
+        "en": "Pó mineral separado do minério limpo e usado em têmpera."
+      }
+    },
+    "A010101130003": {
+      "vnum": "A010101130003",
+      "name": {
+        "pt": "água de calha",
+        "en": "água de calha"
+      },
+      "name_plural": {
+        "pt": "água de calha",
+        "en": "água de calha"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 30,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.13",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Água mineral filtrada pelo separador da mina.",
+        "en": "Água mineral filtrada pelo separador da mina."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/03",
+  "zone_name": {
+    "pt": "Bairro dos Caldeireiros",
+    "en": "Bairro dos Caldeireiros"
+  },
+  "recipes": {
+    "sarn_03_oficio": {
+      "id": "sarn_03_oficio",
+      "vnum": "E010101030001",
+      "name": {
+        "pt": "rebite de cobre",
+        "en": "rebite de cobre"
+      },
+      "description_template": {
+        "pt": "Peça de fixação para reparos de campo e ferragens honestas.",
+        "en": "Peça de fixação para reparos de campo e ferragens honestas."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 2,
+      "difficulty": 2,
+      "station_required": "sarn-station-03",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "metal",
+          "qty": 1,
+          "label_pt": "apara de cobre",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101030001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "fuel",
+          "qty": 1,
+          "label_pt": "carvão de fole",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101030002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "fluxo de estanho",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101030003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101030001",
+        "qty": 1
+      },
+      "lore": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+    }
+  }
+}

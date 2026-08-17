@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "objects": {
+    "O010101160001": {
+      "vnum": "O010101160001",
+      "name": {
+        "pt": "verniz de viga",
+        "en": "verniz de viga"
+      },
+      "description": {
+        "pt": "Verniz espesso que protege equipamento contra água e sal.",
+        "en": "Verniz espesso que protege equipamento contra água e sal."
+      },
+      "category": "utility",
+      "effects": {
+        "water_resist": 2
+      },
+      "weight": 1,
+      "value": 92,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.16"
+      ]
+    },
+    "O010101160002": {
+      "vnum": "O010101160002",
+      "name": {
+        "pt": "caderno de ofício — Mata de Viga Negra",
+        "en": "caderno de ofício — Mata de Viga Negra"
+      },
+      "description": {
+        "pt": "Anotações de Mata de Viga Negra descrevem como transformar recursos locais em verniz de viga sem desperdiçar material.",
+        "en": "Anotações de Mata de Viga Negra descrevem como transformar recursos locais em verniz de viga sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_16_oficio",
+      "weight": 1,
+      "value": 82,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.16"
+      ]
+    }
+  }
+}

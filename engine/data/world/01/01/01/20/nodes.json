@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/20",
+  "zone_name": {
+    "pt": "Observatório de Dhor",
+    "en": "Observatório de Dhor"
+  },
+  "nodes": {
+    "N010101200001": {
+      "vnum": "N010101200001",
+      "name": {
+        "pt": "fonte de vidro-estelar",
+        "en": "fonte de vidro-estelar"
+      },
+      "description": {
+        "pt": "Cacos de vidro-estelar são recolhidos das lentes quebradas, separados por cor e pelo modo como seguram a luz.",
+        "en": "Cacos de vidro-estelar são recolhidos das lentes quebradas, separados por cor e pelo modo como seguram a luz."
+      },
+      "flavor": {
+        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
+        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+      },
+      "kind": "gatherable",
+      "resource": "vidro-estelar",
+      "room": "R010101200003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101200001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 19,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 28,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "vidro-estelar",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101200002": {
+      "vnum": "N010101200002",
+      "name": {
+        "pt": "depósito de pó de meteorito",
+        "en": "depósito de pó de meteorito"
+      },
+      "description": {
+        "pt": "Um colecionador de órbitas tenta arrancar placas inteiras para vendê-las a quem chama conhecimento de decoração.",
+        "en": "Um colecionador de órbitas tenta arrancar placas inteiras para vendê-las a quem chama conhecimento de decoração."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Observatório de Dhor cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Observatório de Dhor cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "pó de meteorito",
+      "room": "R010101200005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101200002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 19,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 30,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "pó de meteorito",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101200003": {
+      "vnum": "N010101200003",
+      "name": {
+        "pt": "estação de ofício — Observatório de Dhor",
+        "en": "estação de ofício — Observatório de Dhor"
+      },
+      "description": {
+        "pt": "A bancada ótica conserva pinças, pó abrasivo e uma lâmpada cuja chama não se inclina com o vento.",
+        "en": "A bancada ótica conserva pinças, pó abrasivo e uma lâmpada cuja chama não se inclina com o vento."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101200004",
+      "tags": [
+        "sarn-station-20",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101200003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "observatório de dhor"
+      ],
+      "current_resource": 100
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "zone_description": {
+    "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
+    "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "canyon",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101170001",
+      "type": "mob",
+      "rooms": [
+        "R010101170002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101170002",
+      "type": "mob",
+      "rooms": [
+        "R010101170005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101170001",
+      "type": "node",
+      "rooms": [
+        "R010101170003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101170003",
+      "type": "node",
+      "rooms": [
+        "R010101170004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101170002",
+      "type": "node",
+      "rooms": [
+        "R010101170005"
+      ],
+      "qty": 1
+    }
+  ]
+}

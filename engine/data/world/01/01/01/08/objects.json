@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/08",
+  "zone_name": {
+    "pt": "Pedreira da Lua Baixa",
+    "en": "Pedreira da Lua Baixa"
+  },
+  "objects": {
+    "O010101080001": {
+      "vnum": "O010101080001",
+      "name": {
+        "pt": "argamassa de vigia",
+        "en": "argamassa de vigia"
+      },
+      "description": {
+        "pt": "Mistura de reparo para muralha, abrigo e fundação de campo.",
+        "en": "Mistura de reparo para muralha, abrigo e fundação de campo."
+      },
+      "category": "component",
+      "effects": {
+        "armor_bonus": 2
+      },
+      "weight": 1,
+      "value": 52,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.08"
+      ]
+    },
+    "O010101080002": {
+      "vnum": "O010101080002",
+      "name": {
+        "pt": "caderno de ofício — Pedreira da Lua Baixa",
+        "en": "caderno de ofício — Pedreira da Lua Baixa"
+      },
+      "description": {
+        "pt": "Anotações de Pedreira da Lua Baixa descrevem como transformar recursos locais em argamassa de vigia sem desperdiçar material.",
+        "en": "Anotações de Pedreira da Lua Baixa descrevem como transformar recursos locais em argamassa de vigia sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_08_oficio",
+      "weight": 1,
+      "value": 50,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.08"
+      ]
+    }
+  }
+}

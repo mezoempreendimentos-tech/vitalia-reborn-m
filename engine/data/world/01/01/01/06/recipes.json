@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "recipes": {
+    "sarn_06_oficio": {
+      "id": "sarn_06_oficio",
+      "vnum": "E010101060001",
+      "name": {
+        "pt": "bolo de cevada",
+        "en": "bolo de cevada"
+      },
+      "description_template": {
+        "pt": "Pão denso de viagem, embrulhado em junco para não esfarelar.",
+        "en": "Pão denso de viagem, embrulhado em junco para não esfarelar."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 5,
+      "difficulty": 4,
+      "station_required": "sarn-station-06",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "grain",
+          "qty": 1,
+          "label_pt": "cevada de várzea",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101060001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "junco de margem",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101060002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "água de sarna",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101060003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101060001",
+        "qty": 1
+      },
+      "lore": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+    }
+  }
+}

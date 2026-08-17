@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "zone_description": {
+    "pt": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo.",
+    "en": "A floresta toma ferramentas deixadas à noite, mas devolve aquelas que alguém procura sem mentir sobre o motivo."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "dark-forest",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101160001",
+      "type": "mob",
+      "rooms": [
+        "R010101160002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101160002",
+      "type": "mob",
+      "rooms": [
+        "R010101160005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101160001",
+      "type": "node",
+      "rooms": [
+        "R010101160003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101160003",
+      "type": "node",
+      "rooms": [
+        "R010101160004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101160002",
+      "type": "node",
+      "rooms": [
+        "R010101160005"
+      ],
+      "qty": 1
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "mobs": {
+    "M010101120001": {
+      "vnum": "M010101120001",
+      "name": {
+        "pt": "muleteiro de rask",
+        "en": "muleteiro de rask"
+      },
+      "description": {
+        "pt": "Ele escuta ferradura frouxa antes de qualquer outro som.",
+        "en": "Ele escuta ferradura frouxa antes de qualquer outro som."
+      },
+      "aliases": [
+        "muleteiro",
+        "de",
+        "rask"
+      ],
+      "level": 12,
+      "health": 131,
+      "xp": 54,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.12"
+      ]
+    },
+    "M010101120002": {
+      "vnum": "M010101120002",
+      "name": {
+        "pt": "corvo de carga",
+        "en": "corvo de carga"
+      },
+      "description": {
+        "pt": "O bico sabe abrir nó que marinheiro jurou seguro.",
+        "en": "O bico sabe abrir nó que marinheiro jurou seguro."
+      },
+      "aliases": [
+        "corvo",
+        "de",
+        "carga"
+      ],
+      "level": 13,
+      "health": 160,
+      "xp": 69,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.12"
+      ]
+    }
+  }
+}

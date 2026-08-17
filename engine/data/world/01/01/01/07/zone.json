@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "zone_description": {
+    "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
+    "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "temperate_forest",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101070001",
+      "type": "mob",
+      "rooms": [
+        "R010101070002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101070002",
+      "type": "mob",
+      "rooms": [
+        "R010101070005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101070001",
+      "type": "node",
+      "rooms": [
+        "R010101070003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101070003",
+      "type": "node",
+      "rooms": [
+        "R010101070004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101070002",
+      "type": "node",
+      "rooms": [
+        "R010101070005"
+      ],
+      "qty": 1
+    }
+  ]
+}

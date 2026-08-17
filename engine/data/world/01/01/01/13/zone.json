@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "zone_description": {
+    "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+    "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "mine",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101130001",
+      "type": "mob",
+      "rooms": [
+        "R010101130002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101130002",
+      "type": "mob",
+      "rooms": [
+        "R010101130005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101130001",
+      "type": "node",
+      "rooms": [
+        "R010101130003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101130003",
+      "type": "node",
+      "rooms": [
+        "R010101130004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101130002",
+      "type": "node",
+      "rooms": [
+        "R010101130005"
+      ],
+      "qty": 1
+    }
+  ]
+}

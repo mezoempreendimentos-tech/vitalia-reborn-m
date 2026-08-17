@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "nodes": {
+    "N010101090001": {
+      "vnum": "N010101090001",
+      "name": {
+        "pt": "fonte de junco de neral",
+        "en": "fonte de junco de neral"
+      },
+      "description": {
+        "pt": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação.",
+        "en": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação."
+      },
+      "flavor": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "kind": "gatherable",
+      "resource": "junco de neral",
+      "room": "R010101090003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101090001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 8,
+        "difficulty": 5,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 17,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "junco de neral",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101090002": {
+      "vnum": "N010101090002",
+      "name": {
+        "pt": "depósito de turfa de neral",
+        "en": "depósito de turfa de neral"
+      },
+      "description": {
+        "pt": "Uma sanguessuga de lodo espera onde a passarela está mais bonita do que deveria estar.",
+        "en": "Uma sanguessuga de lodo espera onde a passarela está mais bonita do que deveria estar."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Pântano de Neral cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Pântano de Neral cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "turfa de neral",
+      "room": "R010101090005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101090002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 8,
+        "difficulty": 6,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 19,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "turfa de neral",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101090003": {
+      "vnum": "N010101090003",
+      "name": {
+        "pt": "estação de ofício — Pântano de Neral",
+        "en": "estação de ofício — Pântano de Neral"
+      },
+      "description": {
+        "pt": "Uma prensa de turfa, coberta por lona encerada, transforma fibra e lama em briquetes que queimam sem pressa.",
+        "en": "Uma prensa de turfa, coberta por lona encerada, transforma fibra e lama em briquetes que queimam sem pressa."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101090004",
+      "tags": [
+        "sarn-station-09",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101090003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "pântano de neral"
+      ],
+      "current_resource": 100
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "materials": {
+    "A010101110001": {
+      "vnum": "A010101110001",
+      "name": {
+        "pt": "mel de avelã",
+        "en": "mel de avelã"
+      },
+      "name_plural": {
+        "pt": "mel de avelã",
+        "en": "mel de avelã"
+      },
+      "category": "food",
+      "effects": {
+        "satiety": 4,
+        "heal_power": 1
+      },
+      "weight": 1,
+      "value": 26,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.11",
+        "resource.food"
+      ],
+      "flavor": {
+        "pt": "Mel espesso com perfume de noz e capim aquecido.",
+        "en": "Mel espesso com perfume de noz e capim aquecido."
+      }
+    },
+    "A010101110002": {
+      "vnum": "A010101110002",
+      "name": {
+        "pt": "cera de colmeia",
+        "en": "cera de colmeia"
+      },
+      "name_plural": {
+        "pt": "cera de colmeia",
+        "en": "cera de colmeia"
+      },
+      "category": "reagent",
+      "effects": {
+        "preservation": 1
+      },
+      "weight": 1,
+      "value": 26,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.11",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Cera clara para selos, ataduras e moldes de oficina.",
+        "en": "Cera clara para selos, ataduras e moldes de oficina."
+      }
+    },
+    "A010101110003": {
+      "vnum": "A010101110003",
+      "name": {
+        "pt": "pólen seco",
+        "en": "pólen seco"
+      },
+      "name_plural": {
+        "pt": "pólen seco",
+        "en": "pólen seco"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 26,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.11",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pólen peneirado na mesa do apiário para uso culinário.",
+        "en": "Pólen peneirado na mesa do apiário para uso culinário."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/09",
+  "zone_name": {
+    "pt": "Pântano de Neral",
+    "en": "Pântano de Neral"
+  },
+  "recipes": {
+    "sarn_09_oficio": {
+      "id": "sarn_09_oficio",
+      "vnum": "E010101090001",
+      "name": {
+        "pt": "tocha de turfa",
+        "en": "tocha de turfa"
+      },
+      "description_template": {
+        "pt": "Tocha lenta, feita para neblina e trilha encharcada.",
+        "en": "Tocha lenta, feita para neblina e trilha encharcada."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 8,
+      "difficulty": 5,
+      "station_required": "sarn-station-09",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "fiber",
+          "qty": 1,
+          "label_pt": "junco de neral",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101090001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "fuel",
+          "qty": 1,
+          "label_pt": "turfa de neral",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101090002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "resina de pântano",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101090003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101090001",
+        "qty": 1
+      },
+      "lore": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+    }
+  }
+}

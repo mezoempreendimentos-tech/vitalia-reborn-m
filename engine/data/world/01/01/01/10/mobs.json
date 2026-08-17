@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "mobs": {
+    "M010101100001": {
+      "vnum": "M010101100001",
+      "name": {
+        "pt": "curtidor de ponte",
+        "en": "curtidor de ponte"
+      },
+      "description": {
+        "pt": "Ele sabe que toda boa bolsa começa num cheiro ruim.",
+        "en": "Ele sabe que toda boa bolsa começa num cheiro ruim."
+      },
+      "aliases": [
+        "curtidor",
+        "de",
+        "ponte"
+      ],
+      "level": 10,
+      "health": 115,
+      "xp": 46,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.10"
+      ]
+    },
+    "M010101100002": {
+      "vnum": "M010101100002",
+      "name": {
+        "pt": "pescador de anzol",
+        "en": "pescador de anzol"
+      },
+      "description": {
+        "pt": "A culpa dos furtos muda com a direção do vento.",
+        "en": "A culpa dos furtos muda com a direção do vento."
+      },
+      "aliases": [
+        "pescador",
+        "de",
+        "anzol"
+      ],
+      "level": 11,
+      "health": 140,
+      "xp": 59,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.10"
+      ]
+    }
+  }
+}

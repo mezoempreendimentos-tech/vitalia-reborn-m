@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "rooms": {
+    "R010101130001": {
+      "vnum": "R010101130001",
+      "name": {
+        "pt": "Acesso a Mina da Veia Rubra",
+        "en": "Acesso a Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "A galeria cheira a ferro molhado e lamparina; a rocha vermelha absorve o som das botas antes de devolvê-lo em ecos curtos.",
+        "en": "A galeria cheira a ferro molhado e lamparina; a rocha vermelha absorve o som das botas antes de devolvê-lo em ecos curtos."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "east": "R010101130002",
+        "south": "R010101120006"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130002": {
+      "vnum": "R010101130002",
+      "name": {
+        "pt": "Memória de Mina da Veia Rubra",
+        "en": "Memória de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Uma linha branca no teto indica até onde a água chegou no desabamento que fechou a ala norte por duas décadas.",
+        "en": "Uma linha branca no teto indica até onde a água chegou no desabamento que fechou a ala norte por duas décadas."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "west": "R010101130001",
+        "north": "R010101130003",
+        "east": "R010101130004"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130003": {
+      "vnum": "R010101130003",
+      "name": {
+        "pt": "Trabalho de Mina da Veia Rubra",
+        "en": "Trabalho de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Veios de ferro rubro atravessam a parede como nervos expostos, exigindo golpe paciente para não contaminar a carga.",
+        "en": "Veios de ferro rubro atravessam a parede como nervos expostos, exigindo golpe paciente para não contaminar a carga."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "south": "R010101130002",
+        "east": "R010101130005",
+        "north": "R010101130007"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130004": {
+      "vnum": "R010101130004",
+      "name": {
+        "pt": "Ofício de Mina da Veia Rubra",
+        "en": "Ofício de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "O separador de minério usa calha e ímã; ninguém trabalha nele sem lavar as mãos primeiro.",
+        "en": "O separador de minério usa calha e ímã; ninguém trabalha nele sem lavar as mãos primeiro."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "west": "R010101130002",
+        "north": "R010101130006"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130005": {
+      "vnum": "R010101130005",
+      "name": {
+        "pt": "Margem de Mina da Veia Rubra",
+        "en": "Margem de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Um rato de mina rói sacos de minério e dentes de quem encurrala sua ninhada.",
+        "en": "Um rato de mina rói sacos de minério e dentes de quem encurrala sua ninhada."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "west": "R010101130003"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130006": {
+      "vnum": "R010101130006",
+      "name": {
+        "pt": "Estrada de Mina da Veia Rubra",
+        "en": "Estrada de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Um túnel de serviço sobe à luz fina dos terraços de Alva Funda.",
+        "en": "Um túnel de serviço sobe à luz fina dos terraços de Alva Funda."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "south": "R010101130004",
+        "north": "R010101140001",
+        "west": "R010101130008"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130007": {
+      "vnum": "R010101130007",
+      "name": {
+        "pt": "Vestígio de Mina da Veia Rubra",
+        "en": "Vestígio de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "south": "R010101130003",
+        "east": "R010101130008"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101130008": {
+      "vnum": "R010101130008",
+      "name": {
+        "pt": "Travessa de Mina da Veia Rubra",
+        "en": "Travessa de Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Mina da Veia Rubra à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Mina da Veia Rubra à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+        "en": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento."
+      },
+      "exits": {
+        "west": "R010101130007",
+        "east": "R010101130006"
+      },
+      "components": {
+        "Environment": {
+          "light": "torchlit",
+          "weather": "underground",
+          "terrain": "iron-tunnel"
+        },
+        "Lore": {
+          "hint": "A parte mais vermelha da veia é chamada de sangue da montanha, mas nenhum mineiro usa esse nome perto de um desabamento.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

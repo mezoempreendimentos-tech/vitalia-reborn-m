@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/19",
+  "zone_name": {
+    "pt": "Enseada da Vigia",
+    "en": "Enseada da Vigia"
+  },
+  "materials": {
+    "A010101190001": {
+      "vnum": "A010101190001",
+      "name": {
+        "pt": "pérola cinzenta",
+        "en": "pérola cinzenta"
+      },
+      "name_plural": {
+        "pt": "pérola cinzenta",
+        "en": "pérola cinzenta"
+      },
+      "category": "gem",
+      "effects": {
+        "magic": 2
+      },
+      "weight": 1,
+      "value": 42,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.19",
+        "resource.gem"
+      ],
+      "flavor": {
+        "pt": "Pérola de mar frio com brilho de nuvem antes de tempestade.",
+        "en": "Pérola de mar frio com brilho de nuvem antes de tempestade."
+      }
+    },
+    "A010101190002": {
+      "vnum": "A010101190002",
+      "name": {
+        "pt": "madeira de naufrágio",
+        "en": "madeira de naufrágio"
+      },
+      "name_plural": {
+        "pt": "madeira de naufrágio",
+        "en": "madeira de naufrágio"
+      },
+      "category": "wood",
+      "effects": {
+        "water_resist": 1
+      },
+      "weight": 1,
+      "value": 42,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.19",
+        "resource.wood"
+      ],
+      "flavor": {
+        "pt": "Madeira salgada e resistente, recuperada sem arrancar placa de sepultura.",
+        "en": "Madeira salgada e resistente, recuperada sem arrancar placa de sepultura."
+      }
+    },
+    "A010101190003": {
+      "vnum": "A010101190003",
+      "name": {
+        "pt": "pó de concha",
+        "en": "pó de concha"
+      },
+      "name_plural": {
+        "pt": "pó de concha",
+        "en": "pó de concha"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 42,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.19",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Pó fino usado na bancada para polir sem riscar a pérola.",
+        "en": "Pó fino usado na bancada para polir sem riscar a pérola."
+      }
+    }
+  }
+}

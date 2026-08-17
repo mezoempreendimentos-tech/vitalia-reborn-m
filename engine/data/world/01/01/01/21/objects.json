@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "objects": {
+    "O010101210001": {
+      "vnum": "O010101210001",
+      "name": {
+        "pt": "lâmina de obsidiana",
+        "en": "lâmina de obsidiana"
+      },
+      "description": {
+        "pt": "Lâmina curta e precisa, que exige cuidado de quem a carrega.",
+        "en": "Lâmina curta e precisa, que exige cuidado de quem a carrega."
+      },
+      "category": "weapon-part",
+      "effects": {
+        "damage": 5
+      },
+      "weight": 1,
+      "value": 117,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.21"
+      ]
+    },
+    "O010101210002": {
+      "vnum": "O010101210002",
+      "name": {
+        "pt": "caderno de ofício — Cratera de Khar",
+        "en": "caderno de ofício — Cratera de Khar"
+      },
+      "description": {
+        "pt": "Anotações de Cratera de Khar descrevem como transformar recursos locais em lâmina de obsidiana sem desperdiçar material.",
+        "en": "Anotações de Cratera de Khar descrevem como transformar recursos locais em lâmina de obsidiana sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_21_oficio",
+      "weight": 1,
+      "value": 102,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.21"
+      ]
+    }
+  }
+}

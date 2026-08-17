@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/21",
+  "zone_name": {
+    "pt": "Cratera de Khar",
+    "en": "Cratera de Khar"
+  },
+  "zone_description": {
+    "pt": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu.",
+    "en": "A cratera não é chamada de ferida porque arde; é chamada assim porque, em certas noites, parece lembrar quem a abriu."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "volcanic",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101210001",
+      "type": "mob",
+      "rooms": [
+        "R010101210002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101210002",
+      "type": "mob",
+      "rooms": [
+        "R010101210005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101210001",
+      "type": "node",
+      "rooms": [
+        "R010101210003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101210003",
+      "type": "node",
+      "rooms": [
+        "R010101210004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101210002",
+      "type": "node",
+      "rooms": [
+        "R010101210005"
+      ],
+      "qty": 1
+    }
+  ]
+}

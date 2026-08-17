@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "nodes": {
+    "N010101110001": {
+      "vnum": "N010101110001",
+      "name": {
+        "pt": "fonte de mel de avelã",
+        "en": "fonte de mel de avelã"
+      },
+      "description": {
+        "pt": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores.",
+        "en": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores."
+      },
+      "flavor": {
+        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+      },
+      "kind": "gatherable",
+      "resource": "mel de avelã",
+      "room": "R010101110003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101110001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 10,
+        "difficulty": 6,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 19,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "mel de avelã",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101110002": {
+      "vnum": "N010101110002",
+      "name": {
+        "pt": "depósito de cera de colmeia",
+        "en": "depósito de cera de colmeia"
+      },
+      "description": {
+        "pt": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo.",
+        "en": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Campos de Avelã cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Campos de Avelã cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "cera de colmeia",
+      "room": "R010101110005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101110002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 10,
+        "difficulty": 7,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 21,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "cera de colmeia",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101110003": {
+      "vnum": "N010101110003",
+      "name": {
+        "pt": "estação de ofício — Campos de Avelã",
+        "en": "estação de ofício — Campos de Avelã"
+      },
+      "description": {
+        "pt": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos.",
+        "en": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101110004",
+      "tags": [
+        "sarn-station-11",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101110003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "campos de avelã"
+      ],
+      "current_resource": 100
+    }
+  }
+}

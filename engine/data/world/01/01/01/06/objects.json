@@ -1,0 +1,53 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "objects": {
+    "O010101060001": {
+      "vnum": "O010101060001",
+      "name": {
+        "pt": "bolo de cevada",
+        "en": "bolo de cevada"
+      },
+      "description": {
+        "pt": "Pão denso de viagem, embrulhado em junco para não esfarelar.",
+        "en": "Pão denso de viagem, embrulhado em junco para não esfarelar."
+      },
+      "category": "food",
+      "effects": {
+        "satiety": 22,
+        "hp_bonus": 2
+      },
+      "weight": 1,
+      "value": 42,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.06"
+      ]
+    },
+    "O010101060002": {
+      "vnum": "O010101060002",
+      "name": {
+        "pt": "caderno de ofício — Várzea de Salgueiros",
+        "en": "caderno de ofício — Várzea de Salgueiros"
+      },
+      "description": {
+        "pt": "Anotações de Várzea de Salgueiros descrevem como transformar recursos locais em bolo de cevada sem desperdiçar material.",
+        "en": "Anotações de Várzea de Salgueiros descrevem como transformar recursos locais em bolo de cevada sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_06_oficio",
+      "weight": 1,
+      "value": 42,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.06"
+      ]
+    }
+  }
+}

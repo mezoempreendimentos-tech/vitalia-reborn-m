@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/04",
+  "zone_name": {
+    "pt": "Feira das Sete Amarras",
+    "en": "Feira das Sete Amarras"
+  },
+  "mobs": {
+    "M010101040001": {
+      "vnum": "M010101040001",
+      "name": {
+        "pt": "tecelã de amarras",
+        "en": "tecelã de amarras"
+      },
+      "description": {
+        "pt": "Ela sabe quais mercadores mentem antes de eles abrirem a boca.",
+        "en": "Ela sabe quais mercadores mentem antes de eles abrirem a boca."
+      },
+      "aliases": [
+        "tecelã",
+        "de",
+        "amarras"
+      ],
+      "level": 4,
+      "health": 67,
+      "xp": 22,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.04"
+      ]
+    },
+    "M010101040002": {
+      "vnum": "M010101040002",
+      "name": {
+        "pt": "passador de fichas",
+        "en": "passador de fichas"
+      },
+      "description": {
+        "pt": "Um apostador de rua que usa a multidão como escudo.",
+        "en": "Um apostador de rua que usa a multidão como escudo."
+      },
+      "aliases": [
+        "passador",
+        "de",
+        "fichas"
+      ],
+      "level": 5,
+      "health": 80,
+      "xp": 29,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.04"
+      ]
+    }
+  }
+}

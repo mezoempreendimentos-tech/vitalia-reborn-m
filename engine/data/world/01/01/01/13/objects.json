@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/13",
+  "zone_name": {
+    "pt": "Mina da Veia Rubra",
+    "en": "Mina da Veia Rubra"
+  },
+  "objects": {
+    "O010101130001": {
+      "vnum": "O010101130001",
+      "name": {
+        "pt": "cunha de ferro",
+        "en": "cunha de ferro"
+      },
+      "description": {
+        "pt": "Cunha de ferro rubro para abrir pedra, madeira e passagem.",
+        "en": "Cunha de ferro rubro para abrir pedra, madeira e passagem."
+      },
+      "category": "tool-part",
+      "effects": {
+        "damage": 2
+      },
+      "weight": 1,
+      "value": 77,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.13"
+      ]
+    },
+    "O010101130002": {
+      "vnum": "O010101130002",
+      "name": {
+        "pt": "caderno de ofício — Mina da Veia Rubra",
+        "en": "caderno de ofício — Mina da Veia Rubra"
+      },
+      "description": {
+        "pt": "Anotações de Mina da Veia Rubra descrevem como transformar recursos locais em cunha de ferro sem desperdiçar material.",
+        "en": "Anotações de Mina da Veia Rubra descrevem como transformar recursos locais em cunha de ferro sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_13_oficio",
+      "weight": 1,
+      "value": 70,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.13"
+      ]
+    }
+  }
+}

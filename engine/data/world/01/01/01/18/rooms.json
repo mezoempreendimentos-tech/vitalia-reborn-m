@@ -1,0 +1,259 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "rooms": {
+    "R010101180001": {
+      "vnum": "R010101180001",
+      "name": {
+        "pt": "Acesso a Salinas do Véu",
+        "en": "Acesso a Salinas do Véu"
+      },
+      "description": {
+        "pt": "Lagoas rasas refletem um céu que mal se vê; a névoa transforma trabalhadores em sombras de sal.",
+        "en": "Lagoas rasas refletem um céu que mal se vê; a névoa transforma trabalhadores em sombras de sal."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "east": "R010101180002",
+        "south": "R010101170006"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180002": {
+      "vnum": "R010101180002",
+      "name": {
+        "pt": "Memória de Salinas do Véu",
+        "en": "Memória de Salinas do Véu"
+      },
+      "description": {
+        "pt": "Paredes baixas dividem os tanques por idade da água, e cada uma traz um entalhe para uma maré que não chegou ainda.",
+        "en": "Paredes baixas dividem os tanques por idade da água, e cada uma traz um entalhe para uma maré que não chegou ainda."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "west": "R010101180001",
+        "north": "R010101180003",
+        "east": "R010101180004"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180003": {
+      "vnum": "R010101180003",
+      "name": {
+        "pt": "Trabalho de Salinas do Véu",
+        "en": "Trabalho de Salinas do Véu"
+      },
+      "description": {
+        "pt": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame.",
+        "en": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "south": "R010101180002",
+        "east": "R010101180005",
+        "north": "R010101180007"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180004": {
+      "vnum": "R010101180004",
+      "name": {
+        "pt": "Ofício de Salinas do Véu",
+        "en": "Ofício de Salinas do Véu"
+      },
+      "description": {
+        "pt": "A casa de evaporação tem grades de cobre e potes de vidro onde cada lote é provado antes de receber selo.",
+        "en": "A casa de evaporação tem grades de cobre e potes de vidro onde cada lote é provado antes de receber selo."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "west": "R010101180002",
+        "north": "R010101180006"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180005": {
+      "vnum": "R010101180005",
+      "name": {
+        "pt": "Margem de Salinas do Véu",
+        "en": "Margem de Salinas do Véu"
+      },
+      "description": {
+        "pt": "Um contrabandista de sal troca rótulos para fazer produto comum parecer colheita de lua nova.",
+        "en": "Um contrabandista de sal troca rótulos para fazer produto comum parecer colheita de lua nova."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "west": "R010101180003"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180006": {
+      "vnum": "R010101180006",
+      "name": {
+        "pt": "Estrada de Salinas do Véu",
+        "en": "Estrada de Salinas do Véu"
+      },
+      "description": {
+        "pt": "O cheiro aberto do mar conduz a trilhas de pedra que descem para a Enseada da Vigia.",
+        "en": "O cheiro aberto do mar conduz a trilhas de pedra que descem para a Enseada da Vigia."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "south": "R010101180004",
+        "north": "R010101190001",
+        "west": "R010101180008"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180007": {
+      "vnum": "R010101180007",
+      "name": {
+        "pt": "Vestígio de Salinas do Véu",
+        "en": "Vestígio de Salinas do Véu"
+      },
+      "description": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "south": "R010101180003",
+        "east": "R010101180008"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    },
+    "R010101180008": {
+      "vnum": "R010101180008",
+      "name": {
+        "pt": "Travessa de Salinas do Véu",
+        "en": "Travessa de Salinas do Véu"
+      },
+      "description": {
+        "pt": "Uma passagem menor liga o trabalho de Salinas do Véu à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
+        "en": "Uma passagem menor liga o trabalho de Salinas do Véu à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+      },
+      "lore": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "exits": {
+        "west": "R010101180007",
+        "east": "R010101180006"
+      },
+      "components": {
+        "Environment": {
+          "light": "white-glare",
+          "weather": "sea-fog",
+          "terrain": "salt-flat"
+        },
+        "Lore": {
+          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+          "region": "Marca de Sarn",
+          "continent": "Thariel"
+        }
+      }
+    }
+  }
+}

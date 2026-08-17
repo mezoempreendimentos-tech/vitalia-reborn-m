@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/05",
+  "zone_name": {
+    "pt": "Cais de Vareta",
+    "en": "Cais de Vareta"
+  },
+  "nodes": {
+    "N010101050001": {
+      "vnum": "N010101050001",
+      "name": {
+        "pt": "fonte de peixe de corrente",
+        "en": "fonte de peixe de corrente"
+      },
+      "description": {
+        "pt": "Num varal de rede, filetes de peixe de corrente recebem sal fino e paciência antes de seguir para as carroças.",
+        "en": "Num varal de rede, filetes de peixe de corrente recebem sal fino e paciência antes de seguir para as carroças."
+      },
+      "flavor": {
+        "pt": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou.",
+        "en": "Quando a vareta some sob a água, os pescadores deixam uma moeda no rio para os nomes que ele já levou."
+      },
+      "kind": "gatherable",
+      "resource": "peixe de corrente",
+      "room": "R010101050003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101050001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 4,
+        "difficulty": 3,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 13,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "peixe de corrente",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101050002": {
+      "vnum": "N010101050002",
+      "name": {
+        "pt": "depósito de sal de barcaça",
+        "en": "depósito de sal de barcaça"
+      },
+      "description": {
+        "pt": "Um saqueador de margem conhece os horários das barcaças e chama a maré de cúmplice.",
+        "en": "Um saqueador de margem conhece os horários das barcaças e chama a maré de cúmplice."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Cais de Vareta cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Cais de Vareta cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "sal de barcaça",
+      "room": "R010101050005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101050002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 4,
+        "difficulty": 4,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 15,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "sal de barcaça",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101050003": {
+      "vnum": "N010101050003",
+      "name": {
+        "pt": "estação de ofício — Cais de Vareta",
+        "en": "estação de ofício — Cais de Vareta"
+      },
+      "description": {
+        "pt": "A mesa de cura tem ganchos, faca curta e salmoura renovada a cada amanhecer por regra do sindicato.",
+        "en": "A mesa de cura tem ganchos, faca curta e salmoura renovada a cada amanhecer por regra do sindicato."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101050004",
+      "tags": [
+        "sarn-station-05",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101050003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "cais de vareta"
+      ],
+      "current_resource": 100
+    }
+  }
+}

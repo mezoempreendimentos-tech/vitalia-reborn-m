@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "materials": {
+    "A010101170001": {
+      "vnum": "A010101170001",
+      "name": {
+        "pt": "cânhamo de penhasco",
+        "en": "cânhamo de penhasco"
+      },
+      "name_plural": {
+        "pt": "cânhamo de penhasco",
+        "en": "cânhamo de penhasco"
+      },
+      "category": "fiber",
+      "effects": {
+        "carry_bonus": 1
+      },
+      "weight": 1,
+      "value": 38,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.17",
+        "resource.fiber"
+      ],
+      "flavor": {
+        "pt": "Fibra longa e áspera, resistente ao vento e à tração.",
+        "en": "Fibra longa e áspera, resistente ao vento e à tração."
+      }
+    },
+    "A010101170002": {
+      "vnum": "A010101170002",
+      "name": {
+        "pt": "gancho de ferro gasto",
+        "en": "gancho de ferro gasto"
+      },
+      "name_plural": {
+        "pt": "gancho de ferro gasto",
+        "en": "gancho de ferro gasto"
+      },
+      "category": "metal",
+      "effects": {
+        "craft_precision": 1
+      },
+      "weight": 1,
+      "value": 38,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.17",
+        "resource.metal"
+      ],
+      "flavor": {
+        "pt": "Ferragem recuperada de linhas de escalada antigas.",
+        "en": "Ferragem recuperada de linhas de escalada antigas."
+      }
+    },
+    "A010101170003": {
+      "vnum": "A010101170003",
+      "name": {
+        "pt": "piche de corda",
+        "en": "piche de corda"
+      },
+      "name_plural": {
+        "pt": "piche de corda",
+        "en": "piche de corda"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 38,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.17",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Piche de proteção para cordame exposto à chuva e vento.",
+        "en": "Piche de proteção para cordame exposto à chuva e vento."
+      }
+    }
+  }
+}

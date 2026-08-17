@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/10",
+  "zone_name": {
+    "pt": "Ponte de Lodo",
+    "en": "Ponte de Lodo"
+  },
+  "materials": {
+    "A010101100001": {
+      "vnum": "A010101100001",
+      "name": {
+        "pt": "pele de enguia",
+        "en": "pele de enguia"
+      },
+      "name_plural": {
+        "pt": "pele de enguia",
+        "en": "pele de enguia"
+      },
+      "category": "leather",
+      "effects": {
+        "water_resist": 1
+      },
+      "weight": 1,
+      "value": 24,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.10",
+        "resource.leather"
+      ],
+      "flavor": {
+        "pt": "Couro fino e elástico, curtido para sobreviver à chuva.",
+        "en": "Couro fino e elástico, curtido para sobreviver à chuva."
+      }
+    },
+    "A010101100002": {
+      "vnum": "A010101100002",
+      "name": {
+        "pt": "osso de enguia",
+        "en": "osso de enguia"
+      },
+      "name_plural": {
+        "pt": "osso de enguia",
+        "en": "osso de enguia"
+      },
+      "category": "component",
+      "effects": {
+        "craft_precision": 1
+      },
+      "weight": 1,
+      "value": 24,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.10",
+        "resource.component"
+      ],
+      "flavor": {
+        "pt": "Osso leve, aproveitado como agulha, anzol ou trava.",
+        "en": "Osso leve, aproveitado como agulha, anzol ou trava."
+      }
+    },
+    "A010101100003": {
+      "vnum": "A010101100003",
+      "name": {
+        "pt": "tanino de margem",
+        "en": "tanino de margem"
+      },
+      "name_plural": {
+        "pt": "tanino de margem",
+        "en": "tanino de margem"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 24,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.10",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Extrato de casca usado no curtume da ponte.",
+        "en": "Extrato de casca usado no curtume da ponte."
+      }
+    }
+  }
+}

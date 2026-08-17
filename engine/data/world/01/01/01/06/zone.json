@@ -1,0 +1,61 @@
+{
+  "zone_path": "01/01/01/06",
+  "zone_name": {
+    "pt": "Várzea de Salgueiros",
+    "en": "Várzea de Salgueiros"
+  },
+  "zone_description": {
+    "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+    "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+  },
+  "region": "Marca de Sarn",
+  "microclimate": "floodplain",
+  "spawn_rules": {
+    "respawn_check_interval_seconds": 60,
+    "max_entities_per_room": 10
+  },
+  "spawn": [
+    {
+      "vnum": "M010101060001",
+      "type": "mob",
+      "rooms": [
+        "R010101060002"
+      ],
+      "qty": 1,
+      "respawn_ticks": 55
+    },
+    {
+      "vnum": "M010101060002",
+      "type": "mob",
+      "rooms": [
+        "R010101060005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 70
+    },
+    {
+      "vnum": "N010101060001",
+      "type": "node",
+      "rooms": [
+        "R010101060003"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101060003",
+      "type": "node",
+      "rooms": [
+        "R010101060004"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101060002",
+      "type": "node",
+      "rooms": [
+        "R010101060005"
+      ],
+      "qty": 1
+    }
+  ]
+}

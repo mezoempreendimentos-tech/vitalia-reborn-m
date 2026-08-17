@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/17",
+  "zone_name": {
+    "pt": "Garganta de Teral",
+    "en": "Garganta de Teral"
+  },
+  "nodes": {
+    "N010101170001": {
+      "vnum": "N010101170001",
+      "name": {
+        "pt": "fonte de cânhamo de penhasco",
+        "en": "fonte de cânhamo de penhasco"
+      },
+      "description": {
+        "pt": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo.",
+        "en": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo."
+      },
+      "flavor": {
+        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
+        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+      },
+      "kind": "gatherable",
+      "resource": "cânhamo de penhasco",
+      "room": "R010101170003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101170001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 16,
+        "difficulty": 9,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 25,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "cânhamo de penhasco",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101170002": {
+      "vnum": "N010101170002",
+      "name": {
+        "pt": "depósito de gancho de ferro gasto",
+        "en": "depósito de gancho de ferro gasto"
+      },
+      "description": {
+        "pt": "Um saqueador de penhasco corta cordas de carga para ver quem volta buscar o que caiu.",
+        "en": "Um saqueador de penhasco corta cordas de carga para ver quem volta buscar o que caiu."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Garganta de Teral cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Garganta de Teral cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "gancho de ferro gasto",
+      "room": "R010101170005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101170002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 16,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 27,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "gancho de ferro gasto",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101170003": {
+      "vnum": "N010101170003",
+      "name": {
+        "pt": "estação de ofício — Garganta de Teral",
+        "en": "estação de ofício — Garganta de Teral"
+      },
+      "description": {
+        "pt": "Uma armação de cordoaria ocupa um nicho protegido, com roldanas que só giram quando o vento permite.",
+        "en": "Uma armação de cordoaria ocupa um nicho protegido, com roldanas que só giram quando o vento permite."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101170004",
+      "tags": [
+        "sarn-station-17",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101170003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "garganta de teral"
+      ],
+      "current_resource": 100
+    }
+  }
+}

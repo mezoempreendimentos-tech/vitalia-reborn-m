@@ -1,0 +1,118 @@
+{
+  "zone_path": "01/01/01/12",
+  "zone_name": {
+    "pt": "Passo de Rask",
+    "en": "Passo de Rask"
+  },
+  "nodes": {
+    "N010101120001": {
+      "vnum": "N010101120001",
+      "name": {
+        "pt": "fonte de minério de cobre",
+        "en": "fonte de minério de cobre"
+      },
+      "description": {
+        "pt": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo.",
+        "en": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo."
+      },
+      "flavor": {
+        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+      },
+      "kind": "gatherable",
+      "resource": "minério de cobre",
+      "room": "R010101120003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101120001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 11,
+        "difficulty": 7,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 20,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "minério de cobre",
+        "recurso",
+        "fonte"
+      ]
+    },
+    "N010101120002": {
+      "vnum": "N010101120002",
+      "name": {
+        "pt": "depósito de sal de montanha",
+        "en": "depósito de sal de montanha"
+      },
+      "description": {
+        "pt": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais.",
+        "en": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais."
+      },
+      "flavor": {
+        "pt": "Todo recurso de Passo de Rask cobra atenção antes de render trabalho.",
+        "en": "Todo recurso de Passo de Rask cobra atenção antes de render trabalho."
+      },
+      "kind": "gatherable",
+      "resource": "sal de montanha",
+      "room": "R010101120005",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101120002",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 11,
+        "difficulty": 8,
+        "tool_required": null,
+        "cooldown_ticks": 3
+      },
+      "regen_ticks": 22,
+      "current_resource": 8,
+      "current_resource_cap": 8,
+      "aliases": [
+        "sal de montanha",
+        "depósito",
+        "material"
+      ]
+    },
+    "N010101120003": {
+      "vnum": "N010101120003",
+      "name": {
+        "pt": "estação de ofício — Passo de Rask",
+        "en": "estação de ofício — Passo de Rask"
+      },
+      "description": {
+        "pt": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios.",
+        "en": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios."
+      },
+      "flavor": {
+        "pt": "A estação não ensina o ofício; ela apenas não tolera atalho.",
+        "en": "A estação não ensina o ofício; ela apenas não tolera atalho."
+      },
+      "kind": "station",
+      "room": "R010101120004",
+      "tags": [
+        "sarn-station-12",
+        "sarn-craft"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "infinite_materials": {
+        "A010101120003": 999
+      },
+      "aliases": [
+        "estação",
+        "estacao",
+        "oficina",
+        "bancada",
+        "passo de rask"
+      ],
+      "current_resource": 100
+    }
+  }
+}

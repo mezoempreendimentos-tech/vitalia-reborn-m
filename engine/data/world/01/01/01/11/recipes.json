@@ -1,0 +1,65 @@
+{
+  "zone_path": "01/01/01/11",
+  "zone_name": {
+    "pt": "Campos de Avelã",
+    "en": "Campos de Avelã"
+  },
+  "recipes": {
+    "sarn_11_oficio": {
+      "id": "sarn_11_oficio",
+      "vnum": "E010101110001",
+      "name": {
+        "pt": "pastilha de mel",
+        "en": "pastilha de mel"
+      },
+      "description_template": {
+        "pt": "Doce compacto que devolve fôlego em subida longa.",
+        "en": "Doce compacto que devolve fôlego em subida longa."
+      },
+      "skill_required": "craft",
+      "skill_min": 0,
+      "level_min": 10,
+      "difficulty": 6,
+      "station_required": "sarn-station-11",
+      "tool_required": "workknife",
+      "inputs": [
+        {
+          "slot": "recurso_principal",
+          "category": "food",
+          "qty": 1,
+          "label_pt": "mel de avelã",
+          "weight": 1.0,
+          "allowed_vnums": [
+            "A010101110001"
+          ]
+        },
+        {
+          "slot": "recurso_secundario",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "cera de colmeia",
+          "weight": 0.5,
+          "allowed_vnums": [
+            "A010101110002"
+          ]
+        },
+        {
+          "slot": "ligante",
+          "category": "reagent",
+          "qty": 1,
+          "label_pt": "pólen seco",
+          "weight": 0.25,
+          "allowed_vnums": [
+            "A010101110003"
+          ]
+        }
+      ],
+      "primary_slot": "recurso_principal",
+      "output": {
+        "vnum": "O010101110001",
+        "qty": 1
+      },
+      "lore": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+    }
+  }
+}

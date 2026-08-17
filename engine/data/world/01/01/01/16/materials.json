@@ -1,0 +1,88 @@
+{
+  "zone_path": "01/01/01/16",
+  "zone_name": {
+    "pt": "Mata de Viga Negra",
+    "en": "Mata de Viga Negra"
+  },
+  "materials": {
+    "A010101160001": {
+      "vnum": "A010101160001",
+      "name": {
+        "pt": "resina de viga",
+        "en": "resina de viga"
+      },
+      "name_plural": {
+        "pt": "resina de viga",
+        "en": "resina de viga"
+      },
+      "category": "reagent",
+      "effects": {
+        "fire_resist": 1
+      },
+      "weight": 1,
+      "value": 36,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.16",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Resina escura, boa para selar cabo, couro e madeira.",
+        "en": "Resina escura, boa para selar cabo, couro e madeira."
+      }
+    },
+    "A010101160002": {
+      "vnum": "A010101160002",
+      "name": {
+        "pt": "casca de viga",
+        "en": "casca de viga"
+      },
+      "name_plural": {
+        "pt": "casca de viga",
+        "en": "casca de viga"
+      },
+      "category": "wood",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "weight": 1,
+      "value": 36,
+      "is_stackable": true,
+      "quality": 1,
+      "tags": [
+        "sarn.zone.16",
+        "resource.wood"
+      ],
+      "flavor": {
+        "pt": "Casca fibrosa usada em proteção leve e defumação.",
+        "en": "Casca fibrosa usada em proteção leve e defumação."
+      }
+    },
+    "A010101160003": {
+      "vnum": "A010101160003",
+      "name": {
+        "pt": "óleo de noz",
+        "en": "óleo de noz"
+      },
+      "name_plural": {
+        "pt": "óleo de noz",
+        "en": "óleo de noz"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 36,
+      "is_stackable": true,
+      "quality": 0,
+      "tags": [
+        "sarn.zone.16",
+        "resource.reagent"
+      ],
+      "flavor": {
+        "pt": "Óleo usado no abrigo para diluir resina sem enfraquecê-la.",
+        "en": "Óleo usado no abrigo para diluir resina sem enfraquecê-la."
+      }
+    }
+  }
+}

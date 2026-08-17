@@ -1,0 +1,52 @@
+{
+  "zone_path": "01/01/01/07",
+  "zone_name": {
+    "pt": "Bosque de Tior",
+    "en": "Bosque de Tior"
+  },
+  "objects": {
+    "O010101070001": {
+      "vnum": "O010101070001",
+      "name": {
+        "pt": "cabo de tior",
+        "en": "cabo de tior"
+      },
+      "description": {
+        "pt": "Cabo bem talhado que estabiliza lâminas e ferramentas.",
+        "en": "Cabo bem talhado que estabiliza lâminas e ferramentas."
+      },
+      "category": "component",
+      "effects": {
+        "damage": 1
+      },
+      "weight": 1,
+      "value": 47,
+      "is_stackable": true,
+      "tags": [
+        "crafted",
+        "sarn.zone.07"
+      ]
+    },
+    "O010101070002": {
+      "vnum": "O010101070002",
+      "name": {
+        "pt": "caderno de ofício — Bosque de Tior",
+        "en": "caderno de ofício — Bosque de Tior"
+      },
+      "description": {
+        "pt": "Anotações de Bosque de Tior descrevem como transformar recursos locais em cabo de tior sem desperdiçar material.",
+        "en": "Anotações de Bosque de Tior descrevem como transformar recursos locais em cabo de tior sem desperdiçar material."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_id": "sarn_07_oficio",
+      "weight": 1,
+      "value": 46,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "sarn.zone.07"
+      ]
+    }
+  }
+}

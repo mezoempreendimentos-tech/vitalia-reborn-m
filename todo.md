@@ -92,3 +92,13 @@
 - [x] Sincronizar a versão validada do Aethernus para o repertório local do usuário.
 - [x] Inicializar e publicar o repertório local no GitHub.
 - [x] Verificar a sincronização local e a publicação remota.
+- [x] Auditar o desenho original, receitas, materiais, flags e hierarquia VNUM do repertório Vitalia e do Aethernus.
+- [x] Formalizar a cartografia Mundo → Continente → Região → Zona e migrar os VNUMs ao contrato hierárquico aprovado.
+- [x] Reconstruir materiais e receitas com funções econômicas, recursos de origem, flags válidas e lore contextual.
+- [x] Reconstruir vinte zonas dentro de uma cartografia continental coerente, com salas, ecologia, conexões e dicas de lore.
+- [x] Atualizar comandos, sessão, testes e documentação; comprovar por testes a compatibilidade dos carregadores com a reconstrução do mundo.
+- [x] Validar integridade de VNUMs, conteúdo, receitas, flags e fluxo multiplayer do mundo reconstruído.
+- [x] Migrar `world_manifest.json` e as vinte zonas públicas para `01/01/01/<ZZ>`, mantendo Limbo isolado para testes.
+- [x] Atualizar VNUMs, spawns e referências cruzadas de salas, mobs, nós, materiais, objetos e receitas.
+- [x] Ajustar comandos, sessão, testes e documentação que codificam a cartografia antiga.
+- [x] Confirmar com testes dedicados os carregadores de zona, nós, materiais e receitas na árvore `01/01/01/<ZZ>`.

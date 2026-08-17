@@ -1,0 +1,63 @@
+{
+  "zone_path": "01/01/01/18",
+  "zone_name": {
+    "pt": "Salinas do Véu",
+    "en": "Salinas do Véu"
+  },
+  "mobs": {
+    "M010101180001": {
+      "vnum": "M010101180001",
+      "name": {
+        "pt": "salineira do véu",
+        "en": "salineira do véu"
+      },
+      "description": {
+        "pt": "Ela prova um cristal e sabe qual tanque mentiu.",
+        "en": "Ela prova um cristal e sabe qual tanque mentiu."
+      },
+      "aliases": [
+        "salineira",
+        "do",
+        "véu"
+      ],
+      "level": 18,
+      "health": 179,
+      "xp": 78,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.18"
+      ]
+    },
+    "M010101180002": {
+      "vnum": "M010101180002",
+      "name": {
+        "pt": "contrabandista de sal",
+        "en": "contrabandista de sal"
+      },
+      "description": {
+        "pt": "A bolsa dele é leve demais para o preço que cobra.",
+        "en": "A bolsa dele é leve demais para o preço que cobra."
+      },
+      "aliases": [
+        "contrabandista",
+        "de",
+        "sal"
+      ],
+      "level": 19,
+      "health": 220,
+      "xp": 99,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "hostile",
+        "zone.18"
+      ]
+    }
+  }
+}
