@@ -114,7 +114,7 @@
 - [x] Auditar receitas e referências que ainda usam identificadores textuais em vez de VNUMs canônicos `E010101<ZZ><NNNN>`.
 - [x] Migrar cada receita da Marca de Sarn para VNUM de receita, começando por `E010101010001`, sem perder o identificador técnico de compatibilidade.
 - [x] Atualizar carregadores, comandos, objetos de caderno, testes, smoke e documentação para a identidade de receita por VNUM.
-- [ ] Validar a fabricação interzonal e registrar a correção do padrão de VNUM das receitas.
+- [x] Validar a fabricação interzonal e registrar a correção do padrão de VNUM das receitas.
 - [x] Inventariar objetos fabricáveis da Marca de Sarn e garantir uma receita canônica para cada um.
 - [x] Definir um contrato replicável de receita com slots por categoria, quantidade, peso, multiplicadores e estilos conhecidos.
 - [x] Implementar escolha de estilo no fluxo de fabricação, aplicando modificadores nos efeitos e na descrição do item criado.

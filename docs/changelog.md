@@ -16,6 +16,15 @@
 | `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
 | `0.7.0-sarn-world-reconstruction` | 2026-08-17 | `862ffdbb` | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
 | `0.7.1-global-crafting` | 2026-08-17 | `6c240635` | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
+| `0.7.2-recipe-vnums-styles` | 2026-08-17 | `27f14305` | Receitas por VNUM, cobertura de objetos fabricáveis e estilos de forja. |
+
+## `0.7.2-recipe-vnums-styles` — receitas canônicas e estilos de forja
+
+**Identidade e cobertura.** A chave canônica de uma receita agora é seu VNUM `E010101<ZZ><NNNN>`; aliases textuais permanecem apenas como compatibilidade para conteúdo existente. O carregador, o conhecimento de receitas, os pergaminhos, o comando de ofício, os eventos e a telemetria usam a identidade canônica. A regressão exige uma receita de saída para todo objeto explicitamente marcado como fabricável.
+
+**Contrato de fabricação.** Receitas declararam slots de categoria, quantidade, peso e efeitos-base. Estilos conhecidos são selecionados depois dos materiais e podem aplicar efeitos próprios, multiplicadores por atributo, sufixo de nome e texto adicional de descrição, sem descartar as origens dos componentes. A espada longa de Sarn é o modelo replicável: pede cinco unidades de metal, madeira, couro e gema, e aceita o estilo desbloqueável `elfic_longblade`.
+
+**Confiabilidade.** O smoke de duas identidades atravessa a coleta de Angra, a reconexão, a fabricação interzonal e a espada estilizada. O processo do núcleo não usa mais um `PIPE` sem leitor durante o smoke, evitando bloqueio do loop assíncrono pela telemetria periódica.
 
 ## `0.7.1-global-crafting` — fabricação interzonal por categoria
 
