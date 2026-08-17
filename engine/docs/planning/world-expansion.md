@@ -15,7 +15,8 @@ Os VNUMs de conteúdo obedecem a `TIPO<MM><CC><RR><ZZ><NNNN>`, onde `MM` é o mu
 | Týr | Reputação persistente e juramento às facções iniciais. |
 | Kali | Componente de mutação com expiração dirigida pelo tick. |
 | Estado vivo | Snapshot atômico de posição e componentes para a identidade persistente da personagem web. |
-| Hécate | Integração preservada e fundação de arquétipos de personagem via comando `classe`. |
+| Hécate | Conjuração integrada a Ares, com resolução automática de alvo hostil, dano real, DoT e salvaguardas. |
+| Progressão | Heranças, vocações, treino com recarga e nós desbloqueáveis persistem por personagem. |
 
 ## Catálogo das vinte zonas públicas
 
@@ -42,4 +43,4 @@ Os VNUMs de conteúdo obedecem a `TIPO<MM><CC><RR><ZZ><NNNN>`, onde `MM` é o mu
 | 19 | `01/03/02/04` | `R010302040001` | Cripta das Marés | Costa funerária |
 | 20 | `01/03/02/05` | `R010302050001` | Coroa de Khar | Vulcânico |
 
-Cada zona contém quatro salas interligadas, um encontro, um recurso e uma relíquia local. As transições entre zonas são bidirecionais e formam uma rota contínua de oitenta salas jogáveis. O gerador `scripts/generate_world_zones.py` é idempotente; ele deve ser executado sempre que a matriz de zonas for alterada, antes de rodar os testes de integridade.
+Cada zona contém quatro salas interligadas, um encontro, um recurso e uma relíquia local. As transições entre zonas são bidirecionais e formam uma rota contínua de oitenta salas jogáveis. O gerador `scripts/generate_world_zones.py` é idempotente; ele deve ser executado sempre que a matriz de zonas for alterada, antes de rodar os testes de integridade. A regressão atual está em `engine/tests/test_world_expansion.py`; o smoke de duas identidades em `scripts/smoke_multiplayer.py` confirma a travessia pública e o status estruturado da sessão web.

@@ -1,17 +1,26 @@
-# Matriz de cobertura dos motores — Expansão Aethernus
+# Cobertura e responsabilidade dos motores
 
-Este registro separa o **escopo histórico** do núcleo do escopo que foi ampliado nesta entrega. A fonte canônica para o runtime é `src/yggdrasil/engines.toml`, cruzada com o roadmap em [`../architecture.md`](../architecture.md).
+> **Última sincronização:** 2026-08-17. O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para habilitação, eventos extras e política de fallback.
 
-| Motor | Papel no mundo | Evidência de runtime | Validação funcional |
-| --- | --- | --- | --- |
-| Kairós | Fases temporais globais | `engines.toml` | `test_all_expansion_engines_are_enabled_and_kairos_updates_world_time` |
-| Midas | Carteira, compra, venda e recompensa | `engines.toml`, `commands/world.py` | `test_midas_persiste_carteira_por_personagem` e smoke `carteira` |
-| Moiras | Aceite e acompanhamento de quests | `engines.toml`, `commands/world.py` | `test_moiras_isola_quests_por_personagem` e smoke `aceitar` |
-| Athena | Intenção determinística de NPCs | `engines.toml` | `test_athena_define_intencao_para_npc_posicionado` |
-| Týr | Reputação e juramentos de facção | `engines.toml`, `commands/world.py` | `test_tyr_isola_reputacao_por_personagem` e smoke `jurar` |
-| Kali | Mutações persistentes | `engines.toml`, `commands/world.py` | `test_kali_persiste_mutacao_por_personagem` e smoke `mutações` |
-| Estado vivo | Persistência JSON atômica dos motores | `shared/live_state.py` | testes de isolamento e smoke com duas identidades |
+| Motor | Responsabilidade atual | Evento ou estado relevante |
+| --- | --- | --- |
+| Tlaloc | Clima e ambiente. | Estado ambiental por tick. |
+| Ares | Combate, dano e integração de efeitos mágicos. | `attack`, `state_change`, `spell_cast`. |
+| Izanami | Morte, corpo, alma e estado fantasma. | `death`. |
+| Interactions | Nós interagíveis e regeneração. | Estado de nós por tick. |
+| Angra | Coleta, crafting, checks de habilidade e XP de uso. | Dados de inventário e habilidade. |
+| Hermes | Canais, correio, idioma e mensageiro. | `player_message`. |
+| Hécate | Conjuração, alvo hostil, dano/DoT e salvaguardas. | `cast_attempt`. |
+| Jordh | Calendário, estações, luas, cultivo e solo. | Estado mundial por tick. |
+| Kairós | Fases temporais determinísticas. | Fase global e `time_phase`. |
+| Midas | Carteira de cobre e economia local. | `quest_completed`; estado persistido. |
+| Moiras | Quests, aceite e progresso por eventos. | `room_entered`, `death`, `gather_success`. |
+| Athena | Intenções de NPC, patrulha e caçadores de recompensa. | `attack`, `room_entered`. |
+| Týr | Reputação, juramentos e facções. | `quest_completed`; reputação persistida. |
+| Kali | Mutações temporárias e expiração. | `death`, `spell_cast`. |
 
-Os motores legados já presentes — Tlaloc, Ares, Izanami, Interactions, Angra, Hermes, Hécate e Jordh — permanecem habilitados no catálogo do runtime. Esta expansão não substitui seus contratos existentes; integra os motores documentados como pendentes no roadmap e garante que a superfície web receba seus estados estruturados.
+## Cobertura vigente
 
-> A validação multiplayer abre duas identidades simultâneas no mesmo processo `asyncio`, atravessa a primeira fronteira entre zonas e executa `aceitar`, `jurar`, `carteira`, `hora` e `mutações`, exigindo respostas textuais e o frame de status enriquecido.
+`engine/tests/test_world_expansion.py` contém 16 testes de regressão que validam zonas, VNUMs, conexões, os seis motores da expansão, Hécate com dano real, heranças/vocações, treino, XP e persistência da árvore após reconexão. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, cruza a fronteira inicial do mundo e confirma a entrega de status OSC com vocação progressiva.
+
+O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.

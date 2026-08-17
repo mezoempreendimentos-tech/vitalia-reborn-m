@@ -67,3 +67,9 @@
 - [x] Atualizar todas as referências internas afetadas pela reorganização documental.
 - [x] Validar a documentação organizada e registrar um índice de navegação.
 - [x] Executar verificação pós-reorganização de caminhos antigos e links relativos antes do checkpoint.
+- [x] Auditar os documentos históricos do núcleo contra a arquitetura, os motores e os testes atuais.
+- [x] Atualizar arquitetura, guia de desenvolvimento e cobertura de motores com o estado atual do runtime.
+- [x] Atualizar o README do núcleo e os índices documentais com caminhos e operação vigentes.
+- [x] Validar referências documentais e os comandos de execução descritos antes do checkpoint.
+- [x] Atualizar os índices `engine/docs/README.md` e `docs/README.md` com o estado operacional atual do núcleo.
+- [x] Reexecutar a verificação de links após sincronizar os índices documentais.

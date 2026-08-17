@@ -4,9 +4,9 @@
 > Decisões são debatidas antes de virarem código, e este documento é atualizado
 > para refletir os acordos. Em caso de dúvida, este doc prevalece.
 >
-> **Última sincronização:** 2026-08-13 (Jordh v0.2 REBUILT — 7 seasons × 52d, 2 luas Vael 28d / Dusca 35d, 8 fases canônicas)
-> **Versão do projeto:** v0.3.3-Jordh-Rebuilt (ver `pyproject.toml`)
-> **Status:** fundação validada — **8 motores** rodando (Yggdrasil, Ares, Tlaloc, Hécate, Angra, Izanami, Hermes, **Jordh**), 1 zona jogável (**6 salas**), **1080+ testes OK / 0 FAIL**, **i18n 423 keys** (EN ∩ PT 100%).
+> **Última sincronização:** 2026-08-17 (expansão web, progressão persistida e grupos cooperativos)
+> **Versão declarada do núcleo:** `0.2.0` (ver `pyproject.toml`)
+> **Status atual:** Yggdrasil executa **14 motores** configurados, **20 zonas públicas** com 80 salas e Limbo reservado a testes. A sessão web persiste o estado vivo da personagem em JSON atômico e publica frames de status estruturado para a bridge.
 
 ---
 
@@ -54,8 +54,9 @@ Oito pilares inegociáveis. Sem eles, o projeto não vale existir.
    específicos: cérebro de NPC, mediador social, controle climático, magia,
    craft.
 8. **Isolamento por competência.** Cada motor é um módulo Python com API
-   estrita, capaz de rodar como processo separado. Se um motor cai, o MUD
-   continua (fallback ou stub).
+   estrita e política de fallback. O runtime atual executa os motores no mesmo
+   processo asyncio; a separação em subprocessos continua sendo uma evolução
+   futura, não uma característica já entregue.
 
 ### 1.2 Anti-pilares
 
@@ -97,7 +98,7 @@ não feature list.
 
 ---
 
-## 2. Escopo da v0.1
+## 2. Escopo histórico da v0.1
 
 ### 2.1 Foundation-first + gameplay vertical fatiado
 
@@ -137,9 +138,31 @@ A v0.1 está pronta quando:
 
 ---
 
+### 2.3 Estado operacional atual — 2026-08-17
+
+As seções anteriores preservam a fundação histórica do projeto. A tabela a
+seguir registra a arquitetura efetivamente em operação e substitui qualquer
+leitura das linhas de roadmap antigas como status presente.
+
+| Camada | Estado atual | Evidência canônica |
+| --- | --- | --- |
+| Runtime | Python `asyncio`, barramento, `TagStore`, tick e carregamento declarativo de motores. | `src/yggdrasil/` e `src/yggdrasil/engines.toml` |
+| Motores | Tlaloc, Ares, Izanami, Interactions, Angra, Hermes, Hécate, Jordh, Kairós, Midas, Moiras, Athena, Týr e Kali. | `engines.toml` |
+| Mundo | Vinte zonas públicas interligadas, quatro salas por zona; Limbo isolado para desenvolvimento e smoke. | `data/world/world_manifest.json` |
+| Persistência | Estado vivo path-mirrored em `live/`, com `save_json()` atômico e restauração por identidade. | `src/shared/live_state.py` |
+| Sessão web | A bridge supervisiona o processo Python, autentica o WebSocket e injeta identidade, herança e vocação no handshake. | `../../server/mudBridge.ts` |
+| Status | `PlayerSession` emite `OSC 9;AET_STATUS` com localização, recursos, inventário e sistemas de progressão. | `src/session/player.py` |
+| Progressão | Heranças, vocações, XP, treino com recarga e nós desbloqueáveis persistem entre reconexões. | `src/yggdrasil/heritage.py` e `src/commands/progression.py` |
+
+> A porta padrão do núcleo isolado é **4000**. Na execução integrada pelo
+> projeto web, a bridge define `YGGDRASIL_TELNET_PORT=4010` para a conexão
+> interna Node.js–Python; essa porta não deve ser exposta como protocolo público.
+
+---
+
 ## 3. Topologia
 
-### 3.1 Árvore de pastas (estado real em 2026-08-12)
+### 3.1 Árvore de pastas (fundação histórica; complementada pelo estado de 2026-08-17)
 
 ```
 Aethernus - Minimax/
@@ -196,38 +219,40 @@ Aethernus - Minimax/
 │   │   ├── toggles.py                  # toggles (brief, compact, nocolor, etc)
 │   │   ├── util.py                     # save, quit, etc
 │   │   └── wiz.py                      # comandos de wizard
-│   ├── engines/                        # 7 motores em pacotes isolados
+│   ├── engines/                        # 14 motores em pacotes isolados
 │   │   ├── tlaloc/                     # clima (mínimo)
 │   │   ├── ares/                       # combate (modelo v0.2 — 1 round/tick) + spell_cast
 │   │   ├── izanami/                    # morte (corpse + soul + ghost)
 │   │   ├── interactions/               # nodes do mundo + regeneração
 │   │   ├── angra/                      # gather + craft + skin + skill check
 │   │   ├── hermes/                     # comunicação (5 slices: canais/toggles/mail/language/messenger) — v0.2.0
-│   │   └── hecate/                     # magia arcana (5 slices: 1-elem/fusões-fizzle/study-codex/tiers-saves/Ares-int) — v0.2.0
+│   │   ├── hecate/                     # magia, alvo hostil, dano e DoT
+│   │   ├── jordh/                      # ecossistema, estações e cultivo
+│   │   ├── kairos/                     # fases temporais
+│   │   ├── midas/                      # carteira e economia
+│   │   ├── moiras/                     # quests e progresso
+│   │   ├── athena/                     # NPCs e caçadores
+│   │   ├── tyr/                        # reputação e facções
+│   │   └── kali/                       # mutações persistidas
 │   ├── session/                        # camada de sessão do jogador
 │   │   └── player.py                   # PlayerSession (login, i18n, dispatch, 301 keys)
 │   └── shared/                         # utilidades cross-engine (reservado)
 ├── data/                               # BLUEPRINTS — imutável, versionado
-│   ├── world/01/01/01/01/              # O Limbo (zona única, 6 salas, 2 mobs)
-│   │   ├── zone.json                   # manifesto + spawn_rules
-│   │   ├── rooms.json                  # 6 salas (R001..R006)
-│   │   ├── mobs.json                   # 2 mobs (M001 shadow wraith + M002 wraith apprentice)
-│   │   ├── objects.json                # 9 objetos (ferramentas + food + 2 recipe + 2 codex scrolls)
-│   │   ├── materials.json              # 26 materiais (14 base + 12 catalysts A010101020001..012)
-│   │   ├── recipes.json                # 2 receitas (fruit_tart + elven_fruit_tart)
-│   │   └── nodes.json                  # 6 nodes (N001..N006) gatherable / drinkable
+│   ├── world/                          # 20 zonas públicas + Limbo isolado
+│   │   ├── world_manifest.json         # catálogo de entradas e biomas públicos
+│   │   └── <MM>/<CC>/<RR>/<ZZ>/         # zone.json + blueprints da zona
 │   ├── hecate/                         # data files do motor de magia
 │   │   ├── elements.json               # 18 entries (6 elem × 3 tiers), latin + PT alias
 │   │   ├── adverbs.json                # 3 entries (self/target/room)
 │   │   └── effects.json                # 48 entries (8 verbos × 6 t1; t2/t3 fallback)
 │   └── i18n/                           # strings localizáveis
-│       ├── pt_manifest.json            # 301 chaves PT-BR (fonte canônica)
+│       ├── pt_manifest.json            # fonte canônica de PT-BR
 │       ├── socials_en.json
 │       └── socials_pt.json
 ├── live/                               # estado vivo persistido (path-mirrored)
 │   ├── hermes/                         # mail + sessions
 │   └── hecate/                         # codex por player (live/hecate/codex/<eid>.json)
-├── tests/                              # 28 test files (918+ OK) + 22+ smoke_* manuais
+├── tests/                              # test_world_expansion.py (16 regressões atuais)
 ├── tools/                              # scripts utilitários (verify, run_dev_server, run_race)
 │   ├── run_dev_server.py               # sobe Yggdrasil com YGGDRASIL_DEV=1
 │   ├── run_race_server.py              # race-condition test server
@@ -235,8 +260,9 @@ Aethernus - Minimax/
 │   ├── fix_pt_manifest.py              # batch fix do pt_manifest.json
 │   ├── verify_5_fixes.py               # smoke dos 5 user-reported issues
 │   └── verify_cast_damage.py           # smoke de cast em mob real
-├── scripts/                            # scripts oficiais (rodados em CI/release)
-│   └── sync_translations.py            # reescreve PT block em player.py a partir do JSON
+├── scripts/                            # scripts de geração e smoke multiplayer
+│   ├── generate_world_zones.py         # gera a malha pública idempotentemente
+│   └── smoke_multiplayer.py             # duas identidades e status de vocação
 ├── _archive/                           # tentativas anteriores (não usar)
 │   ├── v0.1-failed/                    # Vitalia Reborn (DikuMUD/Circle port)
 │   ├── migration-scripts/              # patch.py, check.py
@@ -673,8 +699,10 @@ Este é o exemplo canônico. Serve como teste de fumaça da arquitetura.
   `component.<Nome>.<key>`. Ex: `Health`, `Environment`, `Ghost`.
 - **VNUM.** Endereço único de uma entidade (1 letra + 12 dígitos).
 - **Blueprint.** Definição imutável, em `data/`. Não muda em runtime.
-- **Live state.** Estado vivo da entidade, com HP, posição, tags, etc.
-  **Hoje** vive no `TagStore` in-memory; **amanhã** (v0.2) em `live/`.
+- **Live state.** Estado vivo da entidade, com HP, posição, tags e progresso.
+  O núcleo usa `shared.live_state` para leitura tolerante e escrita JSON
+  atômica em `live/`, incluindo o snapshot de identidade web em
+  `live/players/<entity>.json`.
 - **UUID.** Identificador único de instância viva. Plano: instâncias
   múltiplas do mesmo blueprint (100 esqueletos = 1 VNUM, N UUIDs).
 - **Listener.** Quem se inscreveu pra receber certos types de evento.
@@ -740,10 +768,8 @@ Este é o exemplo canônico. Serve como teste de fumaça da arquitetura.
 | v0.2.0  | 2026-08-12 | R005 "A Galeria dos Sussurros" (north de R002) + R006 "O Sanctum Arcano" (up de R002) + M002 wraith apprentice + 12 catalysts (A010101020001..012) + 2 codex scrolls (O008/O009) | done |
 | v0.2.0  | 2026-08-12 | Hécate refactor: engine-side target resolution (padrão MUD Discworld/MUDE-style). Hécate aceita `mob_loader` via __init__; cmd_cast simplificado. Pré-validação (no_target) ANTES de spend_mp. | done |
 | v0.2.0  | 2026-08-12 | i18n fix: cmd_recipes passa `count=len(known)` no template; cmd_cast prepende "cast" no raw_input; 24 PT templates driftados corrigidos (idx→num, {recipe_id}→{id}, etc). pt_manifest.json é a fonte canônica (sync_translations.py reescreve player.py). | done |
-| v0.2.0  | planejado  | Live state em disco (`live/` espelhado)                     | planned  |
-| v0.3.0  | planejado  | Hécate (magia) + Kairós (tempo) + Midas (economia)          | planned  |
-| v0.3.0  | planejado  | Moiras (quests) + Athena (NPC IA)                           | planned  |
-| v0.4.0  | planejado  | Jörð (ecologia) + Týr (facções) + Kali (mutações)           | planned  |
+| v0.2.x+ | 2026-08-17 | Live state JSON atômico, 20 zonas públicas, 6 motores adicionais, Hécate com dano real, heranças/vocações e status web OSC. | done |
+| web      | 2026-08-17 | Bridge supervisionada, OAuth, perfis persistentes, contratos, placar e grupos cooperativos. | done |
 | v0.5.0  | planejado  | Subprocess isolation de motores                             | planned  |
 
 ---

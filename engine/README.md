@@ -1,19 +1,19 @@
 # Aethernus
 
-MUD text-first escrito em **Python 3.12+ asyncio puro, sem dependências externas**, ambientado no mundo de **Aetherion** e movido pelo **Yggdrasil** (tronco) + 8 motores isolados por competência.
+MUD text-first escrito em **Python 3.11+ asyncio puro, sem dependências externas**, ambientado no mundo de **Aetherion** e movido pelo **Yggdrasil** (tronco) + 14 motores isolados por competência.
 
 > Referências de design: Tolkien (lore denso) + Stephen King / Conan (combate brutal e grounded). Veja [`docs/architecture.md`](docs/architecture.md) §1.1 para os 8 pilares.
 
-> **Última sincronização:** 2026-08-13 (Jordh v0.2 REBUILT — 7 seasons × 52d, 2 luas Vael 28d / Dusca 35d, 8 fases canônicas)
-> **Versão do projeto:** v0.3.3-Jordh-Rebuilt (ver `pyproject.toml`).
-> **Status:** fundação validada — **8 motores** rodando (Tlaloc, Ares, Izanami, Interactions, Angra, Hermes, **Hécate**, **Jordh**), 1 zona jogável (**6 salas** — 4 originais + Whisper Gallery + Arcane Sanctum), **1080+ testes OK / 0 FAIL**, **i18n 423 chaves** (EN ∩ PT 100%), sistema de cores ANSI.
+> **Última sincronização:** 2026-08-17.
+> **Versão declarada do núcleo:** `0.2.0` (ver `pyproject.toml`).
+> **Status:** 14 motores configurados, 20 zonas públicas (80 salas), Limbo exclusivamente de teste, persistência JSON atômica por personagem e bridge WebSocket autenticada para o cliente web.
 
 ---
 
 ## Quick Start
 
 ```powershell
-# 1. Subir o servidor (Python 3.12+ requerido)
+# 1. Subir o servidor (Python 3.11+ requerido)
 python main.py
 
 # 2. Em outro terminal, conectar via telnet
@@ -55,23 +55,23 @@ Aliases em **inglês** (`look`, `north`, `attack`, `gather`, `cast`, ...) també
 
 ---
 
-## O que é o projeto
+## Estado atual do projeto
 
-- **1 zona jogável** (O Limbo — `data/world/01/01/01/01/`): **6 salas** (O Vazio, A Primeira Forma, A Arena das Sombras, A Cozinha do Lar, **A Galeria dos Sussurros**, **O Sanctum Arcano**), **2 mobs** (M001 shadow wraith, **M002 wraith apprentice**), 6 nodes, **9 objetos** (incluindo 2 codex scrolls pra Hécate), **26 materiais** (14 base + 12 catalysts), **2 receitas** (fruit_tart + elven_fruit_tart).
-- **8 motores rodando**:
-  - `tlaloc` (clima), `ares` (combate), `izanami` (morte), `interactions` (nodes do mundo), `angra` (gather/craft/skin),
-  - `hermes` (comunicação — 5 slices completos: canais + toggles + mail + language + messenger),
-  - **`hecate` (magia arcana — 5 slices: cast 1-elem, fusões + fizzle, study + codex + catalisadores, tiers 2/3 + save rolls, integração Ares com damage + DoT/buff)**,
-  - **`jordh` (ecossistema — v0.2 REBUILT: cycle de tempo determinístico (1 tick = 3s, 20 ticks = 1h), 13 meses × 28d = 364d, 7 seasons (verge/loam/cairn/hale/shorn/brume/hollow) × 52d, 2 luas (Vael 28d / Dusca 35d, 8 fases canônicas), weather reaction, plant lifecycle (em DIAS), soil depletion, seasonal effects; comandos time/season/moon/plant/harvest + smoke E2E)**.
+- **20 zonas públicas** em `data/world/`, com quatro salas cada e transições bidirecionais. O Limbo (`01/01/01/01`) é exclusivo para ensaio; o spawn público é `R010201010001` (Porta Calcinada).
+- **14 motores configurados**: Tlaloc, Ares, Izanami, Interactions, Angra, Hermes, Hécate, Jordh, Kairós, Midas, Moiras, Athena, Týr e Kali.
+- **Sessão persistente**: `PlayerSession` restaura posição, tags, herança, vocação e árvore de habilidades usando `shared.live_state`; a escrita é atômica em `live/players/`.
+- **Integração web**: Manus OAuth → bridge Node.js → Telnet interno → frame OSC de status → terminal e painéis React. A bridge usa a porta interna `4010`; o núcleo isolado preserva o padrão `4000`.
+- **Progressão**: heranças, vocações, curva de XP, treino com recarga e nós de vocação desbloqueados por proficiência.
+- **Recompensas**: Athena gera caçadores e provas; contratos e grupos cooperativos são protegidos no servidor web e refletem as provas do mundo.
 - **Pipeline de morte completa**: dano → `death` event → corpse + soul + ghost.
 - **Pipeline de gather/craft**: node → coleta → inventário → recipe → output (com skill check + per-slot weight + quality_bonus).
 - **Pipeline de magia (Hécate)**: codex scroll → study → aprende verb/element/adverb/fusion → catalisador consome → cast ignis → spell_cast event → Ares aplica damage + DoT/buff.
 - **Spawn via manifesto** (zone.json): o `zone.json` controla onde cada entidade vive. O mesmo blueprint de node pode spawnar em N salas sem duplicação.
-- **i18n bilíngue** (EN + pt-BR) com **301 chaves player-facing**, pattern `engine retorna reason+params → comando traduz via session.t()`. Fonte canônica de PT em `data/i18n/pt_manifest.json` + sync script.
+- **i18n bilíngue** (EN + pt-BR), com o padrão `engine retorna reason+params → comando traduz via session.t()`. A fonte canônica de PT continua em `data/i18n/pt_manifest.json`.
 - **Hermes completo**: 10 canais (say/tell/reply/gossip/whisper/shout/holler/grats/gemote/ask) + 8 toggles + mail (correio offline com expiração) + language (barreiras de compreensão) + messenger (courier NPC abstrato).
 - **Sistema de cores ANSI** (24 cores): mobs em vermelho, nodes em ciano, items em branco, exits em azul, headers em bold. Toggle `nocolor` desativa.
 - **Telnet puro** (sem dependência externa).
-- **1080+ testes verdes** (29 test files, +1 Jordh) + 22+ smoke tests manuais.
+- **Validação atual**: 16 testes de regressão do núcleo em `engine/tests/test_world_expansion.py` e smoke multiplayer de duas identidades em `scripts/smoke_multiplayer.py`.
 
 ---
 
@@ -100,23 +100,30 @@ Aethernus - Minimax/
 │   ├── commands/          # pacote canônico (registry, look, combat,
 │   │   #                  #   movement, needs, angra, hecate, meta, character,
 │   │   #                  #   comms, info, items, magic, socials, toggles, util, wiz)
-│   ├── engines/           # 7 motores em pacotes isolados
+│   ├── engines/           # 14 motores em pacotes isolados
 │   │   ├── tlaloc/        # clima (mínimo)
 │   │   ├── ares/          # combate (modelo v0.2 — 1 round/tick) + spell_cast
 │   │   ├── izanami/       # morte (corpse + soul + ghost)
 │   │   ├── interactions/  # nodes do mundo + regeneração (serviço)
 │   │   ├── angra/         # gather + craft + skin + skill check
 │   │   ├── hermes/        # comunicação (5 slices: canais/toggles/mail/language/messenger) — v0.2.0
-│   │   └── hecate/        # magia arcana (5 slices: 1-elem/fusões-fizzle/study-codex/tiers-saves/Ares-int) — v0.2.0
+│   │   ├── hecate/        # magia arcana, alvo hostil, dano e DoT
+│   │   ├── jordh/         # ecossistema, estações e cultivo
+│   │   ├── kairos/        # fases determinísticas do tempo
+│   │   ├── midas/         # cobre e economia local
+│   │   ├── moiras/        # quests e progresso
+│   │   ├── athena/        # IA de NPC e caçadores
+│   │   ├── tyr/           # facções e reputação
+│   │   └── kali/          # mutações com expiração
 │   ├── session/           # PlayerSession
 │   └── shared/            # cross-engine utils (reservado)
 ├── data/
-│   ├── world/01/01/01/01/ # O Limbo (1 zona, 6 salas, 2 mobs, 6 nodes)
-│   │   # zone.json tem o manifesto de spawn (rooms, qty, respawn_ticks)
+│   ├── world/             # 20 zonas públicas + Limbo de teste
+│   │   # zone.json e world_manifest.json definem spawns e entradas
 │   ├── hecate/            # data files do motor de magia (elements, adverbs, effects)
 │   └── i18n/              # pt_manifest.json (fonte canônica PT-BR, 301 keys)
 ├── scripts/               # sync_translations.py (JSON → player.py)
-├── tests/                 # 28 test files (962+ OK) + 22+ smoke_* manuais
+├── tests/                 # test_world_expansion.py (16 regressões do núcleo atual)
 ├── tools/                 # scripts utilitários (verify, transcoder, run_dev_server, run_race)
 ├── _archive/              # tentativas anteriores (não usar)
 │   ├── v0.1-failed/       # Vitalia Reborn (DikuMUD/Circle port)
@@ -183,15 +190,11 @@ Detalhes: [`docs/architecture.md`](docs/architecture.md) §3.4.
 ## Como rodar os testes
 
 ```powershell
-# Suite automática (708 OK / 0 FAIL)
-python -m tests
+# Regressões do núcleo
+python3 -m unittest discover -s engine/tests -p 'test_*.py' -v
 
-# Smoke tests manuais (22 scripts, cada um roda um cenário isolado)
-python -m tests.smoke_visual
-python -m tests.smoke_examine
-python -m tests.smoke_combat
-python -m tests.smoke_hermes_messenger
-# etc.
+# Smoke concorrente de duas identidades web
+python3 scripts/smoke_multiplayer.py
 ```
 
 Detalhes em **[`docs/development.md`](docs/development.md)**.
@@ -223,10 +226,8 @@ Detalhes: [`docs/architecture.md`](docs/architecture.md) §3.6.
 | v0.1.x  | Polish pass (i18n, docstrings, dead code, BOM, encoding) | **done** (2026-08-11) |
 | v0.2.0  | **Hermes (comunicação, 5 slices completos)** + cores + polish | **done** (2026-08-11) |
 | v0.2.0  | **Hécate (magia arcana, 5 slices)** + R005 (Whisper Gallery) + R006 (Arcane Sanctum) + M002 (wraith apprentice) + 12 catalysts + 2 codex scrolls | **done** (2026-08-12) |
-| v0.3.0  | Kairós (tempo) + Midas (economia)                        | planned  |
-| v0.3.x  | Live state em disco (`live/` espelhado)                  | planned  |
-| v0.4.0  | Moiras (quests) + Athena (NPC IA) + Jörð (ecologia)     | planned  |
-| v0.5.0  | Týr (facções) + Kali (mutações)                          | planned  |
+| v0.2.x+ | Live state JSON, 20 zonas, Kairós, Midas, Moiras, Athena, Týr e Kali | **done** (2026-08-17) |
+| web     | OAuth, bridge WebSocket, perfis, contratos e grupos cooperativos | **done** (2026-08-17) |
 | v0.6.0  | Subprocess isolation de motores                          | planned  |
 
 Detalhes: [`docs/architecture.md`](docs/architecture.md) §7.
