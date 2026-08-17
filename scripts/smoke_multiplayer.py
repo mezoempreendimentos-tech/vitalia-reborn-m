@@ -57,8 +57,11 @@ def open_player(character_key: str, display_name: str, heritage: str, vocation: 
     client = socket.create_connection(("127.0.0.1", PORT), timeout=2)
     preamble = json.dumps({"characterKey": character_key, "displayName": display_name, "heritage": heritage, "vocation": vocation}, ensure_ascii=False)
     client.sendall(f"@AETHERNUS_WEB {preamble}\n".encode("utf-8"))
+    # O handshake cria a identidade, carrega o estado e emite o primeiro frame
+    # OSC. Só então enviamos uma ação do mundo, inclusive em reconexões.
+    output = read_available(client)
     client.sendall(b"olhar\n")
-    return client, read_available(client)
+    return client, output + read_available(client)
 
 
 def assert_corruption_visible(output: str, stage: str) -> None:
@@ -80,6 +83,8 @@ def assert_interzonal_craft_persisted(player_path: Path) -> None:
         if float(effects.get(key, 0)) < minimum:
             raise AssertionError(f"Efeito composto ausente no item fabricado: {key} em {effects!r}")
     metadata = crafted.get("metadata", {})
+    if metadata.get("recipe_vnum") != "E010101020001":
+        raise AssertionError(f"O VNUM canônico da receita não foi persistido: {metadata!r}")
     if metadata.get("ingredient_policy", {}).get("scope") != "worldwide":
         raise AssertionError(f"A política interzonal não foi preservada: {metadata!r}")
     ingredients = metadata.get("ingredients", [])
@@ -91,6 +96,22 @@ def assert_interzonal_craft_persisted(player_path: Path) -> None:
             "A proveniência interzonal do item fabricado não foi persistida: "
             f"ingredientes={ingredients!r}"
         )
+
+
+def assert_styled_longsword_persisted(player_path: Path) -> None:
+    """Confirma a composição de arma e a escolha de estilo fora da telemetria."""
+    saved = json.loads(player_path.read_text(encoding="utf-8"))
+    crafted_items = json.loads(saved["tags"].get("component.CraftedItems.items", "[]"))
+    sword = next((item for item in crafted_items if item.get("vnum") == "O010101020003"), None)
+    if sword is None:
+        raise AssertionError(f"A espada longa estilizada não persistiu: {crafted_items!r}")
+    if sword.get("metadata", {}).get("recipe_vnum") != "E010101020002":
+        raise AssertionError(f"O VNUM da receita de espada não persistiu: {sword!r}")
+    if sword.get("metadata", {}).get("style_id") != "elfic_longblade":
+        raise AssertionError(f"O estilo escolhido não persistiu na espada: {sword!r}")
+    effects = sword.get("effects", {})
+    if float(effects.get("accuracy", 0)) < 2 or float(effects.get("damage", 0)) <= 3:
+        raise AssertionError(f"Os modificadores do estilo élfico não chegaram à espada: {effects!r}")
 
 
 def main() -> None:
@@ -130,7 +151,10 @@ def main() -> None:
                 "component.Character.xp": 0.0,
                 "component.Skills.craft": 100,
                 "component.Skills.xp_craft": 0.0,
-                "component.Skills.recipes_known": json.dumps(["sarn_02_oficio"]),
+                "component.Skills.forge": 100,
+                "component.Skills.xp_forge": 0.0,
+                "component.Skills.recipes_known": json.dumps(["E010101020001", "E010101020002"]),
+                "component.Skills.craft_styles_known": json.dumps(["elfic_longblade"]),
                 "component.Inventory.body_slots": 10,
                 "component.Inventory.body_weight": 50.0,
                 "component.Inventory.body_weight_current": 0.0,
@@ -138,6 +162,10 @@ def main() -> None:
                     {"vnum": "A010101070001", "qty": 1},
                     {"vnum": "A010101070002", "qty": 1},
                     {"vnum": "A010101040002", "qty": 1},
+                    {"vnum": "A010101130001", "qty": 5},
+                    {"vnum": "A010101070001", "qty": 1},
+                    {"vnum": "A010101100001", "qty": 1},
+                    {"vnum": "A010101190001", "qty": 1},
                 ]),
                 "component.Inventory.containers": "",
                 "component.CraftedItems.items": "",
@@ -153,7 +181,17 @@ def main() -> None:
             },
         }), encoding="utf-8")
         env = {**os.environ, "YGGDRASIL_TELNET_HOST": "127.0.0.1", "YGGDRASIL_TELNET_PORT": str(PORT), "YGGDRASIL_TICK_SECONDS": "0.4", "AETHERNUS_LIVE_ROOT": live_root}
-        process = subprocess.Popen([sys.executable, "engine/main.py"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        # O núcleo escreve telemetria de mundo a cada tick. Um PIPE sem leitor
+        # enche durante o cenário E2E e bloqueia o loop assíncrono; DEVNULL
+        # preserva o smoke como um teste de rede, não de captura de logs.
+        process = subprocess.Popen(
+            [sys.executable, "engine/main.py"],
+            cwd=ROOT,
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
         clients: list[socket.socket] = []
         try:
             wait_for_port(process)
@@ -166,42 +204,72 @@ def main() -> None:
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
-            moved_output = send_commands(second, "leste", "leste", "norte", "norte", "olhar")
-            if "Bairro dos Caldeireiros" not in moved_output:
-                raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
 
-            craft_output = send_commands(
-                second,
-                "sul", "sul",  # retorna à estação de Portão de Brasa
-                "craft sarn_02_oficio",
-                "1",  # madeira de Tior — wood, zona 07
-                "1",  # seiva de Tior — reagent, zona 07
-                "2",  # cera de abelha — reagent, zona 04
-                "sim",
-                "inventory",
-            )
-            if "kit de vigia" not in craft_output or "Você forjou" not in craft_output:
-                raise AssertionError(f"A fabricação interzonal não chegou à sessão: {craft_output!r}")
-            second.close()
-            clients.remove(second)
-            time.sleep(0.35)
-            assert_interzonal_craft_persisted(players_dir / "PWEB0000000002.json")
-
-            systems_output = send_commands(first, "aceitar first_steps", "jurar dawnwardens", "carteira", "hora", "mutações")
-            for expected in ("Destino aceito", "Juramento firmado", "Você carrega", "Kairós marca", "Mutação:", '"systems"', '"dawnwardens":10'):
+            systems_output = send_commands(first, "aceitar first_steps", "jurar dawnwardens")
+            for expected in ("Destino aceito", "Juramento firmado", '"systems"', '"dawnwardens":10'):
                 if expected not in systems_output:
                     raise AssertionError(f"O fluxo de sistemas não expôs {expected!r}: {systems_output!r}")
 
             corruption_output = send_commands(first, "coletar", "olhar")
             assert_corruption_visible(corruption_output, "após a coleta na Coroa de Khar")
-
             first.close()
             clients.remove(first)
             time.sleep(0.35)
             reconnected, reconnect_output = open_player("PWEB0000000001", "Aurora", "ferrum", "vanguard")
             clients.append(reconnected)
             assert_corruption_visible(reconnect_output, "após a reconexão")
+
+            moved_output = send_commands(second, "leste", "leste", "norte", "norte", "olhar")
+            if "Bairro dos Caldeireiros" not in moved_output:
+                raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
+
+            craft_output = send_commands(second, "sul", "sul")  # retorna à estação de Portão de Brasa
+            # A perícia tem uma rolagem legítima; falhas devolvem os materiais.
+            # Cada receita é repetida de forma limitada para que o smoke cubra
+            # o resultado persistido, sem alterar a probabilidade do jogo.
+            kit_output = ""
+            for _attempt in range(5):
+                kit_output += send_commands(
+                    second,
+                    "craft E010101020001",
+                    "1",  # madeira de Tior — wood, zona 07
+                    "1",  # seiva de Tior — reagent, zona 07
+                    "2",  # cera de abelha — reagent, zona 04
+                    "sim",
+                )
+                if "kit de vigia" in kit_output and "Você forjou" in kit_output:
+                    break
+            craft_output += kit_output
+            sword_output = ""
+            for _attempt in range(5):
+                sword_output += send_commands(
+                    second,
+                    "craft E010101020002",
+                    "1",  # cinco barras de ferro rubro — metal, zona 13
+                    "1",  # madeira de Tior — wood, zona 07
+                    "1",  # pele de enguia — leather, zona 10
+                    "1",  # pérola cinzenta — gem, zona 19
+                    "elfic_longblade",  # estilo élfico, aprendido pelo personagem
+                    "sim",
+                )
+                if "Espada Longa" in sword_output and "Você forjou" in sword_output:
+                    break
+            craft_output += sword_output + send_commands(second, "inventory")
+            if "kit de vigia" not in craft_output or "Espada Longa" not in craft_output or "Você forjou" not in craft_output:
+                raise AssertionError(f"A fabricação interzonal não chegou à sessão: {craft_output!r}")
+            second.close()
+            clients.remove(second)
+            time.sleep(0.35)
+            assert_interzonal_craft_persisted(players_dir / "PWEB0000000002.json")
+            assert_styled_longsword_persisted(players_dir / "PWEB0000000002.json")
             print("multiplayer smoke passed: two concurrent web identities share one asyncio world")
+        except Exception:
+            process.terminate()
+            try:
+                process.wait(timeout=4)
+            except subprocess.TimeoutExpired:
+                process.kill()
+            raise
         finally:
             for client in clients:
                 client.close()

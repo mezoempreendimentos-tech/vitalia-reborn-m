@@ -5,9 +5,12 @@
     "en": "Mina da Veia Rubra"
   },
   "recipes": {
-    "sarn_13_oficio": {
-      "id": "sarn_13_oficio",
+    "E010101130001": {
+      "id": "E010101130001",
       "vnum": "E010101130001",
+      "legacy_ids": [
+        "sarn_13_oficio"
+      ],
       "name": {
         "pt": "cunha de ferro",
         "en": "cunha de ferro"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "damage": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

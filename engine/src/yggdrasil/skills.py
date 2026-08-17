@@ -33,6 +33,7 @@ def init_skills(tag_store: TagStore, entity_id: str) -> None:
         tags[skill] = 0
         tags[f"xp_{skill}"] = 0
     tags["recipes_known"] = ""  # JSON-serialized list; tag_store não suporta list
+    tags["craft_styles_known"] = ""
     component_mod.attach(
         tag_store, entity_id,
         Component(name="Skills", tags=tags),
@@ -45,17 +46,19 @@ def _get(tag_store: TagStore, entity_id: str) -> dict[str, Any] | None:
     if sk is None:
         return None
     data = dict(sk.tags)
-    # Deserializa recipes_known (string JSON -> list; tag_store so aceita primitivos)
-    rk = data.get("recipes_known", "")
-    if isinstance(rk, str):
-        if not rk:
-            data["recipes_known"] = []
-        else:
-            import json as _json
-            try:
-                data["recipes_known"] = _json.loads(rk)
-            except (ValueError, TypeError):
-                data["recipes_known"] = []
+    # Deserializa listas de conhecimento (tag_store só aceita primitivos).
+    import json as _json
+    for key in ("recipes_known", "craft_styles_known"):
+        raw = data.get(key, "")
+        if isinstance(raw, str):
+            if not raw:
+                data[key] = []
+            else:
+                try:
+                    parsed = _json.loads(raw)
+                    data[key] = parsed if isinstance(parsed, list) else []
+                except (ValueError, TypeError):
+                    data[key] = []
     return data
 
 
@@ -123,30 +126,56 @@ def add_xp(tag_store: TagStore, entity_id: str, skill: str, amount: int) -> bool
     return False
 
 
-def knows_recipe(tag_store: TagStore, entity_id: str, recipe_id: str) -> bool:
+def knows_recipe(tag_store: TagStore, entity_id: str, recipe_vnum: str) -> bool:
     sk = _get(tag_store, entity_id)
     if sk is None:
         return False
-    return recipe_id in sk.get("recipes_known", [])
+    return recipe_vnum in sk.get("recipes_known", [])
 
 
-def learn_recipe(tag_store: TagStore, entity_id: str, recipe_id: str) -> bool:
-    """Adiciona uma receita ao set de receitas conhecidas pelo player."""
+def learn_recipe(tag_store: TagStore, entity_id: str, recipe_vnum: str) -> bool:
+    """Adiciona o VNUM canônico de uma receita ao conhecimento do jogador."""
     sk = _get(tag_store, entity_id)
     if sk is None:
         return False
     known = list(sk.get("recipes_known", []))
-    if recipe_id in known:
+    if recipe_vnum in known:
         return False
-    known.append(recipe_id)
+    known.append(recipe_vnum)
     sk["recipes_known"] = known
     _save(tag_store, entity_id, sk)
     return True
 
 
 def list_known_recipes(tag_store: TagStore, entity_id: str) -> list[str]:
-    """Retorna a lista (cópia) de recipe_ids que o player conhece."""
+    """Retorna a lista (cópia) de VNUMs de receita conhecidos."""
     sk = _get(tag_store, entity_id)
     if sk is None:
         return []
     return list(sk.get("recipes_known", []))
+
+
+def knows_craft_style(tag_store: TagStore, entity_id: str, style_id: str) -> bool:
+    """Informa se o jogador conhece um estilo adicional de fabricação."""
+    sk = _get(tag_store, entity_id)
+    return bool(sk and style_id in sk.get("craft_styles_known", []))
+
+
+def learn_craft_style(tag_store: TagStore, entity_id: str, style_id: str) -> bool:
+    """Registra um estilo adicional que pode ser escolhido em receitas compatíveis."""
+    sk = _get(tag_store, entity_id)
+    if sk is None:
+        return False
+    known = list(sk.get("craft_styles_known", []))
+    if style_id in known:
+        return False
+    known.append(style_id)
+    sk["craft_styles_known"] = known
+    _save(tag_store, entity_id, sk)
+    return True
+
+
+def list_known_craft_styles(tag_store: TagStore, entity_id: str) -> list[str]:
+    """Retorna estilos adicionais conhecidos, sem incluir o padrão da receita."""
+    sk = _get(tag_store, entity_id)
+    return list(sk.get("craft_styles_known", [])) if sk else []

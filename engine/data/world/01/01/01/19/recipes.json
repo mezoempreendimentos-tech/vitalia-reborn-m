@@ -5,9 +5,12 @@
     "en": "Enseada da Vigia"
   },
   "recipes": {
-    "sarn_19_oficio": {
-      "id": "sarn_19_oficio",
+    "E010101190001": {
+      "id": "E010101190001",
       "vnum": "E010101190001",
+      "legacy_ids": [
+        "sarn_19_oficio"
+      ],
       "name": {
         "pt": "pingente da vigia",
         "en": "pingente da vigia"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "magic": 3
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

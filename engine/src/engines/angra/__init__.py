@@ -276,20 +276,26 @@ class Angra:
     def list_recipes(self, entity_id: str) -> list[dict[str, Any]]:
         """Lista as recipes conhecidas pelo player."""
         from yggdrasil import skills as skills_mod
-        ids = skills_mod.list_known_recipes(self._tag_store, entity_id)
+        recipe_refs = skills_mod.list_known_recipes(self._tag_store, entity_id)
         out = []
-        for rid in ids:
-            r = self._recipe_loader.get(rid) if self._recipe_loader else None
+        seen: set[str] = set()
+        for recipe_ref in recipe_refs:
+            r = self._recipe_loader.get(recipe_ref) if self._recipe_loader else None
             if r is not None:
+                vnum = str(r.get("vnum") or r.get("id") or recipe_ref)
+                if vnum in seen:
+                    continue
+                seen.add(vnum)
                 out.append(r)
         return out
 
     def craft(
         self,
         entity_id: str,
-        recipe_id: str,
+        recipe_vnum: str,
         slot_choices: dict[str, str],
         current_room: str,
+        style_id: str | None = None,
     ) -> dict[str, Any]:
         """Tenta craftar uma recipe com os materials escolhidos pelo player.
 
@@ -297,7 +303,7 @@ class Angra:
         current_room: vnum da sala atual (pra checar station)
         """
         return try_craft(
-            self._tag_store, entity_id, recipe_id, slot_choices, current_room,
+            self._tag_store, entity_id, recipe_vnum, slot_choices, current_room, style_id,
             node_loader=self._node_loader,
             recipe_loader=self._recipe_loader,
             material_loader=self._material_loader,

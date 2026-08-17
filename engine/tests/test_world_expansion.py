@@ -98,15 +98,31 @@ class WorldExpansionTests(unittest.TestCase):
                 self.assertIn("flavor", material)
                 self.assertTrue(material.get("tags"))
             recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))["recipes"]
-            self.assertEqual(1, len(recipes))
-            recipe = next(iter(recipes.values()))
-            self.assertRegex(recipe["vnum"], VNUM)
-            self.assertEqual("E", recipe["vnum"][0])
-            self.assertEqual(3, len(recipe["inputs"]))
-            self.assertEqual("worldwide", recipe["ingredient_policy"]["scope"])
-            self.assertEqual("category", recipe["ingredient_policy"]["matching"])
-            self.assertTrue(all(entry.get("category") and entry.get("role") for entry in recipe["inputs"]))
-            self.assertTrue(all(not entry.get("allowed_vnums") for entry in recipe["inputs"]))
+            self.assertGreaterEqual(len(recipes), 1)
+            for recipe_vnum, recipe in recipes.items():
+                self.assertRegex(recipe_vnum, VNUM)
+                self.assertEqual("E", recipe_vnum[0])
+                self.assertEqual(recipe_vnum, recipe["vnum"])
+                self.assertEqual(recipe_vnum, recipe["id"])
+                self.assertTrue(recipe.get("legacy_ids"))
+                self.assertGreaterEqual(len(recipe["inputs"]), 3)
+                self.assertEqual("worldwide", recipe["ingredient_policy"]["scope"])
+                self.assertEqual("category", recipe["ingredient_policy"]["matching"])
+                self.assertTrue(all(entry.get("category") and entry.get("role") for entry in recipe["inputs"]))
+                self.assertTrue(all(not entry.get("allowed_vnums") for entry in recipe["inputs"]))
+                self.assertIn(recipe["default_style"], recipe["styles"])
+            if root.name == "02":
+                sword = recipes["E010101020002"]
+                self.assertEqual([5, 1, 1, 1], [entry["qty"] for entry in sword["inputs"]])
+                self.assertEqual(["metal", "wood", "leather", "gem"], [entry["category"] for entry in sword["inputs"]])
+                self.assertIn("elfic_longblade", sword["styles"])
+            objects = json.loads((root / "objects.json").read_text(encoding="utf-8"))["objects"]
+            craftable_outputs = {
+                obj["vnum"] for obj in objects.values()
+                if "crafted" in obj.get("tags", []) or "recipe-capable" in obj.get("tags", [])
+            }
+            recipe_outputs = {recipe["output"]["vnum"] for recipe in recipes.values()}
+            self.assertTrue(craftable_outputs.issubset(recipe_outputs))
             nodes = json.loads((root / "nodes.json").read_text(encoding="utf-8"))["nodes"]
             self.assertTrue({"gatherable", "station"}.issubset({node["kind"] for node in nodes.values()}))
             if root.name == "21":
@@ -133,10 +149,11 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("crystal", material_loader.get("A010101210001")["category"])
         self.assertEqual("kit de vigia", object_loader.get("O010101020001")["name"]["pt"])
 
-        recipe = recipe_loader.get("sarn_02_oficio")
+        recipe = recipe_loader.get("E010101020001")
         self.assertIsNotNone(recipe)
         self.assertEqual("E010101020001", recipe["vnum"])
         self.assertEqual("O010101020001", recipe["output"]["vnum"])
+        self.assertEqual(recipe, recipe_loader.get("sarn_02_oficio"))
 
     def test_receita_interzonal_aceita_material_de_outra_zona_da_mesma_categoria(self) -> None:
         tags, player = TagStore(), "PTEST_REGIONAL_CRAFT"
@@ -145,7 +162,7 @@ class WorldExpansionTests(unittest.TestCase):
         inv_mod.Inventory.init(tags, player)
 
         recipe = {
-            "id": "kit_vigia", "level_min": 1, "skill_required": "craft", "skill_min": 0,
+            "id": "E010101020001", "vnum": "E010101020001", "legacy_ids": ["kit_vigia"], "level_min": 1, "skill_required": "craft", "skill_min": 0,
             "difficulty": 1, "station_required": "sarn-station-02", "tool_required": "workknife",
             "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
             "effects": {"damage": 2, "fire_resist": 2},
@@ -157,8 +174,8 @@ class WorldExpansionTests(unittest.TestCase):
         }
 
         class RecipeLoader:
-            def get(self, recipe_id: str) -> dict | None:
-                return recipe if recipe_id == "kit_vigia" else None
+            def get(self, recipe_ref: str) -> dict | None:
+                return recipe if recipe_ref in ("E010101020001", "kit_vigia") else None
 
         class MaterialLoader:
             def get(self, material_vnum: str) -> dict | None:
@@ -187,7 +204,7 @@ class WorldExpansionTests(unittest.TestCase):
             tags, player, "A010101050002", 1, is_stackable=True, object_loader=Objects(),
         ))
         result = try_craft(
-            tags, player, "kit_vigia", {"madeira": "A010101030001", "resina": "A010101050002"}, "R010101020004",
+            tags, player, "E010101020001", {"madeira": "A010101030001", "resina": "A010101050002"}, "R010101020004",
             node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=MaterialLoader(), object_loader=Objects(),
             skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
         )
@@ -197,8 +214,81 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual({"damage": 5.5, "fire_resist": 2, "water_resist": 2.5}, result["effects"])
         crafted = inv_mod.Inventory.get_crafted_item(tags, player, result["crafted_id"])
         self.assertEqual(result["effects"], crafted["effects"])
+        self.assertEqual("E010101020001", result["recipe_vnum"])
+        self.assertEqual("E010101020001", crafted["metadata"]["recipe_vnum"])
         self.assertEqual({"zone": 3}, crafted["metadata"]["ingredients"][0]["origin"])
         self.assertEqual({"zone": 5}, crafted["metadata"]["ingredients"][1]["origin"])
+
+    def test_espada_longa_aplica_estilo_conhecido_sobre_materiais_e_receita(self) -> None:
+        tags, player = TagStore(), "PTEST_LONGSWORD_STYLE"
+        character.init_character(tags, player)
+        skills.init_skills(tags, player)
+        inv_mod.Inventory.init(tags, player)
+        tags.set(player, "component.Skills.forge", 20)
+        self.assertTrue(skills.learn_craft_style(tags, player, "elfic_longblade"))
+        recipe = {
+            "id": "E010101020002", "vnum": "E010101020002", "level_min": 1,
+            "skill_required": "forge", "skill_min": 0, "difficulty": 1,
+            "station_required": "sarn-station-02", "tool_required": "forge_hammer",
+            "effects": {"damage": 3, "armor_penetration": 0.5},
+            "inputs": [
+                {"slot": "metal", "category": "metal", "qty": 5, "weight": 1.0},
+                {"slot": "madeira", "category": "wood", "qty": 1, "weight": 0.25},
+                {"slot": "couro", "category": "leather", "qty": 1, "weight": 0.25},
+                {"slot": "gema", "category": "gem", "qty": 1, "weight": 0.5},
+            ],
+            "primary_slot": "metal", "output": {"vnum": "O010101020003", "qty": 1},
+            "default_style": "sarn_standard",
+            "styles": {
+                "sarn_standard": {"id": "sarn_standard", "effects": {}, "effect_multipliers": {}},
+                "elfic_longblade": {
+                    "id": "elfic_longblade", "name": {"pt": "Lâmina longa élfica"},
+                    "name_suffix": "élfica", "description_append": {"pt": "A escola élfica privilegia precisão."},
+                    "effect_multipliers": {"damage": 1.2, "armor_penetration": 1.15, "magic": 1.3},
+                    "effects": {"accuracy": 2, "magic": 1},
+                },
+            },
+        }
+
+        material_data = {
+            "A010101130001": {"category": "metal", "name": {"pt": "ferro rubro"}, "effects": {"damage": 2}, "origin": {"zone": 13}},
+            "A010101070001": {"category": "wood", "name": {"pt": "madeira de tior"}, "effects": {"armor_bonus": 1}, "origin": {"zone": 7}},
+            "A010101100001": {"category": "leather", "name": {"pt": "pele de enguia"}, "effects": {"armor_bonus": 2}, "origin": {"zone": 10}},
+            "A010101190001": {"category": "gem", "name": {"pt": "pérola cinzenta"}, "effects": {"magic": 3}, "origin": {"zone": 19}},
+        }
+
+        class RecipeLoader:
+            def get(self, recipe_ref: str) -> dict | None:
+                return recipe if recipe_ref == "E010101020002" else None
+
+        class Materials:
+            def get(self, material_vnum: str) -> dict | None:
+                return material_data.get(material_vnum)
+
+        class Objects:
+            def get(self, object_vnum: str) -> dict | None:
+                return {"vnum": object_vnum, "is_stackable": False, "effects": {}} if object_vnum == "O010101020003" else None
+
+        class Nodes:
+            def get_in_room(self, room_vnum: str) -> list[dict]:
+                return [{"kind": "station", "tags": ["sarn-station-02"], "tools_provided": ["forge_hammer"]}]
+
+        for vnum, quantity in (("A010101130001", 5), ("A010101070001", 1), ("A010101100001", 1), ("A010101190001", 1)):
+            self.assertTrue(inv_mod.Inventory.add_item(tags, player, vnum, quantity, is_stackable=True, object_loader=Objects()))
+        result = try_craft(
+            tags, player, "E010101020002",
+            {"metal": "A010101130001", "madeira": "A010101070001", "couro": "A010101100001", "gema": "A010101190001"},
+            "R010101020004", "elfic_longblade", node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=Materials(), object_loader=Objects(),
+            skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
+        )
+
+        self.assertTrue(result["ok"])
+        self.assertEqual("elfic_longblade", result["style_id"])
+        self.assertEqual({"damage": 6, "armor_penetration": 0.575, "armor_bonus": 0.75, "magic": 2.95, "accuracy": 2}, result["effects"])
+        crafted = inv_mod.Inventory.get_crafted_item(tags, player, result["crafted_id"])
+        self.assertTrue(crafted["name"].endswith("élfica"))
+        self.assertEqual("elfic_longblade", crafted["metadata"]["style_id"])
+        self.assertEqual({13, 7, 10, 19}, {item["origin"]["zone"] for item in crafted["metadata"]["ingredients"]})
 
     def test_midas_persiste_carteira_por_personagem(self) -> None:
         bus, tags = EventBus(), TagStore()

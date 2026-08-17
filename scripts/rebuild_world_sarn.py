@@ -408,7 +408,7 @@ def make_zone(zone: int, cfg: dict) -> dict:
     n1, n2, station = vnum("N", zone, 1), vnum("N", zone, 2), vnum("N", zone, 3)
     m1, m2 = vnum("M", zone, 1), vnum("M", zone, 2)
     output, scroll = vnum("O", zone, 1), vnum("O", zone, 2)
-    recipe_id, recipe_vnum = f"sarn_{zone:02d}_oficio", vnum("E", zone, 1)
+    legacy_recipe_id, recipe_vnum = f"sarn_{zone:02d}_oficio", vnum("E", zone, 1)
     def mat(data: tuple, num: int, quality: int) -> dict:
         effects = data[2] if len(data) > 3 else {}
         flavor = data[3] if len(data) > 3 else data[2]
@@ -452,15 +452,24 @@ def make_zone(zone: int, cfg: dict) -> dict:
         m1: {"vnum": m1, "name": loc(cfg["mob1"][0]), "description": loc(cfg["mob1"][2]), "aliases": cfg["mob1"][0].split(), "level": max(1, zone), "health": 35 + zone * 8, "xp": 6 + zone * 4, "aggressive": False, "is_hostile": False, "is_npc": True, "tags": ["sarn", "civilian", f"zone.{zone:02d}"]},
         m2: {"vnum": m2, "name": loc(cfg["mob2"][0]), "description": loc(cfg["mob2"][2]), "aliases": cfg["mob2"][0].split(), "level": max(1, zone + 1), "health": 40 + zone * 10, "xp": 9 + zone * 5, "aggressive": True, "is_hostile": True, "is_npc": False, "tags": ["sarn", "hostile", f"zone.{zone:02d}"]},
     }
+    standard_style = {
+        "id": "sarn_standard",
+        "name": loc("Tradição de Sarn"),
+        "aliases": ["sarn", "padrão", "padrao"],
+        "effect_multipliers": {},
+        "effects": {},
+        "description_append": loc("A peça segue a disciplina prática das oficinas da Marca de Sarn."),
+    }
     objects = {
         output: {"vnum": output, "name": loc(cfg["product"][0]), "description": loc(cfg["product"][3]), "category": cfg["product"][1], "effects": cfg["product"][2], "weight": 1, "value": 12 + zone * 5, "is_stackable": True, "tags": ["crafted", f"sarn.zone.{zone:02d}"]},
-        scroll: {"vnum": scroll, "name": loc(f"caderno de ofício — {cfg['name']}"), "description": loc(f"Anotações de {cfg['name']} descrevem como transformar recursos locais em {cfg['product'][0]} sem desperdiçar material."), "category": "recipe", "is_recipe": True, "recipe_id": recipe_id, "weight": 1, "value": 18 + zone * 4, "is_stackable": False, "tags": ["recipe", f"sarn.zone.{zone:02d}"]},
+        scroll: {"vnum": scroll, "name": loc(f"caderno de ofício — {cfg['name']}"), "description": loc(f"Anotações de {cfg['name']} descrevem como transformar recursos locais em {cfg['product'][0]} sem desperdiçar material."), "category": "recipe", "is_recipe": True, "recipe_vnum": recipe_vnum, "legacy_recipe_id": legacy_recipe_id, "weight": 1, "value": 18 + zone * 4, "is_stackable": False, "tags": ["recipe", f"sarn.zone.{zone:02d}"]},
     }
     recipes = {
-        recipe_id: {
-            "id": recipe_id, "vnum": recipe_vnum, "name": loc(cfg["product"][0]), "description_template": loc(cfg["product"][3]),
+        recipe_vnum: {
+            "id": recipe_vnum, "vnum": recipe_vnum, "legacy_ids": [legacy_recipe_id], "name": loc(cfg["product"][0]), "description_template": loc(cfg["product"][3]),
             "skill_required": "craft", "skill_min": 0, "level_min": max(1, zone - 1), "difficulty": min(10, 1 + zone // 2),
             "station_required": station_tag, "tool_required": "workknife", "effects": cfg["product"][2],
+            "default_style": "sarn_standard", "styles": {"sarn_standard": standard_style},
             "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
             "inputs": [
                 {"slot": "recurso_principal", "role": "primary", "category": cfg["mat1"][1], "qty": 1, "label_pt": f"{cfg['mat1'][1]} primário", "weight": 1.0},
@@ -470,6 +479,63 @@ def make_zone(zone: int, cfg: dict) -> dict:
             "lore": cfg["lore"],
         }
     }
+    # Receita-modelo de arma: permanece no mesmo catálogo zonal e demonstra o
+    # contrato de quantidade, categorias globais e estilos conhecidos.
+    if zone == 2:
+        sword, sword_scroll, elfic_style_scroll = vnum("O", zone, 3), vnum("O", zone, 4), vnum("O", zone, 5)
+        sword_recipe_vnum = vnum("E", zone, 2)
+        nodes[station]["tools_provided"].append("forge_hammer")
+        objects[sword] = {
+            "vnum": sword, "name": loc("Espada Longa de Sarn"),
+            "description": loc("Uma lâmina longa feita para a guarda de estrada. A forma muda com as matérias e a escola escolhida por quem a forja."),
+            "category": "weapon", "effects": {"damage": 3, "armor_penetration": 0.5},
+            "weapon": {"damage_dice": "1d8", "damage_type": "slash", "speed": 5},
+            "weight": 4, "value": 120, "is_stackable": False,
+            "tags": ["crafted", "weapon", "sarn.zone.02", "recipe-capable"],
+        }
+        objects[sword_scroll] = {
+            "vnum": sword_scroll, "name": loc("caderno de ferraria — espada longa"),
+            "description": loc("Um caderno de ferraria descreve como equilibrar cinco barras, madeira, couro e uma gema sem transformar a lâmina em adorno."),
+            "category": "recipe", "is_recipe": True, "recipe_vnum": sword_recipe_vnum,
+            "legacy_recipe_id": "sarn_long_sword", "weight": 1, "value": 80,
+            "is_stackable": False, "tags": ["recipe", "weapon", "sarn.zone.02"],
+        }
+        objects[elfic_style_scroll] = {
+            "vnum": elfic_style_scroll, "name": loc("caderno de estilo — lâmina élfica"),
+            "description": loc("Traços precisos revelam um estilo que alonga a intenção da lâmina em vez de apenas o seu fio."),
+            "category": "craft_style", "is_craft_style": True, "craft_style_id": "elfic_longblade",
+            "weight": 1, "value": 140, "is_stackable": False,
+            "tags": ["craft-style", "elfic", "weapon", "sarn.zone.02"],
+        }
+        recipes[sword_recipe_vnum] = {
+            "id": sword_recipe_vnum, "vnum": sword_recipe_vnum, "legacy_ids": ["sarn_long_sword"],
+            "name": loc("Espada Longa de Sarn"),
+            "name_template": loc("Espada Longa de {metal}"),
+            "description_template": loc("Uma espada longa composta de cinco barras de {metal}, empunhadura de {madeira}, couro de {couro} e uma gema de {gema}."),
+            "skill_required": "forge", "skill_min": 0, "level_min": 3, "difficulty": 4,
+            "station_required": station_tag, "tool_required": "forge_hammer",
+            "effects": {"damage": 3, "armor_penetration": 0.5},
+            "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
+            "inputs": [
+                {"slot": "metal", "role": "blade", "category": "metal", "qty": 5, "label_pt": "barras de metal", "weight": 1.0},
+                {"slot": "madeira", "role": "core", "category": "wood", "qty": 1, "label_pt": "madeira de empunhadura", "weight": 0.25},
+                {"slot": "couro", "role": "grip", "category": "leather", "qty": 1, "label_pt": "couro de empunhadura", "weight": 0.25},
+                {"slot": "gema", "role": "focus", "category": "gem", "qty": 1, "label_pt": "gema de foco", "weight": 0.5},
+            ],
+            "primary_slot": "metal", "output": {"vnum": sword, "qty": 1},
+            "default_style": "sarn_standard",
+            "styles": {
+                "sarn_standard": standard_style,
+                "elfic_longblade": {
+                    "id": "elfic_longblade", "name": loc("Lâmina longa élfica"),
+                    "aliases": ["elfica", "élfica", "elfico", "élfico", "elfic"],
+                    "effect_multipliers": {"damage": 1.2, "armor_penetration": 1.15, "magic": 1.3},
+                    "effects": {"accuracy": 2, "magic": 1}, "name_suffix": "élfica",
+                    "description_append": loc("A escola élfica estreita a lâmina e privilegia alcance, precisão e ressonância da gema."),
+                },
+            },
+            "lore": "A espada longa de Sarn não é uma relíquia pronta: é uma técnica aberta aos materiais de todo o mundo e às escolas que o ferreiro aprendeu a respeitar.",
+        }
     root = WORLD / "01" / "01" / "01" / f"{zone:02d}"
     write_json(root / "zone.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "zone_description": loc(cfg["lore"]), "region": "Marca de Sarn", "microclimate": cfg["biome"], "spawn_rules": {"respawn_check_interval_seconds": 60, "max_entities_per_room": 10}, "spawn": [{"vnum": m1, "type": "mob", "rooms": [r(2)], "qty": 1, "respawn_ticks": 55}, {"vnum": m2, "type": "mob", "rooms": [r(5)], "qty": 1, "respawn_ticks": 70}, {"vnum": n1, "type": "node", "rooms": [r(3)], "qty": 1}, {"vnum": station, "type": "node", "rooms": [r(4)], "qty": 1}, {"vnum": n2, "type": "node", "rooms": [r(5)], "qty": 1}]})
     write_json(root / "rooms.json", {"zone_path": path, "zone_name": loc(cfg["name"]), "rooms": rooms})

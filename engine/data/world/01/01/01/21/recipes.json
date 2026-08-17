@@ -5,9 +5,12 @@
     "en": "Cratera de Khar"
   },
   "recipes": {
-    "sarn_21_oficio": {
-      "id": "sarn_21_oficio",
+    "E010101210001": {
+      "id": "E010101210001",
       "vnum": "E010101210001",
+      "legacy_ids": [
+        "sarn_21_oficio"
+      ],
       "name": {
         "pt": "lâmina de obsidiana",
         "en": "lâmina de obsidiana"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "damage": 5
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

@@ -5,9 +5,12 @@
     "en": "Mata de Viga Negra"
   },
   "recipes": {
-    "sarn_16_oficio": {
-      "id": "sarn_16_oficio",
+    "E010101160001": {
+      "id": "E010101160001",
       "vnum": "E010101160001",
+      "legacy_ids": [
+        "sarn_16_oficio"
+      ],
       "name": {
         "pt": "verniz de viga",
         "en": "verniz de viga"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "water_resist": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

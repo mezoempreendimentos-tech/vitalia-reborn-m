@@ -3,7 +3,7 @@
 Fluxo (stateful, gerenciado pelo server/PlayerSession):
     1. Player: `craft` → entra em modo forja
     2. Angra: lista recipes conhecidas
-    3. Player: `craft <recipe_id>` ou nome
+    3. Player: `craft <recipe_vnum>` ou nome
     4. Angra: lista inputs por slot, pede cada um
     5. Player: nome/numero do material
     6. Angra: valida, pede confirmação
@@ -116,12 +116,42 @@ def compute_dynamic_effects(
     return normalized
 
 
+def apply_craft_style(effects: dict, style: dict | None) -> dict:
+    """Aplica modificadores declarativos de um estilo sobre efeitos compostos.
+
+    O material continua contribuindo primeiro; o estilo só multiplica os
+    efeitos já calculados e adiciona seus próprios ajustes explícitos.
+    """
+    if not style:
+        return dict(effects)
+    multipliers = style.get("effect_multipliers") or {}
+    styled: dict[str, float] = {}
+    for key, value in effects.items():
+        try:
+            styled[key] = float(value) * float(multipliers.get(key, 1.0))
+        except (TypeError, ValueError):
+            continue
+    for key, value in (style.get("effects") or {}).items():
+        try:
+            styled[key] = styled.get(key, 0.0) + float(value)
+        except (TypeError, ValueError):
+            continue
+    normalized: dict[str, int | float] = {}
+    for key, value in styled.items():
+        if value == 0:
+            continue
+        rounded = round(value, 4)
+        normalized[key] = int(rounded) if rounded.is_integer() else rounded
+    return normalized
+
+
 def try_craft(
     tag_store: TagStore,
     entity_id: str,
-    recipe_id: str,
+    recipe_ref: str,
     slot_choices: dict[str, str],
     current_room: str,
+    style_id: str | None = None,
     *,
     node_loader,
     recipe_loader,
@@ -139,9 +169,22 @@ def try_craft(
     if recipe_loader is None:
         return {"ok": False, "reason": "no_loader"}
 
-    recipe = recipe_loader.get(recipe_id)
+    recipe = recipe_loader.get(recipe_ref)
     if recipe is None:
         return {"ok": False, "reason": "no_recipe"}
+
+    styles = recipe.get("styles") or {}
+    default_style_id = str(recipe.get("default_style") or "")
+    selected_style_id = str(style_id or default_style_id)
+    selected_style = styles.get(selected_style_id) if selected_style_id else None
+    if styles and selected_style is None:
+        return {"ok": False, "reason": "bad_style", "style_id": selected_style_id}
+    if (
+        selected_style_id
+        and selected_style_id != default_style_id
+        and not skills_mod.knows_craft_style(tag_store, entity_id, selected_style_id)
+    ):
+        return {"ok": False, "reason": "style_not_known", "style_id": selected_style_id}
 
     # 1. Verifica level
     char_lvl = char_mod.get_level(tag_store, entity_id)
@@ -384,13 +427,29 @@ def try_craft(
         material_loader=material_loader,
         slot_quality_bonus=slot_quality_bonus or None,
     )
+    dynamic_effects = apply_craft_style(dynamic_effects, selected_style)
+
+    if selected_style:
+        suffix = selected_style.get("name_suffix", "")
+        if suffix:
+            output_name = f"{output_name} {suffix}".strip()
+        description_append = selected_style.get("description_append", {})
+        if isinstance(description_append, dict):
+            description_append = description_append.get("pt", "")
+        if description_append:
+            output_description = f"{output_description} {description_append}".strip()
 
     # 11.6 Gera ID único e salva metadata no CraftedItems.
     # Se a recipe é "food", inclui food/satiety/bonus_ticks no metadata
     # pra que cmd_eat saiba que é uma comida cozida (com effects + bonus).
     crafted_id = f"craf_{uuid.uuid4().hex[:12]}"
+    recipe_vnum = str(recipe.get("vnum") or recipe.get("id") or recipe_ref)
     crafted_metadata: dict = {
-        "recipe_id": str(recipe.get("id", "")),
+        "recipe_id": recipe_vnum,
+        "recipe_vnum": recipe_vnum,
+        "recipe_legacy_ids": list(recipe.get("legacy_ids") or []),
+        "style_id": selected_style_id or None,
+        "style": {"id": selected_style_id, "name": (selected_style or {}).get("name", {})} if selected_style_id else None,
         "ingredient_policy": dict(recipe.get("ingredient_policy", {})),
         "ingredients": [
             {
@@ -453,6 +512,9 @@ def try_craft(
         "leveled_up": leveled,
         "effects": dynamic_effects,
         "crafted_id": crafted_id,
+        "recipe_id": recipe_vnum,
+        "recipe_vnum": recipe_vnum,
+        "style_id": selected_style_id or None,
     }
 
 

@@ -5,9 +5,12 @@
     "en": "Ponte de Lodo"
   },
   "recipes": {
-    "sarn_10_oficio": {
-      "id": "sarn_10_oficio",
+    "E010101100001": {
+      "id": "E010101100001",
       "vnum": "E010101100001",
+      "legacy_ids": [
+        "sarn_10_oficio"
+      ],
       "name": {
         "pt": "bolsa impermeável",
         "en": "bolsa impermeável"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "water_resist": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

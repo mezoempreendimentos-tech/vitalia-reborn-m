@@ -5,9 +5,12 @@
     "en": "Observatório de Dhor"
   },
   "recipes": {
-    "sarn_20_oficio": {
-      "id": "sarn_20_oficio",
+    "E010101200001": {
+      "id": "E010101200001",
       "vnum": "E010101200001",
+      "legacy_ids": [
+        "sarn_20_oficio"
+      ],
       "name": {
         "pt": "lente de dhor",
         "en": "lente de dhor"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "magic": 4
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

@@ -5,9 +5,12 @@
     "en": "Bairro dos Caldeireiros"
   },
   "recipes": {
-    "sarn_03_oficio": {
-      "id": "sarn_03_oficio",
+    "E010101030001": {
+      "id": "E010101030001",
       "vnum": "E010101030001",
+      "legacy_ids": [
+        "sarn_03_oficio"
+      ],
       "name": {
         "pt": "rebite de cobre",
         "en": "rebite de cobre"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "armor_bonus": 1
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

@@ -5,9 +5,12 @@
     "en": "Várzea de Salgueiros"
   },
   "recipes": {
-    "sarn_06_oficio": {
-      "id": "sarn_06_oficio",
+    "E010101060001": {
+      "id": "E010101060001",
       "vnum": "E010101060001",
+      "legacy_ids": [
+        "sarn_06_oficio"
+      ],
       "name": {
         "pt": "bolo de cevada",
         "en": "bolo de cevada"
@@ -25,6 +28,27 @@
       "effects": {
         "satiety": 22,
         "hp_bonus": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

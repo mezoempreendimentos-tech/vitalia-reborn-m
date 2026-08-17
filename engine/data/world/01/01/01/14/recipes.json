@@ -5,9 +5,12 @@
     "en": "Mosteiro de Alva Funda"
   },
   "recipes": {
-    "sarn_14_oficio": {
-      "id": "sarn_14_oficio",
+    "E010101140001": {
+      "id": "E010101140001",
       "vnum": "E010101140001",
+      "legacy_ids": [
+        "sarn_14_oficio"
+      ],
       "name": {
         "pt": "cataplasma de alva",
         "en": "cataplasma de alva"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "hp_bonus": 5
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

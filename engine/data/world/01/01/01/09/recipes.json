@@ -5,9 +5,12 @@
     "en": "Pântano de Neral"
   },
   "recipes": {
-    "sarn_09_oficio": {
-      "id": "sarn_09_oficio",
+    "E010101090001": {
+      "id": "E010101090001",
       "vnum": "E010101090001",
+      "legacy_ids": [
+        "sarn_09_oficio"
+      ],
       "name": {
         "pt": "tocha de turfa",
         "en": "tocha de turfa"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "warmth": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

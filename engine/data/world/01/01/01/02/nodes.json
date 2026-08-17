@@ -100,7 +100,8 @@
         "sarn-craft"
       ],
       "tools_provided": [
-        "workknife"
+        "workknife",
+        "forge_hammer"
       ],
       "infinite_materials": {
         "A010101020003": 999

@@ -4,16 +4,21 @@ Este documento registra quatro peças reais do catálogo `01/01/01`, úteis como
 
 | Tipo | Identificador | Exemplo | Função em jogo |
 | --- | --- | --- | --- |
-| Receita | `E010101020001` / `sarn_02_oficio` | **Kit de vigia** | Receita de ofício do Portão de Brasa. |
+| Receita | `E010101020001` | **Kit de vigia** | Receita de ofício do Portão de Brasa. |
+| Receita-modelo | `E010101020002` | **Espada Longa de Sarn** | Arma de cinco barras, madeira, couro, gema e estilos. |
 | Material | `A010101040002` | **Cera de abelha** | Reagente da Feira das Sete Amarras. |
 | Objeto | `O010101020001` | **Kit de vigia** | Provisão fabricada e empilhável. |
 | Mob | `M010101020002` | **Cobrador sem brasão** | Ameaça hostil de baixa progressão no Portão de Brasa. |
 
 ## Receita: kit de vigia
 
-O registro `sarn_02_oficio` produz `O010101020001` na estação `sarn-station-02` com a ferramenta `workknife`. Ele pede um recurso **primário** da categoria `wood`, um recurso **secundário** da categoria `reagent` e um **ligante** também da categoria `reagent`. Os três slots aceitam materiais de qualquer zona; a procedência é mantida no item como metadado, mas não restringe a escolha.
+O registro `E010101020001` produz `O010101020001` na estação `sarn-station-02` com a ferramenta `workknife`. O alias histórico `sarn_02_oficio` permanece apenas para carregar estados antigos. Ele pede um recurso **primário** da categoria `wood`, um recurso **secundário** da categoria `reagent` e um **ligante** também da categoria `reagent`. Os três slots aceitam materiais de qualquer zona; a procedência é mantida no item como metadado, mas não restringe a escolha.
 
 O efeito técnico da receita é `hp_bonus: 2`. Os efeitos dos ingredientes são somados de maneira ponderada: `1,0` no primário, `0,5` no secundário e `0,25` no ligante. Assim, uma madeira defensiva, uma resina curativa e uma cera impermeabilizante podem produzir variações do mesmo kit sem exigir que todos os insumos venham do Portão de Brasa.
+
+## Receita-modelo: espada longa com estilos
+
+`E010101020002` produz `O010101020003`, a **Espada Longa de Sarn**. Ela exige cinco unidades de `metal`, uma de `wood`, uma de `leather` e uma de `gem`; cada categoria pode vir de qualquer zona. O padrão `sarn_standard` está sempre disponível. Ao estudar `O010101020005`, o jogador aprende `elfic_longblade`, que multiplica `damage`, `armor_penetration` e `magic`, concede precisão e registra a forma élfica no nome, na descrição e nos metadados do item.
 
 ## Material: cera de abelha
 

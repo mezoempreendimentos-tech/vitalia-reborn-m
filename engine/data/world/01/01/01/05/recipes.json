@@ -5,9 +5,12 @@
     "en": "Cais de Vareta"
   },
   "recipes": {
-    "sarn_05_oficio": {
-      "id": "sarn_05_oficio",
+    "E010101050001": {
+      "id": "E010101050001",
       "vnum": "E010101050001",
+      "legacy_ids": [
+        "sarn_05_oficio"
+      ],
       "name": {
         "pt": "peixe curado",
         "en": "peixe curado"
@@ -25,6 +28,27 @@
       "effects": {
         "satiety": 18,
         "hp_bonus": 1
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

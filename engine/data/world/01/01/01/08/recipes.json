@@ -5,9 +5,12 @@
     "en": "Pedreira da Lua Baixa"
   },
   "recipes": {
-    "sarn_08_oficio": {
-      "id": "sarn_08_oficio",
+    "E010101080001": {
+      "id": "E010101080001",
       "vnum": "E010101080001",
+      "legacy_ids": [
+        "sarn_08_oficio"
+      ],
       "name": {
         "pt": "argamassa de vigia",
         "en": "argamassa de vigia"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "armor_bonus": 2
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

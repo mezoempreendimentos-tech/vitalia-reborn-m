@@ -107,7 +107,7 @@ class CommandRegistry:
             if low in ("cancelar", "cancel"):
                 await self._try_call("craft", session, ["cancelar"])
                 return
-            await self._try_call("craft", session, input_str.split())
+            await self._try_call("craft", session, input_str.strip().split())
             return
         canonical, args = self.resolve(input_str)
         if canonical is None:

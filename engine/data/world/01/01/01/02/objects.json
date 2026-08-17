@@ -39,12 +39,89 @@
       },
       "category": "recipe",
       "is_recipe": true,
-      "recipe_id": "sarn_02_oficio",
+      "recipe_vnum": "E010101020001",
+      "legacy_recipe_id": "sarn_02_oficio",
       "weight": 1,
       "value": 26,
       "is_stackable": false,
       "tags": [
         "recipe",
+        "sarn.zone.02"
+      ]
+    },
+    "O010101020003": {
+      "vnum": "O010101020003",
+      "name": {
+        "pt": "Espada Longa de Sarn",
+        "en": "Espada Longa de Sarn"
+      },
+      "description": {
+        "pt": "Uma lâmina longa feita para a guarda de estrada. A forma muda com as matérias e a escola escolhida por quem a forja.",
+        "en": "Uma lâmina longa feita para a guarda de estrada. A forma muda com as matérias e a escola escolhida por quem a forja."
+      },
+      "category": "weapon",
+      "effects": {
+        "damage": 3,
+        "armor_penetration": 0.5
+      },
+      "weapon": {
+        "damage_dice": "1d8",
+        "damage_type": "slash",
+        "speed": 5
+      },
+      "weight": 4,
+      "value": 120,
+      "is_stackable": false,
+      "tags": [
+        "crafted",
+        "weapon",
+        "sarn.zone.02",
+        "recipe-capable"
+      ]
+    },
+    "O010101020004": {
+      "vnum": "O010101020004",
+      "name": {
+        "pt": "caderno de ferraria — espada longa",
+        "en": "caderno de ferraria — espada longa"
+      },
+      "description": {
+        "pt": "Um caderno de ferraria descreve como equilibrar cinco barras, madeira, couro e uma gema sem transformar a lâmina em adorno.",
+        "en": "Um caderno de ferraria descreve como equilibrar cinco barras, madeira, couro e uma gema sem transformar a lâmina em adorno."
+      },
+      "category": "recipe",
+      "is_recipe": true,
+      "recipe_vnum": "E010101020002",
+      "legacy_recipe_id": "sarn_long_sword",
+      "weight": 1,
+      "value": 80,
+      "is_stackable": false,
+      "tags": [
+        "recipe",
+        "weapon",
+        "sarn.zone.02"
+      ]
+    },
+    "O010101020005": {
+      "vnum": "O010101020005",
+      "name": {
+        "pt": "caderno de estilo — lâmina élfica",
+        "en": "caderno de estilo — lâmina élfica"
+      },
+      "description": {
+        "pt": "Traços precisos revelam um estilo que alonga a intenção da lâmina em vez de apenas o seu fio.",
+        "en": "Traços precisos revelam um estilo que alonga a intenção da lâmina em vez de apenas o seu fio."
+      },
+      "category": "craft_style",
+      "is_craft_style": true,
+      "craft_style_id": "elfic_longblade",
+      "weight": 1,
+      "value": 140,
+      "is_stackable": false,
+      "tags": [
+        "craft-style",
+        "elfic",
+        "weapon",
         "sarn.zone.02"
       ]
     }

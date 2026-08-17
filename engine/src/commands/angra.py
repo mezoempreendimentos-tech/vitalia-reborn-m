@@ -93,10 +93,11 @@ def _find_gatherable(node_loader, room_vnum, query):
 
 
 def _match_recipe(recipes: list[dict], query: str) -> dict | None:
-    """Acha uma recipe na lista por id, índice numérico, ou nome PT/EN.
+    """Acha uma recipe por VNUM, índice numérico, alias legado ou nome PT/EN.
 
     - "1" → recipes[0] (índice 1-based)
-    - "fruit_tart" → id exato
+    - "E010101010001" → VNUM canônico
+    - "fruit_tart" → alias legado de compatibilidade
     - "torta" → match em name.pt ou name.en
     """
     if not query:
@@ -107,9 +108,10 @@ def _match_recipe(recipes: list[dict], query: str) -> dict | None:
         if 0 <= idx < len(recipes):
             return recipes[idx]
         return None
-    # Match por id exato
+    # Match por VNUM canônico ou alias legado
     for r in recipes:
-        if r.get("id", "").lower() == query:
+        refs = [r.get("vnum", ""), r.get("id", ""), *(r.get("legacy_ids") or [])]
+        if any(isinstance(ref, str) and ref.lower() == query for ref in refs):
             return r
     # Match por nome (substring, em PT ou EN)
     q = query.lower()
@@ -119,6 +121,42 @@ def _match_recipe(recipes: list[dict], query: str) -> dict | None:
             if name and q in name:
                 return r
     return None
+
+
+def _available_craft_styles(session, recipe: dict) -> list[dict]:
+    """Lista o padrão e os estilos adicionais conhecidos para uma receita."""
+    styles = recipe.get("styles") or {}
+    default_id = recipe.get("default_style")
+    available: list[dict] = []
+    for style_id, style in styles.items():
+        if style_id == default_id or skills_mod.knows_craft_style(session._tag_store, session.entity_id, style_id):
+            available.append({"id": style_id, **style})
+    return available
+
+
+def _match_craft_style(styles: list[dict], query: str) -> dict | None:
+    query = query.strip()
+    if not query:
+        return None
+    if query.isdigit():
+        index = int(query) - 1
+        return styles[index] if 0 <= index < len(styles) else None
+    lowered = query.lower()
+    for style in styles:
+        refs = [style.get("id", ""), *(style.get("aliases") or [])]
+        name = style.get("name", {})
+        refs.extend([name.get("pt", ""), name.get("en", "")])
+        if any(isinstance(ref, str) and (ref.lower() == lowered or lowered in ref.lower()) for ref in refs):
+            return style
+    return None
+
+
+async def _craft_ask_for_style(session, recipe: dict) -> None:
+    styles = _available_craft_styles(session, recipe)
+    await session.write_line("Escolha o estilo de fabricação:")
+    for index, style in enumerate(styles, 1):
+        name = session.pick(style.get("name", {}), session.lang)
+        await session.write_line(f"  {index}. {name} [{style.get('id', '')}]")
 
 
 async def _craft_state_machine(session, eng, args):
@@ -141,7 +179,7 @@ async def _craft_state_machine(session, eng, args):
             for i, r in enumerate(recipes, 1):
                 name = session.pick(r.get("name", {}), session.lang)
                 await session.write_line(
-                    session.t("craft.list_line", num=i, name=name, id=r.get("id", ""))
+                    session.t("craft.list_line", num=i, name=name, id=r.get("vnum", r.get("id", "")))
                 )
             await session.write_line(session.t("craft.list_prompt"))
             session.craft_state = {"step": "select_recipe"}
@@ -152,7 +190,7 @@ async def _craft_state_machine(session, eng, args):
             return await session.write_line(session.t("craft.recipe_not_found", query=query))
         session.craft_state = {
             "step": "select_slot",
-            "recipe_id": chosen["id"],
+            "recipe_vnum": chosen.get("vnum", chosen["id"]),
             "slot_index": 0,
             "slot_choices": {},
         }
@@ -169,7 +207,7 @@ async def _craft_state_machine(session, eng, args):
         if chosen is None:
             session.craft_state = None
             return await session.write_line(session.t("craft.recipe_not_found", query=query))
-        state["recipe_id"] = chosen["id"]
+        state["recipe_vnum"] = chosen.get("vnum", chosen["id"])
         state["step"] = "select_slot"
         state["slot_index"] = 0
         state["slot_choices"] = {}
@@ -179,10 +217,11 @@ async def _craft_state_machine(session, eng, args):
         if session._recipe_loader is None:
             session.craft_state = None
             return await session.write_line(session.t("commands.error"))
-        recipe = session._recipe_loader.get(state["recipe_id"])
+        recipe_ref = state.get("recipe_vnum", state.get("recipe_id", ""))
+        recipe = session._recipe_loader.get(recipe_ref)
         if recipe is None:
             session.craft_state = None
-            return await session.write_line(session.t("craft.recipe_not_found", query=state["recipe_id"]))
+            return await session.write_line(session.t("craft.recipe_not_found", query=recipe_ref))
         inputs = recipe.get("inputs", [])
         idx = state["slot_index"]
         if idx >= len(inputs):
@@ -227,9 +266,32 @@ async def _craft_state_machine(session, eng, args):
             state.setdefault("slot_sources", {})[slot] = True
         state["slot_index"] += 1
         if state["slot_index"] >= len(inputs):
+            styles = _available_craft_styles(session, recipe)
+            if len(styles) > 1:
+                state["step"] = "select_style"
+                return await _craft_ask_for_style(session, recipe)
+            state["style_id"] = recipe.get("default_style")
             state["step"] = "confirm"
             return await _craft_show_summary(session, eng, recipe, state["slot_choices"])
         return await _craft_ask_for_slot(session, eng, recipe)
+
+    if state["step"] == "select_style":
+        if session._recipe_loader is None:
+            session.craft_state = None
+            return await session.write_line(session.t("commands.error"))
+        recipe_ref = state.get("recipe_vnum", state.get("recipe_id", ""))
+        recipe = session._recipe_loader.get(recipe_ref)
+        if recipe is None:
+            session.craft_state = None
+            return await session.write_line(session.t("craft.recipe_not_found", query=recipe_ref))
+        chosen_style = _match_craft_style(
+            _available_craft_styles(session, recipe), " ".join(args).strip()
+        )
+        if chosen_style is None:
+            return await _craft_ask_for_style(session, recipe)
+        state["style_id"] = chosen_style["id"]
+        state["step"] = "confirm"
+        return await _craft_show_summary(session, eng, recipe, state["slot_choices"])
 
     if state["step"] == "confirm":
         query = " ".join(args).lower() if args else ""
@@ -239,19 +301,20 @@ async def _craft_state_machine(session, eng, args):
         if session._recipe_loader is None:
             session.craft_state = None
             return await session.write_line(session.t("commands.error"))
-        recipe = session._recipe_loader.get(state["recipe_id"])
+        recipe_ref = state.get("recipe_vnum", state.get("recipe_id", ""))
+        recipe = session._recipe_loader.get(recipe_ref)
         if recipe is None:
             session.craft_state = None
-            return await session.write_line(session.t("craft.recipe_not_found", query=state["recipe_id"]))
+            return await session.write_line(session.t("craft.recipe_not_found", query=recipe_ref))
         result = eng.craft(
-            session.entity_id, state["recipe_id"], state["slot_choices"], session.current_room,
+            session.entity_id, recipe_ref, state["slot_choices"], session.current_room, state.get("style_id"),
         )
         session.craft_state = None
         if not result.get("ok"):
             return await session.write_line(_craft_error_message(session, result))
         await eng.emit_result(
             "craft_success", session.entity_id, result,
-            context={"recipe_id": state["recipe_id"], "room": session.current_room},
+            context={"recipe_id": recipe_ref, "recipe_vnum": recipe_ref, "room": session.current_room},
         )
         out_name = result.get("output_name", "item")
         await session.write_line(session.t("craft.success", name=out_name))
@@ -436,24 +499,32 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         for it in inv.get("items", []):
             vnum = it.get("vnum", "")
             bp = session._object_loader.get(vnum) if session._object_loader else None
-            if bp is None or not bp.get("is_recipe"):
+            if bp is None or not (bp.get("is_recipe") or bp.get("is_craft_style")):
                 continue
             name_pt = bp.get("name", {}).get("pt", "").lower()
             name_en = bp.get("name", {}).get("en", "").lower()
             if query.lower() in name_pt or query.lower() in name_en or query.lower() == vnum.lower():
-                recipe_id = bp.get("recipe_id", "")
-                if recipe_id and session._recipe_loader is not None:
-                    recipe = session._recipe_loader.get(recipe_id)
+                if bp.get("is_craft_style"):
+                    style_id = bp.get("craft_style_id", "")
+                    learned = style_id and skills_mod.learn_craft_style(session._tag_store, session.entity_id, style_id)
+                    label = session.pick(bp.get("name", {}), session.lang)
+                    if learned:
+                        return await session.write_line(f"Você aprendeu o estilo {label}.")
+                    return await session.write_line(f"Você já conhece o estilo {label}.")
+                recipe_ref = bp.get("recipe_vnum") or bp.get("recipe_id", "")
+                if recipe_ref and session._recipe_loader is not None:
+                    recipe = session._recipe_loader.get(recipe_ref)
                     if recipe is not None:
                         # Usa nome da RECEITA (não do pergaminho)
                         recipe_name = session.pick(recipe.get("name", {}), session.lang)
-                        learned = skills_mod.learn_recipe(session._tag_store, session.entity_id, recipe_id)
+                        recipe_vnum = str(recipe.get("vnum") or recipe_ref)
+                        learned = skills_mod.learn_recipe(session._tag_store, session.entity_id, recipe_vnum)
                         if learned:
                             return await session.write_line(
-                                session.t("study.learned", name=recipe_name, id=recipe_id)
+                                session.t("study.learned", name=recipe_name, id=recipe_vnum)
                             )
                         return await session.write_line(
-                            session.t("study.already_known", name=recipe_name, id=recipe_id)
+                            session.t("study.already_known", name=recipe_name, id=recipe_vnum)
                         )
         await session.write_line(session.t("study.not_found", query=query))
 
@@ -517,11 +588,11 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         if not known:
             return await session.write_line(session.t("recipes.none"))
         await session.write_line(session.t("recipes.header", count=len(known)))
-        for i, rid in enumerate(known, 1):
-            r = session._recipe_loader.get(rid) if session._recipe_loader else None
+        for i, recipe_ref in enumerate(known, 1):
+            r = session._recipe_loader.get(recipe_ref) if session._recipe_loader else None
             if r is None: continue
             name = session.pick(r.get("name", {}), session.lang)
-            await session.write_line(session.t("recipes.line", num=i, name=name, id=rid))
+            await session.write_line(session.t("recipes.line", num=i, name=name, id=r.get("vnum", recipe_ref)))
 
     registry.register("gather", cmd_gather, aliases=["gather"], domain="angra")
     registry.register("skin", cmd_skin, aliases=["skin"], domain="angra")

@@ -5,9 +5,12 @@
     "en": "Bosque de Tior"
   },
   "recipes": {
-    "sarn_07_oficio": {
-      "id": "sarn_07_oficio",
+    "E010101070001": {
+      "id": "E010101070001",
       "vnum": "E010101070001",
+      "legacy_ids": [
+        "sarn_07_oficio"
+      ],
       "name": {
         "pt": "cabo de tior",
         "en": "cabo de tior"
@@ -24,6 +27,27 @@
       "tool_required": "workknife",
       "effects": {
         "damage": 1
+      },
+      "default_style": "sarn_standard",
+      "styles": {
+        "sarn_standard": {
+          "id": "sarn_standard",
+          "name": {
+            "pt": "Tradição de Sarn",
+            "en": "Tradição de Sarn"
+          },
+          "aliases": [
+            "sarn",
+            "padrão",
+            "padrao"
+          ],
+          "effect_multipliers": {},
+          "effects": {},
+          "description_append": {
+            "pt": "A peça segue a disciplina prática das oficinas da Marca de Sarn.",
+            "en": "A peça segue a disciplina prática das oficinas da Marca de Sarn."
+          }
+        }
       },
       "ingredient_policy": {
         "scope": "worldwide",

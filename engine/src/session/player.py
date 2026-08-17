@@ -1126,11 +1126,11 @@ class PlayerSession:
                 object_loader=self._object_loader,
             )
         # Aprende recipes direto (pula o study)
-        for recipe_id in ("fruit_tart", "elven_fruit_tart"):
+        for recipe_vnum in ("E010101010001", "E010101010002"):
             try:
-                skills_mod.learn_recipe(self._tag_store, self.entity_id, recipe_id)
+                skills_mod.learn_recipe(self._tag_store, self.entity_id, recipe_vnum)
             except Exception as e:
-                log.debug("learn_recipe falhou pra %s: %s", recipe_id, e)
+                log.debug("learn_recipe falhou pra %s: %s", recipe_vnum, e)
 
     def t(self, key: str, **kwargs: Any) -> str:
         """Busca template i18n, aplica substituição de placeholders e cores.
