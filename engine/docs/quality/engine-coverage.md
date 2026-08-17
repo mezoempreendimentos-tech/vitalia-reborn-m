@@ -1,6 +1,6 @@
 # Matriz de cobertura dos motores — Expansão Aethernus
 
-Este registro separa o **escopo histórico** do núcleo do escopo que foi ampliado nesta entrega. A cópia atual do projeto não contém `ENGINES.md`; por isso, a fonte canônica para o runtime é `src/yggdrasil/engines.toml`, cruzada com o roadmap em `ARCHITECTURE.md`.
+Este registro separa o **escopo histórico** do núcleo do escopo que foi ampliado nesta entrega. A fonte canônica para o runtime é `src/yggdrasil/engines.toml`, cruzada com o roadmap em [`../architecture.md`](../architecture.md).
 
 | Motor | Papel no mundo | Evidência de runtime | Validação funcional |
 | --- | --- | --- | --- |

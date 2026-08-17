@@ -62,3 +62,8 @@
 - [x] Adicionar testes de persistência, isolamento e concorrência para grupos e contratos cooperativos.
 - [x] Validar visualmente os fluxos cooperativos em desktop e mobile e documentar o marco.
 - [x] Criar e aplicar a migration de grupos, membros e contratos cooperativos com proteção contra resgates concorrentes.
+- [x] Inventariar documentos de produto, arquitetura, validação e operação existentes no repositório.
+- [x] Criar a estrutura de pastas de documentação e realocar os arquivos para seus domínios corretos.
+- [x] Atualizar todas as referências internas afetadas pela reorganização documental.
+- [x] Validar a documentação organizada e registrar um índice de navegação.
+- [x] Executar verificação pós-reorganização de caminhos antigos e links relativos antes do checkpoint.

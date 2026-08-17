@@ -2,7 +2,7 @@
 
 MUD text-first escrito em **Python 3.12+ asyncio puro, sem dependências externas**, ambientado no mundo de **Aetherion** e movido pelo **Yggdrasil** (tronco) + 8 motores isolados por competência.
 
-> Referências de design: Tolkien (lore denso) + Stephen King / Conan (combate brutal e grounded). Veja `ARCHITECTURE.md` §1.1 para os 8 pilares.
+> Referências de design: Tolkien (lore denso) + Stephen King / Conan (combate brutal e grounded). Veja [`docs/architecture.md`](docs/architecture.md) §1.1 para os 8 pilares.
 
 > **Última sincronização:** 2026-08-13 (Jordh v0.2 REBUILT — 7 seasons × 52d, 2 luas Vael 28d / Dusca 35d, 8 fases canônicas)
 > **Versão do projeto:** v0.3.3-Jordh-Rebuilt (ver `pyproject.toml`).
@@ -77,12 +77,14 @@ Aliases em **inglês** (`look`, `north`, `attack`, `gather`, `cast`, ...) també
 
 ## Documentos
 
-- **`ARCHITECTURE.md`** — o "porquê". Visão, 8 pilares, topologia, VNUM, runtime (TICK/bus/tags), schema de evento, schema de spawn, decisões, glossário, changelog. **Leia primeiro.**
-- **`ENGINES.md`** — o "o quê". Catálogo vivo dos motores (14 do panteão + `interactions` de serviço), com arquivos e responsabilidades por motor.
-- **`DEVELOPING.md`** — o "como". Guia do dev: testes unit vs smoke, fluxo de i18n (incluindo o script `sync_translations.py`), anti-patterns, cores, Hermes, Hécate, smoke tests.
+O índice completo está em [`docs/README.md`](docs/README.md). Os pontos de partida são:
+
+- **[`docs/architecture.md`](docs/architecture.md)** — o "porquê". Visão, pilares, topologia, VNUM, runtime, eventos, decisões e glossário. **Leia primeiro.**
+- **[`docs/development.md`](docs/development.md)** — o "como". Guia do dev, testes, i18n, anti-patterns, cores, Hermes e Hécate.
+- **[`docs/quality/engine-coverage.md`](docs/quality/engine-coverage.md)** — a cobertura e a responsabilidade efetiva dos motores.
 - **`README.md`** — este arquivo. Como subir e jogar.
-- **`pyproject.toml`** — config Python, versão, deps (zero).
-- **`main.py`** — entry point.
+- **`pyproject.toml`** — configuração Python, versão e dependências.
+- **`main.py`** — ponto de entrada.
 
 ---
 
@@ -120,10 +122,8 @@ Aethernus - Minimax/
 │   ├── v0.1-failed/       # Vitalia Reborn (DikuMUD/Circle port)
 │   ├── migration-scripts/ # patch.py, check.py
 │   └── debug-tools/       # dump_*.py, debug_*.py
-├── _research/             # notas de pesquisa (vitalia-notes.md)
-├── ARCHITECTURE.md        # o porquê
-├── ENGINES.md             # o quê
-├── DEVELOPING.md          # o como (testes, i18n, cores, anti-patterns, Hécate)
+├── _research/             # notas históricas de pesquisa
+├── docs/                  # arquitetura, desenvolvimento, gameplay, qualidade e pesquisa
 ├── README.md              # como rodar
 └── pyproject.toml
 ```
@@ -176,7 +176,7 @@ Lar) com um único blueprint em `nodes.json`.
 - `manifest.spawn_of(vnum)` / `manifest.has_spawn(vnum)` — lookup por VNUM
 - `manifest.mob_vnums_in_room(room)` / `manifest.node_vnums_in_room(room)`
 
-Detalhes: `ARCHITECTURE.md` §3.4.
+Detalhes: [`docs/architecture.md`](docs/architecture.md) §3.4.
 
 ---
 
@@ -194,7 +194,7 @@ python -m tests.smoke_hermes_messenger
 # etc.
 ```
 
-Detalhes em **`DEVELOPING.md`**.
+Detalhes em **[`docs/development.md`](docs/development.md)**.
 
 > **Encoding no Windows:** use `PYTHONIOENCODING=utf-8` e `PYTHONUTF8=1` no
 > terminal pra evitar problemas com acentos no `print` (cp1252 vs UTF-8).
@@ -211,7 +211,7 @@ Detalhes em **`DEVELOPING.md`**.
 - **i18n reason+params:** engines retornam `{"ok": False, "reason": str, **params}`. A camada de comando traduz via `session.t(f"{domain}.error.{reason}")` com `format(**params)`. PT-BR do jogador nunca é hardcoded em código de comando.
 - **TOML** para config (não YAML, não JSON-porque-stdlib). `pyproject.toml` + `engines.toml` + `command_aliases.toml` + `engines/<x>/config.toml`.
 
-Detalhes: `ARCHITECTURE.md` §3.6.
+Detalhes: [`docs/architecture.md`](docs/architecture.md) §3.6.
 
 ---
 
@@ -229,7 +229,7 @@ Detalhes: `ARCHITECTURE.md` §3.6.
 | v0.5.0  | Týr (facções) + Kali (mutações)                          | planned  |
 | v0.6.0  | Subprocess isolation de motores                          | planned  |
 
-Detalhes: `ARCHITECTURE.md` §7.
+Detalhes: [`docs/architecture.md`](docs/architecture.md) §7.
 
 ---
 

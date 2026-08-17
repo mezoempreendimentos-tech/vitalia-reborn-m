@@ -24,4 +24,4 @@ As tabelas `parties`, `partyMembers` e `partyBountyClaims` preservam grupos, mem
 
 ## Validação
 
-O marco foi coberto por testes de rotas, integração com banco real para duas identidades, tentativa de resgate concorrente, crédito compartilhado, troca de liderança, tipagem, build, núcleo Python e smoke multiplayer. A composição dos painéis foi inspecionada em desktop e mobile; os detalhes estão em `VALIDATION_NOTES.md`.
+O marco foi coberto por testes de rotas, integração com banco real para duas identidades, tentativa de resgate concorrente, crédito compartilhado, troca de liderança, tipagem, build, núcleo Python e smoke multiplayer. A composição dos painéis foi inspecionada em desktop e mobile; os detalhes estão em [`../validation/character-and-party-flows.md`](../validation/character-and-party-flows.md).

@@ -21,8 +21,9 @@
 - **§7 Changelog** — tabela enxuta versão→entregável.
 - **§8 Histórico narrativo** — diário de bordo (curto, só o que importa).
 
-O catálogo vivo de **motores** (quem faz o quê, em qual arquivo) vive em
-`ENGINES.md` — este doc é o "porquê", `ENGINES.md` é o "o quê".
+O catálogo de runtime dos **motores** (quem é carregado e com qual
+configuração) vive em `src/yggdrasil/engines.toml`; a matriz de
+responsabilidades e cobertura está em [`quality/engine-coverage.md`](quality/engine-coverage.md).
 
 ---
 
@@ -240,10 +241,10 @@ Aethernus - Minimax/
 │   ├── v0.1-failed/                    # Vitalia Reborn (DikuMUD/Circle port)
 │   ├── migration-scripts/              # patch.py, check.py
 │   └── debug-tools/                    # dump_*.py, debug_*.py
-├── _research/vitalia-notes.md          # análise do codebase Vitalia (referência)
-├── ARCHITECTURE.md                     # este documento (o porquê)
-├── ENGINES.md                          # catálogo de motores (o quê)
-├── DEVELOPING.md                       # guia do dev (o como)
+├── _research/vitalia-notes.md          # análise histórica do codebase Vitalia
+├── docs/architecture.md                # este documento (o porquê)
+├── docs/quality/engine-coverage.md     # motores e cobertura (o quê)
+├── docs/development.md                 # guia do dev (o como)
 ├── README.md                           # como subir e rodar
 ├── pyproject.toml                      # config Python
 ├── .gitignore                          # python, venv, OS, yggdrasil runtime
@@ -904,7 +905,7 @@ passa silencioso até alguém testar look.
   (262 keys). Script `scripts/sync_translations.py` rebuild o PT
   block do `player.py` a partir do JSON.
 - `tests/test_sync_translations.py` — 15 tests de regressão do sync.
-- `DEVELOPING.md` — guia do dev: testes unit vs smoke, fluxo de i18n,
+- [`development.md`](development.md) — guia do dev: testes unit vs smoke, fluxo de i18n,
   anti-patterns (PT slicing bug, color order bug), cores, Hermes.
 - 708 OK / 0 FAIL (693 + 15 sync). v0.2.0 fechado.
 
