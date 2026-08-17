@@ -22,36 +22,38 @@
       "difficulty": 6,
       "station_required": "sarn-station-10",
       "tool_required": "workknife",
+      "effects": {
+        "water_resist": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "leather",
           "qty": 1,
-          "label_pt": "pele de enguia",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101100001"
-          ]
+          "label_pt": "leather primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "component",
           "qty": 1,
-          "label_pt": "osso de enguia",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101100002"
-          ]
+          "label_pt": "component secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "tanino de margem",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101100003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

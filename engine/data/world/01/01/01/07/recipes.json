@@ -22,36 +22,38 @@
       "difficulty": 4,
       "station_required": "sarn-station-07",
       "tool_required": "workknife",
+      "effects": {
+        "damage": 1
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "wood",
           "qty": 1,
-          "label_pt": "madeira de tior",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101070001"
-          ]
+          "label_pt": "wood primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "seiva de tior",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101070002"
-          ]
+          "label_pt": "reagent secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "cordão de oficina",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101070003"
-          ]
+          "label_pt": "fiber ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

@@ -22,36 +22,38 @@
       "difficulty": 2,
       "station_required": "sarn-station-03",
       "tool_required": "workknife",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "metal",
           "qty": 1,
-          "label_pt": "apara de cobre",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101030001"
-          ]
+          "label_pt": "metal primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "fuel",
           "qty": 1,
-          "label_pt": "carvão de fole",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101030002"
-          ]
+          "label_pt": "fuel secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "fluxo de estanho",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101030003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

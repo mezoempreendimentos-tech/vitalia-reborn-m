@@ -23,6 +23,12 @@
       "value": 32,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 14
+      },
       "tags": [
         "sarn.zone.14",
         "resource.herb"
@@ -50,6 +56,12 @@
       "value": 32,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 14
+      },
       "tags": [
         "sarn.zone.14",
         "resource.reagent"
@@ -75,6 +87,12 @@
       "value": 32,
       "is_stackable": true,
       "quality": 0,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 14
+      },
       "tags": [
         "sarn.zone.14",
         "resource.reagent"

@@ -22,36 +22,38 @@
       "difficulty": 8,
       "station_required": "sarn-station-15",
       "tool_required": "workknife",
+      "effects": {
+        "magic": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "ceramic",
           "qty": 1,
-          "label_pt": "tessela de orsen",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101150001"
-          ]
+          "label_pt": "ceramic primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "mineral",
           "qty": 1,
-          "label_pt": "argila de junta",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101150002"
-          ]
+          "label_pt": "mineral secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "cal de restauro",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101150003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

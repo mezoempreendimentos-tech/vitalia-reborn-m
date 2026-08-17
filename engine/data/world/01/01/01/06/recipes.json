@@ -22,36 +22,39 @@
       "difficulty": 4,
       "station_required": "sarn-station-06",
       "tool_required": "workknife",
+      "effects": {
+        "satiety": 22,
+        "hp_bonus": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "grain",
           "qty": 1,
-          "label_pt": "cevada de várzea",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101060001"
-          ]
+          "label_pt": "grain primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "junco de margem",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101060002"
-          ]
+          "label_pt": "fiber secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "água de sarna",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101060003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

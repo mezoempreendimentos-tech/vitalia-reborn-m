@@ -416,6 +416,7 @@ def make_zone(zone: int, cfg: dict) -> dict:
         "vnum": vnum("A", zone, num), "name": loc(data[0]), "name_plural": loc(data[0]),
         "category": data[1], "effects": effects, "weight": 1,
         "value": 4 + zone * 2, "is_stackable": True, "quality": quality,
+        "origin": {"world": "Aetherion", "continent": "Thariel", "region": "Marca de Sarn", "zone": zone},
         "tags": [f"sarn.zone.{zone:02d}", f"resource.{data[1]}"], "flavor": loc(flavor),
         }
     materials = {a1: mat(cfg["mat1"], 1, 1), a2: mat(cfg["mat2"], 2, 1), bind: mat(cfg["binder"], 3, 0)}
@@ -459,10 +460,12 @@ def make_zone(zone: int, cfg: dict) -> dict:
         recipe_id: {
             "id": recipe_id, "vnum": recipe_vnum, "name": loc(cfg["product"][0]), "description_template": loc(cfg["product"][3]),
             "skill_required": "craft", "skill_min": 0, "level_min": max(1, zone - 1), "difficulty": min(10, 1 + zone // 2),
-            "station_required": station_tag, "tool_required": "workknife", "inputs": [
-                {"slot": "recurso_principal", "category": cfg["mat1"][1], "qty": 1, "label_pt": cfg["mat1"][0], "weight": 1.0, "allowed_vnums": [a1]},
-                {"slot": "recurso_secundario", "category": cfg["mat2"][1], "qty": 1, "label_pt": cfg["mat2"][0], "weight": 0.5, "allowed_vnums": [a2]},
-                {"slot": "ligante", "category": cfg["binder"][1], "qty": 1, "label_pt": cfg["binder"][0], "weight": 0.25, "allowed_vnums": [bind]},
+            "station_required": station_tag, "tool_required": "workknife", "effects": cfg["product"][2],
+            "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
+            "inputs": [
+                {"slot": "recurso_principal", "role": "primary", "category": cfg["mat1"][1], "qty": 1, "label_pt": f"{cfg['mat1'][1]} primário", "weight": 1.0},
+                {"slot": "recurso_secundario", "role": "secondary", "category": cfg["mat2"][1], "qty": 1, "label_pt": f"{cfg['mat2'][1]} secundário", "weight": 0.5},
+                {"slot": "ligante", "role": "binder", "category": cfg["binder"][1], "qty": 1, "label_pt": f"{cfg['binder'][1]} ligante", "weight": 0.25},
             ], "primary_slot": "recurso_principal", "output": {"vnum": output, "qty": 1},
             "lore": cfg["lore"],
         }

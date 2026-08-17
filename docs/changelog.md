@@ -15,12 +15,21 @@
 | `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
 | `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
 | `0.7.0-sarn-world-reconstruction` | 2026-08-17 | `862ffdbb` | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
+| `0.7.1-global-crafting` | 2026-08-17 | _pendente de checkpoint_ | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
+
+## `0.7.1-global-crafting` — fabricação interzonal por categoria
+
+**Contrato econômico.** A origem de um material não bloqueia mais a fabricação. Cada receita declara categorias, quantidade e papel de seus slots — por exemplo, recurso primário, ingrediente secundário e ligante — e aceita qualquer material do mundo que satisfaça esses requisitos. A proveniência continua preservada como metadado para lore, coleta, disponibilidade e rastreio do item composto.
+
+**Composição.** O resultado combina os efeitos-base da técnica com os efeitos dos materiais escolhidos, ponderados pelo papel de cada slot. Valores fracionários são preservados em vez de arredondados para zero, de modo que ingredientes secundários e ligantes contribuam efetivamente ao item final.
+
+**Validação.** A regressão de Angra cobre ingredientes da mesma categoria provenientes de zonas distintas, proveniência persistida e efeitos compostos. O smoke multiplayer fabrica o kit de vigia do Portão de Brasa com recursos de outras zonas e confirma o item salvo na sessão.
 
 ## `0.7.0-sarn-world-reconstruction` — reconstrução da Marca de Sarn
 
 **Cartografia e VNUM.** O mundo público passou a obedecer ao contrato `Mundo → Continente → Região → Zona`: as vinte zonas habitáveis ocupam `01/01/01/02` a `01/01/01/21`, sob o mundo `01`, o continente Thariel e a região Marca de Sarn. O Limbo permanece isolado em `01/01/01/01` para testes. As salas, materiais, objetos, nós, mobs, receitas e spawns receberam VNUMs correspondentes, e a sessão nasce no Portão de Brasa.
 
-**Conteúdo e economia.** Cada zona possui oito salas ligadas de forma bidirecional, uma ecologia local, recursos, estação de ofício e uma receita regional. As descrições contêm campos `lore` curtos e contextuais em vez de explicação expositiva. Materiais agora têm origem rastreável, categoria econômica, tags e funções concretas na receita de sua zona; a fabricação exige os VNUMs autorizados pelo projeto, impedindo a troca por um material apenas semelhante de outra área. A Cratera de Khar voltou a expor obsidiana coletável com corrupção ambiental declarativa.
+**Conteúdo e economia.** Cada zona possui oito salas ligadas de forma bidirecional, uma ecologia local, recursos, estação de ofício e uma receita regional. As descrições contêm campos `lore` curtos e contextuais em vez de explicação expositiva. Materiais têm origem rastreável, categoria econômica, tags e funções concretas; receitas usam essas categorias para aceitar ingredientes de qualquer zona, preservando a origem apenas como informação de mundo. A Cratera de Khar voltou a expor obsidiana coletável com corrupção ambiental declarativa.
 
 **Integração e validação.** O smoke multiplayer foi refeito para a nova topologia, incluindo travessia inicial, coleta na Cratera de Khar, corrupção e reconexão. Há cobertura explícita para os carregadores de salas, nós, materiais, objetos e receitas na árvore `01/01/01/<ZZ>`. A bateria final aprovou 24 testes Python, smoke multiplayer, 15 Vitest, checagem TypeScript e build de produção.
 

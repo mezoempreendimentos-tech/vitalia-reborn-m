@@ -9,6 +9,8 @@ Esta documentação descreve o runtime Python/Yggdrasil: **14 motores**, vinte z
 | Desenvolvimento | [Guia do desenvolvedor](development.md) | Execução isolada e integrada, testes, smoke multiplayer, motores e manutenção. |
 | Gameplay | [Criação, vocações e recompensas](gameplay/character-rewards.md) | Fluxos e contratos de progressão da personagem. |
 | Gameplay | [Combate, magia e criação](gameplay/combat-engines.md) | Contratos de mitigação, efeitos, telemetria e status de Angra, Ares e Hécate. |
+| Gameplay | [Fabricação por categorias](gameplay/crafting-categories.md) | Ingredientes interzonais, slots, proveniência e composição de efeitos. |
+| Gameplay | [Exemplos da Marca de Sarn](gameplay/sarn-content-examples.md) | Receita, material, objeto e mob canônicos do catálogo reconstruído. |
 | Planejamento | [Expansão do mundo](planning/world-expansion.md) | Catálogo e escopo das vinte zonas públicas. |
 | Mundo | [Cartografia de Aetherion](world/cartografia-de-aetherion.md) | Contrato Mundo → Continente → Região → Zona, Marca de Sarn e regras de conteúdo. |
 | Qualidade | [Cobertura dos motores](quality/engine-coverage.md) | Matriz de testes e responsabilidades dos motores. |

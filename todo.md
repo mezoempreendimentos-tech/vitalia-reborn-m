@@ -102,3 +102,12 @@
 - [x] Atualizar VNUMs, spawns e referências cruzadas de salas, mobs, nós, materiais, objetos e receitas.
 - [x] Ajustar comandos, sessão, testes e documentação que codificam a cartografia antiga.
 - [x] Confirmar com testes dedicados os carregadores de zona, nós, materiais e receitas na árvore `01/01/01/<ZZ>`.
+- [x] Auditar e remover a restrição incorreta de VNUMs de origem nas receitas regionais.
+- [x] Modelar receitas por categorias, quantidades, slots primários/secundários e efeitos compostos dos ingredientes.
+- [x] Permitir fabricação com materiais de qualquer zona que atendam às categorias exigidas.
+- [x] Propagar para o item produzido os modificadores declarativos de receita e dos materiais usados.
+- [x] Cobrir receitas interzonais e combinação de efeitos com testes de regressão e smoke.
+- [x] Entregar exemplos concretos de receita, material, objeto e mob da Marca de Sarn.
+- [x] Registrar em documentação versionada um exemplo concreto de receita, material, objeto e mob da Marca de Sarn com VNUM, função e efeitos.
+- [x] Comprovar por regressão a composição e a persistência de efeitos base da receita e de materiais em cada slot no item fabricado.
+- [x] Adicionar ao smoke multiplayer uma fabricação com materiais de zonas distintas e validar item, efeitos compostos e proveniência.

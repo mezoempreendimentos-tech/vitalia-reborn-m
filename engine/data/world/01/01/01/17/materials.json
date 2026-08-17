@@ -23,6 +23,12 @@
       "value": 38,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 17
+      },
       "tags": [
         "sarn.zone.17",
         "resource.fiber"
@@ -50,6 +56,12 @@
       "value": 38,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 17
+      },
       "tags": [
         "sarn.zone.17",
         "resource.metal"
@@ -75,6 +87,12 @@
       "value": 38,
       "is_stackable": true,
       "quality": 0,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 17
+      },
       "tags": [
         "sarn.zone.17",
         "resource.reagent"

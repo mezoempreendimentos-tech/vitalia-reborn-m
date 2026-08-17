@@ -22,36 +22,39 @@
       "difficulty": 3,
       "station_required": "sarn-station-05",
       "tool_required": "workknife",
+      "effects": {
+        "satiety": 18,
+        "hp_bonus": 1
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "food",
           "qty": 1,
-          "label_pt": "peixe de corrente",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101050001"
-          ]
+          "label_pt": "food primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "mineral",
           "qty": 1,
-          "label_pt": "sal de barcaça",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101050002"
-          ]
+          "label_pt": "mineral secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "salmoura de cais",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101050003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

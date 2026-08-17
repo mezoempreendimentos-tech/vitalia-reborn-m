@@ -22,36 +22,38 @@
       "difficulty": 7,
       "station_required": "sarn-station-12",
       "tool_required": "workknife",
+      "effects": {
+        "carry_bonus": 1
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "metal",
           "qty": 1,
-          "label_pt": "minério de cobre",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101120001"
-          ]
+          "label_pt": "metal primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "mineral",
           "qty": 1,
-          "label_pt": "sal de montanha",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101120002"
-          ]
+          "label_pt": "mineral secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "fuel",
           "qty": 1,
-          "label_pt": "carvão de altura",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101120003"
-          ]
+          "label_pt": "fuel ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

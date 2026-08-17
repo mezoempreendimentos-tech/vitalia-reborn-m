@@ -22,36 +22,38 @@
       "difficulty": 8,
       "station_required": "sarn-station-14",
       "tool_required": "workknife",
+      "effects": {
+        "hp_bonus": 5
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "herb",
           "qty": 1,
-          "label_pt": "sálvia de sino",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101140001"
-          ]
+          "label_pt": "herb primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "pétala de alva",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101140002"
-          ]
+          "label_pt": "reagent secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "água benta de alva",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101140003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

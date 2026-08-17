@@ -22,36 +22,38 @@
       "difficulty": 5,
       "station_required": "sarn-station-08",
       "tool_required": "workknife",
+      "effects": {
+        "armor_bonus": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "mineral",
           "qty": 1,
-          "label_pt": "calcário de liga",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101080001"
-          ]
+          "label_pt": "mineral primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "pó de mica",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101080002"
-          ]
+          "label_pt": "reagent secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "cal apagada",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101080003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

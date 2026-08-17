@@ -191,8 +191,7 @@ async def _craft_state_machine(session, eng, args):
         slot = inputs[idx]["slot"]
         cat = inputs[idx].get("category", "any")
         qty = int(inputs[idx].get("qty", 1))
-        allowed_vnums = set(inputs[idx].get("allowed_vnums", []))
-        candidates = _list_craft_candidates(session, cat, allowed_vnums)
+        candidates = _list_craft_candidates(session, cat)
         if not candidates:
             session.craft_state = None
             return await session.write_line(session.t("craft.no_materials_in_category", cat=cat))
@@ -273,8 +272,7 @@ async def _craft_ask_for_slot(session, eng, recipe):
     cat = inp.get("category", "any")
     qty = int(inp.get("qty", 1))
     label = inp.get(f"label_{session.lang}", inp.get("label_pt", slot))
-    allowed_vnums = set(inp.get("allowed_vnums", []))
-    candidates = _list_craft_candidates(session, cat, allowed_vnums)
+    candidates = _list_craft_candidates(session, cat)
     if not candidates:
         session.craft_state = None
         return await session.write_line(session.t("craft.no_materials_in_category", cat=cat))
@@ -289,7 +287,7 @@ async def _craft_ask_for_slot(session, eng, recipe):
             await session.write_line(session.t("craft.option_line", num=i, name=nm, qty=c.get("qty", 0)))
 
 
-def _list_craft_candidates(session, category: str, allowed_vnums: set[str] | None = None) -> list[dict]:
+def _list_craft_candidates(session, category: str) -> list[dict]:
     """Lista candidatos de material: inventário do player + infinite_materials das stations na sala.
 
     Materials vindos de stations são marcados com `_from_station=True` e têm
@@ -302,16 +300,12 @@ def _list_craft_candidates(session, category: str, allowed_vnums: set[str] | Non
         object_loader=session._object_loader,
         material_loader=session._material_loader,
     ))
-    if allowed_vnums:
-        candidates = [candidate for candidate in candidates if candidate.get("vnum") in allowed_vnums]
     # Acumula infinite_materials das stations na sala atual
     if session._node_loader is not None and session._material_loader is not None:
         for node in session._node_loader.get_in_room(session.current_room):
             if node.get("kind") != "station":
                 continue
             for mat_vnum in (node.get("infinite_materials") or {}).keys():
-                if allowed_vnums and mat_vnum not in allowed_vnums:
-                    continue
                 # Evita duplicar se o player já tem no inventário
                 if any(c.get("vnum") == mat_vnum for c in candidates):
                     continue

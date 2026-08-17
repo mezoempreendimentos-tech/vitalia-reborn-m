@@ -24,6 +24,12 @@
       "value": 26,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 11
+      },
       "tags": [
         "sarn.zone.11",
         "resource.food"
@@ -51,6 +57,12 @@
       "value": 26,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 11
+      },
       "tags": [
         "sarn.zone.11",
         "resource.reagent"
@@ -76,6 +88,12 @@
       "value": 26,
       "is_stackable": true,
       "quality": 0,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 11
+      },
       "tags": [
         "sarn.zone.11",
         "resource.reagent"

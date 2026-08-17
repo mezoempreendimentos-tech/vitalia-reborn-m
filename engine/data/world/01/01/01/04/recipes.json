@@ -22,36 +22,38 @@
       "difficulty": 3,
       "station_required": "sarn-station-04",
       "tool_required": "workknife",
+      "effects": {
+        "hp_bonus": 3
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "fibra de linho",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101040001"
-          ]
+          "label_pt": "fiber primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "cera de abelha",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101040002"
-          ]
+          "label_pt": "reagent secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "linha de cânhamo",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101040003"
-          ]
+          "label_pt": "fiber ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

@@ -22,36 +22,38 @@
       "difficulty": 5,
       "station_required": "sarn-station-09",
       "tool_required": "workknife",
+      "effects": {
+        "warmth": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "junco de neral",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101090001"
-          ]
+          "label_pt": "fiber primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "fuel",
           "qty": 1,
-          "label_pt": "turfa de neral",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101090002"
-          ]
+          "label_pt": "fuel secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "resina de pântano",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101090003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

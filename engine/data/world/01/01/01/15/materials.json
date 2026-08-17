@@ -23,6 +23,12 @@
       "value": 34,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 15
+      },
       "tags": [
         "sarn.zone.15",
         "resource.ceramic"
@@ -50,6 +56,12 @@
       "value": 34,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 15
+      },
       "tags": [
         "sarn.zone.15",
         "resource.mineral"
@@ -75,6 +87,12 @@
       "value": 34,
       "is_stackable": true,
       "quality": 0,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 15
+      },
       "tags": [
         "sarn.zone.15",
         "resource.reagent"

@@ -23,6 +23,12 @@
       "value": 10,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 3
+      },
       "tags": [
         "sarn.zone.03",
         "resource.metal"
@@ -50,6 +56,12 @@
       "value": 10,
       "is_stackable": true,
       "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 3
+      },
       "tags": [
         "sarn.zone.03",
         "resource.fuel"
@@ -75,6 +87,12 @@
       "value": 10,
       "is_stackable": true,
       "quality": 0,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 3
+      },
       "tags": [
         "sarn.zone.03",
         "resource.reagent"

@@ -103,8 +103,17 @@ def compute_dynamic_effects(
             except (TypeError, ValueError):
                 continue
             final[k] = float(final.get(k, 0)) + v_num * effective_weight
-    # Converte pra int onde faz sentido
-    return {k: int(round(v)) for k, v in final.items() if round(v) != 0}
+    # Efeitos de ingredientes podem ter peso fracionário. Arredondar cada
+    # contribuição ao inteiro apagava, por exemplo, um ligante com peso 0,25.
+    # Mantemos o valor composto; inteiros exatos continuam serializados como int
+    # para conservar a retrocompatibilidade de consumidores existentes.
+    normalized: dict[str, int | float] = {}
+    for key, value in final.items():
+        if value == 0:
+            continue
+        rounded = round(value, 4)
+        normalized[key] = int(rounded) if rounded.is_integer() else rounded
+    return normalized
 
 
 def try_craft(
@@ -215,19 +224,9 @@ def try_craft(
                 "reason": "bad_material",
                 "vnum": chosen_vnum,
             }
-        # Uma receita regional pode aceitar uma categoria ampla, mas ainda assim
-        # exigir uma proveniência precisa.  Isso impede que qualquer "metal" ou
-        # "fibra" do mundo substitua o recurso que dá identidade ao ofício local.
-        allowed_vnums = {str(vnum) for vnum in inp.get("allowed_vnums", [])}
-        if allowed_vnums and chosen_vnum not in allowed_vnums:
-            return {
-                "ok": False,
-                "reason": "wrong_material",
-                "vnum": chosen_vnum,
-                "slot": slot,
-                "allowed_vnums": sorted(allowed_vnums),
-            }
-        # Categoria confere
+        # A origem do material é narrativa e econômica, não um bloqueio de
+        # fabricação: qualquer recurso do mundo que satisfaça a categoria do
+        # slot pode preencher a receita.
         cat = inp.get("category", "any")
         bp = material_loader.get(chosen_vnum)
         if cat != "any" and bp.get("category") != cat:
@@ -361,9 +360,11 @@ def try_craft(
     is_stackable = object_loader.get(output_vnum)
     is_stackable = bool(is_stackable and is_stackable.get("is_stackable", True))
 
-    # 11.5 Opção B: effects dinâmicos baseados nos ingredientes (peso por slot)
+    # 11.5 Efeitos da receita compostos pelos ingredientes (peso por slot).
+    # `recipe.effects` é o efeito base do ofício; o blueprint é o fallback
+    # retrocompatível para receitas antigas que ainda não o declaram.
     output_blueprint = object_loader.get(output_vnum) or {}
-    base_effects = dict(output_blueprint.get("effects", {}))
+    base_effects = dict(recipe.get("effects") or output_blueprint.get("effects", {}))
     # Lê peso e quality_bonus de cada slot do recipe.
     slot_weights: dict[str, float] = {}
     slot_quality_bonus: dict[str, float] = {}
@@ -388,12 +389,24 @@ def try_craft(
     # Se a recipe é "food", inclui food/satiety/bonus_ticks no metadata
     # pra que cmd_eat saiba que é uma comida cozida (com effects + bonus).
     crafted_id = f"craf_{uuid.uuid4().hex[:12]}"
-    crafted_metadata: dict = {}
+    crafted_metadata: dict = {
+        "recipe_id": str(recipe.get("id", "")),
+        "ingredient_policy": dict(recipe.get("ingredient_policy", {})),
+        "ingredients": [
+            {
+                "slot": inp.get("slot", ""),
+                "role": inp.get("role", inp.get("slot", "")),
+                "vnum": slot_choices.get(inp.get("slot", ""), ""),
+                "category": inp.get("category", "any"),
+                "origin": vnum_to_bp.get(slot_choices.get(inp.get("slot", ""), ""), {}).get("origin"),
+            }
+            for inp in inputs
+        ],
+    }
     if recipe.get("food"):
         crafted_metadata["food"] = True
         crafted_metadata["satiety"] = int(recipe.get("satiety", 100))
         crafted_metadata["bonus_ticks"] = int(recipe.get("bonus_ticks", 0))
-        crafted_metadata["recipe_id"] = str(recipe.get("id", ""))
     inv_mod.Inventory.add_crafted_item(
         tag_store, entity_id,
         crafted_id=crafted_id,

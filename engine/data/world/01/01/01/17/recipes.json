@@ -22,36 +22,38 @@
       "difficulty": 9,
       "station_required": "sarn-station-17",
       "tool_required": "workknife",
+      "effects": {
+        "carry_bonus": 2
+      },
+      "ingredient_policy": {
+        "scope": "worldwide",
+        "matching": "category",
+        "provenance": "metadata_only"
+      },
       "inputs": [
         {
           "slot": "recurso_principal",
+          "role": "primary",
           "category": "fiber",
           "qty": 1,
-          "label_pt": "cânhamo de penhasco",
-          "weight": 1.0,
-          "allowed_vnums": [
-            "A010101170001"
-          ]
+          "label_pt": "fiber primário",
+          "weight": 1.0
         },
         {
           "slot": "recurso_secundario",
+          "role": "secondary",
           "category": "metal",
           "qty": 1,
-          "label_pt": "gancho de ferro gasto",
-          "weight": 0.5,
-          "allowed_vnums": [
-            "A010101170002"
-          ]
+          "label_pt": "metal secundário",
+          "weight": 0.5
         },
         {
           "slot": "ligante",
+          "role": "binder",
           "category": "reagent",
           "qty": 1,
-          "label_pt": "piche de corda",
-          "weight": 0.25,
-          "allowed_vnums": [
-            "A010101170003"
-          ]
+          "label_pt": "reagent ligante",
+          "weight": 0.25
         }
       ],
       "primary_slot": "recurso_principal",

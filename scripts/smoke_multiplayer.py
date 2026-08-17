@@ -68,6 +68,31 @@ def assert_corruption_visible(output: str, stage: str) -> None:
             raise AssertionError(f"A corrupção de Angra não chegou ao cliente em {stage}: faltou {expected!r}; saída={output!r}")
 
 
+def assert_interzonal_craft_persisted(player_path: Path) -> None:
+    """Confirma no estado vivo os campos que o frame AET_STATUS não expõe."""
+    saved = json.loads(player_path.read_text(encoding="utf-8"))
+    crafted_items = json.loads(saved["tags"].get("component.CraftedItems.items", "[]"))
+    crafted = next((item for item in crafted_items if item.get("vnum") == "O010101020001"), None)
+    if crafted is None:
+        raise AssertionError(f"A fabricação interzonal não persistiu o kit de vigia: {crafted_items!r}")
+    effects = crafted.get("effects", {})
+    for key, minimum in (("hp_bonus", 2), ("armor_bonus", 1), ("heal_power", 0.1), ("water_resist", 0.1)):
+        if float(effects.get(key, 0)) < minimum:
+            raise AssertionError(f"Efeito composto ausente no item fabricado: {key} em {effects!r}")
+    metadata = crafted.get("metadata", {})
+    if metadata.get("ingredient_policy", {}).get("scope") != "worldwide":
+        raise AssertionError(f"A política interzonal não foi preservada: {metadata!r}")
+    ingredients = metadata.get("ingredients", [])
+    expected_vnums = {"A010101070001", "A010101070002", "A010101040002"}
+    actual_vnums = {item.get("vnum") for item in ingredients}
+    origin_zones = {item.get("origin", {}).get("zone") for item in ingredients}
+    if actual_vnums != expected_vnums or origin_zones != {4, 7}:
+        raise AssertionError(
+            "A proveniência interzonal do item fabricado não foi persistida: "
+            f"ingredientes={ingredients!r}"
+        )
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as live_root:
         players_dir = Path(live_root) / "players"
@@ -84,6 +109,36 @@ def main() -> None:
                 "component.Inventory.body_weight": 50.0,
                 "component.Inventory.body_weight_current": 0.0,
                 "component.Inventory.items": "",
+                "component.Inventory.containers": "",
+                "component.CraftedItems.items": "",
+                "component.Health.hp": 100,
+                "component.Health.max_hp": 100,
+                "component.Health.regen": 0,
+                "component.Mana.mp": 100,
+                "component.Mana.max_mp": 100,
+                "component.Mana.regen": 0,
+                "component.Stamina.stamina": 100,
+                "component.Stamina.max_stamina": 100,
+                "component.Stamina.regen": 1,
+            },
+        }), encoding="utf-8")
+        # A receita vem da zona 02; seus ingredientes vêm das zonas 07 e 04.
+        (players_dir / "PWEB0000000002.json").write_text(json.dumps({
+            "current_room": "R010101020001",
+            "tags": {
+                "component.Character.level": 5,
+                "component.Character.xp": 0.0,
+                "component.Skills.craft": 100,
+                "component.Skills.xp_craft": 0.0,
+                "component.Skills.recipes_known": json.dumps(["sarn_02_oficio"]),
+                "component.Inventory.body_slots": 10,
+                "component.Inventory.body_weight": 50.0,
+                "component.Inventory.body_weight_current": 0.0,
+                "component.Inventory.items": json.dumps([
+                    {"vnum": "A010101070001", "qty": 1},
+                    {"vnum": "A010101070002", "qty": 1},
+                    {"vnum": "A010101040002", "qty": 1},
+                ]),
                 "component.Inventory.containers": "",
                 "component.CraftedItems.items": "",
                 "component.Health.hp": 100,
@@ -114,6 +169,24 @@ def main() -> None:
             moved_output = send_commands(second, "leste", "leste", "norte", "norte", "olhar")
             if "Bairro dos Caldeireiros" not in moved_output:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
+
+            craft_output = send_commands(
+                second,
+                "sul", "sul",  # retorna à estação de Portão de Brasa
+                "craft sarn_02_oficio",
+                "1",  # madeira de Tior — wood, zona 07
+                "1",  # seiva de Tior — reagent, zona 07
+                "2",  # cera de abelha — reagent, zona 04
+                "sim",
+                "inventory",
+            )
+            if "kit de vigia" not in craft_output or "Você forjou" not in craft_output:
+                raise AssertionError(f"A fabricação interzonal não chegou à sessão: {craft_output!r}")
+            second.close()
+            clients.remove(second)
+            time.sleep(0.35)
+            assert_interzonal_craft_persisted(players_dir / "PWEB0000000002.json")
+
             systems_output = send_commands(first, "aceitar first_steps", "jurar dawnwardens", "carteira", "hora", "mutações")
             for expected in ("Destino aceito", "Juramento firmado", "Você carrega", "Kairós marca", "Mutação:", '"systems"', '"dawnwardens":10'):
                 if expected not in systems_output:

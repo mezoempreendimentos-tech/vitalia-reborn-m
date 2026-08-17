@@ -31,7 +31,7 @@ from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
 from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
-from yggdrasil import character, heritage, skills
+from yggdrasil import character, heritage, inventory as inv_mod, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
 from yggdrasil.material_loader import MaterialLoader
@@ -103,7 +103,10 @@ class WorldExpansionTests(unittest.TestCase):
             self.assertRegex(recipe["vnum"], VNUM)
             self.assertEqual("E", recipe["vnum"][0])
             self.assertEqual(3, len(recipe["inputs"]))
-            self.assertTrue(all(entry.get("allowed_vnums") for entry in recipe["inputs"]))
+            self.assertEqual("worldwide", recipe["ingredient_policy"]["scope"])
+            self.assertEqual("category", recipe["ingredient_policy"]["matching"])
+            self.assertTrue(all(entry.get("category") and entry.get("role") for entry in recipe["inputs"]))
+            self.assertTrue(all(not entry.get("allowed_vnums") for entry in recipe["inputs"]))
             nodes = json.loads((root / "nodes.json").read_text(encoding="utf-8"))["nodes"]
             self.assertTrue({"gatherable", "station"}.issubset({node["kind"] for node in nodes.values()}))
             if root.name == "21":
@@ -135,15 +138,21 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("E010101020001", recipe["vnum"])
         self.assertEqual("O010101020001", recipe["output"]["vnum"])
 
-    def test_receita_regional_rejeita_material_de_outra_zona_da_mesma_categoria(self) -> None:
+    def test_receita_interzonal_aceita_material_de_outra_zona_da_mesma_categoria(self) -> None:
         tags, player = TagStore(), "PTEST_REGIONAL_CRAFT"
         character.init_character(tags, player)
         skills.init_skills(tags, player)
+        inv_mod.Inventory.init(tags, player)
 
         recipe = {
             "id": "kit_vigia", "level_min": 1, "skill_required": "craft", "skill_min": 0,
             "difficulty": 1, "station_required": "sarn-station-02", "tool_required": "workknife",
-            "inputs": [{"slot": "madeira", "category": "wood", "qty": 1, "allowed_vnums": ["A010101020001"]}],
+            "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
+            "effects": {"damage": 2, "fire_resist": 2},
+            "inputs": [
+                {"slot": "madeira", "role": "primary", "category": "wood", "qty": 1, "weight": 1.0},
+                {"slot": "resina", "role": "secondary", "category": "reagent", "qty": 1, "weight": 0.5},
+            ],
             "primary_slot": "madeira", "output": {"vnum": "O010101020001", "qty": 1},
         }
 
@@ -153,22 +162,43 @@ class WorldExpansionTests(unittest.TestCase):
 
         class MaterialLoader:
             def get(self, material_vnum: str) -> dict | None:
-                if material_vnum in {"A010101020001", "A010101030001"}:
-                    return {"vnum": material_vnum, "category": "wood", "name": {"pt": "madeira"}}
+                if material_vnum == "A010101020001":
+                    return {"vnum": material_vnum, "category": "wood", "name": {"pt": "madeira de brasa"}, "effects": {"damage": 1}, "origin": {"zone": 2}}
+                if material_vnum == "A010101030001":
+                    return {"vnum": material_vnum, "category": "wood", "name": {"pt": "madeira de vale"}, "effects": {"damage": 3, "water_resist": 1}, "origin": {"zone": 3}}
+                if material_vnum == "A010101050002":
+                    return {"vnum": material_vnum, "category": "reagent", "name": {"pt": "resina de sal"}, "effects": {"damage": 1, "water_resist": 3}, "origin": {"zone": 5}}
+                return None
+
+        class Objects:
+            def get(self, object_vnum: str) -> dict | None:
+                if object_vnum == "O010101020001":
+                    return {"vnum": object_vnum, "is_stackable": True, "effects": {"damage": 99}, "weight": 1}
                 return None
 
         class Nodes:
             def get_in_room(self, room_vnum: str) -> list[dict]:
                 return [{"kind": "station", "tags": ["sarn-station-02"], "tools_provided": ["workknife"]}]
 
+        self.assertTrue(inv_mod.Inventory.add_item(
+            tags, player, "A010101030001", 1, is_stackable=True, object_loader=Objects(),
+        ))
+        self.assertTrue(inv_mod.Inventory.add_item(
+            tags, player, "A010101050002", 1, is_stackable=True, object_loader=Objects(),
+        ))
         result = try_craft(
-            tags, player, "kit_vigia", {"madeira": "A010101030001"}, "R010101020004",
-            node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=MaterialLoader(), object_loader=None,
+            tags, player, "kit_vigia", {"madeira": "A010101030001", "resina": "A010101050002"}, "R010101020004",
+            node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=MaterialLoader(), object_loader=Objects(),
             skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
         )
 
-        self.assertEqual("wrong_material", result["reason"])
-        self.assertEqual(["A010101020001"], result["allowed_vnums"])
+        self.assertTrue(result["ok"])
+        self.assertEqual("A010101030001", result["used"][0][0])
+        self.assertEqual({"damage": 5.5, "fire_resist": 2, "water_resist": 2.5}, result["effects"])
+        crafted = inv_mod.Inventory.get_crafted_item(tags, player, result["crafted_id"])
+        self.assertEqual(result["effects"], crafted["effects"])
+        self.assertEqual({"zone": 3}, crafted["metadata"]["ingredients"][0]["origin"])
+        self.assertEqual({"zone": 5}, crafted["metadata"]["ingredients"][1]["origin"])
 
     def test_midas_persiste_carteira_por_personagem(self) -> None:
         bus, tags = EventBus(), TagStore()
