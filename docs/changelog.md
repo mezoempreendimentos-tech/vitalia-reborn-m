@@ -1,0 +1,69 @@
+# Changelog de releases
+
+> **Escopo.** Este registro consolida os checkpoints arquiteturais recentes do Aethernus. Os rótulos abaixo são aliases documentais de release, não substituem as versões declaradas em `package.json` ou `engine/pyproject.toml`. Cada seção aponta para o commit de checkpoint que preserva o estado correspondente.
+
+## Visão cronológica
+
+| Release documental | Data | Checkpoint | Marco |
+| --- | --- | --- | --- |
+| `0.1.0-web-bridge` | 2026-08-15 | `814a1b5` | Cliente web jogável e bridge autenticada. |
+| `0.2.0-world-runtime` | 2026-08-15 | `e35b9e2` | Mundo público, seis motores adicionais e estado multiplayer. |
+| `0.3.0-identity-progression` | 2026-08-17 | `41a5f79` | Heranças, vocações, XP, treino e caçadores. |
+| `0.4.0-character-bounties` | 2026-08-17 | `c90cf03` | Criação guiada, árvore persistente e recompensas. |
+| `0.5.0-cooperative-parties` | 2026-08-17 | `1f6971d` | Círculos cooperativos e contratos compartilhados. |
+| `0.5.1-documentation-structure` | 2026-08-17 | `b48d817` | Reorganização dos domínios documentais. |
+| `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
+
+## `0.5.2-core-docs-sync` — documentação do núcleo sincronizada
+
+**Mudanças arquiteturais.** A documentação passou a descrever a topologia vigente do runtime: quatorze motores carregados por `engines.toml`, vinte zonas públicas de quatro salas e Limbo exclusivamente destinado a testes. O registro também formaliza o live state em JSON atômico, a emissão de `AET_STATUS` pela sessão Python e a divisão de responsabilidades entre o mundo `asyncio`, a bridge Node.js e a interface web.
+
+**Operação e qualidade.** O guia de desenvolvimento agora separa a execução Telnet isolada na porta `4000` da topologia integrada, cuja bridge usa a porta interna `4010`. Os comandos de validação incluem testes web, checagem de tipos, build, regressões Python e smoke de duas identidades. O README e os índices passaram a apontar para esses documentos e para as regras cooperativas.
+
+**Compatibilidade.** Os blocos de escopo v0.1 permanecem no histórico como contexto; seu status não deve ser lido como retrato do runtime atual. A matriz de motores e o guia de mundo são as referências operacionais para manutenção do núcleo.
+
+## `0.5.1-documentation-structure` — domínios documentais reorganizados
+
+**Mudanças arquiteturais.** A documentação foi dividida entre `docs/`, que cobre produto web, gameplay e validação, e `engine/docs/`, que cobre runtime Python, planejamento de mundo, qualidade e pesquisa. Índices em ambos os domínios fornecem os pontos de entrada e as referências internas usam caminhos relativos validados.
+
+**Impacto de manutenção.** Relatórios visuais foram agrupados em `docs/validation/`; regras de produto, em `docs/gameplay/`; e decisões do núcleo permanecem junto ao código em `engine/docs/`. Essa separação reduz a mistura entre contratos web e detalhes do Yggdrasil.
+
+## `0.5.0-cooperative-parties` — círculos cooperativos e contratos compartilhados
+
+**Mudanças arquiteturais.** Foram adicionadas tabelas de grupos, membros e vínculos de contrato, com capacidade máxima de quatro personagens, código de ingresso, autoria de líder e sucessão de liderança quando o líder sai. A presença do grupo deriva das sessões conectadas e é exposta por procedimentos protegidos.
+
+**Gameplay e integridade.** Um líder pode atrelar um contrato já aceito ao grupo. O resgate usa uma transição de estado protegida contra dupla conclusão e distribui o crédito aos membros elegíveis no instante da conclusão. A prova emitida por Athena continua obrigatória; a interface não pode fabricar resgates.
+
+**Interface e validação.** A aba de grupo apresenta presença, código, integrantes, operações de entrada/saída e contratos vinculados sem interromper o terminal. Testes de rotas, persistência e concorrência cobrem duas identidades; a interface foi inspecionada em desktop e mobile. As regras completas estão em [Círculos cooperativos](gameplay/cooperative-parties.md).
+
+## `0.4.0-character-bounties` — identidade, vocação e recompensas
+
+**Mudanças arquiteturais.** Perfis persistentes receberam `heritage`, `vocation`, `creationComplete`, pontos e contadores de caçada. A árvore de vocação deixou de ser apenas visual: seus nós têm pré-requisitos por proficiência, são recalculados pelo comando de treino e persistem no estado vivo após reconexão.
+
+**Gameplay.** A primeira sessão é bloqueada por uma criação guiada que escolhe nome, herança e vocação. Athena seleciona caçadores, rastreia alvos entre salas e registra provas de derrota; contratos exigem aceite prévio e prova válida antes de atualizar cobre, pontos e placar.
+
+**Interface e validação.** Foram incorporados painéis de criação, vocação, contratos e placar. O placar filtra período, herança e vocação no servidor e no cliente. A entrega incluiu integração de banco para criação/aceite/resgate, validação concorrente de duas identidades, smoke multiplayer e inspeções responsivas.
+
+## `0.3.0-identity-progression` — adaptação de progressão e caçadores
+
+**Mudanças arquiteturais.** O repertório de Vitalia Reborn foi adaptado como heranças, vocações, curva de XP e treino com recarga, preservando o modelo ECS do Yggdrasil. Hécate passou a resolver alvos hostis, aplicar dano a Ares e respeitar `save_negates`.
+
+**Gameplay.** Athena passou a usar busca em largura entre salas para que caçadores procurem alvos, evoluam após vitórias e registrem suas provas. Os comandos de personagem ganharam leitura de identidade, habilidades, pontuação e treino.
+
+**Qualidade.** A matriz de proveniência e a cobertura de regressão foram ampliadas para mundo, motores, Hécate, herança, XP e treino.
+
+## `0.2.0-world-runtime` — mundo público e motores ampliados
+
+**Mudanças arquiteturais.** A malha do mundo foi expandida para vinte zonas públicas com VNUMs canônicos, biomas, recursos, mobs e ligações bidirecionais. O Limbo foi explicitamente isolado do loop principal. Kairós, Midas, Moiras, Athena, Týr e Kali foram adicionados ao catálogo de motores junto aos oito já existentes.
+
+**Integração.** O status WebSocket passou a transportar dados de sistemas, e a execução multiplayer assíncrona foi validada com duas sessões concorrentes que compartilham um único mundo `asyncio`.
+
+## `0.1.0-web-bridge` — base web jogável
+
+**Mudanças arquiteturais.** A aplicação ganhou autenticação Manus OAuth, perfil de personagem por conta e uma bridge Node.js que supervisiona o processo Python. O navegador passou a usar WebSocket autenticado para o terminal ANSI/MUDCOLOR; frames OSC atualizam status e painéis sem polling do mundo.
+
+**Experiência de jogo.** A entrega introduziu histórico, autocompletar, painel de inventário, mapa, combate, sistemas e landing page. Correções no núcleo Jordh acompanharam a integração inicial.
+
+## Navegação e manutenção
+
+Para arquitetura do núcleo, consulte [Documentação do núcleo](../engine/docs/README.md); para a topologia web, consulte [Experiência web](architecture/web-experience.md). Ao criar um novo marco, adicione primeiro uma linha à tabela cronológica e depois uma seção com **mudanças arquiteturais**, **impacto de gameplay/operação** e **validação**. Não use números de testes ou versões de pacote sem confirmar no commit da release.

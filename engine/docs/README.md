@@ -4,6 +4,7 @@ Esta documentação descreve o runtime Python/Yggdrasil: **14 motores**, vinte z
 
 | Área | Documento | Conteúdo |
 | --- | --- | --- |
+| Releases | [Changelog do projeto](../../docs/changelog.md) | Marcos da bridge, mundo, progressão, recompensas, grupos e documentação. |
 | Arquitetura | [Constituição do Yggdrasil](architecture.md) | Visão, topologia, runtime, eventos, VNUMs, persistência e decisões. |
 | Desenvolvimento | [Guia do desenvolvedor](development.md) | Execução isolada e integrada, testes, smoke multiplayer, motores e manutenção. |
 | Gameplay | [Criação, vocações e recompensas](gameplay/character-rewards.md) | Fluxos e contratos de progressão da personagem. |

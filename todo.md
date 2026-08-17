@@ -73,3 +73,7 @@
 - [x] Validar referências documentais e os comandos de execução descritos antes do checkpoint.
 - [x] Atualizar os índices `engine/docs/README.md` e `docs/README.md` com o estado operacional atual do núcleo.
 - [x] Reexecutar a verificação de links após sincronizar os índices documentais.
+- [x] Inventariar checkpoints e marcos recentes para definir as releases do changelog.
+- [x] Redigir changelog detalhado por release com alterações, impacto e validação.
+- [x] Vincular o changelog aos índices de documentação web e do núcleo.
+- [x] Validar links e consistência cronológica antes do checkpoint.
