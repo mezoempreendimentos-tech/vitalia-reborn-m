@@ -35,6 +35,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
         look,
         meta,
         needs as needs_mod,
+        progression,
     )
     # Stubs primeiro (não conflitam com handlers reais)
     info.register(registry, host)
@@ -46,6 +47,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
     hecate.register(registry, host)
     jordh.register(registry, host)
     world.register(registry, host)
+    progression.register(registry, host)
     socials.register(registry, host)
     toggles.register(registry, host)
     util.register(registry, host)

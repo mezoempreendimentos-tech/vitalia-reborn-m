@@ -434,6 +434,23 @@ class Hecate:
         fizzle_chance: float = resolved["fizzle_chance"]
         unstudied: bool = resolved["unstudied"]
 
+        # Magias ofensivas não devem ferir o próprio conjurador quando o
+        # jogador omite o advérbio. Para preservar a gramática curta do MUD,
+        # escolhemos o primeiro mob hostil vivo na mesma sala; se não houver
+        # alvo, falhamos antes de consumir MP.
+        if (
+            primary_effect.get("kind") in {"damage", "debuff"}
+            and adv.scope == "caster"
+            and not target_name
+        ):
+            target_name = self._nearest_hostile_target(caster_id)
+            target_adv = self.adverbs.resolve("target")
+            if not target_name or target_adv is None:
+                await self._fail(caster_id, "no_target")
+                return
+            adv = target_adv
+            spell_key = f"{spell_key.rsplit('.', 1)[0]}.{adv.key}"
+
         # Custo (verb_base + todos os elementos, com stacking)
         cost = self.get_cost(verb, [primary] + additional, adv)
         cd = self.get_cooldown(cost)
@@ -524,6 +541,10 @@ class Hecate:
             )
             return
 
+        target_ids = self._targets_for_scope(
+            caster_id, target_id, adv, primary_effect.get("kind", ""),
+        )
+
         # Slice 4: save roll (se effect tem save_type)
         save_type = primary_effect.get("save_type")
         save_roll_info: dict[str, Any] | None = None
@@ -608,6 +629,7 @@ class Hecate:
                 "mp_cost": cost,
                 "cooldown_ticks": cd,
                 "target_name": target_name,
+                "targets": target_ids,
                 "save": save_roll_info,
                 "lore_key": lore_key,
                 "lore_color": lore_color,
@@ -620,6 +642,52 @@ class Hecate:
             caster_id, spell_key, primary.element, tier,
             len(additional), adv.key, cost, cd,
         )
+
+    def _nearest_hostile_target(self, caster_id: str) -> str | None:
+        """Retorna um alvo hostil vivo na sala do caster, se houver."""
+        from yggdrasil import position as pos_mod
+
+        caster_room = pos_mod.get_position(self._tag_store, caster_id)
+        if not caster_room:
+            return None
+        for entity_id in sorted(self._tag_store.entities()):
+            if entity_id == caster_id:
+                continue
+            if pos_mod.get_position(self._tag_store, entity_id) != caster_room:
+                continue
+            mob = component.get(self._tag_store, entity_id, "Mob")
+            health = component.get(self._tag_store, entity_id, "Health")
+            if mob and bool(mob.get("is_hostile", False)) and health and int(health.get("hp", 0)) > 0:
+                return entity_id
+        return None
+
+    def _targets_for_scope(
+        self,
+        caster_id: str,
+        target_id: str | None,
+        adv: Adverb,
+        effect_kind: str,
+    ) -> list[str]:
+        """Expande o escopo da magia para entidades vivas do mundo."""
+        if adv.scope != "room":
+            return [target_id] if target_id else []
+
+        from yggdrasil import position as pos_mod
+
+        room = pos_mod.get_position(self._tag_store, caster_id)
+        if not room:
+            return []
+        targets: list[str] = []
+        for entity_id in self._tag_store.entities():
+            if pos_mod.get_position(self._tag_store, entity_id) != room:
+                continue
+            health = component.get(self._tag_store, entity_id, "Health")
+            if not health or int(health.get("hp", 0)) <= 0:
+                continue
+            if effect_kind in {"damage", "debuff"} and entity_id == caster_id:
+                continue
+            targets.append(entity_id)
+        return targets
 
     def _resolve_target(
         self, caster_id: str, target_name: str | None, adv: Adverb,

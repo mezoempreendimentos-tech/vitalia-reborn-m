@@ -103,12 +103,6 @@ def register(registry: Any, host: Any = None) -> None:
         labels = {"dawn": "aurora", "day": "dia", "dusk": "crepúsculo", "night": "noite"}
         await session.write_line(f"Kairós marca {labels.get(str(phase), str(phase))} sobre Aethernus.")
 
-    async def choose_class(session: Any, args: list[str]) -> None:
-        archetype = (args[0].lower() if args else "wanderer")[:32]
-        from yggdrasil.component import Component, attach
-        attach(session._tag_store, session.entity_id, Component(name="Archetype", tags={"name": archetype, "wisdom": 10 if archetype == "wanderer" else 12}))
-        await session.write_line(f"Arquétipo definido: {archetype}.")
-
     registry.register("wallet", wallet, aliases=["carteira", "gold", "ouro", "moedas"], domain="world")
     registry.register("buy", buy, aliases=["comprar", "loja"], domain="world")
     registry.register("sell", sell, aliases=["vender"], domain="world")
@@ -118,4 +112,3 @@ def register(registry: Any, host: Any = None) -> None:
     registry.register("pledge", pledge, aliases=["jurar", "juramento"], domain="world")
     registry.register("mutations", mutations, aliases=["mutações", "mutacoes"], domain="world")
     registry.register("time", world_time, aliases=["hora", "tempo", "kairos"], domain="world")
-    registry.register("class", choose_class, aliases=["classe", "arquétipo", "arquetipo"], domain="world")

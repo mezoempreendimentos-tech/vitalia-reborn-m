@@ -10,7 +10,7 @@
       "kind": "resource",
       "resource": "T010201050001",
       "max_resource": 8,
-      "current_resource": 62
+      "current_resource": 100
     }
   }
 }

@@ -142,6 +142,7 @@ async def run(tick_interval: float | None = None) -> None:
             "material_loader": material_loader,
             "object_loader": object_loader,
             "recipe_loader": recipe_loader,
+            "room_loader": room_loader,
             "session_registry": session_registry,
             "mail_dir": _DEFAULT_DATA_ROOT.parent / "live" / "hermes" / "mail",
         },

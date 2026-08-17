@@ -175,6 +175,8 @@ class Ares:
         caster_id = event.get("caster") or outer.get("caster")
         # target está no TOP-LEVEL do evento (não no payload).
         target_id = event.get("target") or outer.get("target")
+        raw_targets = outer.get("targets")
+        target_ids = raw_targets if isinstance(raw_targets, list) else [target_id]
         effect = outer.get("effect") or {}
         effect_kind = outer.get("effect_kind") or effect.get("kind")
         spell_key = outer.get("spell_key", "")
@@ -184,30 +186,46 @@ class Ares:
             log.debug("spell_cast sem caster/effect, ignorando: %r", event)
             return
 
+        save = outer.get("save") or {}
+        if save.get("negated"):
+            await self._bus.emit({
+                "type": "spell_resisted",
+                "source": self.name,
+                "target": target_id,
+                "tick": tick,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "priority": "normal",
+                "payload": {"caster": caster_id, "spell_key": spell_key, "save": save},
+            })
+            return
+
         if effect_kind == "damage":
-            await self._apply_spell_damage(
-                caster_id, target_id, effect, spell_key, tick,
-            )
+            for resolved_target in filter(None, target_ids):
+                await self._apply_spell_damage(
+                    caster_id, resolved_target, effect, spell_key, tick,
+                )
             # v0.2: damage spells podem ter DoT embutido (cast.ignis tem burn).
             # data: {dot: "burn", dot_dice: "1d2", dot_ticks: 3}
             dot_dice = effect.get("dot_dice")
             dot_ticks = int(effect.get("dot_ticks", 0) or 0)
-            if dot_dice and dot_ticks > 0 and target_id:
+            if dot_dice and dot_ticks > 0:
                 dot_effect = {
                     "kind": "debuff",
                     "dice": str(dot_dice),
                     "element": effect.get("element", "fire"),
                     "duration_ticks": dot_ticks,
                 }
-                self._attach_spell_effect(
-                    target_id, caster_id, f"{spell_key}.{effect.get('dot', 'dot')}",
-                    dot_effect, kind="debuff", tick=tick,
-                )
+                for resolved_target in filter(None, target_ids):
+                    self._attach_spell_effect(
+                        resolved_target, caster_id, f"{spell_key}.{effect.get('dot', 'dot')}",
+                        dot_effect, kind="debuff", tick=tick,
+                    )
         elif effect_kind == "debuff":
-            self._attach_spell_effect(
-                target_id or caster_id, caster_id, spell_key,
-                effect, kind="debuff", tick=tick,
-            )
+            for resolved_target in filter(None, target_ids or [caster_id]):
+                self._attach_spell_effect(
+                    resolved_target, caster_id, spell_key,
+                    effect, kind="debuff", tick=tick,
+                )
         elif effect_kind == "buff":
             # Buffs ficam no caster (self-target) ou no target (group buff).
             self._attach_spell_effect(

@@ -15,7 +15,13 @@ from typing import Any
 from yggdrasil.tag_store import TagStore
 
 CHAR_LEVEL_MAX = 100
-XP_BASE = 50  # XP para level 1→2
+XP_BASE = 80  # XP para level 1→2
+
+
+def xp_required(level: int) -> int:
+    """Curva suave no início e exponencial moderada após o nível 20."""
+    normalized = max(1, int(level))
+    return int(XP_BASE * normalized * (1.0 + normalized / 35.0))
 
 
 def init_character(tag_store: TagStore, entity_id: str) -> None:
@@ -66,11 +72,11 @@ def get_xp(tag_store: TagStore, entity_id: str) -> float:
 
 
 def get_xp_to_next(tag_store: TagStore, entity_id: str) -> int:
-    """XP necessário para o próximo level. xp_to_next = XP_BASE * level (linear)."""
+    """XP necessário para o próximo level na curva progressiva do mundo."""
     lvl = get_level(tag_store, entity_id)
     if lvl >= CHAR_LEVEL_MAX:
         return 0
-    return XP_BASE * lvl
+    return xp_required(lvl)
 
 
 def get_xp_progress(tag_store: TagStore, entity_id: str) -> float:
@@ -81,7 +87,7 @@ def get_xp_progress(tag_store: TagStore, entity_id: str) -> float:
     lvl = int(ch.get("level", 1))
     if lvl >= CHAR_LEVEL_MAX:
         return 1.0
-    needed = XP_BASE * lvl
+    needed = xp_required(lvl)
     if needed <= 0:
         return 1.0
     return min(1.0, float(ch.get("xp", 0)) / needed)
@@ -103,7 +109,7 @@ def add_xp(tag_store: TagStore, entity_id: str, amount: int) -> tuple[bool, bool
     leveled = False
     capped = False
     while lvl < CHAR_LEVEL_MAX:
-        needed = XP_BASE * lvl
+        needed = xp_required(lvl)
         if ch["xp"] >= needed:
             ch["xp"] -= needed
             lvl += 1

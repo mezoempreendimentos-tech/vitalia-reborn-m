@@ -205,11 +205,6 @@ def register(registry: Any, host: "EngineHost | None" = None) -> None:
         domain=DOMAIN,
     )
     registry.register(
-        "skills", stub("skills", motor="hecate"),
-        aliases=["skills", "pericias", "perícias", "lista de skills"],
-        domain=DOMAIN,
-    )
-    registry.register(
         "practica", stub("practica", motor="hecate"),
         aliases=["practica", "praticar magia", "praticar"],
         domain=DOMAIN,

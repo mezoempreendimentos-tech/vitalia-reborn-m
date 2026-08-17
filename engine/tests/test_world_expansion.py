@@ -16,11 +16,17 @@ os.environ["AETHERNUS_LIVE_ROOT"] = TEST_LIVE_ROOT.name
 sys.path.insert(0, str(ENGINE_ROOT / "src"))
 
 from engines.athena import Engine as AthenaEngine
+from engines.ares import Ares
+from engines.hecate import Hecate
+from engines.hecate.mana import init_mana
 from engines.kali import Engine as KaliEngine
 from engines.kairos import Engine as KairosEngine
 from engines.midas import Engine as MidasEngine
 from engines.moiras import Engine as MoirasEngine
 from engines.tyr import Engine as TyrEngine
+from commands.progression import register as register_progression
+from commands.registry import CommandRegistry
+from yggdrasil import character, heritage, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
 from yggdrasil.tag_store import TagStore
@@ -101,6 +107,129 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("guard", tags.get("MTEST_GUARD", "athena.intent"))
         asyncio.run(athena.on_tick(12))
         self.assertEqual("patrol", tags.get("MTEST_GUARD", "athena.intent"))
+
+    def test_cacador_persegue_jogador_entre_salas_e_fica_mais_forte_ao_vencer(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        hunter, player = "MTEST_HUNTER", "PTEST_PREY"
+        attach(tags, hunter, Component(name="Health", tags={"hp": 20, "max_hp": 20}))
+        attach(tags, hunter, Component(name="Position", tags={"room": "RA"}))
+        attach(tags, player, Component(name="Health", tags={"hp": 20, "max_hp": 20}))
+        attach(tags, player, Component(name="Position", tags={"room": "RB"}))
+        attach(tags, player, Component(name="Character", tags={"level": 3}))
+        tags.set(hunter, "athena.hunter", True)
+        tags.set(hunter, "athena.rank", 2)
+
+        class Rooms:
+            def get(self, room: str) -> dict:
+                return {"RA": {"exits": {"east": "RB"}}, "RB": {"exits": {"west": "RA"}}}.get(room, {})
+
+        attacks: list[dict] = []
+
+        async def observe_attack(event: dict) -> None:
+            attacks.append(event)
+
+        async def simulate() -> None:
+            bus.subscribe("attack", observe_attack)
+            athena = AthenaEngine({"decision_interval_ticks": 1, "hunter_interval_ticks": 1}, bus, tags, room_loader=Rooms())
+            await athena.on_start()
+            await athena.on_tick(1)
+            await athena.on_tick(2)
+            await bus.emit({"type": "death", "payload": {"killer": hunter}})
+
+        asyncio.run(simulate())
+        self.assertEqual("RB", tags.get(hunter, "component.Position.room"))
+        self.assertEqual("engage", tags.get(hunter, "athena.intent"))
+        self.assertEqual(player, tags.get(hunter, "athena.target"))
+        self.assertTrue(attacks)
+        self.assertEqual(3, int(tags.get(hunter, "athena.rank")))
+        self.assertEqual(24, int(tags.get(hunter, "component.Health.max_hp")))
+
+    def test_hecate_aplica_dano_em_alvo_e_automaticamente_escolhe_hostil(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        caster, hostile = "PTEST_MAGO", "MTEST_ALVO"
+        attach(tags, caster, Component(name="Health", tags={"hp": 30, "max_hp": 30}))
+        attach(tags, caster, Component(name="Position", tags={"room": "R010201000001"}))
+        init_mana(tags, caster, max_mp=80)
+        attach(tags, hostile, Component(name="Health", tags={"hp": 30, "max_hp": 30}))
+        attach(tags, hostile, Component(name="Position", tags={"room": "R010201000001"}))
+        attach(tags, hostile, Component(name="Mob", tags={"is_hostile": True}))
+
+        async def cast() -> None:
+            ares = Ares({}, bus, tags)
+            hecate = Hecate({}, bus, tags, data_root=ENGINE_ROOT / "data", live_root=Path(TEST_LIVE_ROOT.name))
+            await ares.on_start()
+            await hecate.on_start()
+            await bus.emit({
+                "type": "cast_attempt",
+                "source": caster,
+                "payload": {"caster": caster, "raw_input": "cast ignis"},
+            })
+
+        asyncio.run(cast())
+        self.assertLess(int(tags.get(hostile, "component.Health.hp")), 30)
+        self.assertEqual(30, int(tags.get(caster, "component.Health.hp")))
+
+    def test_heranca_e_vocacao_persistem_bonus_e_tecnicas_da_personagem(self) -> None:
+        tags, player = TagStore(), "PTEST_HERITAGE"
+        attach(tags, player, Component(name="Health", tags={"hp": 100, "max_hp": 100}))
+        attach(tags, player, Component(name="Mana", tags={"mp": 100, "max_mp": 100}))
+        attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
+        heritage.init_identity(tags, player)
+
+        self.assertEqual((True, "Silvano"), heritage.choose_heritage(tags, player, "silvano"))
+        self.assertEqual((True, "Arcanista"), heritage.choose_vocation(tags, player, "arcanist"))
+        profile = heritage.describe(tags, player)
+
+        self.assertEqual("silvano", profile["heritage"])
+        self.assertEqual("arcanist", profile["vocation"])
+        self.assertIn("arcana", profile["abilities"])
+        self.assertEqual(128, int(tags.get(player, "component.Mana.max_mp")))
+        self.assertEqual((False, "Sua vocação já foi assumida e não pode ser trocada."), heritage.choose_vocation(tags, player, "vanguard"))
+
+    def test_curva_xp_sobe_nivel_sem_ultrapassar_o_limite(self) -> None:
+        tags, player = TagStore(), "PTEST_XP"
+        character.init_character(tags, player)
+        required_at_one = character.xp_required(1)
+        required_at_twenty = character.xp_required(20)
+
+        self.assertGreater(required_at_twenty, required_at_one)
+        self.assertEqual((True, False), character.add_xp(tags, player, required_at_one))
+        self.assertEqual(2, character.get_level(tags, player))
+
+        attach(tags, player, Component(name="Character", tags={"level": 99, "xp": 0, "remort_count": 0, "ascension_points": 0}))
+        self.assertEqual((True, True), character.add_xp(tags, player, character.xp_required(99)))
+        self.assertEqual(100, character.get_level(tags, player))
+        self.assertEqual((False, False), character.add_xp(tags, player, 999_999))
+
+    def test_treino_de_skill_aplica_proficiencia_e_respeita_recarga(self) -> None:
+        tags, player = TagStore(), "PTEST_TRAIN"
+        attach(tags, player, Component(name="Health", tags={"hp": 100, "max_hp": 100}))
+        attach(tags, player, Component(name="Mana", tags={"mp": 100, "max_mp": 100}))
+        attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
+        heritage.init_identity(tags, player)
+        skills.init_skills(tags, player)
+
+        class Session:
+            def __init__(self) -> None:
+                self._tag_store = tags
+                self.entity_id = player
+                self.lines: list[str] = []
+
+            async def write_line(self, line: str) -> None:
+                self.lines.append(line)
+
+            def t(self, key: str) -> str:
+                return key
+
+        session = Session()
+        registry = CommandRegistry()
+        register_progression(registry)
+        self.assertEqual(("train", ["survival"]), registry.resolve("treinar survival"))
+        asyncio.run(registry.dispatch(session, "treinar survival"))
+        self.assertEqual(1, skills.get_level(tags, player, "survival"))
+        self.assertIn("0 → 1", session.lines[-1])
+        asyncio.run(registry.dispatch(session, "treinar survival"))
+        self.assertIn("ainda está assimilando", session.lines[-1])
 
 
 if __name__ == "__main__":

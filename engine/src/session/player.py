@@ -13,6 +13,7 @@ from yggdrasil import position as position_mod
 from yggdrasil import inventory as inv_mod
 from yggdrasil import skills as skills_mod
 from yggdrasil import character as char_mod
+from yggdrasil import heritage as heritage_mod
 from yggdrasil.bus import EventBus
 from yggdrasil.colors import apply_colors
 from commands.registry import CommandRegistry
@@ -1070,6 +1071,7 @@ class PlayerSession:
         # Hécate: MP pool (slice 1: 100 MP, 2/tick regen base)
         from engines.hecate.mana import init_mana
         init_mana(self._tag_store, self.entity_id, max_mp=100, base_regen=2)
+        heritage_mod.init_identity(self._tag_store, self.entity_id)
         # Dá uma faca e uma receita de torta de presente (debug/test)
         if self._object_loader is not None:
             inv_mod.Inventory.add_item(
@@ -1173,6 +1175,7 @@ class PlayerSession:
                 "characterKey": character_key,
                 "displayName": display_name or character_key,
             }
+            heritage_mod.init_identity(self._tag_store, self.entity_id)
 
     def _save_web_state(self) -> None:
         if self.web_session is None:
@@ -1209,6 +1212,8 @@ class PlayerSession:
         reputations = load_json("tyr/reputation.json", {})
         mutation = component_mod.get(self._tag_store, self.entity_id, "Mutation")
         archetype = component_mod.get(self._tag_store, self.entity_id, "Archetype")
+        heritage = component_mod.get(self._tag_store, self.entity_id, "Heritage")
+        abilities = component_mod.get(self._tag_store, self.entity_id, "Abilities")
         character_quests = quests.get(self.entity_id, {}) if isinstance(quests, dict) else {}
         character_reputations = reputations.get(self.entity_id, {}) if isinstance(reputations, dict) else {}
         return {
@@ -1229,6 +1234,8 @@ class PlayerSession:
                 "wallet": int(wallets.get(self.entity_id, 40)) if isinstance(wallets, dict) else 40,
                 "timePhase": str(self._tag_store.get("WORLD", "kairos.phase", "dawn")),
                 "className": str(archetype.get("name", "errante")) if archetype else "errante",
+                "heritage": heritage.tags if heritage else {},
+                "abilities": abilities.tags if abilities else {},
                 "quests": [
                     {"id": str(quest_id), "progress": int(quest.get("progress", 0)), "done": bool(quest.get("done", 0))}
                     for quest_id, quest in character_quests.items() if isinstance(quest, dict)

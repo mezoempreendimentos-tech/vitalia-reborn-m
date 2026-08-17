@@ -29,3 +29,12 @@
 - [x] Criar testes funcionais dedicados para cada motor da expansão, incluindo Athena, e registrar a cobertura por sistema.
 - [x] Criar painéis web para quests, facções, mutações, economia e ciclo temporal, conectados à sessão real de jogo.
 - [x] Adicionar smoke checks ponta a ponta para os novos comandos e sistemas expostos ao jogador.
+- [x] Auditar o repositório Vitalia Reborn e registrar uma matriz de compatibilidade com o Aethernus.
+- [x] Adaptar comandos de jogador compatíveis, incluindo informações, comunicação, progresso e administração de personagem.
+- [x] Implementar raças, classes, habilidades e curva de XP progressiva preservando os contratos do Aethernus.
+- [x] Implementar IA de caçadores de recompensa com alvos, avaliação de força, progressão e comportamento assíncrono seguro.
+- [x] Revisar o motor Hécate e corrigir a aplicação de dano, custo, alvo, efeitos e feedback de magias.
+- [x] Criar testes de integração para raças, classes, XP, skills, IA caçadora e Hécate.
+- [x] Adicionar testes de integração para heranças, vocações, curva de XP, level up e habilidades, incluindo proficiência e recarga.
+- [x] Expor os novos estados de personagem e combate no terminal e nos painéis web.
+- [x] Documentar a proveniência das adaptações e os sistemas efetivamente incorporados.
