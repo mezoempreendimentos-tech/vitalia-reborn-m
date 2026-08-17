@@ -15,7 +15,7 @@
 | `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
 | `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
 | `0.7.0-sarn-world-reconstruction` | 2026-08-17 | `862ffdbb` | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
-| `0.7.1-global-crafting` | 2026-08-17 | _pendente de checkpoint_ | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
+| `0.7.1-global-crafting` | 2026-08-17 | `6c240635` | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
 
 ## `0.7.1-global-crafting` — fabricação interzonal por categoria
 
