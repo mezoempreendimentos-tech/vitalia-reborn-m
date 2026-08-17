@@ -45,7 +45,7 @@ class AethernusBridge {
 
   async openSession(
     user: AuthenticatedUser,
-    profile: { characterKey: string; displayName: string },
+    profile: { characterKey: string; displayName: string; heritage: string; vocation: string },
     onOutput: (output: string) => void,
     onStatus: (status: MudStatus) => void,
     onClosed: (reason?: string) => void,
@@ -83,7 +83,7 @@ class AethernusBridge {
           socket,
         };
         this.sessions.set(sessionId, session);
-        socket.write(`@AETHERNUS_WEB ${JSON.stringify({ userId: user.id, characterKey: profile.characterKey, displayName: profile.displayName })}\n`);
+        socket.write(`@AETHERNUS_WEB ${JSON.stringify({ userId: user.id, characterKey: profile.characterKey, displayName: profile.displayName, heritage: profile.heritage, vocation: profile.vocation })}\n`);
         settled = true;
         resolve({
           send: command => socket.write(`${command}\n`),

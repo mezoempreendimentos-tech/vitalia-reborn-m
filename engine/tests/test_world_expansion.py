@@ -26,6 +26,7 @@ from engines.moiras import Engine as MoirasEngine
 from engines.tyr import Engine as TyrEngine
 from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
+from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, heritage, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
@@ -185,6 +186,47 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertIn("arcana", profile["abilities"])
         self.assertEqual(128, int(tags.get(player, "component.Mana.max_mp")))
         self.assertEqual((False, "Sua vocação já foi assumida e não pode ser trocada."), heritage.choose_vocation(tags, player, "vanguard"))
+
+    def test_arvore_de_vocacao_desbloqueia_tecnicas_por_treino_progressivo(self) -> None:
+        tags, player = TagStore(), "PTEST_VOCATION_TREE"
+        attach(tags, player, Component(name="Health", tags={"hp": 100, "max_hp": 100}))
+        attach(tags, player, Component(name="Mana", tags={"mp": 100, "max_mp": 100}))
+        attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
+        skills.init_skills(tags, player)
+        heritage.init_identity(tags, player)
+        heritage.choose_vocation(tags, player, "vanguard")
+
+        initial = heritage.vocation_tree(tags, player)
+        self.assertTrue(initial[0]["unlocked"])
+        self.assertFalse(initial[1]["unlocked"])
+        skills.add_xp(tags, player, "weapon_mastery", 15)
+        self.assertEqual(["impacto"], heritage.refresh_vocation_progress(tags, player))
+        self.assertIn("tactics", heritage.describe(tags, player)["abilities"])
+        skills.add_xp(tags, player, "tactics", 25)
+        self.assertEqual(["bastiao"], heritage.refresh_vocation_progress(tags, player))
+        self.assertTrue(heritage.vocation_tree(tags, player)[2]["unlocked"])
+
+    def test_arvore_de_vocacao_permanece_desperta_apos_salvar_e_reconectar(self) -> None:
+        player = "PTEST_VOCATION_RECONNECT"
+        tags = TagStore()
+        attach(tags, player, Component(name="Health", tags={"hp": 100, "max_hp": 100}))
+        attach(tags, player, Component(name="Mana", tags={"mp": 100, "max_mp": 100}))
+        attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
+        skills.init_skills(tags, player)
+        heritage.init_identity(tags, player)
+        heritage.choose_vocation(tags, player, "vanguard")
+        skills.add_xp(tags, player, "weapon_mastery", 15)
+        heritage.refresh_vocation_progress(tags, player)
+        save_json(player_path(player), {"tags": tags.get_all(player)})
+
+        reconnected = TagStore()
+        persisted = load_json(player_path(player), {})
+        reconnected._tags[player] = persisted["tags"]
+        self.assertEqual((True, "Vanguarda"), heritage.choose_vocation(reconnected, player, "vanguard"))
+        restored = heritage.vocation_tree(reconnected, player)
+        self.assertTrue(restored[0]["unlocked"])
+        self.assertTrue(restored[1]["unlocked"])
+        self.assertIn("tactics", heritage.describe(reconnected, player)["abilities"])
 
     def test_curva_xp_sobe_nivel_sem_ultrapassar_o_limite(self) -> None:
         tags, player = TagStore(), "PTEST_XP"

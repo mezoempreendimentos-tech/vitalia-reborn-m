@@ -29,6 +29,19 @@ export type MudStatus = {
     wallet: number;
     timePhase: string;
     className: string;
+    heritage?: Record<string, unknown>;
+    abilities?: Record<string, unknown>;
+    vocationTree?: Array<{
+      key: string;
+      title: string;
+      detail: string;
+      tier: number;
+      trainingSkill: string;
+      requiredLevel: number;
+      currentLevel: number;
+      prerequisite: string | null;
+      unlocked: boolean;
+    }>;
     quests: Array<{ id: string; progress: number; done: boolean }>;
     factions: Record<string, number>;
     mutation: { name?: string; expires_at?: number };

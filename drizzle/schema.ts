@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 export const users = mysqlTable("users", {
   id: int("id").autoincrement().primaryKey(),
@@ -18,9 +18,36 @@ export const characterProfiles = mysqlTable("characterProfiles", {
   characterKey: varchar("characterKey", { length: 64 }).notNull().unique(),
   displayName: varchar("displayName", { length: 80 }).notNull(),
   lastRoom: varchar("lastRoom", { length: 32 }).default("R010101010001").notNull(),
+  heritage: varchar("heritage", { length: 32 }).default("auren").notNull(),
+  vocation: varchar("vocation", { length: 32 }).default("wanderer").notNull(),
+  creationComplete: int("creationComplete").default(0).notNull(),
+  bountyPoints: int("bountyPoints").default(0).notNull(),
+  bountiesClaimed: int("bountiesClaimed").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
+
+export const bountyContracts = mysqlTable("bountyContracts", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 64 }).notNull().unique(),
+  title: varchar("title", { length: 120 }).notNull(),
+  description: text("description").notNull(),
+  targetRank: int("targetRank").notNull(),
+  rewardCopper: int("rewardCopper").notNull(),
+  rewardPoints: int("rewardPoints").notNull(),
+  status: mysqlEnum("status", ["active", "retired"]).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const bountyClaims = mysqlTable("bountyClaims", {
+  id: int("id").autoincrement().primaryKey(),
+  contractId: int("contractId").notNull().references(() => bountyContracts.id),
+  userId: int("userId").notNull().references(() => users.id),
+  status: mysqlEnum("status", ["accepted", "claimed"]).default("accepted").notNull(),
+  proofId: varchar("proofId", { length: 96 }),
+  acceptedAt: timestamp("acceptedAt").defaultNow().notNull(),
+  claimedAt: timestamp("claimedAt"),
+}, table => [uniqueIndex("bountyClaim_user_contract_unique").on(table.userId, table.contractId)]);
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;

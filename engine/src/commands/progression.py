@@ -55,12 +55,16 @@ def register(registry: Any, host: Any = None) -> None:
             return
         previous = skills.get_level(session._tag_store, session.entity_id, skill_name)
         leveled = skills.add_xp(session._tag_store, session.entity_id, skill_name, 5)
+        unlocked_nodes = heritage.refresh_vocation_progress(session._tag_store, session.entity_id)
         session._tag_store.set(session.entity_id, cooldown_key, now + 3.0)
         current = skills.get_level(session._tag_store, session.entity_id, skill_name)
         if leveled:
             await session.write_line(f"Seu treino em {skill_name} amadurece: {previous} → {current}.")
         else:
             await session.write_line(f"Você treina {skill_name}. Proficiência atual: {current}.")
+        if unlocked_nodes:
+            labels = {node["key"]: node["title"] for node in heritage.vocation_tree(session._tag_store, session.entity_id)}
+            await session.write_line("Novo nó de vocação: " + ", ".join(labels.get(key, key) for key in unlocked_nodes) + ".")
 
     registry.register("heritage", lineage, aliases=["herança", "heranca", "race", "raça", "raca"], domain="progression")
     registry.register("vocation", vocation, aliases=["vocação", "vocacao", "class", "classe"], domain="progression")

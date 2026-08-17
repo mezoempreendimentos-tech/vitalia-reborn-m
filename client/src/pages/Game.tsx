@@ -1,5 +1,9 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
+import { trpc } from "@/lib/trpc";
+import { BountyPanel } from "@/components/BountyPanel";
+import { CharacterCreation } from "@/components/CharacterCreation";
+import { VocationTree, type VocationTreeNode } from "@/components/VocationTree";
 import { parseAnsiRuns } from "../lib/ansi";
 import {
   ArrowLeft,
@@ -7,6 +11,7 @@ import {
   ChevronRight,
   Circle,
   Clock3,
+  Crosshair,
   Coins,
   Dna,
   HeartPulse,
@@ -29,7 +34,7 @@ import { Link, useLocation } from "wouter";
 
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
-type Tab = "status" | "inventory" | "map" | "combat" | "systems";
+type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "vocation" | "bounty";
 type MudInventoryItem = { name: string; quantity: number; vnum?: string };
 type MudStatus = {
   characterName: string;
@@ -52,10 +57,13 @@ type MudStatus = {
     quests: Array<{ id: string; progress: number; done: boolean }>;
     factions: Record<string, number>;
     mutation: { name?: string; expires_at?: number };
+    heritage?: Record<string, unknown>;
+    abilities?: Record<string, unknown>;
+    vocationTree?: VocationTreeNode[];
   };
   updatedAt: number;
 };
-const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "classe", "carteira", "comprar", "vender", "hora", "ajuda", "sair"];
+const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "hora", "ajuda", "sair"];
 
 function cleanTerminalText(value: string) {
   return value.replace(/\r/g, "");
@@ -180,6 +188,7 @@ function SystemsPanel({ status }: { status: MudStatus | null }) {
 
 export default function Game() {
   const { user, loading, isAuthenticated, logout } = useAuth();
+  const profile = trpc.character.me.useQuery(undefined, { enabled: isAuthenticated });
   const [, navigate] = useLocation();
   const [connection, setConnection] = useState<ConnectionState>("connecting");
   const [terminal, setTerminal] = useState<TerminalLine[]>([]);
@@ -208,7 +217,7 @@ export default function Game() {
   }, [terminal]);
 
   useEffect(() => {
-    if (!isAuthenticated || !user) return;
+    if (!isAuthenticated || !user || !profile.data?.creationComplete) return;
     let disposed = false;
 
     const connect = () => {
@@ -255,7 +264,7 @@ export default function Game() {
       if (reconnectTimer.current) window.clearTimeout(reconnectTimer.current);
       wsRef.current?.close();
     };
-  }, [isAuthenticated, user?.id]);
+  }, [isAuthenticated, user?.id, profile.data?.creationComplete]);
 
   const completion = useMemo(() => {
     const query = command.trim().toLowerCase();
@@ -292,6 +301,8 @@ export default function Game() {
   if (!isAuthenticated) {
     return <div className="game-loader space-y-5"><Shield className="text-amber-200" /><p>O mundo só se abre para uma identidade vinculada.</p><button className="aether-button" onClick={() => startLogin()}>ENTRAR COM MANUS</button></div>;
   }
+  if (profile.isLoading) return <div className="game-loader">Consultando o seu vínculo com o mundo…</div>;
+  if (!profile.data?.creationComplete) return <CharacterCreation onComplete={() => void profile.refetch()} />;
 
   const tabs: { id: Tab; label: string; icon: typeof HeartPulse }[] = [
     { id: "status", label: "Status", icon: HeartPulse },
@@ -299,6 +310,8 @@ export default function Game() {
     { id: "map", label: "Mapa", icon: MapIcon },
     { id: "combat", label: "Combate", icon: Swords },
     { id: "systems", label: "Sistemas", icon: Sparkles },
+    { id: "vocation", label: "Vocação", icon: Dna },
+    { id: "bounty", label: "Contratos", icon: Crosshair },
   ];
 
   return (
@@ -342,6 +355,8 @@ export default function Game() {
             {tab === "map" && <MapPanel status={status} />}
             {tab === "combat" && <CombatPanel entries={combatLog} />}
             {tab === "systems" && <SystemsPanel status={status} />}
+            {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
+            {tab === "bounty" && <BountyPanel />}
           </div>
         </aside>
       </section>

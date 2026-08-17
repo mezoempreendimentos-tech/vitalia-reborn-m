@@ -44,9 +44,9 @@ def read_available(client: socket.socket) -> str:
     return b"".join(chunks).decode("utf-8", errors="replace")
 
 
-def open_player(character_key: str, display_name: str) -> tuple[socket.socket, str]:
+def open_player(character_key: str, display_name: str, heritage: str, vocation: str) -> tuple[socket.socket, str]:
     client = socket.create_connection(("127.0.0.1", PORT), timeout=2)
-    preamble = json.dumps({"characterKey": character_key, "displayName": display_name}, ensure_ascii=False)
+    preamble = json.dumps({"characterKey": character_key, "displayName": display_name, "heritage": heritage, "vocation": vocation}, ensure_ascii=False)
     client.sendall(f"@AETHERNUS_WEB {preamble}\n".encode("utf-8"))
     client.sendall(b"olhar\n")
     return client, read_available(client)
@@ -59,12 +59,15 @@ def main() -> None:
         clients: list[socket.socket] = []
         try:
             wait_for_port(process)
-            first, first_output = open_player("PWEB0000000001", "Aurora")
+            first, first_output = open_player("PWEB0000000001", "Aurora", "ferrum", "vanguard")
             clients.append(first)
-            second, second_output = open_player("PWEB0000000002", "Boreal")
+            second, second_output = open_player("PWEB0000000002", "Boreal", "silvano", "arcanist")
             clients.append(second)
             if "Porta Calcinada" not in first_output or "Porta Calcinada" not in second_output:
                 raise AssertionError(f"As sessões não iniciaram na zona pública de entrada. primeira={first_output!r} segunda={second_output!r}")
+            for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
+                if expected not in output or '"vocationTree"' not in output:
+                    raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
             first.sendall(b"leste\nleste\nleste\nnorte\nolhar\n")
             time.sleep(0.25)
             moved_output = read_available(first)

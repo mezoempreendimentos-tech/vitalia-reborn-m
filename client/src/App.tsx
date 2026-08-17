@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Game from "@/pages/Game";
+import GameplayPreview from "@/pages/GameplayPreview";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
@@ -12,6 +13,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/jogar" component={Game} />
+      {import.meta.env.DEV && <Route path="/_ui/gameplay-panels" component={GameplayPreview} />}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

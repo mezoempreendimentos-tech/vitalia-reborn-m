@@ -7,6 +7,7 @@ from typing import Any
 
 from yggdrasil import component
 from yggdrasil.position import set_position
+from shared.live_state import load_json, save_json
 
 
 class Engine:
@@ -89,6 +90,20 @@ class Engine:
     async def _on_death(self, event: dict) -> None:
         payload = event.get("payload", {})
         killer = payload.get("killer")
+        defeated = payload.get("entity") or event.get("target")
+        if isinstance(killer, str) and killer.startswith("P") and isinstance(defeated, str) and defeated.startswith("M") and bool(self._tag_store.get(defeated, "athena.hunter", False)):
+            proofs = load_json("nemesis/bounty_completions.json", [])
+            if not isinstance(proofs, list):
+                proofs = []
+            proofs.append({
+                "id": f"{defeated}:{killer}:{event.get('tick', 0)}",
+                "playerId": killer,
+                "hunterId": defeated,
+                "rank": int(self._tag_store.get(defeated, "athena.rank", 1)),
+                "createdAt": int(datetime.now(timezone.utc).timestamp() * 1000),
+            })
+            save_json("nemesis/bounty_completions.json", proofs[-300:])
+            return
         if not isinstance(killer, str) or not killer.startswith("M"):
             return
         if not bool(self._tag_store.get(killer, "athena.hunter", False)):

@@ -1157,6 +1157,8 @@ class PlayerSession:
             return
         character_key = str(payload.get("characterKey", ""))[:64]
         display_name = str(payload.get("displayName", ""))[:80]
+        requested_heritage = str(payload.get("heritage", ""))[:32]
+        requested_vocation = str(payload.get("vocation", ""))[:32]
         if character_key:
             old_entity_id = self.entity_id
             if character_key != old_entity_id:
@@ -1176,6 +1178,10 @@ class PlayerSession:
                 "displayName": display_name or character_key,
             }
             heritage_mod.init_identity(self._tag_store, self.entity_id)
+            if requested_heritage:
+                heritage_mod.choose_heritage(self._tag_store, self.entity_id, requested_heritage)
+            if requested_vocation:
+                heritage_mod.choose_vocation(self._tag_store, self.entity_id, requested_vocation)
 
     def _save_web_state(self) -> None:
         if self.web_session is None:
@@ -1236,6 +1242,7 @@ class PlayerSession:
                 "className": str(archetype.get("name", "errante")) if archetype else "errante",
                 "heritage": heritage.tags if heritage else {},
                 "abilities": abilities.tags if abilities else {},
+                "vocationTree": heritage_mod.vocation_tree(self._tag_store, self.entity_id),
                 "quests": [
                     {"id": str(quest_id), "progress": int(quest.get("progress", 0)), "done": bool(quest.get("done", 0))}
                     for quest_id, quest in character_quests.items() if isinstance(quest, dict)

@@ -36,6 +36,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
         meta,
         needs as needs_mod,
         progression,
+        bounty,
     )
     # Stubs primeiro (não conflitam com handlers reais)
     info.register(registry, host)
@@ -48,6 +49,7 @@ def _register_all(registry: CommandRegistry, host: "EngineHost | None" = None) -
     jordh.register(registry, host)
     world.register(registry, host)
     progression.register(registry, host)
+    bounty.register(registry, host)
     socials.register(registry, host)
     toggles.register(registry, host)
     util.register(registry, host)

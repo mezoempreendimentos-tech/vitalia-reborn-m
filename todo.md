@@ -38,3 +38,20 @@
 - [x] Adicionar testes de integração para heranças, vocações, curva de XP, level up e habilidades, incluindo proficiência e recarga.
 - [x] Expor os novos estados de personagem e combate no terminal e nos painéis web.
 - [x] Documentar a proveniência das adaptações e os sistemas efetivamente incorporados.
+- [x] Auditar o perfil persistente, o estado de herança/vocação, Athena e os componentes atuais do terminal.
+- [x] Projetar o fluxo de criação de personagem com nome, herança, vocação, confirmação e compatibilidade com OAuth.
+- [x] Criar persistência de criação concluída e procedimentos para leitura e atualização segura do perfil jogável.
+- [x] Implementar contratos de recompensa vinculados a caçadores, alvos, recompensas e conclusão por jogador.
+- [x] Implementar placar interativo com pontuação de caçadas, progressão, filtros e atualização periódica.
+- [x] Criar tela guiada de criação de personagem antes da primeira sessão no mundo.
+- [x] Criar árvore visual de vocação com técnicas, pré-requisitos, estados bloqueados e progressão da personagem.
+- [x] Criar painel de contratos e placar navegável dentro da interface do jogo.
+- [x] Adicionar testes de criação, contratos, placar e persistência multiplayer.
+- [x] Validar visualmente os novos fluxos em desktop e mobile e documentar a expansão.
+- [x] Implementar filtros reais de placar por período, herança e vocação no backend e na interface.
+- [x] Vincular cada nó da árvore de vocação a pré-requisitos e desbloqueios persistidos da personagem.
+- [x] Cobrir os procedimentos de criação e contratos com testes automatizados de regras e persistência.
+- [x] Verificar e registrar as interfaces de vocação e contratos/placar em desktop e mobile.
+- [x] Adicionar integração de persistência para criação, contratos, placar e reconexão da árvore de vocação.
+- [x] Estender o smoke concorrente para verificar os dados de vocação enviados na sessão web.
+- [x] Cobrir contratos e placar com duas identidades autenticadas concorrentes.
