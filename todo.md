@@ -89,3 +89,6 @@
 - [x] Validar corrupção de Angra pelo caminho real de persistência e reconexão da sessão.
 - [x] Cobrir o schema e a leitura de `AET_STATUS` para corrupção e efeitos de combate no protocolo web.
 - [x] Executar smoke/E2E de risco ambiental de Angra até o cliente e após reconexão.
+- [x] Sincronizar a versão validada do Aethernus para o repertório local do usuário.
+- [x] Inicializar e publicar o repertório local no GitHub.
+- [x] Verificar a sincronização local e a publicação remota.
