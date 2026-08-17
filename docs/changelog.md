@@ -14,7 +14,7 @@
 | `0.5.1-documentation-structure` | 2026-08-17 | `b48d817` | Reorganização dos domínios documentais. |
 | `0.5.2-core-docs-sync` | 2026-08-17 | `21e48fb` | Sincronização histórica do núcleo Python. |
 | `0.6.0-combat-engines` | 2026-08-17 | `7648ac2` | Mitigação unificada, magia com contrajogo e corrupção ambiental persistente. |
-| `0.7.0-sarn-world-reconstruction` | 2026-08-17 | pendente | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
+| `0.7.0-sarn-world-reconstruction` | 2026-08-17 | `862ffdbb` | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
 
 ## `0.7.0-sarn-world-reconstruction` — reconstrução da Marca de Sarn
 
