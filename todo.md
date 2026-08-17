@@ -55,3 +55,10 @@
 - [x] Adicionar integração de persistência para criação, contratos, placar e reconexão da árvore de vocação.
 - [x] Estender o smoke concorrente para verificar os dados de vocação enviados na sessão web.
 - [x] Cobrir contratos e placar com duas identidades autenticadas concorrentes.
+- [x] Auditar as lacunas atuais de cooperação multiplayer, notificações e progressão após o marco de recompensas.
+- [x] Modelar grupos cooperativos persistentes para contratos, com criação, entrada, saída e autoria do líder.
+- [x] Implementar compartilhamento seguro de contrato e crédito de recompensa entre integrantes elegíveis de um grupo.
+- [x] Exibir presença e estado do grupo na interface do jogo sem interromper o terminal.
+- [x] Adicionar testes de persistência, isolamento e concorrência para grupos e contratos cooperativos.
+- [x] Validar visualmente os fluxos cooperativos em desktop e mobile e documentar o marco.
+- [x] Criar e aplicar a migration de grupos, membros e contratos cooperativos com proteção contra resgates concorrentes.

@@ -49,6 +49,38 @@ export const bountyClaims = mysqlTable("bountyClaims", {
   claimedAt: timestamp("claimedAt"),
 }, table => [uniqueIndex("bountyClaim_user_contract_unique").on(table.userId, table.contractId)]);
 
+export const parties = mysqlTable("parties", {
+  id: int("id").autoincrement().primaryKey(),
+  joinCode: varchar("joinCode", { length: 12 }).notNull().unique(),
+  leaderUserId: int("leaderUserId").notNull().references(() => users.id),
+  status: mysqlEnum("status", ["active", "dissolved"]).default("active").notNull(),
+  memberCount: int("memberCount").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const partyMembers = mysqlTable("partyMembers", {
+  id: int("id").autoincrement().primaryKey(),
+  partyId: int("partyId").notNull().references(() => parties.id),
+  userId: int("userId").notNull().references(() => users.id),
+  role: mysqlEnum("role", ["leader", "member"]).default("member").notNull(),
+  joinedAt: timestamp("joinedAt").defaultNow().notNull(),
+}, table => [
+  uniqueIndex("partyMember_user_unique").on(table.userId),
+  uniqueIndex("partyMember_party_user_unique").on(table.partyId, table.userId),
+]);
+
+export const partyBountyClaims = mysqlTable("partyBountyClaims", {
+  id: int("id").autoincrement().primaryKey(),
+  partyId: int("partyId").notNull().references(() => parties.id),
+  contractId: int("contractId").notNull().references(() => bountyContracts.id),
+  acceptedByUserId: int("acceptedByUserId").notNull().references(() => users.id),
+  status: mysqlEnum("status", ["accepted", "claiming", "claimed"]).default("accepted").notNull(),
+  proofId: varchar("proofId", { length: 96 }),
+  acceptedAt: timestamp("acceptedAt").defaultNow().notNull(),
+  claimedAt: timestamp("claimedAt"),
+}, table => [uniqueIndex("partyBounty_party_contract_unique").on(table.partyId, table.contractId)]);
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 export type CharacterProfile = typeof characterProfiles.$inferSelect;

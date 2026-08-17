@@ -3,6 +3,7 @@ import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { BountyPanel } from "@/components/BountyPanel";
 import { CharacterCreation } from "@/components/CharacterCreation";
+import { PartyPanel } from "@/components/PartyPanel";
 import { VocationTree, type VocationTreeNode } from "@/components/VocationTree";
 import { parseAnsiRuns } from "../lib/ansi";
 import {
@@ -19,6 +20,7 @@ import {
   LogOut,
   Map as MapIcon,
   Package,
+  UsersRound,
   Send,
   Shield,
   Sparkles,
@@ -34,7 +36,7 @@ import { Link, useLocation } from "wouter";
 
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
-type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "vocation" | "bounty";
+type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "vocation" | "bounty" | "party";
 type MudInventoryItem = { name: string; quantity: number; vnum?: string };
 type MudStatus = {
   characterName: string;
@@ -312,6 +314,7 @@ export default function Game() {
     { id: "systems", label: "Sistemas", icon: Sparkles },
     { id: "vocation", label: "Vocação", icon: Dna },
     { id: "bounty", label: "Contratos", icon: Crosshair },
+    { id: "party", label: "Grupo", icon: UsersRound },
   ];
 
   return (
@@ -357,6 +360,7 @@ export default function Game() {
             {tab === "systems" && <SystemsPanel status={status} />}
             {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
             {tab === "bounty" && <BountyPanel />}
+            {tab === "party" && <PartyPanel />}
           </div>
         </aside>
       </section>

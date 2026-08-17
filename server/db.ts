@@ -1,6 +1,7 @@
-import { and, desc, eq, gte } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, ne, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { bountyClaims, bountyContracts, characterProfiles, type CharacterProfile, type InsertUser, type User, users } from "../drizzle/schema";
+import { randomBytes } from "crypto";
+import { bountyClaims, bountyContracts, characterProfiles, parties, partyBountyClaims, partyMembers, type CharacterProfile, type InsertUser, type User, users } from "../drizzle/schema";
 import { consumeBountyProof, rewardWallet } from "./bountyState";
 import { ENV } from "./_core/env";
 
@@ -103,7 +104,15 @@ export async function listBountyContracts(userId: number) {
   const db = await ensureStarterContracts();
   const contracts = await db.select().from(bountyContracts).where(eq(bountyContracts.status, "active"));
   const claims = await db.select().from(bountyClaims).where(eq(bountyClaims.userId, userId));
-  return contracts.map(contract => ({ ...contract, claim: claims.find(item => item.contractId === contract.id) ?? null }));
+  const membership = await getActivePartyMembership(db, userId);
+  const partyClaims = membership
+    ? await db.select().from(partyBountyClaims).where(eq(partyBountyClaims.partyId, membership.partyId))
+    : [];
+  return contracts.map(contract => ({
+    ...contract,
+    claim: claims.find(item => item.contractId === contract.id) ?? null,
+    partyClaim: partyClaims.find(item => item.contractId === contract.id) ?? null,
+  }));
 }
 
 export async function acceptBountyContract(user: Pick<User, "id" | "name">, contractId: number) {
@@ -112,6 +121,11 @@ export async function acceptBountyContract(user: Pick<User, "id" | "name">, cont
   const db = await ensureStarterContracts();
   const contract = await db.select().from(bountyContracts).where(eq(bountyContracts.id, contractId)).limit(1);
   if (!contract[0] || contract[0].status !== "active") throw new Error("Contrato indisponível.");
+  const party = await getActivePartyMembership(db, user.id);
+  if (party) {
+    const cooperative = await db.select().from(partyBountyClaims).where(and(eq(partyBountyClaims.partyId, party.partyId), eq(partyBountyClaims.contractId, contractId), ne(partyBountyClaims.status, "claimed"))).limit(1);
+    if (cooperative[0]) throw new Error("Este contrato já está ativo para o seu grupo.");
+  }
   const existing = await db.select().from(bountyClaims).where(eq(bountyClaims.userId, user.id));
   if (existing.some(item => item.contractId === contractId)) throw new Error("Esse contrato já está no seu registro.");
   await db.insert(bountyClaims).values({ contractId, userId: user.id });
@@ -126,6 +140,11 @@ export async function claimBountyContract(user: Pick<User, "id" | "name">, contr
   if (!claim || claim.status !== "accepted") throw new Error("Aceite o contrato antes de resgatar sua recompensa.");
   const contract = await db.select().from(bountyContracts).where(eq(bountyContracts.id, contractId)).limit(1);
   if (!contract[0]) throw new Error("Contrato inexistente.");
+  const party = await getActivePartyMembership(db, user.id);
+  if (party) {
+    const cooperative = await db.select().from(partyBountyClaims).where(and(eq(partyBountyClaims.partyId, party.partyId), eq(partyBountyClaims.contractId, contractId), ne(partyBountyClaims.status, "claimed"))).limit(1);
+    if (cooperative[0]) throw new Error("Resgate o contrato pelo grupo que o aceitou.");
+  }
   const proof = await consumeBountyProof(profile.characterKey, contract[0].targetRank, user.id);
   if (!proof) throw new Error("Nenhuma prova válida de vitória foi encontrada para este contrato.");
   await db.update(bountyClaims).set({ status: "claimed", proofId: proof.id, claimedAt: new Date() }).where(eq(bountyClaims.id, claim.id));
@@ -159,4 +178,193 @@ export async function getBountyLeaderboard(filters: BountyLeaderboardFilters = {
     bountyPoints: characterProfiles.bountyPoints,
     bountiesClaimed: characterProfiles.bountiesClaimed,
   }).from(characterProfiles).where(and(...filtersToApply)).orderBy(desc(characterProfiles.bountyPoints), desc(characterProfiles.bountiesClaimed)).limit(limit);
+}
+
+const PARTY_CAPACITY = 4;
+
+type DbConnection = NonNullable<Awaited<ReturnType<typeof getDb>>>;
+
+async function requireReadyProfile(user: Pick<User, "id" | "name">) {
+  const profile = await getOrCreateCharacterProfile(user);
+  if (!profile.creationComplete) throw new Error("Conclua a criação da personagem antes de formar ou entrar em um grupo.");
+  return profile;
+}
+
+async function getActivePartyMembership(db: DbConnection, userId: number) {
+  const result = await db.select({
+    partyId: parties.id,
+    joinCode: parties.joinCode,
+    leaderUserId: parties.leaderUserId,
+    status: parties.status,
+    memberCount: parties.memberCount,
+    role: partyMembers.role,
+  }).from(partyMembers).innerJoin(parties, eq(partyMembers.partyId, parties.id))
+    .where(and(eq(partyMembers.userId, userId), eq(parties.status, "active"))).limit(1);
+  return result[0] ?? null;
+}
+
+function makePartyCode() {
+  return randomBytes(4).toString("hex").toUpperCase();
+}
+
+async function loadPartyMembers(db: DbConnection, partyId: number) {
+  return db.select({
+    userId: partyMembers.userId,
+    role: partyMembers.role,
+    joinedAt: partyMembers.joinedAt,
+    displayName: characterProfiles.displayName,
+    characterKey: characterProfiles.characterKey,
+    heritage: characterProfiles.heritage,
+    vocation: characterProfiles.vocation,
+  }).from(partyMembers).innerJoin(characterProfiles, eq(partyMembers.userId, characterProfiles.userId))
+    .where(eq(partyMembers.partyId, partyId)).orderBy(asc(partyMembers.joinedAt));
+}
+
+export async function getPartyState(userId: number, onlineCharacterKeys = new Set<string>()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available for parties");
+  const membership = await getActivePartyMembership(db, userId);
+  if (!membership) return null;
+  const [members, claims] = await Promise.all([
+    loadPartyMembers(db, membership.partyId),
+    db.select({
+      id: partyBountyClaims.id,
+      status: partyBountyClaims.status,
+      acceptedAt: partyBountyClaims.acceptedAt,
+      claimedAt: partyBountyClaims.claimedAt,
+      acceptedByUserId: partyBountyClaims.acceptedByUserId,
+      contractId: bountyContracts.id,
+      title: bountyContracts.title,
+      description: bountyContracts.description,
+      targetRank: bountyContracts.targetRank,
+      rewardCopper: bountyContracts.rewardCopper,
+      rewardPoints: bountyContracts.rewardPoints,
+    }).from(partyBountyClaims).innerJoin(bountyContracts, eq(partyBountyClaims.contractId, bountyContracts.id))
+      .where(eq(partyBountyClaims.partyId, membership.partyId)).orderBy(desc(partyBountyClaims.acceptedAt)),
+  ]);
+  return {
+    id: membership.partyId,
+    joinCode: membership.joinCode,
+    leaderUserId: membership.leaderUserId,
+    memberCount: membership.memberCount,
+    capacity: PARTY_CAPACITY,
+    isLeader: membership.role === "leader",
+    members: members.map(member => ({ ...member, online: onlineCharacterKeys.has(member.characterKey) })),
+    contracts: claims,
+  };
+}
+
+export async function createParty(user: Pick<User, "id" | "name">) {
+  await requireReadyProfile(user);
+  const db = await getDb();
+  if (!db) throw new Error("Database not available for parties");
+  if (await getActivePartyMembership(db, user.id)) throw new Error("Você já pertence a um grupo ativo.");
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    const joinCode = makePartyCode();
+    try {
+      await db.insert(parties).values({ joinCode, leaderUserId: user.id, memberCount: 1 });
+      const created = await db.select().from(parties).where(eq(parties.joinCode, joinCode)).limit(1);
+      if (!created[0]) throw new Error("O grupo não pôde ser criado.");
+      await db.insert(partyMembers).values({ partyId: created[0].id, userId: user.id, role: "leader" });
+      return getPartyState(user.id);
+    } catch (error) {
+      if (attempt === 5) throw error;
+    }
+  }
+  throw new Error("Não foi possível criar um código de grupo único.");
+}
+
+export async function joinParty(user: Pick<User, "id" | "name">, rawCode: string) {
+  await requireReadyProfile(user);
+  const db = await getDb();
+  if (!db) throw new Error("Database not available for parties");
+  if (await getActivePartyMembership(db, user.id)) throw new Error("Você já pertence a um grupo ativo.");
+  const joinCode = rawCode.trim().toUpperCase();
+  if (!/^[A-F0-9]{8}$/.test(joinCode)) throw new Error("O código do grupo deve ter oito caracteres hexadecimais.");
+  const reserved = await db.update(parties).set({ memberCount: sql`${parties.memberCount} + 1` })
+    .where(and(eq(parties.joinCode, joinCode), eq(parties.status, "active"), sql`${parties.memberCount} < ${PARTY_CAPACITY}`));
+  if (!reserved[0]?.affectedRows) throw new Error("Grupo indisponível, cheio ou inexistente.");
+  const party = await db.select().from(parties).where(eq(parties.joinCode, joinCode)).limit(1);
+  if (!party[0]) throw new Error("Grupo inexistente.");
+  try {
+    await db.insert(partyMembers).values({ partyId: party[0].id, userId: user.id, role: "member" });
+  } catch (error) {
+    await db.update(parties).set({ memberCount: sql`GREATEST(${parties.memberCount} - 1, 0)` }).where(eq(parties.id, party[0].id));
+    throw new Error("Não foi possível entrar neste grupo.");
+  }
+  return getPartyState(user.id);
+}
+
+export async function leaveParty(user: Pick<User, "id" | "name">) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available for parties");
+  const membership = await getActivePartyMembership(db, user.id);
+  if (!membership) throw new Error("Você não pertence a um grupo ativo.");
+  const activeClaims = await db.select().from(partyBountyClaims).where(and(eq(partyBountyClaims.partyId, membership.partyId), ne(partyBountyClaims.status, "claimed"))).limit(1);
+  if (activeClaims[0]) throw new Error("Finalize ou resgate os contratos cooperativos antes de sair do grupo.");
+  const members = await loadPartyMembers(db, membership.partyId);
+  const successors = members.filter(member => member.userId !== user.id);
+  if (membership.role === "leader" && successors[0]) {
+    await db.update(parties).set({ leaderUserId: successors[0].userId }).where(eq(parties.id, membership.partyId));
+    await db.update(partyMembers).set({ role: "leader" }).where(and(eq(partyMembers.partyId, membership.partyId), eq(partyMembers.userId, successors[0].userId)));
+  }
+  await db.delete(partyMembers).where(and(eq(partyMembers.partyId, membership.partyId), eq(partyMembers.userId, user.id)));
+  if (!successors.length) {
+    await db.update(parties).set({ status: "dissolved", memberCount: 0 }).where(eq(parties.id, membership.partyId));
+  } else {
+    await db.update(parties).set({ memberCount: sql`GREATEST(${parties.memberCount} - 1, 0)` }).where(eq(parties.id, membership.partyId));
+  }
+  return { success: true } as const;
+}
+
+export async function acceptPartyBountyContract(user: Pick<User, "id" | "name">, contractId: number) {
+  await requireReadyProfile(user);
+  const db = await ensureStarterContracts();
+  const membership = await getActivePartyMembership(db, user.id);
+  if (!membership || membership.role !== "leader") throw new Error("Somente a liderança de um grupo pode aceitar contratos cooperativos.");
+  if (membership.memberCount < 2) throw new Error("Um contrato cooperativo exige ao menos duas pessoas no grupo.");
+  const contract = await db.select().from(bountyContracts).where(and(eq(bountyContracts.id, contractId), eq(bountyContracts.status, "active"))).limit(1);
+  if (!contract[0]) throw new Error("Contrato indisponível.");
+  const memberRows = await loadPartyMembers(db, membership.partyId);
+  const memberIds = memberRows.map(member => member.userId);
+  const personalClaims = await db.select().from(bountyClaims).where(and(eq(bountyClaims.contractId, contractId), inArray(bountyClaims.userId, memberIds))).limit(1);
+  if (personalClaims[0]) throw new Error("Uma integrante já possui este contrato individualmente.");
+  const existing = await db.select().from(partyBountyClaims).where(and(eq(partyBountyClaims.partyId, membership.partyId), eq(partyBountyClaims.contractId, contractId))).limit(1);
+  if (existing[0]) throw new Error("Este contrato já pertence ao registro do grupo.");
+  await db.insert(partyBountyClaims).values({ partyId: membership.partyId, contractId, acceptedByUserId: user.id });
+  return { contract: contract[0], status: "accepted" as const };
+}
+
+export async function claimPartyBountyContract(user: Pick<User, "id" | "name">, contractId: number) {
+  const profile = await requireReadyProfile(user);
+  const db = await ensureStarterContracts();
+  const membership = await getActivePartyMembership(db, user.id);
+  if (!membership) throw new Error("Você precisa participar de um grupo para resgatar este contrato.");
+  const claim = await db.select().from(partyBountyClaims).where(and(eq(partyBountyClaims.partyId, membership.partyId), eq(partyBountyClaims.contractId, contractId))).limit(1);
+  if (!claim[0] || claim[0].status !== "accepted") throw new Error("Este contrato cooperativo não está pronto para resgate.");
+  const contract = await db.select().from(bountyContracts).where(eq(bountyContracts.id, contractId)).limit(1);
+  if (!contract[0]) throw new Error("Contrato inexistente.");
+  const locked = await db.update(partyBountyClaims).set({ status: "claiming" }).where(and(eq(partyBountyClaims.id, claim[0].id), eq(partyBountyClaims.status, "accepted")));
+  if (!locked[0]?.affectedRows) throw new Error("Outra pessoa já está resgatando este contrato.");
+  const proof = await consumeBountyProof(profile.characterKey, contract[0].targetRank, user.id);
+  if (!proof) {
+    await db.update(partyBountyClaims).set({ status: "accepted" }).where(eq(partyBountyClaims.id, claim[0].id));
+    throw new Error("Nenhuma prova válida de vitória foi encontrada para este contrato.");
+  }
+  const members = await loadPartyMembers(db, membership.partyId);
+  if (members.length < 2) {
+    await db.update(partyBountyClaims).set({ status: "accepted" }).where(eq(partyBountyClaims.id, claim[0].id));
+    throw new Error("O grupo perdeu integrantes demais para receber a recompensa cooperativa.");
+  }
+  const memberIds = members.map(member => member.userId);
+  await db.update(characterProfiles).set({
+    bountyPoints: sql`${characterProfiles.bountyPoints} + ${contract[0].rewardPoints}`,
+    bountiesClaimed: sql`${characterProfiles.bountiesClaimed} + 1`,
+  }).where(inArray(characterProfiles.userId, memberIds));
+  const wallets = await Promise.all(members.map(async member => ({
+    characterKey: member.characterKey,
+    copper: await rewardWallet(member.characterKey, contract[0].rewardCopper),
+  })));
+  await db.update(partyBountyClaims).set({ status: "claimed", proofId: proof.id, claimedAt: new Date() }).where(eq(partyBountyClaims.id, claim[0].id));
+  return { contract: contract[0], proof, wallets };
 }

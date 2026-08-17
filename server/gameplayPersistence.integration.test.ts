@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
-import { bountyClaims, characterProfiles, users } from "../drizzle/schema";
+import { bountyClaims, characterProfiles, parties, partyBountyClaims, partyMembers, users } from "../drizzle/schema";
 
 vi.mock("./bountyState", () => ({
   consumeBountyProof: vi.fn(async (playerId: string, rank: number, userId: number) => ({ id: `proof-${userId}`, playerId, hunterId: "ATHENA_TEST", rank, createdAt: Date.now() })),
@@ -10,12 +10,18 @@ vi.mock("./bountyState", () => ({
 import {
   acceptBountyContract,
   claimBountyContract,
+  claimPartyBountyContract,
   completeCharacterCreation,
+  createParty,
   getBountyLeaderboard,
   getDb,
+  getPartyState,
   getUserByOpenId,
+  joinParty,
+  leaveParty,
   listBountyContracts,
   upsertUser,
+  acceptPartyBountyContract,
 } from "./db";
 
 const databaseIt = process.env.DATABASE_URL ? it : it.skip;
@@ -111,4 +117,71 @@ describe("persistência real de criação e recompensas", () => {
       }
     }
   }, 20_000);
+
+  databaseIt("persiste grupo, protege resgate concorrente e transfere liderança", async () => {
+    const db = await getDb();
+    if (!db) throw new Error("A conexão de banco não está disponível para o teste de integração.");
+    const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const openIds = [`aethernus-party-alpha-${suffix}`, `aethernus-party-beta-${suffix}`];
+    const userIds: number[] = [];
+    let partyId: number | undefined;
+
+    try {
+      await Promise.all(openIds.map((openId, index) => upsertUser({ openId, name: index === 0 ? "Ciro Integração" : "Dara Integração", loginMethod: "test" })));
+      const resolvedUsers = await Promise.all(openIds.map(openId => getUserByOpenId(openId)));
+      if (resolvedUsers.some(user => !user)) throw new Error("As integrantes do grupo não foram criadas.");
+      const [leader, member] = resolvedUsers as [NonNullable<typeof resolvedUsers[0]>, NonNullable<typeof resolvedUsers[1]>];
+      userIds.push(leader.id, member.id);
+      const [leaderProfile, memberProfile] = await Promise.all([
+        completeCharacterCreation(leader, { displayName: "Ciro Integração", heritage: "silvano", vocation: "arcanist" }),
+        completeCharacterCreation(member, { displayName: "Dara Integração", heritage: "auren", vocation: "sentinel" }),
+      ]);
+
+      const createdParty = await createParty(leader);
+      if (!createdParty) throw new Error("O grupo de teste não foi criado.");
+      partyId = createdParty.id;
+      await joinParty(member, createdParty.joinCode);
+      const connected = await getPartyState(leader.id, new Set([leaderProfile.characterKey]));
+      expect(connected).toMatchObject({ id: partyId, memberCount: 2, capacity: 4, isLeader: true });
+      expect(connected?.members.find(row => row.characterKey === leaderProfile.characterKey)?.online).toBe(true);
+      expect(connected?.members.find(row => row.characterKey === memberProfile.characterKey)?.online).toBe(false);
+
+      const target = (await listBountyContracts(leader.id))[0];
+      await expect(acceptPartyBountyContract(member, target.id)).rejects.toThrow("Somente a liderança");
+      await acceptPartyBountyContract(leader, target.id);
+      await expect(leaveParty(member)).rejects.toThrow("Finalize ou resgate");
+
+      const outcomes = await Promise.allSettled([
+        claimPartyBountyContract(leader, target.id),
+        claimPartyBountyContract(member, target.id),
+      ]);
+      expect(outcomes.filter(outcome => outcome.status === "fulfilled")).toHaveLength(1);
+      expect(outcomes.filter(outcome => outcome.status === "rejected")).toHaveLength(1);
+      const rewarded = outcomes.find(outcome => outcome.status === "fulfilled");
+      if (rewarded?.status === "fulfilled") expect(rewarded.value.wallets).toHaveLength(2);
+
+      const afterClaim = await getPartyState(member.id);
+      expect(afterClaim?.contracts.find(contract => contract.contractId === target.id)?.status).toBe("claimed");
+      await leaveParty(leader);
+      const promoted = await getPartyState(member.id);
+      expect(promoted).toMatchObject({ leaderUserId: member.id, isLeader: true, memberCount: 1 });
+      await leaveParty(member);
+      await expect(getPartyState(member.id)).resolves.toBeNull();
+
+      const board = await getBountyLeaderboard({ activity: "all" });
+      expect(board.find(row => row.characterKey === leaderProfile.characterKey)).toMatchObject({ bountyPoints: target.rewardPoints, bountiesClaimed: 1 });
+      expect(board.find(row => row.characterKey === memberProfile.characterKey)).toMatchObject({ bountyPoints: target.rewardPoints, bountiesClaimed: 1 });
+    } finally {
+      if (partyId !== undefined) {
+        await db.delete(partyBountyClaims).where(eq(partyBountyClaims.partyId, partyId));
+        await db.delete(partyMembers).where(eq(partyMembers.partyId, partyId));
+        await db.delete(parties).where(eq(parties.id, partyId));
+      }
+      for (const userId of userIds) {
+        await db.delete(bountyClaims).where(eq(bountyClaims.userId, userId));
+        await db.delete(characterProfiles).where(eq(characterProfiles.userId, userId));
+        await db.delete(users).where(eq(users.id, userId));
+      }
+    }
+  }, 25_000);
 });

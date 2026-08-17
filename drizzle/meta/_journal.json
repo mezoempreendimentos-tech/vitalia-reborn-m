@@ -22,6 +22,20 @@
       "when": 1786959577444,
       "tag": "0002_past_magik",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1786961388557,
+      "tag": "0003_flashy_thundra",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1786961448184,
+      "tag": "0004_regular_meteorite",
+      "breakpoints": true
     }
   ]
 }
