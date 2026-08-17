@@ -140,7 +140,7 @@ def combat_pulse(
         return emitted
 
     # 2. Calcula dano de cada combatente (sem aplicar)
-    # pending_damage: entity_id -> {attacker, total_amount, raw, damage_type, armor_absorbed}
+    # pending_damage conserva a telemetria de cada camada de mitigação.
     pending_damage: dict[str, dict[str, Any]] = {}
     for attacker_id in combatants:
         combat = component.get(tag_store, attacker_id, "Combat")
@@ -169,6 +169,8 @@ def combat_pulse(
                 "raw": damage["raw"],
                 "damage_type": damage["damage_type"],
                 "armor_absorbed": damage["armor_absorbed"],
+                "resistance_absorbed": damage["resistance_absorbed"],
+                "shield_absorbed": damage["shield_absorbed"],
             }
         else:
             # Múltiplos atacantes no mesmo alvo (raro na v0.1, mas pode acontecer
@@ -176,6 +178,8 @@ def combat_pulse(
             prev["amount"] += damage["amount"]
             prev["raw"] += damage["raw"]
             prev["armor_absorbed"] += damage["armor_absorbed"]
+            prev["resistance_absorbed"] += damage["resistance_absorbed"]
+            prev["shield_absorbed"] += damage["shield_absorbed"]
 
     # 3. Aplica dano acumulado e emite events
     dead: list[str] = []
@@ -197,6 +201,8 @@ def combat_pulse(
                 "damage_type": dmg["damage_type"],
                 "raw": dmg["raw"],
                 "armor_absorbed": dmg["armor_absorbed"],
+                "resistance_absorbed": dmg["resistance_absorbed"],
+                "shield_absorbed": dmg["shield_absorbed"],
                 "new_hp": new_hp,
             },
         })

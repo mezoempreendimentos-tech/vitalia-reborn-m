@@ -202,7 +202,7 @@ class Ares:
         if effect_kind == "damage":
             for resolved_target in filter(None, target_ids):
                 await self._apply_spell_damage(
-                    caster_id, resolved_target, effect, spell_key, tick,
+                    caster_id, resolved_target, effect, spell_key, tick, save,
                 )
             # v0.2: damage spells podem ter DoT embutido (cast.ignis tem burn).
             # data: {dot: "burn", dot_dice: "1d2", dot_ticks: 3}
@@ -245,10 +245,12 @@ class Ares:
         effect: dict,
         spell_key: str,
         tick: int,
+        save: dict | None = None,
     ) -> None:
         """Rola dice do spell e aplica no target."""
         from .pulse import set_hp
-        from .damage import roll_dice
+        from .damage import mitigate_damage, roll_dice
+        from engines.hecate.save_throw import apply_save_to_damage
 
         if not target_id or not component.has(self._tag_store, target_id, "Health"):
             log.debug("spell damage: target inválido ou sem Health: %r", target_id)
@@ -256,8 +258,12 @@ class Ares:
         dice = str(effect.get("dice", "1d4"))
         damage_type = str(effect.get("element", effect.get("damage_type", "true")))
         raw = roll_dice(dice)
-        # Spells ignore armor em v0.2 (v0.3+ adiciona resist).
-        amount = raw
+        save_reduced = bool((save or {}).get("saved"))
+        saved_raw = apply_save_to_damage(raw, save_reduced)
+        mitigation = mitigate_damage(
+            self._tag_store, target_id, saved_raw, damage_type, apply_armor=False,
+        )
+        amount = mitigation["amount"]
         health = component.get(self._tag_store, target_id, "Health")
         current_hp = int(health.get("hp", 0)) if health else 0
         new_hp = max(0, current_hp - amount)
@@ -276,7 +282,10 @@ class Ares:
                 "amount": amount,
                 "raw": raw,
                 "damage_type": damage_type,
-                "armor_absorbed": 0,
+                "armor_absorbed": mitigation["armor_absorbed"],
+                "resistance_absorbed": mitigation["resistance_absorbed"],
+                "shield_absorbed": mitigation["shield_absorbed"],
+                "save_reduced": save_reduced,
                 "new_hp": new_hp,
                 "via": "spell",
                 "spell_key": spell_key,
@@ -286,6 +295,29 @@ class Ares:
             "spell damage: %s → %s (%d %s via %s, hp=%d)",
             caster_id, target_id, amount, damage_type, spell_key, new_hp,
         )
+        lifesteal_pct = max(0.0, min(1.0, float(effect.get("lifesteal_pct", 0))))
+        if lifesteal_pct and amount > 0 and component.has(self._tag_store, caster_id, "Health"):
+            caster_health = component.get(self._tag_store, caster_id, "Health") or {}
+            current_caster_hp = int(caster_health.get("hp", 0))
+            max_caster_hp = int(caster_health.get("max_hp", current_caster_hp))
+            healed = min(max_caster_hp - current_caster_hp, int(amount * lifesteal_pct))
+            if healed > 0:
+                set_hp(self._tag_store, caster_id, current_caster_hp + healed)
+                await self._bus.emit({
+                    "type": "heal",
+                    "source": self.name,
+                    "target": caster_id,
+                    "tick": tick,
+                    "timestamp": now_iso,
+                    "priority": "normal",
+                    "payload": {
+                        "source_entity": caster_id,
+                        "amount": healed,
+                        "via": "lifesteal",
+                        "spell_key": spell_key,
+                        "from_target": target_id,
+                    },
+                })
         if new_hp <= 0:
             await self._bus.emit({
                 "type": "death",
@@ -326,6 +358,13 @@ class Ares:
             "damage_dice": effect.get("dice"),
             "damage_type": effect.get("element", "true"),
             "buff_kind": effect.get("buff_kind"),
+            "stat": effect.get("stat"),
+            "modifier": int(effect.get("modifier", 0)),
+            "ac_bonus": int(effect.get("ac_bonus", 0)),
+            "resistance_pct": effect.get("resistance_pct", 0),
+            "resist_types": effect.get("resist_types", []),
+            "absorb_dice": effect.get("absorb_dice"),
+            "absorb_types": effect.get("absorb_types", []),
             "ticks_remaining": duration,
             "applied_at_tick": tick,
         }
@@ -344,9 +383,10 @@ class Ares:
     ) -> None:
         """Aplica heal (slice 5+ opcional, sem teste)."""
         from .pulse import set_hp
+        from .damage import roll_dice
         if not target_id or not component.has(self._tag_store, target_id, "Health"):
             return
         health = component.get(self._tag_store, target_id, "Health")
-        heal_amount = int(effect.get("dice", "1d4").split("d")[-1] or 1)
+        heal_amount = roll_dice(str(effect.get("dice", "1d4")))
         new_hp = min(int(health.get("max_hp", 0)), int(health.get("hp", 0)) + heal_amount)
         set_hp(self._tag_store, target_id, new_hp)

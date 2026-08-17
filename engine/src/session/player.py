@@ -1222,6 +1222,36 @@ class PlayerSession:
         abilities = component_mod.get(self._tag_store, self.entity_id, "Abilities")
         character_quests = quests.get(self.entity_id, {}) if isinstance(quests, dict) else {}
         character_reputations = reputations.get(self.entity_id, {}) if isinstance(reputations, dict) else {}
+        raw_spell_effects = self._tag_store.get(self.entity_id, "component.SpellEffect", "[]")
+        try:
+            spell_effects = json.loads(raw_spell_effects) if isinstance(raw_spell_effects, str) else list(raw_spell_effects)
+        except (json.JSONDecodeError, TypeError):
+            spell_effects = []
+        active_effects = [
+            {
+                "id": str(effect.get("id", effect.get("name", effect.get("stat", "arcano")))),
+                "remainingTicks": int(effect.get("ticks_remaining", effect.get("remaining_ticks", 0)) or 0),
+                "damageType": str(effect.get("damage_type", "")),
+                "modifier": int(effect.get("modifier", 0) or 0),
+            }
+            for effect in spell_effects if isinstance(effect, dict)
+        ]
+        combat_states = sorted(
+            key.rsplit(".", 1)[-1]
+            for key in self._tag_store.get_keys(self.entity_id)
+            if key.startswith("component.States.")
+            and not key.endswith("_ticks")
+            and self._tag_store.get(self.entity_id, key) is True
+        )
+        corruption_amount = int(self._tag_store.get(self.entity_id, "component.AngraCorruption.amount", 0) or 0)
+        corruption = (
+            {
+                "amount": corruption_amount,
+                "expiresAt": int(float(self._tag_store.get(self.entity_id, "component.AngraCorruption.expires_at", 0) or 0)),
+                "source": str(self._tag_store.get(self.entity_id, "component.AngraCorruption.source", "angra")),
+            }
+            if corruption_amount > 0 else None
+        )
         return {
             "characterName": self.web_session.get("displayName", self.entity_id) if self.web_session else self.entity_id,
             "characterKey": self.web_session.get("characterKey", self.entity_id) if self.web_session else self.entity_id,
@@ -1249,6 +1279,7 @@ class PlayerSession:
                 ],
                 "factions": {str(name): int(value) for name, value in character_reputations.items()},
                 "mutation": mutation.tags if mutation else {},
+                "combat": {"states": combat_states, "effects": active_effects, "corruption": corruption},
             },
             "updatedAt": int(asyncio.get_running_loop().time() * 1000),
         }

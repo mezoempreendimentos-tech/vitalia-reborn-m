@@ -249,6 +249,10 @@ async def _craft_state_machine(session, eng, args):
         session.craft_state = None
         if not result.get("ok"):
             return await session.write_line(_craft_error_message(session, result))
+        await eng.emit_result(
+            "craft_success", session.entity_id, result,
+            context={"recipe_id": state["recipe_id"], "room": session.current_room},
+        )
         out_name = result.get("output_name", "item")
         await session.write_line(session.t("craft.success", name=out_name))
         if result.get("output_description"):
@@ -349,6 +353,27 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         result = eng.gather(session.entity_id, node.get("vnum", ""), current_tick=current_tick)
         if not result.get("ok"):
             return await session.write_line(_i18n_reason_message(session, "gather", result))
+        await eng.emit_result(
+            "gather_success", session.entity_id, result, tick=int(current_tick),
+            context={"node_vnum": node.get("vnum", ""), "room": session.current_room},
+        )
+        corruption_cfg = node.get("angra_corruption") or {}
+        if isinstance(corruption_cfg, dict):
+            corruption = eng.apply_corruption(
+                session.entity_id,
+                amount=int(corruption_cfg.get("amount", 0) or 0),
+                duration_seconds=int(corruption_cfg.get("duration_seconds", 0) or 0),
+                source=str(corruption_cfg.get("source", node.get("vnum", "resource"))),
+                now=current_tick,
+            )
+            if corruption.get("applied"):
+                await eng.emit_corruption(
+                    session.entity_id,
+                    corruption,
+                    tick=int(current_tick),
+                    context={"node_vnum": node.get("vnum", ""), "room": session.current_room},
+                )
+                await session.write_line("Uma corrupção fria se prende à sua pele.\r\n")
         mat_vnum = result.get("material_vnum", "")
         qty = result.get("qty", 1)
         mat_bp = session._material_loader.get(mat_vnum) if session._material_loader else None
@@ -382,6 +407,10 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         result = eng.skin(session.entity_id, mob_vnum, current_tick=0)
         if not result.get("ok"):
             return await session.write_line(_i18n_reason_message(session, "skin", result))
+        await eng.emit_result(
+            "skin_success", session.entity_id, result,
+            context={"mob_vnum": mob_vnum, "room": session.current_room},
+        )
         if result.get("yields"):
             for y in result["yields"]:
                 bp_y = session._material_loader.get(y["vnum"]) if session._material_loader else None

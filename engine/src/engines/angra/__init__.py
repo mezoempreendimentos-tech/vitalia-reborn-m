@@ -22,6 +22,8 @@ Roadmap (v0.2+):
 from __future__ import annotations
 
 import logging
+import time
+from datetime import datetime, timezone
 from typing import Any
 
 from yggdrasil.bus import EventBus
@@ -71,13 +73,145 @@ class Angra:
         log.info("Angra parando")
 
     async def on_tick(self, tick_number: int) -> None:
-        # Angra é reativo (responde a comandos), não tem loop próprio.
-        # v0.2 pode usar pra cooldown de gather per-source.
-        pass
+        """Expira corrupções ambientais sem depender de uma sessão conectada."""
+        now = time.time()
+        for entity_id in self._tag_store.entities():
+            amount = int(self._tag_store.get(entity_id, "component.AngraCorruption.amount", 0) or 0)
+            expires_at = float(self._tag_store.get(entity_id, "component.AngraCorruption.expires_at", 0) or 0)
+            if amount <= 0 or expires_at <= 0 or expires_at > now:
+                continue
+            self._clear_corruption(entity_id)
+            await self._bus.emit({
+                "type": "angra_corruption_expired",
+                "source": self.name,
+                "actor": entity_id,
+                "tick": int(tick_number),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "priority": "normal",
+                "payload": {"previous_amount": amount},
+            })
 
     async def on_event(self, event: dict) -> None:
-        # Escuta `mob_killed` (emitido por Ares? ou detectamos via death?). v0.1: passivo.
-        pass
+        """Aceita aplicações ambientais de corrupção por outros motores."""
+        if event.get("type") != "angra_corruption_apply":
+            return None
+        payload = event.get("payload") or {}
+        target_id = str(payload.get("target") or event.get("actor") or "")
+        if not target_id:
+            return None
+        result = self.apply_corruption(
+            target_id,
+            amount=int(payload.get("amount", 0) or 0),
+            duration_seconds=int(payload.get("duration_seconds", 0) or 0),
+            source=str(payload.get("source", event.get("source", "world"))),
+        )
+        if result.get("applied"):
+            await self.emit_corruption(target_id, result, tick=int(event.get("tick", 0) or 0))
+        return None
+
+    def _clear_corruption(self, entity_id: str) -> None:
+        for key in (
+            "component.AngraCorruption.amount",
+            "component.AngraCorruption.expires_at",
+            "component.AngraCorruption.source",
+            "component.States.corrupted",
+        ):
+            self._tag_store.delete(entity_id, key)
+
+    def apply_corruption(
+        self,
+        entity_id: str,
+        *,
+        amount: int,
+        duration_seconds: int,
+        source: str = "angra",
+        now: float | None = None,
+    ) -> dict[str, Any]:
+        """Aplica corrupção ambiental persistente e limitada a 100 pontos.
+
+        A corrupção reduz a resistência efetiva na trilha única de Ares. Os
+        dados vivem em tags escalares para serem salvos no estado da personagem
+        e sobreviverem a reconexões sem exigir um segundo formato de debuff.
+        """
+        applied_amount = max(0, int(amount))
+        duration = max(0, int(duration_seconds))
+        if not entity_id or applied_amount <= 0 or duration <= 0:
+            return {"applied": False, "amount": 0}
+        now = time.time() if now is None else float(now)
+        previous = int(self._tag_store.get(entity_id, "component.AngraCorruption.amount", 0) or 0)
+        previous_expiry = float(self._tag_store.get(entity_id, "component.AngraCorruption.expires_at", 0) or 0)
+        total = min(100, previous + applied_amount)
+        expires_at = max(previous_expiry, now + duration)
+        self._tag_store.set(entity_id, "component.AngraCorruption.amount", total)
+        self._tag_store.set(entity_id, "component.AngraCorruption.expires_at", expires_at)
+        self._tag_store.set(entity_id, "component.AngraCorruption.source", source[:80])
+        self._tag_store.set(entity_id, "component.States.corrupted", True)
+        return {
+            "applied": True,
+            "amount": total,
+            "added": total - previous,
+            "expires_at": int(expires_at),
+            "source": source[:80],
+        }
+
+    async def emit_corruption(
+        self,
+        actor_id: str,
+        result: dict[str, Any],
+        *,
+        tick: int = 0,
+        context: dict[str, Any] | None = None,
+    ) -> None:
+        """Publica a aplicação somente depois de a tag persistente ser confirmada."""
+        if not result.get("applied"):
+            return
+        await self._bus.emit({
+            "type": "angra_corruption_applied",
+            "source": self.name,
+            "actor": actor_id,
+            "tick": int(tick),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "priority": "normal",
+            "payload": {**result, **(context or {})},
+        })
+
+    async def emit_result(
+        self,
+        event_type: str,
+        actor_id: str,
+        result: dict[str, Any],
+        *,
+        tick: int = 0,
+        context: dict[str, Any] | None = None,
+    ) -> None:
+        """Publica uma ação bem-sucedida para Moiras, UI e futuras quests.
+
+        A mutação de inventário continua síncrona e local. A telemetria é
+        assíncrona, acontece só após sucesso e jamais redefine o resultado da
+        coleta, esfolamento ou forja.
+        """
+        if not result.get("ok"):
+            return
+        payload = {
+            "actor": actor_id,
+            "material_vnum": result.get("material_vnum"),
+            "qty": int(result.get("qty", 0) or 0),
+            "yields": result.get("yields", []),
+            "recipe_id": result.get("recipe_id"),
+            "xp_gained": int(result.get("xp_gained", 0) or 0),
+            "critical": bool(result.get("critical", False)),
+            "remaining_resource": result.get("remaining_resource"),
+            **(context or {}),
+        }
+        await self._bus.emit({
+            "type": event_type,
+            "source": self.name,
+            "actor": actor_id,
+            "tick": int(tick),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "priority": "normal",
+            "payload": payload,
+        })
 
     # ---------- Cross-engine wiring (Slice E3) ----------
 

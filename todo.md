@@ -77,3 +77,15 @@
 - [x] Redigir changelog detalhado por release com alterações, impacto e validação.
 - [x] Vincular o changelog aos índices de documentação web e do núcleo.
 - [x] Validar links e consistência cronológica antes do checkpoint.
+- [x] Auditar o catálogo de motores e identificar lacunas de integração, eventos e testes.
+- [x] Evoluir Angra com estados hostis e efeitos de corrupção rastreáveis pelo runtime.
+- [x] Evoluir Ares com resolução de dano consistente, mitigação e telemetria de combate.
+- [x] Evoluir Hécate com custo, recarga, efeitos persistentes e contrajogo por resistência.
+- [x] Integrar os efeitos de Angra, Ares e Hécate aos comandos, status WebSocket e persistência viva.
+- [x] Cobrir as novas regras com testes unitários, regressões de núcleo e smoke multiplayer.
+- [x] Documentar os contratos ampliados dos motores e validar os fluxos antes do checkpoint.
+- [x] Implementar corrupção persistida de Angra, com aplicação, expiração, efeitos e testes determinísticos.
+- [x] Expor no frame `AET_STATUS` a telemetria ou os efeitos relevantes de Angra com cobertura de protocolo.
+- [x] Validar corrupção de Angra pelo caminho real de persistência e reconexão da sessão.
+- [x] Cobrir o schema e a leitura de `AET_STATUS` para corrupção e efeitos de combate no protocolo web.
+- [x] Executar smoke/E2E de risco ambiental de Angra até o cliente e após reconexão.

@@ -7,10 +7,32 @@
         "pt": "Veio de Coroa de Khar",
         "en": "Crown of Khar vein"
       },
-      "kind": "resource",
-      "resource": "T010302050001",
-      "max_resource": 8,
-      "current_resource": 100
+      "kind": "gatherable",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "T010302050001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 1,
+        "difficulty": 1,
+        "tool_required": null,
+        "cooldown_ticks": 1
+      },
+      "regen_ticks": 1,
+      "current_resource": 100,
+      "current_resource_cap": 100,
+      "aliases": [
+        "veio",
+        "khar",
+        "coroa",
+        "vein"
+      ],
+      "angra_corruption": {
+        "amount": 12,
+        "duration_seconds": 90,
+        "source": "veio_de_khar"
+      }
     }
   }
 }

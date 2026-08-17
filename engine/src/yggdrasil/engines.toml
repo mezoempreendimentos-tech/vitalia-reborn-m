@@ -34,7 +34,7 @@ listen_to = []
 enabled = true
 critical = false
 on_failure = "log"
-listen_to = []
+listen_to = ["angra_corruption_apply"]
 
 [engines.angra.config]
 xp_per_success = 5

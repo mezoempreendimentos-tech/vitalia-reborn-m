@@ -9,7 +9,11 @@
     "dot_dice": "dice do dot (ex: 1d2 por tick)",
     "dot_ticks": "duração do dot em ticks",
     "save_type": "pra|rod|petri|breath|spell — se aplicável",
-    "save_negates": "true se save sucesso = efeito não aplica (buff/debuff)"
+    "save_negates": "true se save sucesso = efeito não aplica (buff/debuff)",
+    "resistance_pct": "resistência temporária decimal ou percentual (ex.: 0.25 ou 25)",
+    "resist_types": "tipos de dano cobertos pela resistência temporária",
+    "absorb_dice": "dado de absorção de escudo por acerto compatível",
+    "absorb_types": "tipos de dano cobertos pelo escudo"
   },
   "effects": {
     "cast.ignis": {
@@ -83,11 +87,15 @@
       "kind": "buff",
       "buff_kind": "fire_shield",
       "absorb_dice": "1d6",
+      "absorb_types": ["fire"],
+      "resistance_pct": 0.25,
+      "resist_types": ["fire"],
       "duration_ticks": 15
     },
     "abjure.aer": {
       "kind": "buff",
       "buff_kind": "wind_wall",
+      "ac_bonus": 1,
       "duration_ticks": 10
     },
     "abjure.terra": {
@@ -105,11 +113,16 @@
       "kind": "buff",
       "buff_kind": "cold_shield",
       "absorb_dice": "1d4",
+      "absorb_types": ["ice"],
+      "resistance_pct": 0.25,
+      "resist_types": ["ice"],
       "duration_ticks": 15
     },
     "abjure.fulmen": {
       "kind": "buff",
       "buff_kind": "shock_ward",
+      "resistance_pct": 0.30,
+      "resist_types": ["lightning"],
       "duration_ticks": 12
     },
     "enchant.ignis": {

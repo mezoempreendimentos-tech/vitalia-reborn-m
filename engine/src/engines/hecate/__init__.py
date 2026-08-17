@@ -176,6 +176,8 @@ class Hecate:
         self, caster_id: str, spell_key: str, cooldown_ticks: int,
     ) -> tuple[bool, str | None]:
         """Verifica se o caster pode conjurar. Retorna (ok, reason)."""
+        if self._tag_store.has(caster_id, "component.States.silenced"):
+            return False, "silenced"
         if not has_mana(self._tag_store, caster_id):
             return False, "no_mana"
         mp = get_mp(self._tag_store, caster_id)
@@ -480,6 +482,8 @@ class Hecate:
                     caster_id, "on_cooldown",
                     ticks=self.get_ticks_until_ready(caster_id),
                 )
+            elif reason == "silenced":
+                await self._fail(caster_id, "silenced")
             else:
                 await self._fail(caster_id, reason or "cannot_cast")
             return

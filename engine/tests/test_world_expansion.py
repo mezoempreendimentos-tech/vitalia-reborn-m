@@ -16,7 +16,9 @@ os.environ["AETHERNUS_LIVE_ROOT"] = TEST_LIVE_ROOT.name
 sys.path.insert(0, str(ENGINE_ROOT / "src"))
 
 from engines.athena import Engine as AthenaEngine
+from engines.angra import Angra
 from engines.ares import Ares
+from engines.ares.damage import mitigate_damage
 from engines.hecate import Hecate
 from engines.hecate.mana import init_mana
 from engines.kali import Engine as KaliEngine
@@ -26,6 +28,7 @@ from engines.moiras import Engine as MoirasEngine
 from engines.tyr import Engine as TyrEngine
 from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
+from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, heritage, skills
 from yggdrasil.bus import EventBus
@@ -95,6 +98,7 @@ class WorldExpansionTests(unittest.TestCase):
         engines_toml = (ENGINE_ROOT / "src" / "yggdrasil" / "engines.toml").read_text(encoding="utf-8")
         for engine_name in ("kairos", "midas", "moiras", "athena", "tyr", "kali"):
             self.assertIn(f"[engines.{engine_name}]", engines_toml)
+        self.assertIn('listen_to = ["angra_corruption_apply"]', engines_toml)
         tags = TagStore()
         kairos = KairosEngine({"phase_ticks": 2}, EventBus(), tags)
         asyncio.run(kairos.on_tick(6))
@@ -169,6 +173,142 @@ class WorldExpansionTests(unittest.TestCase):
         asyncio.run(cast())
         self.assertLess(int(tags.get(hostile, "component.Health.hp")), 30)
         self.assertEqual(30, int(tags.get(caster, "component.Health.hp")))
+
+    def test_ares_mitiga_dano_elemental_por_resistencia_e_escudo(self) -> None:
+        tags, target = TagStore(), "MTEST_WARDED"
+        attach(tags, target, Component(name="Resistance", tags={"fire": 50}))
+        tags.set(target, "component.SpellEffect", json.dumps([{
+            "resistance_pct": 25,
+            "resist_types": ["fire"],
+            "absorb_dice": "1d1",
+            "absorb_types": ["fire"],
+        }]))
+
+        result = mitigate_damage(tags, target, 20, "fire", apply_armor=False)
+
+        self.assertEqual(16, result["resistance_absorbed"] + result["shield_absorbed"])
+        self.assertEqual(4, result["amount"])
+        self.assertEqual(0, result["armor_absorbed"])
+
+    def test_hecate_bloqueia_conjuracao_sob_silencio(self) -> None:
+        tags, caster = TagStore(), "PTEST_SILENCED"
+        init_mana(tags, caster, max_mp=40)
+        tags.set(caster, "component.States.silenced", True)
+        hecate = Hecate({}, EventBus(), tags, data_root=ENGINE_ROOT / "data", live_root=Path(TEST_LIVE_ROOT.name))
+
+        self.assertEqual((False, "silenced"), hecate.can_caster_cast(caster, "cast.ignis.target", 1))
+
+    def test_angra_publica_telemetria_apenas_para_resultados_confirmados(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        observed: list[dict] = []
+
+        async def capture(event: dict) -> None:
+            observed.append(event)
+
+        async def simulate() -> None:
+            bus.subscribe("craft_success", capture)
+            angra = Angra({}, bus, tags)
+            await angra.emit_result(
+                "craft_success", "PTEST_ARTESAO",
+                {"ok": True, "recipe_id": "iron_blade", "xp_gained": 3},
+                tick=42, context={"room": "R010201010001"},
+            )
+            await angra.emit_result("craft_success", "PTEST_ARTESAO", {"ok": False})
+
+        asyncio.run(simulate())
+        self.assertEqual(1, len(observed))
+        self.assertEqual("PTEST_ARTESAO", observed[0]["payload"]["actor"])
+        self.assertEqual("iron_blade", observed[0]["payload"]["recipe_id"])
+        self.assertEqual("R010201010001", observed[0]["payload"]["room"])
+
+    def test_angra_corrupcao_persiste_expira_e_reduz_resistencia_sem_criar_vulnerabilidade(self) -> None:
+        tags, player = TagStore(), "PTEST_CORRUPTED"
+        bus = EventBus()
+        angra = Angra({}, bus, tags)
+        attach(tags, player, Component(name="Resistance", tags={"fire": 50}))
+
+        applied = angra.apply_corruption(
+            player, amount=40, duration_seconds=30, source="shadow_vein", now=1_000.0,
+        )
+        self.assertTrue(applied["applied"])
+        self.assertEqual(40, int(tags.get(player, "component.AngraCorruption.amount")))
+        self.assertTrue(tags.get(player, "component.States.corrupted"))
+
+        mitigated = mitigate_damage(tags, player, 100, "fire", apply_armor=False)
+        self.assertEqual(20, mitigated["corruption_penalty_pct"])
+        self.assertEqual(30, mitigated["resistance_absorbed"])
+        self.assertEqual(70, mitigated["amount"])
+
+        # O estado é composto apenas de tags escalares e sobrevive ao snapshot do player.
+        restored = TagStore()
+        restored._tags[player] = tags.get_all(player)
+        self.assertEqual(40, int(restored.get(player, "component.AngraCorruption.amount")))
+
+        expired = angra.apply_corruption(player, amount=10, duration_seconds=1, now=1.0)
+        self.assertTrue(expired["applied"])
+        asyncio.run(angra.on_tick(9))
+        self.assertIsNone(tags.get(player, "component.AngraCorruption.amount"))
+        self.assertIsNone(tags.get(player, "component.States.corrupted"))
+
+    def test_angra_consume_evento_de_corrupcao_e_publica_estado_normalizado(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        angra = Angra({}, bus, tags)
+        observed: list[dict] = []
+
+        async def capture(event: dict) -> None:
+            observed.append(event)
+
+        async def simulate() -> None:
+            bus.subscribe("angra_corruption_applied", capture)
+            await angra.on_event({
+                "type": "angra_corruption_apply",
+                "source": "world_hazard",
+                "actor": "PTEST_EVENT_CORRUPTION",
+                "tick": 77,
+                "payload": {
+                    "amount": 12,
+                    "duration_seconds": 90,
+                    "source": "veio_de_khar",
+                },
+            })
+
+        asyncio.run(simulate())
+        self.assertEqual(12, int(tags.get("PTEST_EVENT_CORRUPTION", "component.AngraCorruption.amount")))
+        self.assertEqual("veio_de_khar", tags.get("PTEST_EVENT_CORRUPTION", "component.AngraCorruption.source"))
+        self.assertEqual(1, len(observed))
+        self.assertEqual(12, observed[0]["payload"]["amount"])
+
+    def test_corrupcao_angra_sobrevive_ao_salvamento_e_handshake_de_reconexao_web(self) -> None:
+        character_key = "PTEST_ANGRA_RECONNECT"
+        original_tags = TagStore()
+        Angra({}, EventBus(), original_tags).apply_corruption(
+            character_key, amount=18, duration_seconds=300, source="veio_de_khar",
+        )
+        original = PlayerSession.__new__(PlayerSession)
+        original.web_session = {"characterKey": character_key}
+        original.entity_id = character_key
+        original.current_room = "R010302050002"
+        original._tag_store = original_tags
+
+        async def persist() -> None:
+            original._save_web_state()
+
+        asyncio.run(persist())
+        saved = load_json(player_path(character_key), {})
+        self.assertEqual(18, int(saved["tags"]["component.AngraCorruption.amount"]))
+
+        reconnected = PlayerSession.__new__(PlayerSession)
+        reconnected._tag_store = TagStore()
+        reconnected._tag_store._tags["PTEST_PRE_HANDSHAKE"] = {}
+        reconnected.entity_id = "PTEST_PRE_HANDSHAKE"
+        reconnected.current_room = "R010201010001"
+        reconnected._session_registry = None
+        reconnected.web_session = None
+        reconnected._enable_web_session(json.dumps({"characterKey": character_key}))
+
+        self.assertEqual("R010302050002", reconnected.current_room)
+        self.assertEqual(18, int(reconnected._tag_store.get(character_key, "component.AngraCorruption.amount")))
+        self.assertTrue(reconnected._tag_store.get(character_key, "component.States.corrupted"))
 
     def test_heranca_e_vocacao_persistem_bonus_e_tecnicas_da_personagem(self) -> None:
         tags, player = TagStore(), "PTEST_HERITAGE"

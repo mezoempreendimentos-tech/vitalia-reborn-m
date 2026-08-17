@@ -52,6 +52,13 @@ def open_player(character_key: str, display_name: str, heritage: str, vocation: 
     return client, read_available(client)
 
 
+def assert_corruption_visible(output: str, stage: str) -> None:
+    required = ('"corrupted"', '"corruption"', '"amount":12', '"source":"veio_de_khar"')
+    for expected in required:
+        if expected not in output:
+            raise AssertionError(f"A corrupção de Angra não chegou ao cliente em {stage}: faltou {expected!r}; saída={output!r}")
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as live_root:
         env = {**os.environ, "YGGDRASIL_TELNET_HOST": "127.0.0.1", "YGGDRASIL_TELNET_PORT": str(PORT), "YGGDRASIL_TICK_SECONDS": "0.4", "AETHERNUS_LIVE_ROOT": live_root}
@@ -78,6 +85,21 @@ def main() -> None:
             for expected in ("Destino aceito", "Juramento firmado", "Você carrega", "Kairós marca", "Mutação:", '"systems"', '"dawnwardens":10'):
                 if expected not in systems_output:
                     raise AssertionError(f"O fluxo de sistemas não expôs {expected!r}: {systems_output!r}")
+
+            # A travessia anterior já colocou Aurora na segunda zona. Cada trecho
+            # seguinte percorre três salas a leste e a transição norte; de 2 a 20
+            # há dezoito transições. O veio corrompido fica na segunda sala de Khar.
+            route_to_khar = ("leste\nleste\nleste\nnorte\n" * 18) + "leste\ncoletar\nolhar\n"
+            first.sendall(route_to_khar.encode("utf-8"))
+            corruption_output = read_available(first)
+            assert_corruption_visible(corruption_output, "após a coleta na Coroa de Khar")
+
+            first.close()
+            clients.remove(first)
+            time.sleep(0.35)
+            reconnected, reconnect_output = open_player("PWEB0000000001", "Aurora", "ferrum", "vanguard")
+            clients.append(reconnected)
+            assert_corruption_visible(reconnect_output, "após a reconexão")
             print("multiplayer smoke passed: two concurrent web identities share one asyncio world")
         finally:
             for client in clients:

@@ -4,7 +4,7 @@
 > Decisões são debatidas antes de virarem código, e este documento é atualizado
 > para refletir os acordos. Em caso de dúvida, este doc prevalece.
 >
-> **Última sincronização:** 2026-08-17 (expansão web, progressão persistida e grupos cooperativos)
+> **Última sincronização:** 2026-08-17 (expansão web, progressão persistida, grupos cooperativos e contratos ampliados de combate)
 > **Versão declarada do núcleo:** `0.2.0` (ver `pyproject.toml`)
 > **Status atual:** Yggdrasil executa **14 motores** configurados, **20 zonas públicas** com 80 salas e Limbo reservado a testes. A sessão web persiste o estado vivo da personagem em JSON atômico e publica frames de status estruturado para a bridge.
 
@@ -151,7 +151,8 @@ leitura das linhas de roadmap antigas como status presente.
 | Mundo | Vinte zonas públicas interligadas, quatro salas por zona; Limbo isolado para desenvolvimento e smoke. | `data/world/world_manifest.json` |
 | Persistência | Estado vivo path-mirrored em `live/`, com `save_json()` atômico e restauração por identidade. | `src/shared/live_state.py` |
 | Sessão web | A bridge supervisiona o processo Python, autentica o WebSocket e injeta identidade, herança e vocação no handshake. | `../../server/mudBridge.ts` |
-| Status | `PlayerSession` emite `OSC 9;AET_STATUS` com localização, recursos, inventário e sistemas de progressão. | `src/session/player.py` |
+| Status | `PlayerSession` emite `OSC 9;AET_STATUS` com localização, recursos, inventário, progressão e projeção de estados/efeitos de combate. | `src/session/player.py` |
+| Combate e magia | Ares centraliza armadura, resistência e escudo; Hécate controla custo, recarga, silêncio e efeitos persistentes; Angra publica telemetria de ações confirmadas. | `src/engines/ares/`, `src/engines/hecate/`, `src/engines/angra/` e [`gameplay/combat-engines.md`](gameplay/combat-engines.md) |
 | Progressão | Heranças, vocações, XP, treino com recarga e nós desbloqueáveis persistem entre reconexões. | `src/yggdrasil/heritage.py` e `src/commands/progression.py` |
 
 > A porta padrão do núcleo isolado é **4000**. Na execução integrada pelo

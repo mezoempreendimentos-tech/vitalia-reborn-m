@@ -45,6 +45,16 @@ export type MudStatus = {
     quests: Array<{ id: string; progress: number; done: boolean }>;
     factions: Record<string, number>;
     mutation: { name?: string; expires_at?: number };
+    combat?: {
+      states: string[];
+      effects: Array<{
+        id: string;
+        remainingTicks: number;
+        damageType: string;
+        modifier: number;
+      }>;
+      corruption?: { amount: number; expiresAt: number; source: string } | null;
+    };
   };
   updatedAt: number;
 };

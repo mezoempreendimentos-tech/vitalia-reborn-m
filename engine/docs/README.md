@@ -8,6 +8,7 @@ Esta documentação descreve o runtime Python/Yggdrasil: **14 motores**, vinte z
 | Arquitetura | [Constituição do Yggdrasil](architecture.md) | Visão, topologia, runtime, eventos, VNUMs, persistência e decisões. |
 | Desenvolvimento | [Guia do desenvolvedor](development.md) | Execução isolada e integrada, testes, smoke multiplayer, motores e manutenção. |
 | Gameplay | [Criação, vocações e recompensas](gameplay/character-rewards.md) | Fluxos e contratos de progressão da personagem. |
+| Gameplay | [Combate, magia e criação](gameplay/combat-engines.md) | Contratos de mitigação, efeitos, telemetria e status de Angra, Ares e Hécate. |
 | Planejamento | [Expansão do mundo](planning/world-expansion.md) | Catálogo e escopo das vinte zonas públicas. |
 | Qualidade | [Cobertura dos motores](quality/engine-coverage.md) | Matriz de testes e responsabilidades dos motores. |
 | Pesquisa | [Adaptação Vitalia](research/vitalia-adaptation.md) | Decisões de compatibilidade com Vitalia Reborn. |
