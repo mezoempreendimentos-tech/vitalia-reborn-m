@@ -1,8 +1,8 @@
-"""Heranças e vocações persistentes do Aethernus.
+"""Identidade de personagem: espécie, classe e árvore de vocação.
 
-O módulo separa identidade narrativa de progressão mecânica: uma personagem
-escolhe uma herança e uma vocação inicial, e os bônus são gravados em
-componentes normais do TagStore para sobreviver à sessão web.
+As opções são canônicas para Aethernus e cada uma aponta somente para
+proficiências que o núcleo já compreende. Os nomes de protótipos anteriores
+são migrados no carregamento, sem reintroduzi-los no catálogo público.
 """
 from __future__ import annotations
 
@@ -13,47 +13,65 @@ from yggdrasil.component import Component
 from yggdrasil.tag_store import TagStore
 
 HERITAGES: dict[str, dict[str, Any]] = {
-    "auren": {"label": "Auren", "hp": 12, "mana": 0, "stamina": 8, "skill": "survival"},
-    "silvano": {"label": "Silvano", "hp": 0, "mana": 18, "stamina": 4, "skill": "arcana"},
-    "ferrum": {"label": "Ferrum", "hp": 18, "mana": -4, "stamina": 12, "skill": "weapon_mastery"},
-    "nix": {"label": "Nix", "hp": -2, "mana": 12, "stamina": 10, "skill": "tactics"},
+    "humano": {"label": "Humano", "hp": 8, "mana": 4, "stamina": 8, "skill": "tactics"},
+    "elfo": {"label": "Elfo", "hp": 0, "mana": 14, "stamina": 5, "skill": "arcana"},
+    "anao": {"label": "Anão", "hp": 16, "mana": -2, "stamina": 12, "skill": "forge"},
+    "orc": {"label": "Orc", "hp": 18, "mana": 0, "stamina": 8, "skill": "weapon_mastery"},
+    "halfling": {"label": "Halfling", "hp": -2, "mana": 4, "stamina": 14, "skill": "survival"},
+    "troll": {"label": "Troll", "hp": 24, "mana": -6, "stamina": 10, "skill": "weapon_mastery"},
+    "draconiano": {"label": "Draconiano", "hp": 10, "mana": 12, "stamina": 6, "skill": "arcana"},
 }
 
 VOCATIONS: dict[str, dict[str, Any]] = {
-    "wanderer": {"label": "Errante", "wisdom": 10, "damage": 0, "skills": ["survival"]},
-    "vanguard": {"label": "Vanguarda", "wisdom": 8, "damage": 2, "skills": ["weapon_mastery"]},
-    "arcanist": {"label": "Arcanista", "wisdom": 15, "damage": 0, "skills": ["arcana"]},
-    "pathfinder": {"label": "Rastreador", "wisdom": 11, "damage": 1, "skills": ["survival"]},
-    "sentinel": {"label": "Sentinela", "wisdom": 10, "damage": 1, "skills": ["tactics"]},
+    "mago": {"label": "Mago", "wisdom": 15, "damage": 0, "skills": ["arcana"]},
+    "clerigo": {"label": "Clérigo", "wisdom": 14, "damage": 0, "skills": ["arcana", "survival"]},
+    "ladrao": {"label": "Ladrão", "wisdom": 11, "damage": 1, "skills": ["tactics", "survival"]},
+    "guerreiro": {"label": "Guerreiro", "wisdom": 8, "damage": 2, "skills": ["weapon_mastery"]},
+    "druida": {"label": "Druida", "wisdom": 13, "damage": 0, "skills": ["survival", "arcana"]},
+    "bardo": {"label": "Bardo", "wisdom": 13, "damage": 1, "skills": ["tactics", "arcana"]},
+    "ranger": {"label": "Ranger", "wisdom": 11, "damage": 1, "skills": ["survival", "weapon_mastery"]},
 }
 
 VOCATION_TREES: dict[str, tuple[dict[str, Any], ...]] = {
-    "wanderer": (
-        {"key": "passo_atento", "title": "Passo atento", "detail": "Lê mudanças do terreno e inicia a sobrevivência.", "tier": 1, "training_skill": "survival", "required_level": 0, "unlock_skill": "survival", "requires": None},
-        {"key": "maos_livres", "title": "Mãos livres", "detail": "Desbloqueia coleta após dominar o terreno.", "tier": 2, "training_skill": "survival", "required_level": 3, "unlock_skill": "gather", "requires": "passo_atento"},
-        {"key": "eco_versatil", "title": "Eco versátil", "detail": "Desbloqueia cozinha de campo pela prática de coleta.", "tier": 3, "training_skill": "gather", "required_level": 5, "unlock_skill": "cook", "requires": "maos_livres"},
+    "mago": (
+        {"key": "centelha", "title": "Centelha", "detail": "Firma a prática de arcana como sua primeira linguagem.", "tier": 1, "training_skill": "arcana", "required_level": 0, "unlock_skill": "arcana", "requires": None},
+        {"key": "trama", "title": "Trama", "detail": "Recolhe reagentes com consciência das correntes de éter.", "tier": 2, "training_skill": "arcana", "required_level": 3, "unlock_skill": "gather", "requires": "centelha"},
+        {"key": "convergencia", "title": "Convergência", "detail": "Une matéria e símbolo em uma forja ritual.", "tier": 3, "training_skill": "gather", "required_level": 5, "unlock_skill": "forge", "requires": "trama"},
     ),
-    "vanguard": (
+    "clerigo": (
+        {"key": "oracao", "title": "Oração de vigília", "detail": "Canaliza éter para preservar os que dividem seu caminho.", "tier": 1, "training_skill": "arcana", "required_level": 0, "unlock_skill": "arcana", "requires": None},
+        {"key": "unguento", "title": "Unguento", "detail": "Transforma coleta paciente em cuidado de campo.", "tier": 2, "training_skill": "arcana", "required_level": 3, "unlock_skill": "gather", "requires": "oracao"},
+        {"key": "abrigo", "title": "Juramento de abrigo", "detail": "Aprende a sustentar a defesa quando a rota se fecha.", "tier": 3, "training_skill": "gather", "required_level": 5, "unlock_skill": "tactics", "requires": "unguento"},
+    ),
+    "ladrao": (
+        {"key": "maos_rapidas", "title": "Mãos rápidas", "detail": "Aprende a ler a abertura antes que ela desapareça.", "tier": 1, "training_skill": "tactics", "required_level": 0, "unlock_skill": "tactics", "requires": None},
+        {"key": "sombra", "title": "Sombra de viela", "detail": "Converte percepção em rastro e oportunidade.", "tier": 2, "training_skill": "tactics", "required_level": 3, "unlock_skill": "survival", "requires": "maos_rapidas"},
+        {"key": "fuga", "title": "Fuga estudada", "detail": "Transforma caçadas em contratos escolhidos com cuidado.", "tier": 3, "training_skill": "survival", "required_level": 5, "unlock_skill": "bountycraft", "requires": "sombra"},
+    ),
+    "guerreiro": (
         {"key": "postura_firme", "title": "Postura firme", "detail": "Estabelece a maestria de armas como fundação.", "tier": 1, "training_skill": "weapon_mastery", "required_level": 0, "unlock_skill": "weapon_mastery", "requires": None},
-        {"key": "impacto", "title": "Impacto", "detail": "Desbloqueia táticas após três níveis de maestria.", "tier": 2, "training_skill": "weapon_mastery", "required_level": 3, "unlock_skill": "tactics", "requires": "postura_firme"},
-        {"key": "bastiao", "title": "Bastião", "detail": "Desbloqueia fundição defensiva após consolidar táticas.", "tier": 3, "training_skill": "tactics", "required_level": 5, "unlock_skill": "smelt", "requires": "impacto"},
+        {"key": "impacto", "title": "Impacto", "detail": "Transforma técnica repetida em controle do confronto.", "tier": 2, "training_skill": "weapon_mastery", "required_level": 3, "unlock_skill": "tactics", "requires": "postura_firme"},
+        {"key": "bastiao", "title": "Bastião", "detail": "Molda metal e disciplina para defender aliados.", "tier": 3, "training_skill": "tactics", "required_level": 5, "unlock_skill": "smelt", "requires": "impacto"},
     ),
-    "arcanist": (
-        {"key": "centelha", "title": "Centelha", "detail": "Canaliza arcana ofensiva com segurança.", "tier": 1, "training_skill": "arcana", "required_level": 0, "unlock_skill": "arcana", "requires": None},
-        {"key": "trama", "title": "Trama", "detail": "Desbloqueia coleta etérea após três níveis de arcana.", "tier": 2, "training_skill": "arcana", "required_level": 3, "unlock_skill": "gather", "requires": "centelha"},
-        {"key": "convergencia", "title": "Convergência", "detail": "Desbloqueia forja ritual após prática de coleta etérea.", "tier": 3, "training_skill": "gather", "required_level": 5, "unlock_skill": "forge", "requires": "trama"},
+    "druida": (
+        {"key": "raiz", "title": "Raiz viva", "detail": "Reconhece padrões do terreno e suas respostas sazonais.", "tier": 1, "training_skill": "survival", "required_level": 0, "unlock_skill": "survival", "requires": None},
+        {"key": "herbario", "title": "Herbário", "detail": "Torna a coleta parte de um pacto com o lugar.", "tier": 2, "training_skill": "survival", "required_level": 3, "unlock_skill": "gather", "requires": "raiz"},
+        {"key": "circulo", "title": "Círculo", "detail": "Dá forma arcana aos ciclos que observou.", "tier": 3, "training_skill": "gather", "required_level": 5, "unlock_skill": "arcana", "requires": "herbario"},
     ),
-    "pathfinder": (
+    "bardo": (
+        {"key": "cancao", "title": "Canção da estrada", "detail": "Usa ritmo e atenção para interpretar um conflito.", "tier": 1, "training_skill": "tactics", "required_level": 0, "unlock_skill": "tactics", "requires": None},
+        {"key": "memoria", "title": "Memória em verso", "detail": "Converte observação em percepção arcana compartilhável.", "tier": 2, "training_skill": "tactics", "required_level": 3, "unlock_skill": "arcana", "requires": "cancao"},
+        {"key": "refrao", "title": "Refrão do salão", "detail": "Aprende a transformar encontros em vínculos e contratos.", "tier": 3, "training_skill": "arcana", "required_level": 5, "unlock_skill": "bountycraft", "requires": "memoria"},
+    ),
+    "ranger": (
         {"key": "rastro", "title": "Rastro", "detail": "Reconhece movimentos recentes por sobrevivência.", "tier": 1, "training_skill": "survival", "required_level": 0, "unlock_skill": "survival", "requires": None},
-        {"key": "emboscada", "title": "Emboscada", "detail": "Desbloqueia caça de recompensas após rastrear com precisão.", "tier": 2, "training_skill": "survival", "required_level": 3, "unlock_skill": "bountycraft", "requires": "rastro"},
-        {"key": "perseguicao", "title": "Perseguição", "detail": "Desbloqueia esfolamento após domínio de caçadas.", "tier": 3, "training_skill": "bountycraft", "required_level": 5, "unlock_skill": "skin", "requires": "emboscada"},
-    ),
-    "sentinel": (
-        {"key": "vigilia", "title": "Vigília", "detail": "Percebe ameaças antes do impacto por meio de táticas.", "tier": 1, "training_skill": "tactics", "required_level": 0, "unlock_skill": "tactics", "requires": None},
-        {"key": "guarda", "title": "Guarda", "detail": "Desbloqueia maestria de armas após três níveis táticos.", "tier": 2, "training_skill": "tactics", "required_level": 3, "unlock_skill": "weapon_mastery", "requires": "vigilia"},
-        {"key": "juramento", "title": "Juramento", "detail": "Desbloqueia fundição defensiva após consolidar a guarda.", "tier": 3, "training_skill": "weapon_mastery", "required_level": 5, "unlock_skill": "smelt", "requires": "guarda"},
+        {"key": "emboscada", "title": "Emboscada", "detail": "Une rastro e arma antes do encontro inevitável.", "tier": 2, "training_skill": "survival", "required_level": 3, "unlock_skill": "weapon_mastery", "requires": "rastro"},
+        {"key": "perseguicao", "title": "Perseguição", "detail": "Transforma uma caçada em caça de recompensa responsável.", "tier": 3, "training_skill": "weapon_mastery", "required_level": 5, "unlock_skill": "bountycraft", "requires": "emboscada"},
     ),
 }
+
+_LEGACY_HERITAGES = {"auren": "humano", "silvano": "elfo", "ferrum": "anao", "nix": "halfling"}
+_LEGACY_VOCATIONS = {"wanderer": "guerreiro", "vanguard": "guerreiro", "arcanist": "mago", "pathfinder": "ranger", "sentinel": "clerigo"}
 
 
 def _tags(tag_store: TagStore, entity_id: str, name: str) -> dict[str, Any]:
@@ -62,12 +80,19 @@ def _tags(tag_store: TagStore, entity_id: str, name: str) -> dict[str, Any]:
 
 
 def init_identity(tag_store: TagStore, entity_id: str) -> None:
-    if component.get(tag_store, entity_id, "Heritage") is None:
-        component.attach(tag_store, entity_id, Component(name="Heritage", tags={"name": "auren"}))
-    if component.get(tag_store, entity_id, "Archetype") is None:
-        component.attach(tag_store, entity_id, Component(name="Archetype", tags={"name": "wanderer", "wisdom": 10, "damage_bonus": 0}))
+    heritage = _tags(tag_store, entity_id, "Heritage")
+    if not heritage or heritage.get("name") not in HERITAGES:
+        component.attach(tag_store, entity_id, Component(name="Heritage", tags={"name": _LEGACY_HERITAGES.get(str(heritage.get("name", "")), "humano")}))
+    archetype = _tags(tag_store, entity_id, "Archetype")
+    if not archetype or archetype.get("name") not in VOCATIONS:
+        key = _LEGACY_VOCATIONS.get(str(archetype.get("name", "")), "guerreiro")
+        vocation = VOCATIONS[key]
+        component.attach(tag_store, entity_id, Component(name="Archetype", tags={"name": key, "wisdom": vocation["wisdom"], "damage_bonus": vocation["damage"]}))
     if component.get(tag_store, entity_id, "Abilities") is None:
-        component.attach(tag_store, entity_id, Component(name="Abilities", tags={"unlocked": "survival"}))
+        current_heritage = str(_tags(tag_store, entity_id, "Heritage").get("name", "humano"))
+        current_vocation = str(_tags(tag_store, entity_id, "Archetype").get("name", "guerreiro"))
+        unlocked = {HERITAGES[current_heritage]["skill"], *VOCATIONS[current_vocation]["skills"]}
+        component.attach(tag_store, entity_id, Component(name="Abilities", tags={"unlocked": ",".join(sorted(unlocked))}))
     apply_modifiers(tag_store, entity_id)
     refresh_vocation_progress(tag_store, entity_id)
 
@@ -77,12 +102,7 @@ def describe(tag_store: TagStore, entity_id: str) -> dict[str, Any]:
     vocation = _tags(tag_store, entity_id, "Archetype")
     abilities = _tags(tag_store, entity_id, "Abilities")
     unlocked = [value for value in str(abilities.get("unlocked", "")).split(",") if value]
-    return {
-        "heritage": heritage.get("name", "auren"),
-        "vocation": vocation.get("name", "wanderer"),
-        "abilities": unlocked,
-        "vocation_nodes": [node["key"] for node in vocation_tree(tag_store, entity_id) if node["unlocked"]],
-    }
+    return {"heritage": heritage.get("name", "humano"), "vocation": vocation.get("name", "guerreiro"), "abilities": unlocked, "vocation_nodes": [node["key"] for node in vocation_tree(tag_store, entity_id) if node["unlocked"]]}
 
 
 def _ability_set(tag_store: TagStore, entity_id: str) -> set[str]:
@@ -90,19 +110,13 @@ def _ability_set(tag_store: TagStore, entity_id: str) -> set[str]:
 
 
 def refresh_vocation_progress(tag_store: TagStore, entity_id: str) -> list[str]:
-    """Atualiza os nós desbloqueados a partir de proficiências treinadas.
-
-    O componente é persistido junto com a personagem web; a alteração de um
-    nó também adiciona a perícia correspondente à lista treinável.
-    """
-    vocation_key = str(_tags(tag_store, entity_id, "Archetype").get("name", "wanderer"))
-    tree = VOCATION_TREES.get(vocation_key, VOCATION_TREES["wanderer"])
+    vocation_key = str(_tags(tag_store, entity_id, "Archetype").get("name", "guerreiro"))
+    tree = VOCATION_TREES.get(vocation_key, VOCATION_TREES["guerreiro"])
     progress = _tags(tag_store, entity_id, "VocationProgress")
     unlocked = set(str(progress.get("unlocked", "")).split(",")) if progress.get("vocation") == vocation_key else set()
     unlocked.discard("")
     abilities = _ability_set(tag_store, entity_id)
     newly_unlocked: list[str] = []
-
     for node in tree:
         key = str(node["key"])
         if key in unlocked:
@@ -113,57 +127,45 @@ def refresh_vocation_progress(tag_store: TagStore, entity_id: str) -> list[str]:
             unlocked.add(key)
             abilities.add(str(node["unlock_skill"]))
             newly_unlocked.append(key)
-
-    component.attach(tag_store, entity_id, Component(name="VocationProgress", tags={
-        "vocation": vocation_key,
-        "unlocked": ",".join(node["key"] for node in tree if node["key"] in unlocked),
-    }))
+    component.attach(tag_store, entity_id, Component(name="VocationProgress", tags={"vocation": vocation_key, "unlocked": ",".join(node["key"] for node in tree if node["key"] in unlocked)}))
     component.attach(tag_store, entity_id, Component(name="Abilities", tags={"unlocked": ",".join(sorted(abilities))}))
     return newly_unlocked
 
 
 def vocation_tree(tag_store: TagStore, entity_id: str) -> list[dict[str, Any]]:
-    """Expõe o grafo de vocação com pré-requisitos e proficiência para a UI."""
     refresh_vocation_progress(tag_store, entity_id)
-    vocation_key = str(_tags(tag_store, entity_id, "Archetype").get("name", "wanderer"))
-    tree = VOCATION_TREES.get(vocation_key, VOCATION_TREES["wanderer"])
+    vocation_key = str(_tags(tag_store, entity_id, "Archetype").get("name", "guerreiro"))
+    tree = VOCATION_TREES.get(vocation_key, VOCATION_TREES["guerreiro"])
     unlocked = set(str(_tags(tag_store, entity_id, "VocationProgress").get("unlocked", "")).split(","))
-    return [{
-        "key": node["key"],
-        "title": node["title"],
-        "detail": node["detail"],
-        "tier": node["tier"],
-        "trainingSkill": node["training_skill"],
-        "requiredLevel": node["required_level"],
-        "currentLevel": skills.get_level(tag_store, entity_id, str(node["training_skill"])),
-        "prerequisite": node["requires"],
-        "unlocked": node["key"] in unlocked,
-    } for node in tree]
+    return [{"key": node["key"], "title": node["title"], "detail": node["detail"], "tier": node["tier"], "trainingSkill": node["training_skill"], "requiredLevel": node["required_level"], "currentLevel": skills.get_level(tag_store, entity_id, str(node["training_skill"])), "prerequisite": node["requires"], "unlocked": node["key"] in unlocked} for node in tree]
 
 
 def choose_heritage(tag_store: TagStore, entity_id: str, key: str) -> tuple[bool, str]:
     if key not in HERITAGES:
-        return False, "Herança desconhecida. Opções: " + ", ".join(HERITAGES)
-    current = _tags(tag_store, entity_id, "Heritage").get("name", "auren")
-    if current != "auren" and current != key:
-        return False, "Sua herança já foi selada e não pode ser trocada."
+        return False, "Espécie desconhecida. Opções: " + ", ".join(HERITAGES)
+    current = str(_tags(tag_store, entity_id, "Heritage").get("name", "humano"))
+    if current != "humano" and current != key:
+        return False, "Sua espécie já foi selada e não pode ser trocada."
     component.attach(tag_store, entity_id, Component(name="Heritage", tags={"name": key}))
+    abilities = _ability_set(tag_store, entity_id)
+    abilities.add(str(HERITAGES[key]["skill"]))
+    component.attach(tag_store, entity_id, Component(name="Abilities", tags={"unlocked": ",".join(sorted(abilities))}))
     apply_modifiers(tag_store, entity_id)
     return True, HERITAGES[key]["label"]
 
 
 def choose_vocation(tag_store: TagStore, entity_id: str, key: str) -> tuple[bool, str]:
     if key not in VOCATIONS:
-        return False, "Vocação desconhecida. Opções: " + ", ".join(VOCATIONS)
-    current = _tags(tag_store, entity_id, "Archetype").get("name", "wanderer")
-    if current != "wanderer" and current != key:
-        return False, "Sua vocação já foi assumida e não pode ser trocada."
+        return False, "Classe desconhecida. Opções: " + ", ".join(VOCATIONS)
+    current = str(_tags(tag_store, entity_id, "Archetype").get("name", "guerreiro"))
+    if current != "guerreiro" and current != key:
+        return False, "Sua classe já foi assumida e não pode ser trocada."
     if current == key and component.get(tag_store, entity_id, "VocationProgress") is not None:
         refresh_vocation_progress(tag_store, entity_id)
         return True, VOCATIONS[key]["label"]
     vocation = VOCATIONS[key]
     component.attach(tag_store, entity_id, Component(name="Archetype", tags={"name": key, "wisdom": vocation["wisdom"], "damage_bonus": vocation["damage"]}))
-    abilities = set(describe(tag_store, entity_id)["abilities"])
+    abilities = _ability_set(tag_store, entity_id)
     abilities.update(vocation["skills"])
     component.attach(tag_store, entity_id, Component(name="Abilities", tags={"unlocked": ",".join(sorted(abilities))}))
     component.attach(tag_store, entity_id, Component(name="VocationProgress", tags={"vocation": key, "unlocked": ""}))
@@ -173,8 +175,8 @@ def choose_vocation(tag_store: TagStore, entity_id: str, key: str) -> tuple[bool
 
 
 def apply_modifiers(tag_store: TagStore, entity_id: str) -> None:
-    heritage = HERITAGES.get(str(_tags(tag_store, entity_id, "Heritage").get("name", "auren")), HERITAGES["auren"])
-    vocation = VOCATIONS.get(str(_tags(tag_store, entity_id, "Archetype").get("name", "wanderer")), VOCATIONS["wanderer"])
+    heritage = HERITAGES.get(str(_tags(tag_store, entity_id, "Heritage").get("name", "humano")), HERITAGES["humano"])
+    vocation = VOCATIONS.get(str(_tags(tag_store, entity_id, "Archetype").get("name", "guerreiro")), VOCATIONS["guerreiro"])
     health = component.get(tag_store, entity_id, "Health")
     if health is not None:
         base = int(health.tags.get("base_max_hp", health.tags.get("max_hp", 100)))

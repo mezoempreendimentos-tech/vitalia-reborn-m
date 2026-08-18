@@ -66,14 +66,14 @@ export async function getOrCreateCharacterProfile(user: Pick<User, "id" | "name"
   return created[0];
 }
 
-const VALID_HERITAGES = ["auren", "silvano", "ferrum", "nix"] as const;
-const VALID_VOCATIONS = ["wanderer", "vanguard", "arcanist", "pathfinder", "sentinel"] as const;
+const VALID_HERITAGES = ["humano", "elfo", "anao", "orc", "halfling", "troll", "draconiano"] as const;
+const VALID_VOCATIONS = ["mago", "clerigo", "ladrao", "guerreiro", "druida", "bardo", "ranger"] as const;
 const NAME_PATTERN = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ ' -]{2,31}$/;
 
 export async function completeCharacterCreation(user: Pick<User, "id" | "name">, input: { displayName: string; heritage: string; vocation: string }): Promise<CharacterProfile> {
   if (!NAME_PATTERN.test(input.displayName.trim())) throw new Error("Escolha um nome entre 3 e 32 caracteres.");
-  if (!VALID_HERITAGES.includes(input.heritage as (typeof VALID_HERITAGES)[number])) throw new Error("Herança inválida.");
-  if (!VALID_VOCATIONS.includes(input.vocation as (typeof VALID_VOCATIONS)[number])) throw new Error("Vocação inválida.");
+  if (!VALID_HERITAGES.includes(input.heritage as (typeof VALID_HERITAGES)[number])) throw new Error("Espécie inválida.");
+  if (!VALID_VOCATIONS.includes(input.vocation as (typeof VALID_VOCATIONS)[number])) throw new Error("Classe inválida.");
   const profile = await getOrCreateCharacterProfile(user);
   if (profile.creationComplete) throw new Error("A personagem já concluiu sua criação.");
   const db = await getDb();

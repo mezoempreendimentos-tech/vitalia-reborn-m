@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
+from commands._helpers import find_mob_in_room
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -20,19 +21,11 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             return
         query = args[0] if args else ""
         # Acha o mob na sala
-        bp = None
-        if query:
-            bp = session._mob_loader.find_by_name(session.current_room, query)
-        if bp is None:
-            # Pega o primeiro mob vivo na sala
-            for m in session._mob_loader.get_in_room(session.current_room):
-                if m.get("vnum") and is_mob_alive(session._tag_store, m.get("vnum", "")):
-                    bp = m
-                    break
+        bp = find_mob_in_room(session, session.current_room, query)
         if bp is None:
             await session.write_line(session.t("attack.nothing_here"))
             return
-        target_id = bp.get("vnum", "")
+        target_id = bp.get("entity_id", "")
         if not is_mob_alive(session._tag_store, target_id):
             await session.write_line(session.t("attack.target_dead"))
             return

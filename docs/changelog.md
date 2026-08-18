@@ -23,6 +23,19 @@
 | `1.1.0-world-ecology-afterlife` | 2026-08-18 | `a registrar` | Microclima por sala, ecologia das sete estações e pós-vida jogável. |
 | `1.2.0-spiritual-legacies` | 2026-08-18 | `a registrar` | Rito declarativo de ressurreição, almas errantes persistentes e legados aplicados. |
 | `1.2.1-session-position-reconciliation` | 2026-08-18 | `a registrar` | Saneamento de posição persistida e retorno seguro ao ponto inicial. |
+| `1.3.0-valedouro-population-and-identity` | 2026-08-18 | `a registrar` | População recorrente, espécies e classes canônicas, e interface de jogo sem rolagem global. |
+
+## `1.3.0-valedouro-population-and-identity` — uma cidade habitada e escolhas claras
+
+**População que pode se repetir.** Valedouro deixa de depender apenas de figuras únicas. O manifesto da zona passa a declarar quantidades e salas para guardas, moradores, comerciantes, artesãos, peregrinos, recrutas, ratos e cães de rua. O runtime materializa cada aparição como uma entidade própria, com vida, combate, cadáver e posição independentes. Assim, duas sentinelas no portão não compartilham estado, e uma cidade pode parecer habitada mesmo entre as agendas dos NPCs cívicos nomeados.
+
+**Hostilidade situada.** Moradores, comércio, ofícios, peregrinos, guardas e recrutas são neutros. Ratos cinzentos permanecem em celeiros, ratos de esgoto nas galerias, e batedores ou arqueiros goblins apenas nas bordas e rotas externas. A oposição passa a ser um encontro local a ser lido pelo lugar, não uma característica arbitrária de cada presença urbana.
+
+**Espécie e classe, não protótipos.** O catálogo público é composto por Humano, Elfo, Anão, Orc, Halfling, Troll e Draconiano; as classes iniciais são Mago, Clérigo, Ladrão, Guerreiro, Druida, Bardo e Ranger. Cada entrada aponta exclusivamente para perícias existentes e uma árvore de progressão concreta. Perfis legados são convertidos para alternativas válidas no carregamento, sem manter opções removidas expostas na criação, API ou filtros.
+
+**Sessão utilizável.** Em tela larga, a sessão de jogo ocupa o viewport: terminal e barra lateral passam a ter rolagem interna independente, sem obrigar a página inteira a descer durante o jogo. A criação também foi convertida em um rito breve de três etapas — nome, espécie e classe — para que cada escolha caiba inteira no viewport. A personagem Kasper e seu estado vivo vinculado foram removidos mediante solicitação.
+
+**Validação.** A regressão do núcleo cobre população recorrente, neutralidade civil e ameaças localizadas; o smoke multiplayer valida o novo catálogo e o contexto espacial; os testes Vitest, a checagem TypeScript e o build de produção continuam aprovados.
 
 ## `1.2.1-session-position-reconciliation` — sessão sempre em uma sala real
 

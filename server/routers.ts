@@ -18,15 +18,15 @@ export const appRouter = router({
   }),
   character: router({
     me: protectedProcedure.query(({ ctx }) => getOrCreateCharacterProfile(ctx.user)),
-    completeCreation: protectedProcedure.input(z.object({ displayName: z.string().min(3).max(32), heritage: z.string(), vocation: z.string() })).mutation(({ ctx, input }) => completeCharacterCreation(ctx.user, input)),
+    completeCreation: protectedProcedure.input(z.object({ displayName: z.string().min(3).max(32), heritage: z.enum(["humano", "elfo", "anao", "orc", "halfling", "troll", "draconiano"]), vocation: z.enum(["mago", "clerigo", "ladrao", "guerreiro", "druida", "bardo", "ranger"]) })).mutation(({ ctx, input }) => completeCharacterCreation(ctx.user, input)),
   }),
   bounty: router({
     list: protectedProcedure.query(({ ctx }) => listBountyContracts(ctx.user.id)),
     accept: protectedProcedure.input(z.object({ contractId: z.number().int().positive() })).mutation(({ ctx, input }) => acceptBountyContract(ctx.user, input.contractId)),
     claim: protectedProcedure.input(z.object({ contractId: z.number().int().positive() })).mutation(({ ctx, input }) => claimBountyContract(ctx.user, input.contractId)),
     leaderboard: publicProcedure.input(z.object({
-      heritage: z.enum(["auren", "silvano", "ferrum", "nix"]).optional(),
-      vocation: z.enum(["wanderer", "vanguard", "arcanist", "pathfinder", "sentinel"]).optional(),
+      heritage: z.enum(["humano", "elfo", "anao", "orc", "halfling", "troll", "draconiano"]).optional(),
+      vocation: z.enum(["mago", "clerigo", "ladrao", "guerreiro", "druida", "bardo", "ranger"]).optional(),
       activity: z.enum(["all", "7d", "30d"]).optional(),
     }).optional()).query(({ input }) => getBountyLeaderboard(input as BountyLeaderboardFilters | undefined)),
   }),

@@ -39,11 +39,11 @@ describe("persistência real de criação e recompensas", () => {
       if (!user) throw new Error("O usuário de integração não foi criado.");
       userId = user.id;
 
-      const created = await completeCharacterCreation(user, { displayName: "Neris Integração", heritage: "ferrum", vocation: "vanguard" });
+      const created = await completeCharacterCreation(user, { displayName: "Neris Integração", heritage: "anao", vocation: "guerreiro" });
       expect(created.creationComplete).toBe(1);
-      expect(created.heritage).toBe("ferrum");
-      expect(created.vocation).toBe("vanguard");
-      await expect(completeCharacterCreation(user, { displayName: "Outra Neris", heritage: "auren", vocation: "wanderer" })).rejects.toThrow("já concluiu");
+      expect(created.heritage).toBe("anao");
+      expect(created.vocation).toBe("guerreiro");
+      await expect(completeCharacterCreation(user, { displayName: "Outra Neris", heritage: "humano", vocation: "ranger" })).rejects.toThrow("já concluiu");
 
       const contracts = await listBountyContracts(user.id);
       expect(contracts.length).toBeGreaterThan(0);
@@ -56,9 +56,9 @@ describe("persistência real de criação e recompensas", () => {
       const persistedContracts = await listBountyContracts(user.id);
       expect(persistedContracts.find(contract => contract.id === target.id)?.claim?.status).toBe("claimed");
 
-      const filtered = await getBountyLeaderboard({ heritage: "ferrum", vocation: "vanguard", activity: "all" });
+      const filtered = await getBountyLeaderboard({ heritage: "anao", vocation: "guerreiro", activity: "all" });
       expect(filtered.find(row => row.characterKey === created.characterKey)).toMatchObject({ bountyPoints: target.rewardPoints, bountiesClaimed: 1 });
-      const excluded = await getBountyLeaderboard({ heritage: "auren", vocation: "vanguard", activity: "all" });
+      const excluded = await getBountyLeaderboard({ heritage: "humano", vocation: "guerreiro", activity: "all" });
       expect(excluded.some(row => row.characterKey === created.characterKey)).toBe(false);
     } finally {
       if (userId !== undefined) {
@@ -84,8 +84,8 @@ describe("persistência real de criação e recompensas", () => {
       userIds.push(alpha.id, beta.id);
 
       await Promise.all([
-        completeCharacterCreation(alpha, { displayName: "Ari Integração", heritage: "auren", vocation: "wanderer" }),
-        completeCharacterCreation(beta, { displayName: "Bela Integração", heritage: "nix", vocation: "pathfinder" }),
+        completeCharacterCreation(alpha, { displayName: "Ari Integração", heritage: "humano", vocation: "bardo" }),
+        completeCharacterCreation(beta, { displayName: "Bela Integração", heritage: "elfo", vocation: "ranger" }),
       ]);
       const alphaContracts = await listBountyContracts(alpha.id);
       const betaContracts = await listBountyContracts(beta.id);
@@ -133,8 +133,8 @@ describe("persistência real de criação e recompensas", () => {
       const [leader, member] = resolvedUsers as [NonNullable<typeof resolvedUsers[0]>, NonNullable<typeof resolvedUsers[1]>];
       userIds.push(leader.id, member.id);
       const [leaderProfile, memberProfile] = await Promise.all([
-        completeCharacterCreation(leader, { displayName: "Ciro Integração", heritage: "silvano", vocation: "arcanist" }),
-        completeCharacterCreation(member, { displayName: "Dara Integração", heritage: "auren", vocation: "sentinel" }),
+        completeCharacterCreation(leader, { displayName: "Ciro Integração", heritage: "elfo", vocation: "mago" }),
+        completeCharacterCreation(member, { displayName: "Dara Integração", heritage: "humano", vocation: "clerigo" }),
       ]);
 
       const createdParty = await createParty(leader);

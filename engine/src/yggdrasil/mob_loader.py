@@ -98,6 +98,22 @@ class MobLoader:
             return []
         return [m for m in data.get("mobs", {}).values() if m.get("room") == room_vnum]
 
+    def spawn_entries_in_room(self, room_vnum: str) -> list[tuple[dict[str, Any], int]]:
+        """Retorna ``(blueprint, quantidade)`` para cada spawn da sala.
+
+        O manifesto é a fonte de verdade para população. Preservar ``qty``
+        aqui impede que um único VNUM genérico seja reduzido a um único
+        cidadão, guarda ou animal quando a zona pede um grupo.
+        """
+        if self._manifest is None:
+            return [(mob, 1) for mob in self.get_in_room(room_vnum)]
+        result: list[tuple[dict[str, Any], int]] = []
+        for entry in self._manifest.spawns_in_room(room_vnum, "mob"):
+            bp = self.get(entry.vnum)
+            if bp is not None:
+                result.append((bp, max(1, int(entry.qty))))
+        return result
+
     def find_by_name(self, room_vnum: str, query: str) -> dict[str, Any] | None:
         """Encontra um mob na sala pelo nome ou alias. Match case-insensitive."""
         query = query.lower().strip()

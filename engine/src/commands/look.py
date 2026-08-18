@@ -8,6 +8,7 @@ from shared.live_state import load_json
 from yggdrasil import inventory as inv_mod
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
+from commands._helpers import find_mob_in_room, live_mobs_in_room
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -82,16 +83,17 @@ def _describe_target(session, room_vnum: str, query: str):
     if not query:
         return None
     if session._mob_loader is not None:
-        bp = session._mob_loader.find_by_name(room_vnum, query)
-        if bp is not None and is_mob_alive(session._tag_store, bp.get("vnum", "")):
-            health = component_mod.get(session._tag_store, bp.get("vnum", ""), "Health")
+        bp = find_mob_in_room(session, room_vnum, query)
+        if bp is not None:
+            entity_id = str(bp.get("entity_id", ""))
+            health = component_mod.get(session._tag_store, entity_id, "Health")
             return {
-                "type": "mob", "vnum": bp.get("vnum", ""),
+                "type": "mob", "vnum": entity_id,
                 "name": bp.get("name", {}), "description": bp.get("description", {}),
                 "flavor": bp.get("flavor", {}),
                 "hp": int(health.get("hp", 0)) if health else 0,
                 "max_hp": int(health.get("max_hp", 0)) if health else 0,
-                "is_hostile": True,
+                "is_hostile": bool(component_mod.get(session._tag_store, entity_id, "Mob") and component_mod.get(session._tag_store, entity_id, "Mob").get("is_hostile", True)),
             }
     if session._node_loader is not None:
         bp = session._node_loader.find_by_name(room_vnum, query)
@@ -133,17 +135,15 @@ async def _look_room(session):
     await session.write_line(session.t("look.body", description=desc))
     # Mobs
     if session._mob_loader is not None:
-        for mob_bp in session._mob_loader.get_in_room(session.current_room):
-            vnum = mob_bp.get("vnum", "")
-            if is_mob_alive(session._tag_store, vnum):
-                mob_name = session.pick(mob_bp.get("name", {}), session.lang)
-                # Defensivo: Health pode ser None se mob acabou de morrer
-                health = component_mod.get(session._tag_store, vnum, "Health")
-                hp = int(health.get("hp", 0)) if health is not None else 0
-                max_hp = int(health.get("max_hp", 1)) if health is not None else 1
-                await session.write_line(
-                    session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
-                )
+        for mob_bp in live_mobs_in_room(session, session.current_room):
+            entity_id = str(mob_bp.get("entity_id", ""))
+            mob_name = session.pick(mob_bp.get("name", {}), session.lang)
+            health = component_mod.get(session._tag_store, entity_id, "Health")
+            hp = int(health.get("hp", 0)) if health is not None else 0
+            max_hp = int(health.get("max_hp", 1)) if health is not None else 1
+            await session.write_line(
+                session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
+            )
     # Nodes
     if session._node_loader is not None:
         for n in session._node_loader.get_in_room(session.current_room):

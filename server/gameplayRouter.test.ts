@@ -40,13 +40,13 @@ describe("procedimentos de criação e recompensas", () => {
   });
 
   it("rejeita nomes de criação curtos antes de acessar a persistência", async () => {
-    await expect(caller().character.completeCreation({ displayName: "Al", heritage: "auren", vocation: "wanderer" })).rejects.toThrow();
+    await expect(caller().character.completeCreation({ displayName: "Al", heritage: "humano", vocation: "guerreiro" })).rejects.toThrow();
     expect(methods.completeCharacterCreation).not.toHaveBeenCalled();
   });
 
   it("encaminha uma criação completa para o perfil autenticado", async () => {
-    await caller().character.completeCreation({ displayName: "Neris Vale", heritage: "silvano", vocation: "arcanist" });
-    expect(methods.completeCharacterCreation).toHaveBeenCalledWith(user, { displayName: "Neris Vale", heritage: "silvano", vocation: "arcanist" });
+    await caller().character.completeCreation({ displayName: "Neris Vale", heritage: "elfo", vocation: "mago" });
+    expect(methods.completeCharacterCreation).toHaveBeenCalledWith(user, { displayName: "Neris Vale", heritage: "elfo", vocation: "mago" });
   });
 
   it("mantém a identidade autenticada ao aceitar e resgatar contratos", async () => {
@@ -56,9 +56,9 @@ describe("procedimentos de criação e recompensas", () => {
     expect(methods.claimBountyContract).toHaveBeenCalledWith(user, 3);
   });
 
-  it("encaminha filtros reais de herança, vocação e atividade ao placar", async () => {
-    await caller().bounty.leaderboard({ heritage: "ferrum", vocation: "vanguard", activity: "7d" });
-    expect(methods.getBountyLeaderboard).toHaveBeenCalledWith({ heritage: "ferrum", vocation: "vanguard", activity: "7d" });
+  it("encaminha filtros reais de espécie, classe e atividade ao placar", async () => {
+    await caller().bounty.leaderboard({ heritage: "anao", vocation: "guerreiro", activity: "7d" });
+    expect(methods.getBountyLeaderboard).toHaveBeenCalledWith({ heritage: "anao", vocation: "guerreiro", activity: "7d" });
   });
 
   it("mantém a identidade autenticada em todas as ações do grupo cooperativo", async () => {

@@ -1,8 +1,9 @@
 """Mob spawn — instancia os components de um mob a partir do blueprint.
 
-v0.1: o "instance" do mob tem o mesmo vnum como entity_id (sem sufixo).
-A v0.2 pode ter múltiplas instâncias do mesmo vnum, mas pra visual
-smoke test 1 instância por vnum é suficiente.
+Cada entidade runtime recebe um id concreto. NPCs únicos preservam o VNUM
+como id; população recorrente recebe um sufixo de sala e posição. Dessa forma
+um mesmo arquétipo pode existir como vários guardas, ratos ou moradores sem
+colapsar HP, combate e cadáveres em uma única entidade.
 
 **Mudança em 2026-08-10:** o `room` saiu do blueprint. O spawn é dirigido
 pelo `zone.json` (manifesto de spawn) e o caller passa o `room` como
@@ -37,11 +38,12 @@ def spawn_mob(
     room: str = "",
     tick: int = 0,
     force: bool = False,
+    entity_id: str | None = None,
 ) -> str | None:
     """Cria a entidade runtime do mob a partir do blueprint.
 
     Returns:
-        entity_id (= blueprint["vnum"]) ou None se já existe e force=False.
+        ID concreto da instância ou None se ela já existe e force=False.
 
     Args:
         tag_store: store de tags do mundo.
@@ -56,15 +58,16 @@ def spawn_mob(
     if not vnum:
         log.warning("spawn_mob: blueprint sem vnum")
         return None
+    entity_id = entity_id or str(vnum)
 
     # Se já existe e tem Health, não duplica
-    if not force and component.has(tag_store, vnum, "Health"):
+    if not force and component.has(tag_store, entity_id, "Health"):
         return None
 
     # Health
-    max_hp = int(blueprint.get("max_hp", 10))
+    max_hp = int(blueprint.get("max_hp", blueprint.get("health", 10)))
     component.attach(
-        tag_store, vnum,
+        tag_store, entity_id,
         Component(name="Health", tags={"hp": max_hp, "max_hp": max_hp, "regen": 0}),
     )
 
@@ -72,7 +75,7 @@ def spawn_mob(
     weapon = blueprint.get("weapon", {})
     if weapon:
         component.attach(
-            tag_store, vnum,
+            tag_store, entity_id,
             Component(name="Weapon", tags={
                 "damage_dice": str(weapon.get("damage_dice", "1d4")),
                 "damage_type": str(weapon.get("damage_type", "blunt")),
@@ -83,25 +86,26 @@ def spawn_mob(
     # Defense
     armor = int(blueprint.get("armor_class", 0))
     component.attach(
-        tag_store, vnum,
+        tag_store, entity_id,
         Component(name="Defense", tags={"armor_class": armor}),
     )
 
     # Soul
     from engines.izanami.soul import bind_soul
-    bind_soul(tag_store, vnum)
+    bind_soul(tag_store, entity_id)
 
     # Position — vem do PARÂMETRO, não do blueprint
     if room:
-        position.set_position(tag_store, vnum, room, tick=tick)
+        position.set_position(tag_store, entity_id, room, tick=tick)
 
     # Mob metadata
     component.attach(
-        tag_store, vnum,
+        tag_store, entity_id,
         Component(name="Mob", tags={
-            "vnum": vnum,
+            "vnum": str(vnum),
+            "instance_id": entity_id,
             "is_alive": True,
-            "xp_reward": int(blueprint.get("xp_reward", 0)),
+            "xp_reward": int(blueprint.get("xp_reward", blueprint.get("xp", 0))),
             "gold_drop": int(blueprint.get("gold_drop", 0)),
             "is_hostile": bool(blueprint.get("is_hostile", True)),
             "civic_role": ",".join(str(role) for role in blueprint.get("civic_role", [])),
@@ -111,8 +115,8 @@ def spawn_mob(
         }),
     )
 
-    log.info("spawn: mob %s em %s (HP=%d)", vnum, room or "<nowhere>", max_hp)
-    return vnum
+    log.info("spawn: mob %s (%s) em %s (HP=%d)", vnum, entity_id, room or "<nowhere>", max_hp)
+    return entity_id
 
 
 def is_mob_alive(tag_store: TagStore, mob_id: str) -> bool:
@@ -134,6 +138,19 @@ def despawn_mob(tag_store: TagStore, mob_id: str) -> None:
     """Remove todos os components de um mob (cleanup total)."""
     for comp in ("Health", "Weapon", "Defense", "Soul", "Position", "Mob", "Combat", "States", "Corpse", "Ghost"):
         component.detach(tag_store, mob_id, comp)
+
+
+def mob_instances_in_room(tag_store: TagStore, room: str, blueprint_vnum: str | None = None) -> list[str]:
+    """Lista as instâncias de mob presentes em uma sala, ordenadas por id."""
+    result: list[str] = []
+    for entity_id in tag_store.entities():
+        mob = component.get(tag_store, entity_id, "Mob")
+        if mob is None or position.get_position(tag_store, entity_id) != room:
+            continue
+        if blueprint_vnum is not None and str(mob.get("vnum", "")) != blueprint_vnum:
+            continue
+        result.append(entity_id)
+    return sorted(result)
 
 
 def respawn_mob(

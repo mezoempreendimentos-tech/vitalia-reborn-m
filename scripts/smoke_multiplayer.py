@@ -200,14 +200,15 @@ def main() -> None:
         clients: list[socket.socket] = []
         try:
             wait_for_port(process)
-            first, first_output = open_player("PWEB0000000001", "Aurora", "ferrum", "vanguard")
+            first, first_output = open_player("PWEB0000000001", "Aurora", "orc", "guerreiro")
             clients.append(first)
-            second, second_output = open_player("PWEB0000000002", "Boreal", "silvano", "arcanist")
+            second, second_output = open_player("PWEB0000000002", "Boreal", "elfo", "mago")
             clients.append(second)
             if "Cratera de Khar" not in first_output or "Portão do Dique" not in second_output:
                 raise AssertionError(f"As sessões não iniciaram nas salas esperadas da cartografia reconstruída. primeira={first_output!r} segunda={second_output!r}")
-            if '"zoneName":"Valedouro"' not in second_output:
-                raise AssertionError(f"O status inicial não enviou o nome da zona atual: {second_output!r}")
+            for expected in ('"zoneName":"Valedouro"', '"continentName":"Thariel"', '"regionName":"Marca de Sarn"', '"districtName":"Dique de Valedouro"'):
+                if expected not in second_output:
+                    raise AssertionError(f"O status inicial não enviou o contexto cartográfico {expected!r}: {second_output!r}")
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
@@ -229,7 +230,7 @@ def main() -> None:
             first.close()
             clients.remove(first)
             time.sleep(0.35)
-            reconnected, reconnect_output = open_player("PWEB0000000001", "Aurora", "ferrum", "vanguard")
+            reconnected, reconnect_output = open_player("PWEB0000000001", "Aurora", "orc", "guerreiro")
             clients.append(reconnected)
             assert_corruption_visible(reconnect_output, "após a reconexão")
 

@@ -224,7 +224,7 @@ function SystemsPanel({ status }: { status: MudStatus | null }) {
       <div className="grid grid-cols-2 gap-2">
         <div className="stat-cell"><span className="flex items-center gap-1"><Coins size={10} /> COBRE</span><strong>{systems?.wallet ?? "—"}</strong></div>
         <div className="stat-cell"><span className="flex items-center gap-1"><Clock3 size={10} /> KAIRÓS</span><strong>{systems ? phaseLabels[systems.timePhase] ?? systems.timePhase : "—"}</strong></div>
-        <div className="stat-cell"><span className="flex items-center gap-1"><BookOpen size={10} /> CAMINHO</span><strong className="truncate text-[11px]">{systems?.className ?? "errante"}</strong></div>
+        <div className="stat-cell"><span className="flex items-center gap-1"><BookOpen size={10} /> CLASSE</span><strong className="truncate text-[11px]">{systems?.className ?? "—"}</strong></div>
         <div className="stat-cell"><span className="flex items-center gap-1"><Dna size={10} /> MUTAÇÃO</span><strong className="truncate text-[11px]">{systems?.mutation.name ?? "latente"}</strong></div>
       </div>
       <div className="rounded-xl border border-cyan-300/[0.09] bg-cyan-300/[0.025] p-4">
@@ -414,7 +414,7 @@ export default function Game() {
     { id: "systems", label: "Sistemas", icon: Sparkles },
     ...(status?.systems.soul?.isGhost ? [{ id: "soul" as const, label: "Alma", icon: Sparkles }] : []),
     { id: "citadel", label: "Cidadela", icon: Landmark },
-    { id: "vocation", label: "Vocação", icon: Dna },
+    { id: "vocation", label: "Classe", icon: Dna },
     { id: "bounty", label: "Contratos", icon: Crosshair },
     { id: "party", label: "Grupo", icon: UsersRound },
   ];

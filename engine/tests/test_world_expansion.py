@@ -148,6 +148,30 @@ class WorldExpansionTests(unittest.TestCase):
                 self.assertEqual(12, corruption_nodes[0]["angra_corruption"]["amount"])
                 self.assertEqual("obsidiana_de_khar", corruption_nodes[0]["angra_corruption"]["source"])
 
+    def test_valedouro_has_recurring_civilians_guards_and_local_threats(self) -> None:
+        root = WORLD_ROOT / "01/01/01/02"
+        mobs = json.loads((root / "mobs.json").read_text(encoding="utf-8"))["mobs"]
+        spawns = json.loads((root / "zone.json").read_text(encoding="utf-8"))["spawn"]
+        spawn_by_vnum = {entry["vnum"]: entry for entry in spawns if entry["type"] == "mob"}
+
+        recurring_vnums = {
+            "M010101020019", "M010101020020", "M010101020021", "M010101020022",
+            "M010101020023", "M010101020024", "M010101020025", "M010101020026",
+            "M010101020027", "M010101020028", "M010101020029",
+        }
+        self.assertTrue(recurring_vnums.issubset(mobs))
+        self.assertTrue(recurring_vnums.issubset(spawn_by_vnum))
+        self.assertTrue(all("recurring" in mobs[vnum]["tags"] for vnum in recurring_vnums))
+
+        civic_vnums = {"M010101020019", "M010101020020", "M010101020021", "M010101020022", "M010101020023", "M010101020025", "M010101020029"}
+        hostile_vnums = {"M010101020024", "M010101020026", "M010101020027", "M010101020028"}
+        self.assertTrue(all(not mobs[vnum]["is_hostile"] for vnum in civic_vnums))
+        self.assertTrue(all(mobs[vnum]["is_hostile"] for vnum in hostile_vnums))
+        self.assertEqual(2, spawn_by_vnum["M010101020019"]["qty"])
+        self.assertIn("R010101020001", spawn_by_vnum["M010101020019"]["rooms"])
+        self.assertEqual(3, spawn_by_vnum["M010101020026"]["qty"])
+        self.assertEqual(["R010101020040"], spawn_by_vnum["M010101020028"]["rooms"])
+
     def test_carregadores_resolvem_conteudo_na_arvore_vnum_da_marca_de_sarn(self) -> None:
         data_root = ENGINE_ROOT / "data"
         manifest = ZoneManifest.load_all(data_root)
@@ -870,15 +894,15 @@ class WorldExpansionTests(unittest.TestCase):
         attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
         heritage.init_identity(tags, player)
 
-        self.assertEqual((True, "Silvano"), heritage.choose_heritage(tags, player, "silvano"))
-        self.assertEqual((True, "Arcanista"), heritage.choose_vocation(tags, player, "arcanist"))
+        self.assertEqual((True, "Elfo"), heritage.choose_heritage(tags, player, "elfo"))
+        self.assertEqual((True, "Mago"), heritage.choose_vocation(tags, player, "mago"))
         profile = heritage.describe(tags, player)
 
-        self.assertEqual("silvano", profile["heritage"])
-        self.assertEqual("arcanist", profile["vocation"])
+        self.assertEqual("elfo", profile["heritage"])
+        self.assertEqual("mago", profile["vocation"])
         self.assertIn("arcana", profile["abilities"])
-        self.assertEqual(128, int(tags.get(player, "component.Mana.max_mp")))
-        self.assertEqual((False, "Sua vocação já foi assumida e não pode ser trocada."), heritage.choose_vocation(tags, player, "vanguard"))
+        self.assertEqual(124, int(tags.get(player, "component.Mana.max_mp")))
+        self.assertEqual((False, "Sua classe já foi assumida e não pode ser trocada."), heritage.choose_vocation(tags, player, "ranger"))
 
     def test_arvore_de_vocacao_desbloqueia_tecnicas_por_treino_progressivo(self) -> None:
         tags, player = TagStore(), "PTEST_VOCATION_TREE"
@@ -887,7 +911,7 @@ class WorldExpansionTests(unittest.TestCase):
         attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
         skills.init_skills(tags, player)
         heritage.init_identity(tags, player)
-        heritage.choose_vocation(tags, player, "vanguard")
+        heritage.choose_vocation(tags, player, "guerreiro")
 
         initial = heritage.vocation_tree(tags, player)
         self.assertTrue(initial[0]["unlocked"])
@@ -907,7 +931,7 @@ class WorldExpansionTests(unittest.TestCase):
         attach(tags, player, Component(name="Stamina", tags={"stamina": 100, "max_stamina": 100}))
         skills.init_skills(tags, player)
         heritage.init_identity(tags, player)
-        heritage.choose_vocation(tags, player, "vanguard")
+        heritage.choose_vocation(tags, player, "guerreiro")
         skills.add_xp(tags, player, "weapon_mastery", 15)
         heritage.refresh_vocation_progress(tags, player)
         save_json(player_path(player), {"tags": tags.get_all(player)})
@@ -915,7 +939,7 @@ class WorldExpansionTests(unittest.TestCase):
         reconnected = TagStore()
         persisted = load_json(player_path(player), {})
         reconnected._tags[player] = persisted["tags"]
-        self.assertEqual((True, "Vanguarda"), heritage.choose_vocation(reconnected, player, "vanguard"))
+        self.assertEqual((True, "Guerreiro"), heritage.choose_vocation(reconnected, player, "guerreiro"))
         restored = heritage.vocation_tree(reconnected, player)
         self.assertTrue(restored[0]["unlocked"])
         self.assertTrue(restored[1]["unlocked"])
@@ -959,11 +983,11 @@ class WorldExpansionTests(unittest.TestCase):
         session = Session()
         registry = CommandRegistry()
         register_progression(registry)
-        self.assertEqual(("train", ["survival"]), registry.resolve("treinar survival"))
-        asyncio.run(registry.dispatch(session, "treinar survival"))
-        self.assertEqual(1, skills.get_level(tags, player, "survival"))
+        self.assertEqual(("train", ["weapon_mastery"]), registry.resolve("treinar weapon_mastery"))
+        asyncio.run(registry.dispatch(session, "treinar weapon_mastery"))
+        self.assertEqual(1, skills.get_level(tags, player, "weapon_mastery"))
         self.assertIn("0 → 1", session.lines[-1])
-        asyncio.run(registry.dispatch(session, "treinar survival"))
+        asyncio.run(registry.dispatch(session, "treinar weapon_mastery"))
         self.assertIn("ainda está assimilando", session.lines[-1])
 
     def test_cidadela_processa_logistica_obras_lideranca_alpha_e_horda_agregada(self) -> None:

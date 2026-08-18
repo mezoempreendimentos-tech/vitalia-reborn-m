@@ -12,9 +12,9 @@ const PREVIEW_PARTY = {
   capacity: 4,
   isLeader: true,
   members: [
-    { userId: 1, role: "leader" as const, displayName: "Ari do Limiar", characterKey: "PREVIEW-ARI", heritage: "auren", vocation: "vanguard", online: true, joinedAt: new Date() },
-    { userId: 2, role: "member" as const, displayName: "Neris Vale", characterKey: "PREVIEW-NERIS", heritage: "nix", vocation: "arcanist", online: true, joinedAt: new Date() },
-    { userId: 3, role: "member" as const, displayName: "Dara do Norte", characterKey: "PREVIEW-DARA", heritage: "silvano", vocation: "sentinel", online: false, joinedAt: new Date() },
+    { userId: 1, role: "leader" as const, displayName: "Ari do Limiar", characterKey: "PREVIEW-ARI", heritage: "humano", vocation: "guerreiro", online: true, joinedAt: new Date() },
+    { userId: 2, role: "member" as const, displayName: "Neris Vale", characterKey: "PREVIEW-NERIS", heritage: "elfo", vocation: "mago", online: true, joinedAt: new Date() },
+    { userId: 3, role: "member" as const, displayName: "Dara do Norte", characterKey: "PREVIEW-DARA", heritage: "halfling", vocation: "ranger", online: false, joinedAt: new Date() },
   ],
   contracts: [{ id: 0, contractId: 1, title: "O Ferro do Limiar", description: "Contrato compartilhado enquanto o círculo permanece reunido.", targetRank: 1, rewardCopper: 80, rewardPoints: 12, status: "accepted" as const, acceptedAt: new Date(), claimedAt: null, acceptedByUserId: 1 }],
 };

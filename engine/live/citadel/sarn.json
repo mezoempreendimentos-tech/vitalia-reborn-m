@@ -66,22 +66,28 @@
   },
   "city_id": "omphalia",
   "civic_routines": {
-    "cycle": 17,
+    "cycle": 61,
     "guild": "Maela Ferralta: distribuição de encomendas e aprendizes.",
     "last_response": "",
     "market": "Orsino das Balanças: revisão de escassez e rotas de carga.",
-    "patrol": "Capitão Varo: Doca das Amarras → Portão do Eixo"
+    "patrol": "Capitão Varo: Muralha Norte → Doca das Amarras"
   },
-  "cycle": 17,
+  "cycle": 61,
   "defense": {
     "garrison": 48,
     "horde_units": 0,
     "last_muster_cycle": 0,
-    "readiness": 78
+    "readiness": 100
   },
-  "facilities": {},
-  "last_processed_at": 1787072991,
-  "last_world_tick": 420,
+  "facilities": {
+    "granary_annex": {
+      "opened_cycle": 34,
+      "room": "R010101020022",
+      "service": "reserva_de_graos"
+    }
+  },
+  "last_processed_at": 1787074602,
+  "last_world_tick": 955,
   "leaders": {
     "guard": {
       "institution": "guarda",
@@ -114,24 +120,24 @@
   },
   "market": {
     "prices": {
-      "food": 1.19,
+      "food": 1.0,
       "gem": 1.49,
-      "grain": 1.37,
+      "grain": 1.5,
       "leather": 1.37,
       "metal": 1.59,
-      "reagent": 1.54,
-      "wood": 1.62
+      "reagent": 1.86,
+      "wood": 1.31
     },
     "scarcity": 1.45
   },
   "name": "Valedouro",
   "policy": {
-    "last_decision_cycle": 1,
-    "priority": "granary_annex"
+    "last_decision_cycle": 35,
+    "priority": "route_archive"
   },
   "population": {
     "citizens": 360,
-    "morale": 79,
+    "morale": 100,
     "refugees": 0,
     "workers": 96
   },
@@ -139,14 +145,14 @@
     "granary_annex": {
       "crew": 10,
       "name": "Anexo dos celeiros",
-      "progress": 51,
+      "progress": 100,
       "required": {
         "metal": 25,
         "reagent": 10,
         "wood": 70
       },
       "service": "reserva_de_graos",
-      "status": "building",
+      "status": "complete",
       "unlocks_room": "R010101020022"
     },
     "north_watch": {
@@ -165,14 +171,14 @@
     "route_archive": {
       "crew": 8,
       "name": "Arquivo das Rotas",
-      "progress": 0,
+      "progress": 54,
       "required": {
         "food": 30,
         "reagent": 20,
         "wood": 45
       },
       "service": "mapas_de_caravana",
-      "status": "planned",
+      "status": "building",
       "unlocks_room": "R010101020024"
     },
     "second_forge": {
@@ -219,20 +225,110 @@
       "cycle": 16,
       "kind": "caravans",
       "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787073028,
+      "cycle": 18,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787073244,
+      "cycle": 24,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787073244,
+      "cycle": 24,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787073461,
+      "cycle": 30,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787073533,
+      "cycle": 32,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787073605,
+      "cycle": 34,
+      "kind": "project_complete",
+      "text": "Anexo dos celeiros foi concluída; R010101020022 passa a servir a Cidadela."
+    },
+    {
+      "at": 1787073641,
+      "cycle": 35,
+      "kind": "project_started",
+      "text": "A prefeitura destinou recursos para Arquivo das Rotas."
+    },
+    {
+      "at": 1787073678,
+      "cycle": 36,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787073822,
+      "cycle": 40,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787073894,
+      "cycle": 42,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787074111,
+      "cycle": 48,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787074111,
+      "cycle": 48,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787074328,
+      "cycle": 54,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787074400,
+      "cycle": 56,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+    },
+    {
+      "at": 1787074544,
+      "cycle": 60,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     }
   ],
   "relations": {
     "bosque_de_tior": {
       "stance": "trade",
       "tension": 7,
-      "trade": 65,
-      "trust": 73
+      "trade": 100,
+      "trust": 100
     },
     "campos_de_vey": {
       "stance": "trade",
       "tension": 4,
-      "trade": 72,
-      "trust": 79
+      "trade": 100,
+      "trust": 100
     },
     "cratera_de_khar": {
       "stance": "watch",
@@ -243,8 +339,8 @@
     "feira_das_sete_amarras": {
       "stance": "trade",
       "tension": 8,
-      "trade": 80,
-      "trust": 71
+      "trade": 100,
+      "trust": 100
     },
     "omphalia": {
       "stance": "home",
@@ -261,10 +357,10 @@
   },
   "stocks": {
     "food": {
-      "amount": 300,
+      "amount": 402,
       "origins": {
         "Bosque de Tior": 80,
-        "Feira das Sete Amarras": 40,
+        "Feira das Sete Amarras": 172,
         "Rio das Sete Amarras": 180
       },
       "target": 340
@@ -277,9 +373,9 @@
       "target": 55
     },
     "grain": {
-      "amount": 400,
+      "amount": 356,
       "origins": {
-        "Campos de Vey": 275,
+        "Campos de Vey": 451,
         "Feira das Sete Amarras": 210
       },
       "target": 520
@@ -299,16 +395,16 @@
       "target": 190
     },
     "reagent": {
-      "amount": 66,
+      "amount": 46,
       "origins": {
         "Feira das Sete Amarras": 76
       },
       "target": 100
     },
     "wood": {
-      "amount": 135,
+      "amount": 178,
       "origins": {
-        "Bosque de Tior": 205
+        "Bosque de Tior": 293
       },
       "target": 220
     }

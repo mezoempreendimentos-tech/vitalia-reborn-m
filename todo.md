@@ -189,3 +189,9 @@
 - [x] Implementar no cabeçalho uma trilha continente › região › zona e uma linha compacta de distrito e sala atual.
 - [x] Emitir uma transição textual breve e imersiva somente ao entrar em uma nova zona.
 - [x] Cobrir a navegação intra/interzonal, protocolo e interface com regressões, smoke, tipos, build e checkpoint.
+- [x] Auditar Midgard no repertório Vitalia e comparar população, encontros, raças, classes e progressão com o Aethernus.
+- [x] Reconstruir a população da zona inicial com criaturas e cidadãos recorrentes, papéis ambientais, grupos e hostilidade contextual.
+- [x] Substituir raças, classes e a experiência de criação por um desenho coerente com a referência auditada e os contratos canônicos do Aethernus.
+- [x] Reformular o cliente do jogo para eliminar a dependência de rolagem contínua durante a sessão e tornar painéis e terminal confortáveis.
+- [x] Excluir a personagem Kasper e todos os dados jogáveis vinculados a ela, preservando o restante dos perfis.
+- [x] Cobrir os dados, a criação, a sessão e o cliente reconstruídos com testes, smoke, validação visual e checkpoint.

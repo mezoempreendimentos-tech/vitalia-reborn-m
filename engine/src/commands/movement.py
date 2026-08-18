@@ -48,9 +48,8 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         await session.write_line(session.t("move.you_went", direction=direction_name))
         # Spawn mobs na sala nova
         if session._mob_loader is not None:
-            from yggdrasil.mob_spawn import spawn_mob
-            for bp in session._mob_loader.get_in_room(target_vnum):
-                spawn_mob(session._tag_store, bp, tick=0)
+            from commands._helpers import spawn_mobs_in_room
+            spawn_mobs_in_room(session._mob_loader, session._tag_store, target_vnum, tick=0)
         # Auto-look
         from commands.look import _look_room
         await _look_room(session)

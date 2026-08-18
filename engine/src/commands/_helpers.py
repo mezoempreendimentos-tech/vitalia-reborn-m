@@ -5,22 +5,39 @@ import logging
 from typing import Any
 
 from yggdrasil import component as component_mod
-from yggdrasil.mob_spawn import is_mob_alive
+from yggdrasil.mob_spawn import is_mob_alive, mob_instances_in_room, spawn_mob
 
 log = logging.getLogger("yggdrasil.commands.helpers")
 
 
-def find_mob_in_room(session: Any, room_vnum: str, query: str) -> dict | None:
-    """Acha um mob vivo na sala pelo nome (PT/EN). Retorna entity_id ou None."""
+def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_dead: bool = False) -> list[dict]:
+    """Resolve blueprints e instâncias concretas presentes na sala."""
     loader = getattr(session, "_mob_loader", None)
     if loader is None:
-        return None
-    if not query:
-        for m in loader.get_in_room(room_vnum):
-            if m.get("vnum"):
-                return m
-        return None
-    return loader.find_by_name(room_vnum, query)
+        return []
+    needle = query.lower().strip()
+    result: list[dict] = []
+    for entity_id in mob_instances_in_room(session._tag_store, room_vnum):
+        mob = component_mod.get(session._tag_store, entity_id, "Mob")
+        vnum = str(mob.get("vnum", "")) if mob else ""
+        blueprint = loader.get(vnum)
+        if blueprint is None or (not include_dead and not is_mob_alive(session._tag_store, entity_id)):
+            continue
+        candidates = [
+            str(blueprint.get("name", {}).get("pt", "")).lower(),
+            str(blueprint.get("name", {}).get("en", "")).lower(), vnum.lower(),
+            *[str(alias).lower() for alias in blueprint.get("aliases", [])],
+        ]
+        if needle and not any(needle == candidate or (candidate and needle in candidate) for candidate in candidates):
+            continue
+        result.append({**blueprint, "entity_id": entity_id})
+    return result
+
+
+def find_mob_in_room(session: Any, room_vnum: str, query: str, *, include_dead: bool = False) -> dict | None:
+    """Acha a primeira instância de mob na sala pelo nome, ou a primeira viva."""
+    found = live_mobs_in_room(session, room_vnum, query, include_dead=include_dead)
+    return found[0] if found else None
 
 
 def find_node_in_room(session: Any, room_vnum: str, query: str) -> dict | None:
@@ -60,23 +77,24 @@ def describe_target(session: Any, room_vnum: str, query: str) -> dict | None:
     if not query:
         return None
     if session._mob_loader is not None:
-        bp = session._mob_loader.find_by_name(room_vnum, query)
-        if bp is not None and is_mob_alive(session._tag_store, bp.get("vnum", "")):
+        bp = find_mob_in_room(session, room_vnum, query)
+        if bp is not None:
+            entity_id = str(bp.get("entity_id", ""))
             health = component_mod.get(
-                session._tag_store, bp.get("vnum", ""), "Health"
+                session._tag_store, entity_id, "Health"
             )
             return {
                 "type": "mob",
-                "vnum": bp.get("vnum", ""),
+                "vnum": entity_id,
                 "name": bp.get("name", {}),
                 "description": bp.get("description", {}),
                 "flavor": bp.get("flavor", {}),
                 "hp": int(health.get("hp", 0)) if health else 0,
                 "max_hp": int(health.get("max_hp", 0)) if health else 0,
                 "is_hostile": bool(
-                    component_mod.get(session._tag_store, bp.get("vnum", ""), "Mob")
+                    component_mod.get(session._tag_store, entity_id, "Mob")
                     and component_mod.get(
-                        session._tag_store, bp.get("vnum", ""), "Mob"
+                        session._tag_store, entity_id, "Mob"
                     ).get("is_hostile", True)
                 ),
             }
@@ -180,17 +198,22 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
     via `mob_loader.get_in_room()`. Não precisa mais passar room pro
     `spawn_mob` — ele já vem do manifesto.
     """
-    from yggdrasil.mob_spawn import spawn_mob
     created = []
-    for bp in mob_loader.get_in_room(room_vnum):
-        eid = spawn_mob(tag_store, bp, room=room_vnum, tick=tick)
-        if eid:
-            created.append(eid)
+    for bp, quantity in mob_loader.spawn_entries_in_room(room_vnum):
+        vnum = str(bp.get("vnum", ""))
+        existing = set(mob_instances_in_room(tag_store, room_vnum, vnum))
+        for index in range(1, quantity + 1):
+            entity_id = vnum if quantity == 1 and not component_mod.has(tag_store, vnum, "Health") else f"{vnum}@{room_vnum[-4:]}-{index}"
+            if entity_id in existing:
+                continue
+            eid = spawn_mob(tag_store, bp, room=room_vnum, tick=tick, entity_id=entity_id)
+            if eid:
+                created.append(eid)
     return created
 
 
 __all__ = [
     "find_mob_in_room", "find_node_in_room",
-    "find_drinkable", "find_edible",
+    "find_drinkable", "find_edible", "live_mobs_in_room",
     "describe_target", "pick_localized", "spawn_mobs_in_room",
 ]
