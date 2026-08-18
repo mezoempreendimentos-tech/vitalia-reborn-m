@@ -162,3 +162,7 @@
 - [x] Restringir itens Divinos a premiações administrativas de eventos, sem chance em spawn ou fabricação comum.
 - [x] Criar rotas e painel administrativo protegidos para ligar, desligar e observar subsistemas do mundo e qualidades.
 - [x] Cobrir com testes e smoke as probabilidades, unicidade, autoria, permissões administrativas e efeitos cruzados dos sistemas.
+- [x] Inventariar todos os motores previstos, declarados e carregados no Aethernus, incluindo suas fontes de especificação.
+- [x] Auditar por motor a implementação, eventos, comandos, persistência, telemetria, interface e cobertura automatizada.
+- [x] Classificar módulos ausentes, parcialmente integrados ou sem contrato funcional verificável.
+- [x] Registrar uma matriz de lacunas e uma ordem técnica de implantação para os motores pendentes.
