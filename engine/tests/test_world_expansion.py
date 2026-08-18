@@ -801,6 +801,8 @@ class WorldExpansionTests(unittest.TestCase):
         reconnected._tag_store._tags["PTEST_PRE_HANDSHAKE"] = {}
         reconnected.entity_id = "PTEST_PRE_HANDSHAKE"
         reconnected.current_room = "R010101020001"
+        reconnected._spawn_room = "R010101020001"
+        reconnected._room_loader = RoomLoader(ENGINE_ROOT / "data")
         reconnected._session_registry = None
         reconnected.web_session = None
         reconnected._enable_web_session(json.dumps({"characterKey": character_key}))
@@ -808,6 +810,30 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("R010101210002", reconnected.current_room)
         self.assertEqual(18, int(reconnected._tag_store.get(character_key, "component.AngraCorruption.amount")))
         self.assertTrue(reconnected._tag_store.get(character_key, "component.States.corrupted"))
+
+    def test_handshake_web_retorna_ao_spawn_quando_a_sala_persistida_nao_existe(self) -> None:
+        character_key = "PTEST_INVALID_ROOM_RECONNECT"
+        save_json(player_path(character_key), {
+            "current_room": "R010201010003",
+            "tags": {"component.Position.room": "R010201010003"},
+        })
+        reconnected = PlayerSession.__new__(PlayerSession)
+        reconnected._tag_store = TagStore()
+        reconnected._tag_store._tags["PTEST_PRE_HANDSHAKE"] = {}
+        reconnected.entity_id = "PTEST_PRE_HANDSHAKE"
+        reconnected.current_room = "R010101020001"
+        reconnected._spawn_room = "R010101020001"
+        reconnected._room_loader = RoomLoader(ENGINE_ROOT / "data")
+        reconnected._session_registry = None
+        reconnected.web_session = None
+
+        reconnected._enable_web_session(json.dumps({"characterKey": character_key}))
+
+        self.assertEqual("R010101020001", reconnected.current_room)
+        self.assertEqual(
+            "R010101020001",
+            reconnected._tag_store.get(character_key, "component.Position.room"),
+        )
 
     def test_heranca_e_vocacao_persistem_bonus_e_tecnicas_da_personagem(self) -> None:
         tags, player = TagStore(), "PTEST_HERITAGE"

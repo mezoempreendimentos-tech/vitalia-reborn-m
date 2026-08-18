@@ -1,0 +1,318 @@
+{
+  "alpha_candidates": {
+    "guard": [
+      {
+        "civic_weight": 67,
+        "institution": "guarda",
+        "name": "Capitão Varo",
+        "npc_vnum": "M010101020006"
+      },
+      {
+        "civic_weight": 52,
+        "institution": "guarda",
+        "name": "Patrulheira Sera",
+        "npc_vnum": "M010101020010"
+      }
+    ],
+    "guild": [
+      {
+        "civic_weight": 55,
+        "institution": "guildas",
+        "name": "Maela Ferralta",
+        "npc_vnum": "M010101020005"
+      },
+      {
+        "civic_weight": 47,
+        "institution": "guildas",
+        "name": "Davo, mestre carroceiro",
+        "npc_vnum": "M010101020012"
+      }
+    ],
+    "market": [
+      {
+        "civic_weight": 58,
+        "institution": "mercado",
+        "name": "Orsino das Balanças",
+        "npc_vnum": "M010101020004"
+      },
+      {
+        "civic_weight": 51,
+        "institution": "mercado",
+        "name": "Nessa das Amarras",
+        "npc_vnum": "M010101020009"
+      }
+    ],
+    "mayor": [
+      {
+        "civic_weight": 65,
+        "institution": "prefeitura",
+        "name": "Livia Marro",
+        "npc_vnum": "M010101020003"
+      },
+      {
+        "civic_weight": 42,
+        "institution": "prefeitura",
+        "name": "Iria dos Celeiros",
+        "npc_vnum": "M010101020007"
+      }
+    ]
+  },
+  "campaign": {
+    "committed_units": 0,
+    "objective": null,
+    "started_cycle": 0,
+    "status": "idle",
+    "target": null
+  },
+  "city_id": "omphalia",
+  "civic_routines": {
+    "cycle": 6,
+    "guild": "Maela Ferralta: distribuição de encomendas e aprendizes.",
+    "last_response": "",
+    "market": "Orsino das Balanças: revisão de escassez e rotas de carga.",
+    "patrol": "Capitão Varo: Portão do Eixo → Muralha Norte"
+  },
+  "cycle": 6,
+  "defense": {
+    "garrison": 48,
+    "horde_units": 0,
+    "last_muster_cycle": 0,
+    "readiness": 67
+  },
+  "facilities": {},
+  "last_processed_at": 1787071950,
+  "last_world_tick": 73,
+  "leaders": {
+    "guard": {
+      "institution": "guarda",
+      "legitimacy": 67,
+      "name": "Capitão Varo",
+      "npc_vnum": "M010101020006",
+      "term_until": 96
+    },
+    "guild": {
+      "institution": "guildas",
+      "legitimacy": 55,
+      "name": "Maela Ferralta",
+      "npc_vnum": "M010101020005",
+      "term_until": 72
+    },
+    "market": {
+      "institution": "mercado",
+      "legitimacy": 58,
+      "name": "Orsino das Balanças",
+      "npc_vnum": "M010101020004",
+      "term_until": 72
+    },
+    "mayor": {
+      "institution": "prefeitura",
+      "legitimacy": 63,
+      "name": "Livia Marro",
+      "npc_vnum": "M010101020003",
+      "term_until": 48
+    }
+  },
+  "market": {
+    "prices": {
+      "food": 1.32,
+      "gem": 1.49,
+      "grain": 1.34,
+      "leather": 1.37,
+      "metal": 1.59,
+      "reagent": 1.54,
+      "wood": 1.76
+    },
+    "scarcity": 1.49
+  },
+  "name": "Valedouro",
+  "policy": {
+    "last_decision_cycle": 1,
+    "priority": "granary_annex"
+  },
+  "population": {
+    "citizens": 360,
+    "morale": 68,
+    "refugees": 0,
+    "workers": 96
+  },
+  "projects": {
+    "granary_annex": {
+      "crew": 10,
+      "name": "Anexo dos celeiros",
+      "progress": 18,
+      "required": {
+        "metal": 25,
+        "reagent": 10,
+        "wood": 70
+      },
+      "service": "reserva_de_graos",
+      "status": "building",
+      "unlocks_room": "R010101020022"
+    },
+    "north_watch": {
+      "crew": 14,
+      "name": "Torre da Vigília Norte",
+      "progress": 0,
+      "required": {
+        "leather": 30,
+        "metal": 65,
+        "wood": 55
+      },
+      "service": "vigia_norte",
+      "status": "planned",
+      "unlocks_room": "R010101020023"
+    },
+    "route_archive": {
+      "crew": 8,
+      "name": "Arquivo das Rotas",
+      "progress": 0,
+      "required": {
+        "food": 30,
+        "reagent": 20,
+        "wood": 45
+      },
+      "service": "mapas_de_caravana",
+      "status": "planned",
+      "unlocks_room": "R010101020024"
+    },
+    "second_forge": {
+      "crew": 12,
+      "name": "Segunda forja comunal",
+      "progress": 0,
+      "required": {
+        "metal": 80,
+        "reagent": 20,
+        "wood": 55
+      },
+      "service": "forja_comunal",
+      "status": "planned",
+      "unlocks_room": "R010101020021"
+    }
+  },
+  "recent_events": [
+    {
+      "at": 1787071766,
+      "cycle": 1,
+      "kind": "project_started",
+      "text": "A prefeitura destinou recursos para Anexo dos celeiros."
+    },
+    {
+      "at": 1787071947,
+      "cycle": 6,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    }
+  ],
+  "relations": {
+    "bosque_de_tior": {
+      "stance": "trade",
+      "tension": 7,
+      "trade": 43,
+      "trust": 62
+    },
+    "campos_de_vey": {
+      "stance": "trade",
+      "tension": 4,
+      "trade": 50,
+      "trust": 68
+    },
+    "cratera_de_khar": {
+      "stance": "watch",
+      "tension": 45,
+      "trade": 8,
+      "trust": 12
+    },
+    "feira_das_sete_amarras": {
+      "stance": "trade",
+      "tension": 8,
+      "trade": 58,
+      "trust": 60
+    },
+    "omphalia": {
+      "stance": "home",
+      "tension": 0,
+      "trade": 0,
+      "trust": 100
+    }
+  },
+  "schema_version": 2,
+  "seasonal_pressure": {
+    "food_multiplier": 1.15,
+    "harvest_multiplier": 0.7,
+    "season": "ashfall"
+  },
+  "stocks": {
+    "food": {
+      "amount": 272,
+      "origins": {
+        "Bosque de Tior": 80,
+        "Feira das Sete Amarras": 12,
+        "Rio das Sete Amarras": 180
+      },
+      "target": 340
+    },
+    "gem": {
+      "amount": 38,
+      "origins": {
+        "Cratera de Khar": 38
+      },
+      "target": 55
+    },
+    "grain": {
+      "amount": 411,
+      "origins": {
+        "Campos de Vey": 231,
+        "Feira das Sete Amarras": 210
+      },
+      "target": 520
+    },
+    "leather": {
+      "amount": 92,
+      "origins": {
+        "Pântano das Corças": 92
+      },
+      "target": 120
+    },
+    "metal": {
+      "amount": 120,
+      "origins": {
+        "Colinas de Sarn": 145
+      },
+      "target": 190
+    },
+    "reagent": {
+      "amount": 66,
+      "origins": {
+        "Feira das Sete Amarras": 76
+      },
+      "target": 100
+    },
+    "wood": {
+      "amount": 116,
+      "origins": {
+        "Bosque de Tior": 186
+      },
+      "target": 220
+    }
+  },
+  "trade_routes": {
+    "bosque_de_tior": {
+      "active": true,
+      "origin": "Bosque de Tior",
+      "per_cycle": 1,
+      "resource": "wood"
+    },
+    "campos_de_vey": {
+      "active": true,
+      "origin": "Campos de Vey",
+      "per_cycle": 3,
+      "resource": "grain"
+    },
+    "feira_das_sete_amarras": {
+      "active": true,
+      "origin": "Feira das Sete Amarras",
+      "per_cycle": 2,
+      "resource": "food"
+    }
+  }
+}

@@ -22,6 +22,13 @@
 | `1.0.0-aetherion-regency` | 2026-08-17 | `a registrar` | Calendário cósmico, qualidade de Angra e painel administrativo de regência. |
 | `1.1.0-world-ecology-afterlife` | 2026-08-18 | `a registrar` | Microclima por sala, ecologia das sete estações e pós-vida jogável. |
 | `1.2.0-spiritual-legacies` | 2026-08-18 | `a registrar` | Rito declarativo de ressurreição, almas errantes persistentes e legados aplicados. |
+| `1.2.1-session-position-reconciliation` | 2026-08-18 | `a registrar` | Saneamento de posição persistida e retorno seguro ao ponto inicial. |
+
+## `1.2.1-session-position-reconciliation` — sessão sempre em uma sala real
+
+**Reconexão defensiva.** Ao concluir o handshake web, a sessão agora valida a sala salva contra o `RoomLoader`. Uma posição legada, removida ou inválida não é mais copiada cegamente para `current_room`: a personagem retorna ao Portão do Dique de Valedouro (`R010101020001`) e o componente `Position` recebe a mesma sala reconciliada. Isso preserva o estado da personagem sem permitir que o terminal fique sem referência espacial.
+
+**Validação.** A regressão cobre explicitamente o VNUM legado inválido observado em sessão real e confirma a reparação simultânea de `current_room` e `component.Position.room`. A suíte do núcleo e o smoke multiplayer continuam aprovados.
 
 ## `1.2.0-spiritual-legacies` — ritos, errantes e legados ativos
 

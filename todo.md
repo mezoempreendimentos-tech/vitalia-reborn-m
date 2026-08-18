@@ -180,3 +180,6 @@
 - [x] Aplicar os bônus persistentes de esfera a combate, coleta, forja, cura, corrupção e experiência.
 - [x] Expor as novas regras espirituais por comandos, telemetria e interface web.
 - [x] Cobrir a expansão com regressões, smoke multiplayer, testes web, tipos e build; atualizar documentação e checkpoint.
+- [x] Diagnosticar por que uma sessão conectada pode exibir uma sala no cabeçalho, mas manter `current_room` inválida no terminal.
+- [x] Corrigir a criação e a restauração de personagem para sempre reconciliar a posição persistida com uma sala carregada.
+- [x] Cobrir criação, reconexão e movimento inicial com regressão e smoke multiplayer; documentar e registrar checkpoint.

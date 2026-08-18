@@ -981,6 +981,7 @@ class PlayerSession:
         self._registry = registry
         self._bus = bus
         self.lang: str = default_lang
+        self._spawn_room: str = spawn_room
         self.current_room: str = spawn_room
         self.alive: bool = True
         peer = writer.get_extra_info("peername")
@@ -1175,11 +1176,14 @@ class PlayerSession:
                 persisted = load_json(player_path(character_key), {})
                 persisted_tags = persisted.get("tags") if isinstance(persisted, dict) else None
                 self._tag_store._tags[character_key] = persisted_tags if isinstance(persisted_tags, dict) else initial_tags
-                if isinstance(persisted, dict) and isinstance(persisted.get("current_room"), str):
-                    self.current_room = persisted["current_room"]
                 self.entity_id = character_key
                 if self._session_registry is not None:
                     self._session_registry.register(self.entity_id, self)
+            persisted_room = persisted.get("current_room") if isinstance(persisted, dict) else None
+            component_room = position_mod.get_position(self._tag_store, self.entity_id)
+            requested_room = persisted_room if isinstance(persisted_room, str) else component_room
+            self.current_room = self._reconcile_room(requested_room)
+            position_mod.set_position(self._tag_store, self.entity_id, self.current_room, tick=0)
             self.web_session = {
                 "characterKey": character_key,
                 "displayName": display_name or character_key,
@@ -1189,6 +1193,21 @@ class PlayerSession:
                 heritage_mod.choose_heritage(self._tag_store, self.entity_id, requested_heritage)
             if requested_vocation:
                 heritage_mod.choose_vocation(self._tag_store, self.entity_id, requested_vocation)
+
+    def _reconcile_room(self, requested_room: object) -> str:
+        """Retorna uma sala carregada; estados antigos nunca deixam a sessão sem lugar."""
+        candidate = str(requested_room or "")
+        if candidate and self._room_loader.get(candidate) is not None:
+            return candidate
+        fallback = getattr(self, "_spawn_room", "R010101020001")
+        if self._room_loader.get(fallback) is not None:
+            if candidate:
+                log.warning(
+                    "Sala persistida inválida para %s: %s; retornando a %s",
+                    self.entity_id, candidate, fallback,
+                )
+            return fallback
+        raise RuntimeError(f"A sala inicial configurada não foi carregada: {fallback}")
 
     def _save_web_state(self) -> None:
         if self.web_session is None:
