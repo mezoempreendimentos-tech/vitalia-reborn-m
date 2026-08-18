@@ -27,9 +27,15 @@ from engines.hecate.mana import init_mana
 from engines.kali import Engine as KaliEngine
 from engines.kairos import Engine as KairosEngine
 from engines.jordh import Jordh as JordhEngine
+from engines.jordh.reactions import Reactions
 from engines.jordh.state import DAYS_PER_MONTH, DAYS_PER_SEASON, MONTHS, SEASONS, TICKS_PER_DAY, derive_state
 from engines.midas import Engine as MidasEngine
 from engines.moiras import Engine as MoirasEngine
+from engines.tlaloc import Tlaloc
+from engines.interactions import Interactions
+from engines.izanami import Izanami
+from engines.izanami.corpse import get_corpse_for
+from engines.izanami.spheres import add_sphere, get_sphere_bonuses, list_spheres
 from engines.tyr import Engine as TyrEngine
 from commands.movement import register as register_movement
 from commands.progression import register as register_progression
@@ -37,6 +43,7 @@ from commands.registry import CommandRegistry
 from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, component, heritage, inventory as inv_mod, skills
+from yggdrasil import position as position_mod
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
 from yggdrasil.engine_host import EngineHost
@@ -349,6 +356,84 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("Longa Noite", calendar["seasonName"])
         self.assertEqual("Vael", calendar["moons"]["vael"]["name"])
         self.assertGreater(calendar["influences"]["food_consumption_multiplier"], 1.0)
+
+    def test_tlaloc_publica_microclimas_por_sala_e_jordh_os_propaga(self) -> None:
+        tags = TagStore()
+        bus = EventBus()
+        tlaloc = Tlaloc({}, bus, tags, room_loader=RoomLoader(ENGINE_ROOT / "data"))
+        tags.set("WORLD", "jordh.calendar", json.dumps({"season": "highsun", "influences": {}}))
+        asyncio.run(tlaloc.on_tick(1))
+        published = json.loads(tags.get("WORLD", "tlaloc.zone_weather", "{}"))
+        valedouro = published["01/01/01/02"]
+        self.assertEqual(48, len(valedouro))
+        self.assertGreater(len(set(valedouro.values())), 1)
+        self.assertEqual(
+            valedouro["R010101020001"],
+            component.get(tags, "R010101020001", "Environment").get("weather"),
+        )
+
+        class EcologySpy:
+            def __init__(self) -> None:
+                self.zone_weather: dict[str, str] = {}
+                self.season: tuple[str, float] | None = None
+
+            def apply_zone_weather(self, weather_by_room: dict[str, str], _reactions: Reactions) -> None:
+                self.zone_weather = weather_by_room
+
+            def apply_seasonal_ecology(self, season: str, multiplier: float) -> None:
+                self.season = (season, multiplier)
+
+        ecology = EcologySpy()
+        jordh = JordhEngine({}, bus, tags)
+        jordh.set_interactions(ecology)
+        asyncio.run(jordh.on_tick(1))
+        self.assertEqual(valedouro, {room: ecology.zone_weather[room] for room in valedouro})
+        self.assertEqual(jordh.describe(1)["season"], ecology.season[0])
+        self.assertGreater(ecology.season[1], 0.0)
+
+    def test_interactions_aplica_clima_local_e_pressao_sazonal_por_node(self) -> None:
+        interactions = Interactions({}, EventBus(), TagStore())
+        interactions._state = {
+            "N010101020001": {"room": "R010101020001", "kind": "tree", "current_resource": 0, "cap": 10},
+            "N010101020002": {"room": "R010101020009", "kind": "herb", "current_resource": 0, "cap": 10},
+        }
+        reactions = Reactions(ENGINE_ROOT / "data" / "jordh" / "reactions.json")
+        interactions.apply_zone_weather({"R010101020001": "storm", "R010101020009": "rain"}, reactions)
+        interactions.apply_seasonal_ecology("longnight", 0.48)
+        self.assertEqual(0.0, interactions.get_weather_multiplier("N010101020001"))
+        self.assertEqual(1.0, interactions.get_weather_multiplier("N010101020002"))
+        self.assertEqual(0.48, interactions.get_state("N010101020001")["_season_multiplier"])
+        self.assertAlmostEqual(0.216, interactions.get_state("N010101020002")["_season_multiplier"])
+
+    def test_izanami_separa_corpo_e_alma_preserva_esferas_e_ressuscita_no_templo(self) -> None:
+        tags = TagStore()
+        bus = EventBus()
+        player = "P_herdeiro"
+        character.init_character(tags, player)
+        component.attach(tags, player, Component(name="Health", tags={"hp": 0, "max_hp": 80, "regen": 0}))
+        component.attach(tags, player, Component(name="Inventory", tags={"body_slots": 10, "body_weight": 50.0, "body_weight_current": 1.0, "items": '[{"vnum":"O010101020001","qty":1,"container":null}]', "containers": ""}))
+        component.attach(tags, player, Component(name="CraftedItems", tags={"items": '[{"crafted_id":"crafted-1","vnum":"O010101020001","qty":1}]'}))
+        position_mod.set_position(tags, player, "R010101020003", tick=4)
+        izanami = Izanami({"ghost_duration_ticks": 10}, bus, tags)
+        asyncio.run(izanami._on_death({"target": player, "tick": 5, "payload": {"entity": player}}))
+
+        self.assertEqual("R010101000001", position_mod.get_position(tags, player))
+        corpse_id = get_corpse_for(tags, player)
+        corpse = component.get(tags, corpse_id, "Corpse")
+        self.assertEqual("R010101020016", corpse.get("room"))
+        self.assertEqual("R010101020003", corpse.get("death_room"))
+        self.assertEqual("", component.get(tags, player, "Inventory").get("items"))
+
+        self.assertTrue(add_sphere(player, "strength")["ok"])
+        self.assertEqual("evolved", add_sphere(player, "strength")["action"])
+        self.assertEqual("evolved", add_sphere(player, "strength")["action"])
+        self.assertEqual(0.12, get_sphere_bonuses(player)["physical_damage"])
+        self.assertEqual(3, list_spheres(player)[0]["level"])
+
+        self.assertTrue(asyncio.run(izanami.resurrect_player(player, tick=8, method="magic", caster="P_clerigo")))
+        self.assertEqual("R010101020016", position_mod.get_position(tags, player))
+        self.assertEqual(20, component.get(tags, player, "Health").get("hp"))
+        self.assertIn("O010101020001", component.get(tags, player, "Inventory").get("items"))
 
     def test_qualidades_de_angra_respeitam_probabilidades_unicidade_e_divino(self) -> None:
         self.assertEqual("common", roll_normal(lambda: 0.0).key)

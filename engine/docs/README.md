@@ -20,6 +20,7 @@ Esta documentação descreve o runtime Python/Yggdrasil: **15 motores**, vinte z
 | Mundo | [Cartografia de Aetherion](world/cartografia-de-aetherion.md) | Contrato Mundo → Continente → Região → Zona, Marca de Sarn e regras de conteúdo. |
 | Qualidade | [Cobertura dos motores](quality/engine-coverage.md) | Matriz de testes e responsabilidades dos motores. |
 | Qualidade | [Auditoria de motores — 2026-08-18](quality/motor-audit-2026-08-18.md) | Inventário dos 15 motores, lacunas comprovadas e prioridade de implantação. |
+| Qualidade | [Ecologia e pós-vida — 2026-08-18](quality/world-ecology-afterlife-2026-08-18.md) | Contratos de microclima, pressão sazonal, almas, esferas e ressurgimento. |
 | Pesquisa | [Adaptação Vitalia](research/vitalia-adaptation.md) | Decisões de compatibilidade com Vitalia Reborn. |
 | Pesquisa | [Referências Vitalia](research/vitalia-reference.md) | Notas de pesquisa que embasaram a adaptação. |
 

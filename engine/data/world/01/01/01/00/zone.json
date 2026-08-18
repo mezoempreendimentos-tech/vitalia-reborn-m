@@ -1,0 +1,12 @@
+{
+  "vnum": "Z010101000000", "name": {"en": "The Soulward", "pt": "A Zona das Almas"}, "microclimate": "afterlife", "hidden": true,
+  "spawn": [
+    {"vnum": "M010101000001", "type": "mob", "rooms": ["R010101000002"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000002", "type": "mob", "rooms": ["R010101000003"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000003", "type": "mob", "rooms": ["R010101000004"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000004", "type": "mob", "rooms": ["R010101000005"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000005", "type": "mob", "rooms": ["R010101000006"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000006", "type": "mob", "rooms": ["R010101000007"], "qty": 1, "respawn_ticks": 8},
+    {"vnum": "M010101000007", "type": "mob", "rooms": ["R010101000008"], "qty": 1, "respawn_ticks": 8}
+  ]
+}

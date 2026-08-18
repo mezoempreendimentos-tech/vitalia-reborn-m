@@ -1,13 +1,13 @@
 # Cobertura e responsabilidade dos motores
 
-> **Última sincronização:** 2026-08-17. O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para habilitação, eventos extras e política de fallback.
+> **Última sincronização:** 2026-08-18. O catálogo em `src/yggdrasil/engines.toml` é a fonte de verdade para habilitação, eventos extras e política de fallback.
 
 | Motor | Responsabilidade atual | Evento ou estado relevante |
 | --- | --- | --- |
-| Tlaloc | Clima e ambiente. | Estado ambiental por tick. |
+| Tlaloc | Clima e ambiente por sala, zona e setor. | `Environment.weather`, `tlaloc.zone_weather`, `zone_weather_changed`. |
 | Ares | Combate, dano e integração de efeitos mágicos. | `attack`, `state_change`, `spell_cast`. |
-| Izanami | Morte, corpo, alma e estado fantasma. | `death`. |
-| Interactions | Nós interagíveis e regeneração. | Estado de nós por tick. |
+| Izanami | Morte, corpo no templo, alma na zona especial, esferas e ressurgimento. | `death`, `ghost_entered`, `soul_sphere_acquired`, `resurrection`. |
+| Interactions | Nós interagíveis, regeneração e exaustão contextual. | Clima por sala, estação e estado de nós por tick. |
 | Angra | Coleta, crafting, checks de habilidade e XP de uso. | Dados de inventário e habilidade. |
 | Hermes | Canais, correio, idioma e mensageiro. | `player_message`. |
 | Hécate | Conjuração, alvo hostil, dano/DoT e salvaguardas. | `cast_attempt`. |
@@ -22,6 +22,8 @@
 
 ## Cobertura vigente
 
-`engine/tests/test_world_expansion.py` contém 26 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação e o estado cívico de Omphália — logística, obras, liderança Alpha, horda e recuperação offline. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
+`engine/tests/test_world_expansion.py` contém 37 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação, estado cívico, microclima por sala, pressão sazonal, separação corpo–alma, esferas persistentes e ressurgimento no templo. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
 
 O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.
+
+O contrato detalhado de clima, ecologia e pós-vida está em [world-ecology-afterlife-2026-08-18.md](world-ecology-afterlife-2026-08-18.md). Ele deve ser consultado antes de criar zonas, recursos ou recompensas que dependam de microclima, estações ou legado espiritual.

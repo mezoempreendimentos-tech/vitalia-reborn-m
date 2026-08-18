@@ -36,7 +36,7 @@ import { Link, useLocation } from "wouter";
 
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
-type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "citadel" | "vocation" | "bounty" | "party";
+type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "soul" | "citadel" | "vocation" | "bounty" | "party";
 type MudInventoryItem = { name: string; quantity: number; vnum?: string };
 type MudStatus = {
   characterName: string;
@@ -77,6 +77,14 @@ type MudStatus = {
     heritage?: Record<string, unknown>;
     abilities?: Record<string, unknown>;
     vocationTree?: VocationTreeNode[];
+    soul?: {
+      isGhost: boolean;
+      room: string;
+      expiresAt: number;
+      remainingTicks: number;
+      spheres: Array<{ key: string; name: string; level: number; effect: string; value: number } | null>;
+      bonuses: Record<string, number>;
+    };
     citadel?: {
       cityId?: string;
       name?: string;
@@ -92,7 +100,7 @@ type MudStatus = {
   };
   updatedAt: number;
 };
-const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "cidade", "hora", "ajuda", "sair"];
+const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "alma", "esferas", "ressuscitar", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "cidade", "hora", "ajuda", "sair"];
 
 function cleanTerminalText(value: string) {
   return value.replace(/\r/g, "");
@@ -225,6 +233,20 @@ function SystemsPanel({ status }: { status: MudStatus | null }) {
       <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> FACÇÕES</p>{systems && Object.keys(systems.factions).length ? Object.entries(systems.factions).map(([faction, standing]) => <div key={faction} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{faction}</span><span className="font-mono text-cyan-200">{standing > 0 ? `+${standing}` : standing}</span></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>facções</code> e <code>jurar &lt;nome&gt;</code> para firmar um vínculo.</p>}</div>
     </div>
   );
+}
+
+function SoulPanel({ status }: { status: MudStatus | null }) {
+  const soul = status?.systems.soul;
+  const labels: Record<string, string> = {
+    physical_damage: "dano físico", max_hp: "vida máxima", max_mana: "éter máximo", cooldown_reduction: "recarga", gather_yield: "coleta", quality_chance: "qualidade", drop_rarity: "raridade", healing_effectiveness: "cura", corruption_resistance: "resistência à corrupção", xp_gain: "experiência",
+  };
+  if (!soul?.isGhost) return <div className="empty-panel"><Sparkles size={18} /><span>Sua alma permanece ancorada no corpo.</span></div>;
+  return <div className="space-y-5">
+    <div><p className="terminal-label flex items-center gap-2"><Sparkles size={12} /> PÓS-VIDA DE IZANAMI</p><p className="mt-2 text-xs leading-5 text-slate-500">Seu corpo e seus pertences aguardam no Santuário das Três Chamas; explore como alma e fortaleça o próximo retorno.</p></div>
+    <div className="rounded-xl border border-violet-300/[0.16] bg-violet-300/[0.04] p-4"><p className="font-serif text-base text-violet-100">Alma errante</p><p className="mt-1 font-mono text-[10px] tracking-[.12em] text-violet-200/70">RETORNO AUTOMÁTICO EM {soul.remainingTicks} CICLO(S)</p><p className="mt-3 text-xs leading-5 text-slate-400">Caçe almas hostis nas câmaras do limiar. Duplicatas evoluem a mesma esfera até o grau três.</p></div>
+    <div className="space-y-2"><p className="terminal-label">ESFERAS VINCULADAS</p>{soul.spheres.map((sphere, index) => sphere ? <div key={`${sphere.key}-${index}`} className="rounded-lg border border-violet-200/[0.1] bg-white/[0.025] p-3"><div className="flex items-start justify-between gap-3"><div><p className="text-xs text-violet-100">{sphere.name}</p><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">GRAU {sphere.level}/3 · {labels[sphere.effect] ?? sphere.effect}</p></div><span className="font-mono text-sm text-violet-200">+{Math.round(sphere.value * 100)}%</span></div></div> : <div key={`empty-${index}`} className="rounded-lg border border-dashed border-white/[0.12] p-3 font-mono text-[10px] tracking-[.1em] text-slate-500">ESPAÇO {index + 1} · VAZIO</div>)}</div>
+    <p className="rounded-lg border border-white/[0.06] bg-black/15 p-3 text-xs leading-5 text-slate-400">Use <code>alma</code> para conferir o retorno, <code>esferas</code> para listar seu legado e <code>ressuscitar &lt;nome&gt;</code> no templo para trazer outra alma de volta.</p>
+  </div>;
 }
 
 function CitadelPanel({ status }: { status: MudStatus | null }) {
@@ -364,6 +386,10 @@ export default function Game() {
     }
   };
 
+  useEffect(() => {
+    if (!status?.systems.soul?.isGhost && tab === "soul") setTab("status");
+  }, [status?.systems.soul?.isGhost, tab]);
+
   if (loading) return <div className="game-loader">Despertando o limiar…</div>;
   if (!isAuthenticated) {
     return <div className="game-loader space-y-5"><Shield className="text-amber-200" /><p>O mundo só se abre para uma identidade vinculada.</p><button className="aether-button" onClick={() => startLogin()}>ENTRAR COM MANUS</button></div>;
@@ -377,6 +403,7 @@ export default function Game() {
     { id: "map", label: "Mapa", icon: MapIcon },
     { id: "combat", label: "Combate", icon: Swords },
     { id: "systems", label: "Sistemas", icon: Sparkles },
+    ...(status?.systems.soul?.isGhost ? [{ id: "soul" as const, label: "Alma", icon: Sparkles }] : []),
     { id: "citadel", label: "Cidadela", icon: Landmark },
     { id: "vocation", label: "Vocação", icon: Dna },
     { id: "bounty", label: "Contratos", icon: Crosshair },
@@ -424,6 +451,7 @@ export default function Game() {
             {tab === "map" && <MapPanel status={status} />}
             {tab === "combat" && <CombatPanel entries={combatLog} />}
             {tab === "systems" && <SystemsPanel status={status} />}
+            {tab === "soul" && <SoulPanel status={status} />}
             {tab === "citadel" && <CitadelPanel status={status} />}
             {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
             {tab === "bounty" && <BountyPanel />}

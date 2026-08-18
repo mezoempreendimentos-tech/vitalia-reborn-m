@@ -91,6 +91,8 @@ class Interactions:
             "resource": node.get("resource", ""),
             "file_path": file_path,
             "node_dict": node,
+            "room": str(node.get("room", "")),
+            "zone": self._zone_for_room(str(node.get("room", ""))),
         }
 
     def get_current(self, vnum: str) -> int:
@@ -177,6 +179,29 @@ class Interactions:
             "interactions: weather=%s aplicado em %d node(s)",
             weather, applied,
         )
+
+    def apply_zone_weather(self, weather_by_room: dict[str, str], reactions: Any) -> None:
+        """Aplica clima local ao node sem usar o último clima global publicado."""
+        for st in self._state.values():
+            weather = str(weather_by_room.get(str(st.get("room", "")), "clear"))
+            st["_weather_multiplier"] = float(reactions.get_regen_modifier(str(st.get("kind", "unknown")), weather))
+
+    def apply_seasonal_ecology(self, season: str, multiplier: float) -> None:
+        """O mesmo calendário regula tanto regeneração quanto pressão de coleta."""
+        for st in self._state.values():
+            kind = str(st.get("kind", ""))
+            local = multiplier
+            if season == "greenfire" and kind in {"herb", "plant", "food"}:
+                local *= 1.35
+            if season == "longnight" and kind in {"herb", "plant", "food"}:
+                local *= 0.45
+            if season == "ashfall" and kind in {"wood", "fiber"}:
+                local *= 0.65
+            st["_season_multiplier"] = local
+
+    @staticmethod
+    def _zone_for_room(room: str) -> str:
+        return "/".join((room[1:3], room[3:5], room[5:7], room[7:9])) if len(room) >= 9 else ""
 
     def get_weather_multiplier(self, vnum: str) -> float:
         """Retorna o weather multiplier atual de um node (default 1.0)."""

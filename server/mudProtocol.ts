@@ -70,6 +70,20 @@ export type MudStatus = {
       }>;
       corruption?: { amount: number; expiresAt: number; source: string } | null;
     };
+    soul?: {
+      isGhost: boolean;
+      room: string;
+      expiresAt: number;
+      remainingTicks: number;
+      spheres: Array<{
+        key: string;
+        name: string;
+        level: number;
+        effect: string;
+        value: number;
+      } | null>;
+      bonuses: Record<string, number>;
+    };
     citadel?: {
       cityId?: string;
       name?: string;

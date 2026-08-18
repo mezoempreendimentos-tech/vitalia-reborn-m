@@ -440,6 +440,38 @@ class Jordh:
     async def _apply_current_weather(self) -> None:
         if self._interactions is None:
             return
+        if hasattr(self._interactions, "apply_seasonal_ecology"):
+            calendar = self.describe(self._state.tick)
+            influences = calendar.get("influences", {})
+            self._interactions.apply_seasonal_ecology(
+                str(calendar["season"]),
+                float(influences.get("harvest_multiplier", 1.0)),
+            )
+        raw_zones = self._tag_store.get("WORLD", "tlaloc.zone_weather", "{}")
+        try:
+            zone_weather = json.loads(raw_zones) if isinstance(raw_zones, str) else {}
+        except json.JSONDecodeError:
+            zone_weather = {}
+        if zone_weather and hasattr(self._interactions, "apply_zone_weather"):
+            weather_by_room = {
+                room: weather
+                for rooms in zone_weather.values() if isinstance(rooms, dict)
+                for room, weather in rooms.items()
+            }
+            fingerprint = json.dumps(weather_by_room, sort_keys=True)
+            if fingerprint != self._last_weather:
+                self._last_weather = fingerprint
+                self._interactions.apply_zone_weather(weather_by_room, self._reactions)
+                await self._bus.emit({
+                    "type": "jordh_zone_weather_applied",
+                    "source": self.name,
+                    "target": "WORLD",
+                    "tick": self._state.tick,
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "priority": "low",
+                    "payload": {"rooms": len(weather_by_room), "weather": weather_by_room},
+                })
+            return
         env = component.get(self._tag_store, self.room_vnum, "Environment")
         if env is None:
             return

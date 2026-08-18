@@ -213,6 +213,53 @@ def register(registry: Any, host: Any = None) -> None:
             return
         await session.write_line("Uso: cidade [status|recursos|lideres|obras|governo|rotas|entregar <VNUM> [quantidade]].")
 
+    async def soul_status(session: Any, args: list[str]) -> None:
+        from engines.izanami.ghost import get_ghost_expires_at, is_ghost
+        from engines.izanami.spheres import get_sphere_bonuses
+        if not is_ghost(session._tag_store, session.entity_id):
+            await session.write_line("Sua alma permanece unida ao corpo. Nenhum limiar está aberto.")
+            return
+        expires_at = get_ghost_expires_at(session._tag_store, session.entity_id)
+        tick = int(getattr(session, "current_tick", 0) or 0)
+        remaining = max(0, expires_at - tick)
+        bonuses = get_sphere_bonuses(session.entity_id)
+        await session.write_line(f"Você vaga como alma em {session.current_room}. Retorno automático em {remaining} ciclo(s).")
+        await session.write_line("Legado da próxima vida: " + (" · ".join(f"{effect} +{value:.0%}" for effect, value in bonuses.items()) if bonuses else "nenhuma esfera vinculada."))
+
+    async def spheres(session: Any, args: list[str]) -> None:
+        from engines.izanami.spheres import list_spheres
+        rows = list_spheres(session.entity_id)
+        for index, sphere in enumerate(rows, start=1):
+            if sphere is None:
+                await session.write_line(f"Espaço {index}: vazio.")
+                continue
+            await session.write_line(f"Espaço {index}: {sphere['name']} · grau {sphere['level']}/3 · {sphere['effect']} +{sphere['value']:.0%}.")
+
+    async def resurrect(session: Any, args: list[str]) -> None:
+        from engines.izanami.ghost import is_ghost
+        from yggdrasil import component as component_mod
+        izanami = host.get("izanami") if host else None
+        hecate = host.get("hecate") if host else None
+        if not izanami or not hecate:
+            await session.write_line("O rito de retorno ainda não responde às chamas de Hécate.")
+            return
+        if not args:
+            await session.write_line("Uso: ressuscitar <nome ou id da personagem>.")
+            return
+        if session.current_room != izanami.resurrection_room:
+            await session.write_line("A ressurreição só pode ser ancorada no Santuário das Três Chamas.")
+            return
+        query = " ".join(args).casefold()
+        candidates = [entity for entity in session._tag_store.entities() if component_mod.get(session._tag_store, entity, "Character") is not None]
+        target = next((entity for entity in candidates if entity.casefold() == query or query in entity.casefold()), "")
+        if not target or not is_ghost(session._tag_store, target):
+            await session.write_line("Nenhuma alma extraída com esse nome aguarda no templo.")
+            return
+        if await izanami.resurrect_player(target, tick=int(getattr(session, "current_tick", 0) or 0), method="magic", caster=session.entity_id):
+            await session.write_line(f"As Três Chamas respondem. {target} volta a respirar no santuário.")
+        else:
+            await session.write_line("O vínculo não encontrou um corpo que pudesse receber essa alma.")
+
     registry.register("wallet", wallet, aliases=["carteira", "gold", "ouro", "moedas"], domain="world")
     registry.register("buy", buy, aliases=["comprar", "loja"], domain="world")
     registry.register("sell", sell, aliases=["vender"], domain="world")
@@ -224,3 +271,6 @@ def register(registry: Any, host: Any = None) -> None:
     registry.register("time", world_time, aliases=["hora", "tempo", "kairos"], domain="world")
     registry.register("whisper", whisper, aliases=["sussurrar", "sussurra", "senha", "dizer baixo"], domain="world")
     registry.register("city", city, aliases=["cidade", "cidadela", "sarn"], domain="world")
+    registry.register("soul", soul_status, aliases=["alma"], domain="world")
+    registry.register("spheres", spheres, aliases=["esferas"], domain="world")
+    registry.register("resurrect", resurrect, aliases=["ressuscitar"], domain="world")

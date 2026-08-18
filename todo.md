@@ -166,3 +166,11 @@
 - [x] Auditar por motor a implementação, eventos, comandos, persistência, telemetria, interface e cobertura automatizada.
 - [x] Classificar módulos ausentes, parcialmente integrados ou sem contrato funcional verificável.
 - [x] Registrar uma matriz de lacunas e uma ordem técnica de implantação para os motores pendentes.
+- [x] Formalizar os contratos compartilhados de clima por zona, ecologia por estação e pós-vida com esferas persistentes.
+- [x] Implementar Tláloc por zona, com clima independente para os distritos e áreas externas de Valedouro.
+- [x] Implementar regeneração, exaustão e rendimento de recursos em Interactions conforme as sete estações e o clima zonal.
+- [x] Criar a Zona das Almas, separação de corpo e alma, e transporte do corpo ao templo de ressurreição.
+- [x] Implementar dez tipos de esferas, três espaços por alma, três evoluções por esfera e bônus moderados para a próxima vida.
+- [x] Implementar almas NPC caçáveis, drops de esferas, ressurgimento mágico e ressurgimento automático com espera configurada.
+- [x] Expor clima, ecologia, estado pós-vida e esferas por comandos, telemetria e interface.
+- [x] Cobrir com regressões e smoke os efeitos zonais, coleta sazonal, morte, caça de almas, esferas e ressurgimento.

@@ -22,7 +22,13 @@ listen_to = ["attack", "state_change"]
 enabled = true
 critical = false
 on_failure = "log"
-listen_to = ["death"]
+listen_to = ["death", "spell_cast"]
+
+[engines.izanami.config]
+ghost_duration_ticks = 15
+soul_zone_room = "R010101000001"
+resurrection_room = "R010101020016"
+resurrection_hp_ratio = 0.25
 
 [engines.interactions]
 enabled = true

@@ -137,6 +137,7 @@ async def run(tick_interval: float | None = None) -> None:
         engines_toml_path=_DEFAULT_ENGINES_TOML,
         engines_root=_DEFAULT_ENGINES_ROOT,
         extra_engine_kwargs={
+            "zone_manifest": manifest,
             "node_loader": node_loader,
             "mob_loader": mob_loader,
             "material_loader": material_loader,

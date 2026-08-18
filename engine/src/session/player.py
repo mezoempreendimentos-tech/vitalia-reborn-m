@@ -1032,6 +1032,9 @@ class PlayerSession:
             self._bus.subscribe("spell_cast", self._on_spell_cast)
             self._bus.subscribe("spell_failed", self._on_spell_failed)
             self._bus.subscribe("study_result", self._on_study_result)
+            self._bus.subscribe("ghost_entered", self._on_ghost_entered)
+            self._bus.subscribe("resurrection", self._on_resurrection)
+            self._bus.subscribe("soul_sphere_acquired", self._on_soul_sphere_acquired)
         log.info(
             "PlayerSession inicializada: peer=%s lang=%s entity=%s",
             self.peer, self.lang, self.entity_id,
@@ -1260,6 +1263,12 @@ class PlayerSession:
             calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
         except json.JSONDecodeError:
             calendar = {}
+        from engines.izanami.ghost import get_ghost_expires_at, is_ghost
+        from engines.izanami.spheres import get_sphere_bonuses, list_spheres
+        world_tick = int(getattr(self, "current_tick", 0) or 0)
+        ghost_active = is_ghost(self._tag_store, self.entity_id)
+        ghost_expires_at = get_ghost_expires_at(self._tag_store, self.entity_id) if ghost_active else 0
+        soul_spheres = list_spheres(self.entity_id)
         return {
             "characterName": self.web_session.get("displayName", self.entity_id) if self.web_session else self.entity_id,
             "characterKey": self.web_session.get("characterKey", self.entity_id) if self.web_session else self.entity_id,
@@ -1289,6 +1298,14 @@ class PlayerSession:
                 "factions": {str(name): int(value) for name, value in character_reputations.items()},
                 "mutation": mutation.tags if mutation else {},
                 "combat": {"states": combat_states, "effects": active_effects, "corruption": corruption},
+                "soul": {
+                    "isGhost": ghost_active,
+                    "room": self.current_room if ghost_active else "",
+                    "expiresAt": ghost_expires_at,
+                    "remainingTicks": max(0, ghost_expires_at - world_tick) if ghost_active else 0,
+                    "spheres": soul_spheres,
+                    "bonuses": get_sphere_bonuses(self.entity_id),
+                },
                 "citadel": {
                     "cityId": str(citadel.get("city_id", "omphalia")),
                     "name": str(citadel.get("name", "Omphália")),
@@ -1355,6 +1372,7 @@ class PlayerSession:
     async def _on_tick(self, event: dict) -> None:
         if not self.alive:
             return
+        self.current_tick = int(event.get("tick", getattr(self, "current_tick", 0)) or 0)
         try:
             needs_mod.tick_needs(self._tag_store, self.entity_id)
         except Exception as e:  # noqa: BLE001
@@ -1503,6 +1521,37 @@ class PlayerSession:
         if killer == self.entity_id and self._is_mob(of):
             name = self._mob_display_name(of)
             await self.write_line(self.t("attack.corpse_drop", name=name))
+
+    async def _on_ghost_entered(self, event: dict) -> None:
+        payload = event.get("payload", {})
+        if payload.get("entity") != self.entity_id:
+            return
+        soul_room = str(payload.get("soul_room", ""))
+        if soul_room:
+            self.current_room = soul_room
+        await self.write_line("Sua alma se desprende do corpo. Você desperta no Portal das Almas, sem os pertences que ficaram sob a guarda do templo.")
+        await self._emit_web_status()
+
+    async def _on_resurrection(self, event: dict) -> None:
+        payload = event.get("payload", {})
+        if payload.get("entity") != self.entity_id:
+            return
+        room = str(payload.get("room", ""))
+        if room:
+            self.current_room = room
+        await self.write_line("As Três Chamas reatam alma e corpo. Você retorna ao Santuário de Valedouro.")
+        await self._emit_web_status()
+
+    async def _on_soul_sphere_acquired(self, event: dict) -> None:
+        payload = event.get("payload", {})
+        if payload.get("entity") != self.entity_id:
+            return
+        result = payload.get("result", {})
+        sphere = str(payload.get("sphere", "esfera"))
+        if result.get("ok"):
+            verb = "evolui" if result.get("action") == "evolved" else "vincula"
+            await self.write_line(f"A alma derrotada deixa uma esfera: {sphere}. Seu legado {verb}.")
+            await self._emit_web_status()
 
     async def run(self) -> None:
         log.info("jogador conectado: %s (lang=%s)", self.peer, self.lang)

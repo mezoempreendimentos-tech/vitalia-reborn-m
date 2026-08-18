@@ -20,6 +20,19 @@
 | `0.8.0-omphalia` | 2026-08-17 | `2ce95076` | Cidade-base viva inicial com logística, Alphas, obras e estado regional persistente. |
 | `0.9.0-valedouro` | 2026-08-17 | `b7e8d830` | Rebatismo público, 48 salas, serviços urbanos e segredos por senha e Kairós. |
 | `1.0.0-aetherion-regency` | 2026-08-17 | `a registrar` | Calendário cósmico, qualidade de Angra e painel administrativo de regência. |
+| `1.1.0-world-ecology-afterlife` | 2026-08-18 | `a registrar` | Microclima por sala, ecologia das sete estações e pós-vida jogável. |
+
+## `1.1.0-world-ecology-afterlife` — microclima, colheita e retorno
+
+**Clima que pertence ao lugar.** Tláloc deixou de tratar Valedouro como uma única massa atmosférica. O motor classifica as salas pelos setores urbanos e escreve `Environment.weather` individualmente, preservando o clima que cabe ao dique, mercado, ofícios, muralha, docas e baixo distrito. Também publica `tlaloc.zone_weather`, mapa que Jörð consome para propagar os microclimas aos nós de Interactions.
+
+**Ecologia sazonal real.** Interactions passou a associar cada nó à sua sala e zona, aplicando o modificador climático local e a pressão sazonal de Aetherion sem acumular modificadores entre pulsos. Fogo Verde favorece ervas, Longa Noite restringe plantas e Queda das Cinzas pressiona madeira; as sete estações continuam moduladas pelo `harvest_multiplier` canônico de Jörð.
+
+**Pós-vida explorável.** Izanami agora leva o corpo ao Santuário das Três Chamas (`R010101020016`) e a alma ao Portal das Almas (`R010101000001`). A zona especial `01/01/01/00` inclui sete câmaras de caça e um limiar de retorno. A alma não acessa itens corporais; caçar almas errantes concede esferas persistentes, com três slots e até três graus de evolução. Os dez legados equilibrados cobrem dano, vida, éter, recarga, coleta, forja, raridade, cura, corrupção e experiência.
+
+**Retorno e experiência web.** O retorno ocorre automaticamente no término do estado fantasma ou por `ressuscitar <nome-ou-id>` ancorado no templo. Os comandos `alma` e `esferas` expõem o legado no terminal. O frame OSC recebeu `systems.soul`; a aba **Alma** do cliente só aparece em ghost state e exibe ciclos restantes, slots, graus e bônus. A bridge continua transparente, encaminhando o novo payload JSON sem lógica adicional.
+
+**Validação.** A entrega aprovou **37 regressões Python**, incluindo microclima, ecologia por estação, corpo, alma, esferas e retorno; o smoke multiplayer voltou a aprovar com duas identidades. A camada web aprovou **18 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `1.0.0-aetherion-regency` — tempo, forja e regência
 

@@ -42,6 +42,8 @@ def create_corpse(
     tick: int,
     decay_in: int = 30,
     fertility: float = 1.0,
+    possessions: str = "",
+    death_room: str = "",
 ) -> str:
     """Cria um cadáver e retorna o entity_id. Decai em `decay_in` ticks.
 
@@ -70,10 +72,21 @@ def create_corpse(
                 "decay_at": tick + decay_in,
                 "is_corpse": True,
                 "fertility": fertility,
+                "possessions": possessions,
+                "death_room": death_room or room,
             },
         ),
     )
     return corpse_id
+
+
+def get_corpse_for(tag_store: TagStore, entity_id: str) -> str | None:
+    """Encontra o cadáver ainda ativo que abriga os pertences de uma entidade."""
+    for candidate in tag_store.entities():
+        corpse = component.get(tag_store, candidate, "Corpse")
+        if corpse is not None and corpse.get("of") == entity_id:
+            return candidate
+    return None
 
 
 def get_corpse_in_room(tag_store: TagStore, room: str) -> list[str]:
