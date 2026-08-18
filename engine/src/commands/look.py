@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from yggdrasil import component as component_mod
+from shared.live_state import load_json
 from yggdrasil import inventory as inv_mod
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
@@ -152,7 +153,16 @@ async def _look_room(session):
         await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
     else:
         await session.write_line(session.t("look.no_weather"))
-    exits = session._room_loader.available_exits(room_data)
+    phase = str(session._tag_store.get("WORLD", "kairos.phase", "dawn"))
+    unlocked = getattr(session, "_secret_passages", set())
+    reputation = load_json("tyr/reputation.json", {}).get(session.entity_id, {})
+    civic_state = load_json("citadel/sarn.json", {})
+    exits = {
+        direction: target for direction, target in session._room_loader.available_exits(room_data).items()
+        if session._room_loader.access_status(
+            target, phase=phase, unlocked=unlocked, reputation=reputation, civic_state=civic_state
+        )[0]
+    }
     if exits:
         exit_names = [session.t(f"direction.{d}") for d in sorted(exits.keys())]
         await session.write_line(f"{session.t('exits.label')} {', '.join(exit_names)}")

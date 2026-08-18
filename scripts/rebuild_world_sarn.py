@@ -544,13 +544,13 @@ def make_zone(zone: int, cfg: dict) -> dict:
             "lore": "A espada longa de Sarn não é uma relíquia pronta: é uma técnica aberta aos materiais de todo o mundo e às escolas que o ferreiro aprendeu a respeitar.",
         }
         city_rooms = [
-            ("Portão do Eixo", "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Omphália como casa."),
-            ("Praça do Eixo Vivo", "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas parecem convergir. Avisos de contratos, funerais e preços disputam as colunas."),
-            ("Fórum das Lanternas", "Lanternas de vidro iluminam os bancos onde a prefeitura de Omphália responde por celeiros, patrulhas e obras diante das guildas."),
+            ("Portão do Dique", "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Valedouro como casa."),
+            ("Praça das Convergências", "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas do vale parecem convergir. Avisos de contratos, funerais e preços disputam as colunas."),
+            ("Câmara do Dique", "Lanternas de vidro iluminam os bancos onde a prefeitura de Valedouro responde por celeiros, patrulhas e obras diante das guildas."),
             ("Mercado das Sete Medidas", "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura."),
             ("Rua dos Ofícios", "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária."),
-            ("Estrada Norte de Omphália", "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas."),
-            ("Armazéns do Rio", "Selos de cera registram origem, peso e destino. Omphália não finge produzir tudo o que consome."),
+            ("Estrada Norte de Valedouro", "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas."),
+            ("Armazéns do Rio", "Selos de cera registram origem, peso e destino. Valedouro não finge produzir tudo o que consome."),
             ("Celeiros Comuns", "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões."),
             ("Casa das Guildas", "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina."),
             ("Casa dos Juramentos", "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva."),
@@ -558,7 +558,7 @@ def make_zone(zone: int, cfg: dict) -> dict:
             ("Muralha Norte", "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo."),
             ("Pátio dos Carroceiros", "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda."),
             ("Estalagem do Retorno", "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno."),
-            ("Pouso dos Recém-chegados", "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Omphália."),
+            ("Pouso dos Recém-chegados", "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Valedouro."),
             ("Santuário das Três Chamas", "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito."),
             ("Bairro das Famílias", "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar."),
             ("Jardins de Água Baixa", "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo."),
@@ -568,10 +568,34 @@ def make_zone(zone: int, cfg: dict) -> dict:
             ("Anexo dos Celeiros", "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes."),
             ("Torre da Vigília Norte", "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho."),
             ("Arquivo das Rotas", "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira."),
+            ("Rua do Cobre", "Lojas estreitas exibem dobradiças, fivelas e ferramentas de segunda vida. Toda peça aqui carrega a marca de um reparo anterior."),
+            ("Beco das Penas", "Penas de escriba, sinetes quebrados e bilhetes sem remetente trocam de mão quando a multidão olha para os toldos."),
+            ("Padaria das Comportas", "Carna retira pães escuros de um forno de barro. O cheiro de cevada e casca tostada atrai quem tem cobres e quem tem fome."),
+            ("Pátio dos Fornos", "Carrinhos de lenha passam entre fornos comunitários; a fila se organiza por necessidade, não por sobrenome."),
+            ("Taberna do Junco Seco", "Canecas marcadas por expedições esquecidas se acumulam sob vigas baixas. Notícias chegam aqui antes de alcançarem a Câmara."),
+            ("Botica da Nascente", "Frascos âmbar e raízes secas ocupam prateleiras altas. Ilyon anota cada mistura como se toda cura cobrasse testemunha."),
+            ("Rua dos Tingidores", "Tecidos pendem de varais sobre canaletas coloridas; o bairro sabe qual tinta denuncia uma caravana antes que ela anuncie a origem."),
+            ("Casa dos Mapas", "Cartógrafos atualizam estradas com tinta, pregos e relatos de quem voltou. Mapas incompletos ficam presos à parede dos avisos."),
+            ("Estação dos Mensageiros", "Cavalos descansam atrás de divisórias de madeira, enquanto mensageiros aprendem que uma carta nunca viaja sem escolher um lado."),
+            ("Pórtico da Baixada", "O arco baixo conduz aos campos e bairros de margem. Um dique antigo sustenta a rua e uma multidão de apostas."),
+            ("Beco das Pontas", "A rua dobra depressa entre paredes próximas. Pedras de cantos diferentes trazem as mesmas marcas de cinzel, como se compartilhassem uma frase."),
+            ("Capela dos Passos Perdidos", "Viajantes deixam botas gastas e fitas de luto diante de uma imagem sem rosto. O silêncio aqui não parece vazio."),
+            ("Banhos de Vapor", "Água quente corre sob lajes rachadas, e as conversas têm a cautela de quem sabe que vapor atravessa frestas."),
+            ("Mercado das Ervas", "Cestos de folhas, fungos e sementes disputam sombra. Uma boa cura é vendida junto com três histórias duvidosas."),
+            ("Posto da Vigília Baixa", "Uma guarita voltada para o dique observa trabalhadores, barcaças e o ponto em que a água costuma mentir."),
+            ("Pátio dos Ferreiros", "Bigornas coletivas recebem martelos em turnos. A oficina pública não é bonita, mas nada nela é desperdiçado."),
+            ("Escada da Vala Antiga", "Degraus úmidos descem abaixo do nível da rua. A cidade construiu uma grade aqui; alguém a abre com frequência demais."),
+            ("Galeria da Vala", "Água escura passa por um canal de pedra anterior a qualquer mapa de Valedouro. O eco devolve palavras pela metade."),
+            ("Câmara das Comportas Mortas", "Rodízios de bronze prendem portas seladas. Nas juntas, a água deixou depósitos que brilham quando a luz vacila."),
+            ("Corredor dos Nomes Riscados", "Placas de pedra exibem nomes apagados com tanta violência que ainda parecem gritar. Uma porta sem maçaneta aguarda ao fundo."),
+            ("Porta sem Fecho", "A porta é uma única laje lisa. Não possui dobradiça, chave ou trinco; apenas uma depressão onde cabe uma mão aberta."),
+            ("Câmara da Água Guardada", "Noite adentro, a água sob a cidade revela um reservatório impossível. Símbolos de rotas esquecidas flutuam no teto úmido."),
+            ("Mirante do Dique", "Uma escada externa alcança o alto do dique. No crepúsculo, a luz mostra quais campos receberam água demais e quais receberam promessas de menos."),
+            ("Jardim da Lua Baixa", "Flores pálidas abrem entre pedras do dique apenas quando a luz é pouca. Quem colhe sem permissão costuma se perder na descida."),
         ]
-        city_exits = {index: {} for index in range(1, 25)}
+        city_exits = {index: {} for index in range(1, 49)}
         def link(a: int, direction: str, b: int) -> None:
-            reverse = {"north": "south", "south": "north", "east": "west", "west": "east"}[direction]
+            reverse = {"north": "south", "south": "north", "east": "west", "west": "east", "up": "down", "down": "up"}[direction]
             city_exits[a][direction] = r(b)
             city_exits[b][reverse] = r(a)
         link(1, "east", 2)
@@ -603,15 +627,53 @@ def make_zone(zone: int, cfg: dict) -> dict:
         link(17, "south", 18)
         link(19, "east", 20)
         link(20, "east", 24)
+        link(4, "north", 25)
+        link(25, "east", 26)
+        link(26, "south", 27)
+        link(27, "east", 28)
+        link(28, "south", 29)
+        link(15, "east", 30)
+        link(30, "east", 31)
+        link(31, "south", 32)
+        link(32, "east", 33)
+        link(33, "north", 34)
+        link(34, "west", 13)
+        link(7, "down", 35)
+        link(35, "north", 36)
+        link(35, "south", 37)
+        link(37, "east", 38)
+        link(38, "east", 40)
+        link(40, "north", 39)
+        link(39, "west", 12)
+        link(18, "east", 41)
+        link(41, "east", 42)
+        link(42, "north", 43)
+        link(43, "east", 44)
+        link(35, "east", 45)
+        link(45, "north", 46)
+        link(46, "west", 42)
+        link(12, "north", 47)
+        link(47, "north", 48)
         city_exits[6]["north"] = next_entry
         rooms = {r(index): room(zone, index, name, description, city_exits[index], cfg) for index, (name, description) in enumerate(city_rooms, start=1)}
         for index, project in {21: "second_forge", 22: "granary_annex", 23: "north_watch", 24: "route_archive"}.items():
             rooms[r(index)]["requires_project"] = project
+        rooms[r(45)]["access"] = {"kind": "passphrase", "passphrase": "o vale devolve", "hint": "As pedras do Beco das Pontas repetem: ‘o vale...’"}
+        rooms[r(46)]["access"] = {"time_phases": ["night"], "faction": "dawnwardens", "reputation_min": 10, "hint": "A água guardada só se revela a vigias juramentados sob a noite."}
+        rooms[r(47)]["access"] = {"time_phases": ["dusk"], "hint": "A escada do dique só é visível no crepúsculo."}
+        rooms[r(48)]["access"] = {"time_phases": ["night", "dawn"], "civic_policy": "granary_annex", "hint": "As flores pálidas aceitam lua ou primeira luz quando a Câmara escolhe proteger as reservas."}
         nodes[n1].update({"name": loc("registro de entregas da Cidadela"), "description": loc("Escribas registram recursos entregues, incluindo a zona de origem."), "room": r(7), "kind": "gatherable", "gather": {"enabled": False}, "aliases": ["entregas", "registro", "armazem"]})
         nodes[n2].update({"name": loc("quadro de obras públicas"), "description": loc("A prefeitura publica projetos, insumos exigidos e progresso para que os cidadãos acompanhem o que a cidade constrói."), "room": r(3), "kind": "civic_board", "gather": {"enabled": False}, "aliases": ["obras", "projetos", "quadro"]})
         nodes[station].update({"name": loc("forja da guarda"), "description": loc("Martelos partilhados atendem guarda e cidadãos; defesa também é infraestrutura."), "room": r(5), "tools_provided": ["workknife", "forge_hammer"], "tags": [station_tag, "sarn-craft", "citadel-forge"]})
+        bakery, alchemy, tavern, temple = vnum("N", zone, 4), vnum("N", zone, 5), vnum("N", zone, 6), vnum("N", zone, 7)
+        nodes.update({
+            bakery: {"vnum": bakery, "name": loc("forno das comportas"), "description": loc("O pão de cevada é assado em lotes públicos; a lista de espera revela a saúde do vale."), "room": r(27), "kind": "station", "tags": ["valedouro-bakery", "food-service"], "tools_provided": ["workknife"], "aliases": ["padeiro", "padaria", "forno"]},
+            alchemy: {"vnum": alchemy, "name": loc("bancada da nascente"), "description": loc("A bancada de Ilyon mede cada gota contra uma página de observações."), "room": r(30), "kind": "station", "tags": ["valedouro-alchemy", "alchemy-service"], "tools_provided": ["workknife"], "aliases": ["alquimista", "botica", "bancada"]},
+            tavern: {"vnum": tavern, "name": loc("quadro de rumores"), "description": loc("Rumores confiáveis custam uma caneca; os perigosos, uma pergunta bem feita."), "room": r(29), "kind": "civic_board", "gather": {"enabled": False}, "aliases": ["rumores", "taberna", "quadro"]},
+            temple: {"vnum": temple, "name": loc("braseiro dos retornos"), "description": loc("Três chamas recebem os nomes de mortos, viajantes e pessoas que ainda procuram caminho."), "room": r(16), "kind": "civic_board", "gather": {"enabled": False}, "aliases": ["templo", "braseiro", "chamas"]},
+        })
         civic_npcs = [
-            (3, "Livia Marro, prefeita de Omphália", "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento.", 3, ["alpha", "mayor", "civic"]),
+            (3, "Livia Marro, prefeita de Valedouro", "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento.", 3, ["alpha", "mayor", "civic"]),
             (4, "Orsino das Balanças", "O mestre do mercado sabe quando uma caravana atrasada é acidente e quando é recado político.", 4, ["alpha", "market", "merchant"]),
             (5, "Maela Ferralta", "A líder das guildas traz cicatrizes de forja e a paciência de quem já viu uma obra morrer por falta de um prego.", 9, ["alpha", "guild", "artisan"]),
             (6, "Capitão Varo", "O capitão conhece cada guarda e quantas coortes podem marchar sem deixar a muralha vazia.", 11, ["alpha", "guard", "commander"]),
@@ -621,13 +683,19 @@ def make_zone(zone: int, cfg: dict) -> dict:
             (10, "Patrulheira Sera", "Sera prefere perguntas a prisões e memória a boatos.", 17, ["guard", "patrol"]),
             (11, "Irmão Cael", "O guardião não oferece absolvição barata, mas sempre oferece uma chama aos que retornam.", 16, ["civilian", "faith"]),
             (12, "Davo, mestre carroceiro", "Ele distingue uma roda ruim de uma rota ruim; diz que ambas custam vidas se ignoradas.", 13, ["civilian", "caravan"]),
+            (13, "Carna Varela, padeira", "Carna assa primeiro para quem trabalha no dique e depois para quem sabe pedir sem mentir.", 27, ["civilian", "baker", "food"]),
+            (14, "Ilyon Merê, alquimista", "Ilyon não chama uma mistura de milagre até que ela sobreviva a três pacientes e uma enchente.", 30, ["civilian", "alchemist", "healer"]),
+            (15, "Sálvia do Junco, taberneira", "Ela guarda nomes em copos vazios e só os devolve quando alguém precisa reconhecer uma voz.", 29, ["civilian", "innkeeper", "trader"]),
+            (16, "Lopo, arquivista da Baixada", "Lopo trata mapas como testemunhas: todos omitem alguma coisa, mas nenhum mente sozinho.", 32, ["civilian", "scholar", "logistics"]),
+            (17, "Eça Risco, mensageira", "Eça leva cartas depressa, mas nunca sem uma cópia escondida em outra rota.", 33, ["civilian", "messenger"]),
+            (18, "Breno da Vigília", "Breno conta água, gente e flechas antes de declarar que um turno está tranquilo.", 39, ["guard", "patrol"]),
         ]
         for number, name, description, home_index, roles in civic_npcs:
             mob_vnum = vnum("M", zone, number)
             mobs[mob_vnum] = {"vnum": mob_vnum, "name": loc(name), "description": loc(description), "aliases": name.lower().replace(",", "").split(), "level": 3 if "alpha" in roles else 2, "health": 74 if "alpha" in roles else 46, "xp": 0, "aggressive": False, "is_hostile": False, "is_npc": True, "home_room": r(home_index), "civic_role": roles, "agenda": {"day": [r(home_index), r(2), r(4) if "market" in roles else r(3)], "night": [r(home_index), r(14) if "civilian" in roles else r(11)]}, "tags": ["sarn", "citadel", f"zone.{zone:02d}", *roles]}
-        spawn_entries = [{"vnum": mob_vnum, "type": "mob", "rooms": [mob["home_room"]], "qty": 1, "respawn_ticks": 40} for mob_vnum, mob in mobs.items() if "citadel" in mob.get("tags", [])] + [{"vnum": n1, "type": "node", "rooms": [r(7)], "qty": 1}, {"vnum": n2, "type": "node", "rooms": [r(3)], "qty": 1}, {"vnum": station, "type": "node", "rooms": [r(5)], "qty": 1}]
+        spawn_entries = [{"vnum": mob_vnum, "type": "mob", "rooms": [mob["home_room"]], "qty": 1, "respawn_ticks": 40} for mob_vnum, mob in mobs.items() if "citadel" in mob.get("tags", [])] + [{"vnum": n1, "type": "node", "rooms": [r(7)], "qty": 1}, {"vnum": n2, "type": "node", "rooms": [r(3)], "qty": 1}, {"vnum": station, "type": "node", "rooms": [r(5)], "qty": 1}, {"vnum": bakery, "type": "node", "rooms": [r(27)], "qty": 1}, {"vnum": alchemy, "type": "node", "rooms": [r(30)], "qty": 1}, {"vnum": tavern, "type": "node", "rooms": [r(29)], "qty": 1}, {"vnum": temple, "type": "node", "rooms": [r(16)], "qty": 1}]
     root = WORLD / "01" / "01" / "01" / f"{zone:02d}"
-    zone_name = "Omphália" if zone == 2 else cfg["name"]
+    zone_name = "Valedouro" if zone == 2 else cfg["name"]
     write_json(root / "zone.json", {"zone_path": path, "zone_name": loc(zone_name), "zone_description": loc(cfg["lore"]), "region": "Marca de Sarn", "microclimate": cfg["biome"], "spawn_rules": {"respawn_check_interval_seconds": 60, "max_entities_per_room": 10}, "spawn": spawn_entries})
     write_json(root / "rooms.json", {"zone_path": path, "zone_name": loc(zone_name), "rooms": rooms})
     write_json(root / "materials.json", {"zone_path": path, "zone_name": loc(zone_name), "materials": materials})

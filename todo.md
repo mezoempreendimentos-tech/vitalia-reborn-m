@@ -140,3 +140,13 @@
 - [x] Estender o smoke multiplayer para confirmar o comando `cidade` e a telemetria `systems.citadel`.
 - [x] Integrar Athena e NPCs de Omphália aos eventos cívicos e às agendas declaradas no runtime.
 - [x] Adicionar regressão de efeito jogável sobre posição e intenção de NPC cívico real de Omphália.
+- [x] Definir o lore fundador, a geografia, as instituições e a identidade popular de Valedouro antes do rebatismo técnico.
+- [x] Projetar eventos cívicos recorrentes e arcos de crise derivados da economia, governo, obras e fronteiras de Valedouro.
+- [x] Validar a direção narrativa de Valedouro com o usuário antes de alterar nomes, descrições, telemetria e documentação do mundo.
+- [x] Projetar uma topologia urbana de Valedouro com no mínimo quarenta salas, distritos e conexões bidirecionais coerentes.
+- [x] Criar serviços urbanos concretos de praça, templo, guildas, tavernas, ruas, comércios, forja, alquimista e padeiro.
+- [x] Implementar segredos urbanos acessíveis por senha, hora, reputação, obra e decisões cívicas sem quebrar os VNUMs canônicos.
+- [x] Validar em testes e smoke a navegação, os bloqueios e os segredos da cidade expandida de Valedouro.
+- [x] Implementar ao menos um segredo de Valedouro condicionado à reputação de facção da personagem, com regressão.
+- [x] Implementar ao menos um segredo de Valedouro condicionado à decisão cívica persistida, com regressão.
+- [x] Impedir que fuga, olhar e movimento contornem quaisquer condições de acesso de Valedouro.

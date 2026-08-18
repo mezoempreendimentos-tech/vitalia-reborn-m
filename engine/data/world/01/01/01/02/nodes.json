@@ -1,8 +1,8 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Omphália",
-    "en": "Omphália"
+    "pt": "Valedouro",
+    "en": "Valedouro"
   },
   "nodes": {
     "N010101020001": {
@@ -97,6 +97,102 @@
         "oficina",
         "bancada",
         "portão de brasa"
+      ],
+      "current_resource": 100
+    },
+    "N010101020004": {
+      "vnum": "N010101020004",
+      "name": {
+        "pt": "forno das comportas",
+        "en": "forno das comportas"
+      },
+      "description": {
+        "pt": "O pão de cevada é assado em lotes públicos; a lista de espera revela a saúde do vale.",
+        "en": "O pão de cevada é assado em lotes públicos; a lista de espera revela a saúde do vale."
+      },
+      "room": "R010101020027",
+      "kind": "station",
+      "tags": [
+        "valedouro-bakery",
+        "food-service"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "aliases": [
+        "padeiro",
+        "padaria",
+        "forno"
+      ],
+      "current_resource": 100
+    },
+    "N010101020005": {
+      "vnum": "N010101020005",
+      "name": {
+        "pt": "bancada da nascente",
+        "en": "bancada da nascente"
+      },
+      "description": {
+        "pt": "A bancada de Ilyon mede cada gota contra uma página de observações.",
+        "en": "A bancada de Ilyon mede cada gota contra uma página de observações."
+      },
+      "room": "R010101020030",
+      "kind": "station",
+      "tags": [
+        "valedouro-alchemy",
+        "alchemy-service"
+      ],
+      "tools_provided": [
+        "workknife"
+      ],
+      "aliases": [
+        "alquimista",
+        "botica",
+        "bancada"
+      ],
+      "current_resource": 100
+    },
+    "N010101020006": {
+      "vnum": "N010101020006",
+      "name": {
+        "pt": "quadro de rumores",
+        "en": "quadro de rumores"
+      },
+      "description": {
+        "pt": "Rumores confiáveis custam uma caneca; os perigosos, uma pergunta bem feita.",
+        "en": "Rumores confiáveis custam uma caneca; os perigosos, uma pergunta bem feita."
+      },
+      "room": "R010101020029",
+      "kind": "civic_board",
+      "gather": {
+        "enabled": false
+      },
+      "aliases": [
+        "rumores",
+        "taberna",
+        "quadro"
+      ],
+      "current_resource": 100
+    },
+    "N010101020007": {
+      "vnum": "N010101020007",
+      "name": {
+        "pt": "braseiro dos retornos",
+        "en": "braseiro dos retornos"
+      },
+      "description": {
+        "pt": "Três chamas recebem os nomes de mortos, viajantes e pessoas que ainda procuram caminho.",
+        "en": "Três chamas recebem os nomes de mortos, viajantes e pessoas que ainda procuram caminho."
+      },
+      "room": "R010101020016",
+      "kind": "civic_board",
+      "gather": {
+        "enabled": false
+      },
+      "aliases": [
+        "templo",
+        "braseiro",
+        "chamas"
       ],
       "current_resource": 100
     }

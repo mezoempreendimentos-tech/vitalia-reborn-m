@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from yggdrasil import component as component_mod
 from yggdrasil import position as position_mod
 from commands.registry import CommandRegistry
+from shared.live_state import load_json
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -31,8 +32,15 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         if not target_vnum:
             await session.write_line(session.t("move.cant"))
             return
-        if not session._room_loader.is_available(target_vnum):
-            await session.write_line(session._room_loader.unavailable_reason(target_vnum))
+        phase = str(session._tag_store.get("WORLD", "kairos.phase", "dawn"))
+        unlocked = getattr(session, "_secret_passages", set())
+        reputation = load_json("tyr/reputation.json", {}).get(session.entity_id, {})
+        civic_state = load_json("citadel/sarn.json", {})
+        allowed, reason = session._room_loader.access_status(
+            target_vnum, phase=phase, unlocked=unlocked, reputation=reputation, civic_state=civic_state
+        )
+        if not allowed:
+            await session.write_line(reason)
             return
         session.current_room = target_vnum
         position_mod.set_position(session._tag_store, session.entity_id, target_vnum, tick=0)
@@ -58,7 +66,16 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             leave_combat(session._tag_store, session.entity_id)
             await session.write_line(session.t("flee.success"))
             room = session._room_loader.get(session.current_room)
-            exits = session._room_loader.available_exits(room) if room else {}
+            phase = str(session._tag_store.get("WORLD", "kairos.phase", "dawn"))
+            unlocked = getattr(session, "_secret_passages", set())
+            reputation = load_json("tyr/reputation.json", {}).get(session.entity_id, {})
+            civic_state = load_json("citadel/sarn.json", {})
+            exits = {
+                direction: target for direction, target in session._room_loader.available_exits(room).items()
+                if session._room_loader.access_status(
+                    target, phase=phase, unlocked=unlocked, reputation=reputation, civic_state=civic_state
+                )[0]
+            } if room else {}
             if exits:
                 chosen = random.choice(list(exits.keys()))
                 target_vnum = exits[chosen]

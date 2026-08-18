@@ -17,19 +17,28 @@
 | `0.7.0-sarn-world-reconstruction` | 2026-08-17 | `862ffdbb` | Cartografia VNUM, vinte zonas, economia regional e smoke reconstruídos. |
 | `0.7.1-global-crafting` | 2026-08-17 | `6c240635` | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
 | `0.7.2-recipe-vnums-styles` | 2026-08-17 | `27f14305` | Receitas por VNUM, cobertura de objetos fabricáveis e estilos de forja. |
-| `0.8.0-omphalia` | 2026-08-17 | `a registrar` | Omphália, cidade-base viva com logística, Alphas, obras e estado regional persistente. |
+| `0.8.0-omphalia` | 2026-08-17 | `2ce95076` | Cidade-base viva inicial com logística, Alphas, obras e estado regional persistente. |
+| `0.9.0-valedouro` | 2026-08-17 | `a registrar` | Rebatismo público, 48 salas, serviços urbanos e segredos por senha e Kairós. |
+
+## `0.9.0-valedouro` — a cidade do dique
+
+**Identidade e mapa.** A antiga cidade-base recebeu sua identidade pública definitiva: **Valedouro**, uma comunidade erguida sobre um dique e a Vala Antiga. A zona `01/01/01/02` cresceu de 24 para **48 salas** sem abandonar a hierarquia VNUM. Praça, câmara, guildas, templo, estalagem, padaria, botica, forja, alfaiataria, feira, tribunal, docas, banhos e vias de bairro formam uma malha jogável; o Portão do Dique permanece como retorno público.
+
+**Segredos jogáveis.** A expansão não usa atalhos de conteúdo em runtime. Salas secretas declaram requisitos: a Porta sem Fecho exige a frase `o vale devolve`; a Câmara da Água Guardada exige noite e reputação mínima `10` com os Guardiões da Aurora; o Mirante do Dique abre ao crepúsculo; e o Jardim da Lua Baixa requer madrugada ou noite, além da política cívica de ampliar os celeiros. `RoomLoader`, movimento, fuga e `olhar` aplicam o mesmo contrato, filtrando saída, recusando acesso e preservando a descoberta no estado da sessão.
+
+**Validação.** A bateria aprovou **30 regressões Python**, incluindo a malha de 48 salas e acessos por obra, senha, horário, reputação e decisão cívica, além do smoke multiplayer de duas identidades. A aplicação web aprovou checagem TypeScript, **16 testes Vitest** e build de produção.
 
 ## `0.8.0-omphalia` — o Umbigo do Mundo
 
-**Cidade e simulação.** A zona pública `01/01/01/02` foi reconstruída como **Omphália**, a cidade-base da Marca de Sarn. Seus 24 ambientes conectam o Portão do Eixo, Praça do Eixo Vivo, Fórum das Lanternas, Mercado das Sete Medidas, Rua dos Ofícios, instituições cívicas, bairros, docas e passagens regionais. Doze NPCs cívicos ocupam papéis de guarda, comércio, guildas, transporte, culto e governo; a prefeita Livia Marro, o mercador Orsino e a mestra Maela são candidatos e lideranças reais do estado urbano, não decoração estática.
+**Cidade e simulação.** A zona pública `01/01/01/02` foi reconstruída como a cidade-base da Marca de Sarn. Sua primeira versão conectava Portão do Eixo, Praça, Fórum, Mercado, Rua dos Ofícios, instituições cívicas, bairros, docas e passagens regionais. Doze NPCs cívicos ocupam papéis de guarda, comércio, guildas, transporte, culto e governo; a prefeita Livia Marro, o mercador Orsino e a mestra Maela são candidatos e lideranças reais do estado urbano, não decoração estática.
 
 **Estado cívico e mundo vivo.** O novo motor técnico `citadel` processa consumo de alimentos, remessas de caravanas, escassez e preço, seleção de obras, eleição de Alphas, relações regionais e mobilização de hordas agregadas. O estado da cidade reside em `engine/live/citadel/sarn.json`, com escrita atômica, relógio cívico e recuperação determinística por `last_processed_at`: o mundo evolui enquanto o servidor local está ligado e recompõe os pulsos transcorridos quando o notebook volta a executar o núcleo. Essa estratégia não exige hospedagem externa nem simula milhares de entidades individuais para representar uma campanha regional.
 
 **Interface e operação.** O terminal recebe `cidade [status|recursos|lideres|obras|governo|rotas|entregar <VNUM> [qtd]]`; o frame `AET_STATUS` ganhou `systems.citadel`; e a aba **Cidadela** do cliente mostra população, governo, estoques, obras, fronteiras e campanha. A estação `sarn-station-02` permanece na Rua dos Ofícios (`R010101020005`), de modo que receitas do kit de vigia e da espada longa continuam fabricáveis no percurso inicial.
 
-**Integração posterior ao núcleo urbano.** O carregador de salas agora transforma obras concluídas em acessos realmente jogáveis: as fundações de quatro serviços possuem `requires_project`, não aparecem como saída antes da conclusão e são liberadas sem criar VNUMs em runtime. Citadel também registra rotinas públicas de guarda, mercado e guildas, além de responder a entrega, ataque, morte e conclusão de quest em Omphália. A documentação explicita a divisão com Athena, Interactions, Midas, Týr e Moiras.
+**Integração posterior ao núcleo urbano.** O carregador de salas agora transforma obras concluídas em acessos realmente jogáveis: as fundações de quatro serviços possuem `requires_project`, não aparecem como saída antes da conclusão e são liberadas sem criar VNUMs em runtime. Citadel também registra rotinas públicas de guarda, mercado e guildas, além de responder a entrega, ataque, morte e conclusão de quest na cidade. A documentação explicita a divisão com Athena, Interactions, Midas, Týr e Moiras.
 
-**Validação.** A entrega aprovou **29 regressões Python**, incluindo logística, obras, eleição Alpha, horda, recuperação offline, resposta a eventos, bloqueio/desbloqueio de movimento e deslocamento/resposta de NPC cívico real; o smoke de duas identidades percorre Omphália, consulta `cidade`, confirma `systems.citadel`, fabrica na Rua dos Ofícios e preserva a concorrência do mundo `asyncio`. A camada web também aprovou **16 testes Vitest**, checagem TypeScript e build de produção.
+**Validação.** A entrega aprovou **29 regressões Python**, incluindo logística, obras, eleição Alpha, horda, recuperação offline, resposta a eventos, bloqueio/desbloqueio de movimento e deslocamento/resposta de NPC cívico real; o smoke de duas identidades consulta `cidade`, confirma `systems.citadel`, fabrica na Rua dos Ofícios e preserva a concorrência do mundo `asyncio`. A camada web também aprovou **16 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `0.7.2-recipe-vnums-styles` — receitas canônicas e estilos de forja
 

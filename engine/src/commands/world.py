@@ -103,6 +103,27 @@ def register(registry: Any, host: Any = None) -> None:
         labels = {"dawn": "aurora", "day": "dia", "dusk": "crepúsculo", "night": "noite"}
         await session.write_line(f"Kairós marca {labels.get(str(phase), str(phase))} sobre Aethernus.")
 
+    async def whisper(session: Any, args: list[str]) -> None:
+        """Experimenta uma senha em passagens adjacentes declaradas no mapa."""
+        phrase = " ".join(args).strip().casefold()
+        if not phrase:
+            await session.write_line("Uso: sussurrar <frase>. Algumas pedras de Valedouro escutam melhor do que portas.")
+            return
+        room = session._room_loader.get(session.current_room) or {}
+        for target in room.get("exits", {}).values():
+            target_room = session._room_loader.get(target) or {}
+            access = target_room.get("access", {})
+            expected = str(access.get("passphrase", "")).casefold() if isinstance(access, dict) else ""
+            if expected and phrase == expected:
+                unlocked = getattr(session, "_secret_passages", None)
+                if unlocked is None:
+                    unlocked = set()
+                    session._secret_passages = unlocked
+                unlocked.add(target)
+                await session.write_line("A pedra responde com um estalo baixo. Uma passagem antes invisível aceita seus passos.")
+                return
+        await session.write_line("Nada responde. Talvez a frase pertença a outra pedra — ou a outro tempo.")
+
     async def city(session: Any, args: list[str]) -> None:
         from yggdrasil.inventory import Inventory
         citadel = host.get("citadel") if host else None
@@ -183,4 +204,5 @@ def register(registry: Any, host: Any = None) -> None:
     registry.register("pledge", pledge, aliases=["jurar", "juramento"], domain="world")
     registry.register("mutations", mutations, aliases=["mutações", "mutacoes"], domain="world")
     registry.register("time", world_time, aliases=["hora", "tempo", "kairos"], domain="world")
+    registry.register("whisper", whisper, aliases=["sussurrar", "sussurra", "senha", "dizer baixo"], domain="world")
     registry.register("city", city, aliases=["cidade", "cidadela", "sarn"], domain="world")

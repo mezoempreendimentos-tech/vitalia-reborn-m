@@ -7,7 +7,7 @@ Este diretório concentra a documentação do produto web e separa arquitetura, 
 | Releases | [Changelog](changelog.md) | Histórico detalhado dos checkpoints e marcos arquiteturais recentes. |
 | Arquitetura | [Experiência web](architecture/web-experience.md) | Relação entre OAuth, bridge Node.js, WebSocket, terminal e núcleo Python; consulte também o [guia operacional do núcleo](../engine/docs/development.md). |
 | Gameplay | [Círculos cooperativos](gameplay/cooperative-parties.md) | Grupos, liderança, contratos compartilhados e regras de resgate. |
-| Mundo vivo | [Omphália](../engine/docs/design/cidadela-viva.md) | Cidade-base, logística, Alphas, obras, relações regionais e recuperação local determinística. |
+| Mundo vivo | [Valedouro](../engine/docs/design/cidadela-viva.md) | Cidade-base de 48 salas, logística, Alphas, obras, segredos condicionais e recuperação local determinística. |
 | Validação | [Criação e grupos](validation/character-and-party-flows.md) | Evidências responsivas e de protocolo para criação, vocação e cooperação. |
 | Validação | [Painéis](validation/panels.md) | Inspeção visual de vocação, contratos e placar. |
 

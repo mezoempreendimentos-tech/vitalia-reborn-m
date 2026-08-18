@@ -204,16 +204,16 @@ def main() -> None:
             clients.append(first)
             second, second_output = open_player("PWEB0000000002", "Boreal", "silvano", "arcanist")
             clients.append(second)
-            if "Cratera de Khar" not in first_output or "Portão do Eixo" not in second_output:
+            if "Cratera de Khar" not in first_output or "Portão do Dique" not in second_output:
                 raise AssertionError(f"As sessões não iniciaram nas salas esperadas da cartografia reconstruída. primeira={first_output!r} segunda={second_output!r}")
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
             if '"citadel"' not in second_output or '"cityId":"omphalia"' not in second_output:
-                raise AssertionError(f"A telemetria cívica de Omphália não foi enviada à sessão web: {second_output!r}")
+                raise AssertionError(f"A telemetria cívica de Valedouro não foi enviada à sessão web: {second_output!r}")
 
             city_output = send_commands(second, "cidade status", "cidade obras")
-            for expected in ("Omphália", "prefeita", "Segunda forja comunal"):
+            for expected in ("Valedouro", "prefeita", "Segunda forja comunal"):
                 if expected not in city_output:
                     raise AssertionError(f"O comando cidade não expôs o estado urbano esperado {expected!r}: {city_output!r}")
 
@@ -236,7 +236,7 @@ def main() -> None:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
 
             # O percurso acima termina na Rua dos Ofícios, que abriga a forja
-            # comunal de Omphália. Não retornamos ao portão antes de fabricar.
+            # comunal de Valedouro. Não retornamos ao portão antes de fabricar.
             craft_output = ""
             # A perícia tem uma rolagem legítima; falhas devolvem os materiais.
             # Cada receita é repetida de forma limitada para que o smoke cubra

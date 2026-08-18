@@ -57,13 +57,13 @@ Aliases em **inglês** (`look`, `north`, `attack`, `gather`, `cast`, ...) també
 
 ## Estado atual do projeto
 
-- **20 zonas públicas** em `data/world/`, com transições bidirecionais; Omphália (`01/01/01/02`) reúne 24 salas urbanas. O Limbo (`01/01/01/01`) é exclusivo para ensaio; o spawn público é `R010101020001` (Portão do Eixo).
+- **20 zonas públicas** em `data/world/`, com transições bidirecionais; Valedouro (`01/01/01/02`) reúne 48 salas urbanas, serviços e passagens condicionais. O Limbo (`01/01/01/01`) é exclusivo para ensaio; o spawn público é `R010101020001` (Portão do Dique).
 - **15 motores configurados**: Tlaloc, Ares, Izanami, Interactions, Angra, Hermes, Hécate, Jordh, Kairós, Midas, Moiras, Athena, Týr, Kali e Citadel.
 - **Sessão persistente**: `PlayerSession` restaura posição, tags, herança, vocação e árvore de habilidades usando `shared.live_state`; a escrita é atômica em `live/players/`.
 - **Integração web**: Manus OAuth → bridge Node.js → Telnet interno → frame OSC de status → terminal e painéis React. A bridge usa a porta interna `4010`; o núcleo isolado preserva o padrão `4000`.
 - **Progressão**: heranças, vocações, curva de XP, treino com recarga e nós de vocação desbloqueados por proficiência.
 - **Recompensas**: Athena gera caçadores e provas; contratos e grupos cooperativos são protegidos no servidor web e refletem as provas do mundo.
-- **Omphália viva**: o motor Citadel mantém estoques, consumo, caravanas, escassez, obras, Alphas, relações e hordas agregadas em `live/citadel/sarn.json`; a recuperação local por `last_processed_at` recompõe o período offline de forma determinística.
+- **Valedouro vivo**: o motor Citadel mantém estoques, consumo, caravanas, escassez, obras, Alphas, relações e hordas agregadas em `live/citadel/sarn.json`; a recuperação local por `last_processed_at` recompõe o período offline de forma determinística. Portas usam requisitos declarativos de obra, senha e fase de Kairós.
 - **Pipeline de morte completa**: dano → `death` event → corpse + soul + ghost.
 - **Pipeline de gather/craft**: node → coleta → inventário → recipe → output (com skill check + per-slot weight + quality_bonus).
 - **Pipeline de magia (Hécate)**: codex scroll → study → aprende verb/element/adverb/fusion → catalisador consome → cast ignis → spell_cast event → Ares aplica damage + DoT/buff.
@@ -72,7 +72,7 @@ Aliases em **inglês** (`look`, `north`, `attack`, `gather`, `cast`, ...) també
 - **Hermes completo**: 10 canais (say/tell/reply/gossip/whisper/shout/holler/grats/gemote/ask) + 8 toggles + mail (correio offline com expiração) + language (barreiras de compreensão) + messenger (courier NPC abstrato).
 - **Sistema de cores ANSI** (24 cores): mobs em vermelho, nodes em ciano, items em branco, exits em azul, headers em bold. Toggle `nocolor` desativa.
 - **Telnet puro** (sem dependência externa).
-- **Validação atual**: 29 testes de regressão do núcleo em `engine/tests/test_world_expansion.py` e smoke multiplayer de duas identidades em `scripts/smoke_multiplayer.py`.
+- **Validação atual**: 30 testes de regressão do núcleo em `engine/tests/test_world_expansion.py` e smoke multiplayer de duas identidades em `scripts/smoke_multiplayer.py`.
 
 ---
 
@@ -83,7 +83,7 @@ O índice completo está em [`docs/README.md`](docs/README.md). Os pontos de par
 - **[`docs/architecture.md`](docs/architecture.md)** — o "porquê". Visão, pilares, topologia, VNUM, runtime, eventos, decisões e glossário. **Leia primeiro.**
 - **[`docs/development.md`](docs/development.md)** — o "como". Guia do dev, testes, i18n, anti-patterns, cores, Hermes e Hécate.
 - **[`docs/quality/engine-coverage.md`](docs/quality/engine-coverage.md)** — a cobertura e a responsabilidade efetiva dos motores.
-- **[`docs/design/cidadela-viva.md`](docs/design/cidadela-viva.md)** — Omphália: cidade-base, governo, economia, obras, relações e recuperação offline.
+- **[`docs/design/cidadela-viva.md`](docs/design/cidadela-viva.md)** — Valedouro: cidade-base, governo, economia, obras, segredos, relações e recuperação offline.
 - **`README.md`** — este arquivo. Como subir e jogar.
 - **`pyproject.toml`** — configuração Python, versão e dependências.
 - **`main.py`** — ponto de entrada.
@@ -117,7 +117,7 @@ Aethernus - Minimax/
 │   │   ├── athena/        # IA de NPC e caçadores
 │   │   ├── tyr/           # facções e reputação
 │   │   ├── kali/          # mutações com expiração
-│   │   └── citadel/       # simulação cívica de Omphália
+│   │   └── citadel/       # simulação cívica de Valedouro
 │   ├── session/           # PlayerSession
 │   └── shared/            # cross-engine utils (reservado)
 ├── data/
@@ -126,7 +126,7 @@ Aethernus - Minimax/
 │   ├── hecate/            # data files do motor de magia (elements, adverbs, effects)
 │   └── i18n/              # pt_manifest.json (fonte canônica PT-BR, 301 keys)
 ├── scripts/               # sync_translations.py (JSON → player.py)
-├── tests/                 # test_world_expansion.py (29 regressões do núcleo atual)
+├── tests/                 # test_world_expansion.py (30 regressões do núcleo atual)
 ├── tools/                 # scripts utilitários (verify, transcoder, run_dev_server, run_race)
 ├── _archive/              # tentativas anteriores (não usar)
 │   ├── v0.1-failed/       # Vitalia Reborn (DikuMUD/Circle port)

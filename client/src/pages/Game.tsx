@@ -206,11 +206,11 @@ function CitadelPanel({ status }: { status: MudStatus | null }) {
   const relations = Object.entries(citadel?.relations ?? {}).filter(([id]) => id !== "omphalia" && id !== "cidadela_de_sarn");
   const campaign = citadel?.campaign;
   if (!citadel?.cycle) {
-    return <div className="empty-panel"><Landmark size={18} /><span>Omphália se revelará quando o vínculo receber o próximo pulso do mundo.</span></div>;
+    return <div className="empty-panel"><Landmark size={18} /><span>Valedouro se revelará quando o vínculo receber o próximo pulso do mundo.</span></div>;
   }
   return (
     <div className="space-y-5">
-      <div><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> {citadel.name?.toUpperCase() ?? "OMPHÁLIA"}</p><p className="mt-2 text-xs leading-5 text-slate-500">O Umbigo do Mundo: uma cidade que consome, negocia, delibera e guarda seus próprios limites.</p></div>
+      <div><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> {citadel.name?.toUpperCase() ?? "VALEDOURO"}</p><p className="mt-2 text-xs leading-5 text-slate-500">A cidade do dique: uma cidade que consome, negocia, delibera e guarda seus próprios limites.</p></div>
       <div className="grid grid-cols-2 gap-2">
         <div className="stat-cell"><span>CICLO</span><strong>{citadel.cycle}</strong></div>
         <div className="stat-cell"><span>MORAL</span><strong>{citadel.population?.morale ?? "—"}</strong></div>

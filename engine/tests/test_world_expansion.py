@@ -114,7 +114,7 @@ class WorldExpansionTests(unittest.TestCase):
                 self.assertTrue(all(not entry.get("allowed_vnums") for entry in recipe["inputs"]))
                 self.assertIn(recipe["default_style"], recipe["styles"])
             if root.name == "02":
-                self.assertGreaterEqual(len(json.loads((root / "rooms.json").read_text(encoding="utf-8"))["rooms"]), 24)
+                self.assertGreaterEqual(len(json.loads((root / "rooms.json").read_text(encoding="utf-8"))["rooms"]), 48)
                 sword = recipes["E010101020002"]
                 self.assertEqual([5, 1, 1, 1], [entry["qty"] for entry in sword["inputs"]])
                 self.assertEqual(["metal", "wood", "leather", "gem"], [entry["category"] for entry in sword["inputs"]])
@@ -144,7 +144,7 @@ class WorldExpansionTests(unittest.TestCase):
         recipe_loader = RecipeLoader(data_root)
 
         self.assertIn("01/01/01/21", manifest.all_zones())
-        self.assertEqual("Portão do Eixo", room_loader.get("R010101020001")["name"]["pt"])
+        self.assertEqual("Portão do Dique", room_loader.get("R010101020001")["name"]["pt"])
         self.assertEqual(
             ["N010101210001"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
@@ -723,6 +723,27 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertTrue(loader.is_available("R010101020021"))
         asyncio.run(registry.dispatch(session, "ir east"))
         self.assertEqual("R010101020021", session.current_room)
+
+    def test_valedouro_exige_senha_e_horario_para_seus_segredos(self) -> None:
+        loader = RoomLoader(ENGINE_ROOT / "data")
+        secret, night_chamber = "R010101020045", "R010101020046"
+        overlook, moon_garden = "R010101020047", "R010101020048"
+
+        allowed, reason = loader.access_status(secret, phase="day", unlocked=set())
+        self.assertFalse(allowed)
+        self.assertIn("frase", reason)
+        self.assertTrue(loader.access_status(secret, phase="day", unlocked={secret})[0])
+        self.assertFalse(loader.access_status(night_chamber, phase="night", unlocked={secret})[0])
+        self.assertIn("facção", loader.access_status(night_chamber, phase="night", unlocked={secret})[1])
+        wardens = {"dawnwardens": 10}
+        self.assertFalse(loader.access_status(night_chamber, phase="day", unlocked={secret}, reputation=wardens)[0])
+        self.assertTrue(loader.access_status(night_chamber, phase="night", unlocked={secret}, reputation=wardens)[0])
+        self.assertFalse(loader.access_status(overlook, phase="day", unlocked=set())[0])
+        self.assertTrue(loader.access_status(overlook, phase="dusk", unlocked=set())[0])
+        civic_state = {"policy": {"priority": "granary_annex"}}
+        self.assertFalse(loader.access_status(moon_garden, phase="dawn", unlocked=set())[0])
+        self.assertIn("Câmara", loader.access_status(moon_garden, phase="dawn", unlocked=set())[1])
+        self.assertTrue(loader.access_status(moon_garden, phase="dawn", unlocked=set(), civic_state=civic_state)[0])
 
 
 if __name__ == "__main__":

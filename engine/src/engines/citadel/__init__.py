@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Simulação agregada e persistente de Omphália, o Umbigo do Mundo.
+"""Simulação agregada e persistente de Valedouro, a cidade do dique.
 
 O motor não cria milhares de entidades de combate. Ele mantém população, estoques,
 obras e forças como unidades agregadas; NPCs individuais continuam sob Athena.
@@ -16,7 +16,7 @@ from shared.live_state import load_json, save_json
 DEFAULT_STATE: dict[str, Any] = {
     "schema_version": 2,
     "city_id": "omphalia",
-    "name": "Omphália",
+    "name": "Valedouro",
     "last_processed_at": 0,
     "last_world_tick": 0,
     "cycle": 0,
@@ -105,7 +105,7 @@ class Engine:
         if elapsed_cycles:
             for _ in range(elapsed_cycles):
                 self._advance_cycle(offline=True)
-            self._event("offline_recovery", f"Omphália recompôs {elapsed_cycles} ciclo(s) locais enquanto o mundo esteve desligado.")
+            self._event("offline_recovery", f"Valedouro recompôs {elapsed_cycles} ciclo(s) locais enquanto o mundo esteve desligado.")
         self._state["last_processed_at"] = now
         self._persist()
 
@@ -121,7 +121,7 @@ class Engine:
     async def on_event(self, event: dict[str, Any]) -> None:
         """Converte acontecimentos locais em respostas cívicas agregadas.
 
-        Athena continua controlando indivíduos, mas Omphália registra qual
+        Athena continua controlando indivíduos, mas Valedouro registra qual
         autoridade reagiu e ajusta o estado coletivo. O filtro de origem evita
         que os eventos emitidos pelo próprio motor realimentem a cidade.
         """
@@ -181,14 +181,14 @@ class Engine:
 
     def deposit(self, category: str, quantity: int, source: str) -> tuple[bool, str]:
         if quantity <= 0 or category not in self._state["stocks"]:
-            return False, "Omphália não possui armazém para esse tipo de recurso."
+            return False, "Valedouro não possui armazém para esse tipo de recurso."
         stock = self._state["stocks"][category]
         stock["amount"] = int(stock.get("amount", 0)) + quantity
         origins = stock.setdefault("origins", {})
         origins[source] = int(origins.get(source, 0)) + quantity
-        self._event("delivery", f"Os armazéns de Omphália receberam {quantity} unidade(s) de {category} de {source}.")
+        self._event("delivery", f"Os armazéns de Valedouro receberam {quantity} unidade(s) de {category} de {source}.")
         self._persist()
-        return True, f"Omphália registra {quantity} unidade(s) de {category} vindas de {source}."
+        return True, f"Valedouro registra {quantity} unidade(s) de {category} vindas de {source}."
 
     def _advance_cycle(self, offline: bool) -> None:
         state = self._state
@@ -324,7 +324,7 @@ class Engine:
         elif campaign.get("status") == "mobilized" and tension < 55:
             campaign.update({"status": "withdrawn", "objective": "diplomatic_settlement", "committed_units": 0})
             defense["horde_units"] = 0
-            self._event("campaign_withdrawn", f"A tensão com {target} cedeu; a horda retornou a Omphália sem iniciar cerco.")
+            self._event("campaign_withdrawn", f"A tensão com {target} cedeu; a horda retornou a Valedouro sem iniciar cerco.")
 
     def _hold_election(self) -> None:
         morale = int(self._state["population"]["morale"])
@@ -390,7 +390,7 @@ class Engine:
     def _migrate_legacy_identity(self) -> None:
         """Preserva o salvamento local anterior, trocando somente os rótulos públicos."""
         self._state["city_id"] = "omphalia"
-        self._state["name"] = "Omphália"
+        self._state["name"] = "Valedouro"
         relations = self._state.setdefault("relations", {})
         legacy_home = relations.pop("cidadela_de_sarn", None)
         relations["omphalia"] = legacy_home or {"stance": "home", "trust": 100, "trade": 0, "tension": 0}

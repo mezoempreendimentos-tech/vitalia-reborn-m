@@ -1,8 +1,8 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Omphália",
-    "en": "Omphália"
+    "pt": "Valedouro",
+    "en": "Valedouro"
   },
   "mobs": {
     "M010101020001": {
@@ -62,8 +62,8 @@
     "M010101020003": {
       "vnum": "M010101020003",
       "name": {
-        "pt": "Livia Marro, prefeita de Omphália",
-        "en": "Livia Marro, prefeita de Omphália"
+        "pt": "Livia Marro, prefeita de Valedouro",
+        "en": "Livia Marro, prefeita de Valedouro"
       },
       "description": {
         "pt": "A prefeita escuta como quem soma dívidas: com atenção, mas sem prometer que todas cabem no mesmo orçamento.",
@@ -74,7 +74,7 @@
         "marro",
         "prefeita",
         "de",
-        "omphália"
+        "valedouro"
       ],
       "level": 3,
       "health": 74,
@@ -514,6 +514,286 @@
         "zone.02",
         "civilian",
         "caravan"
+      ]
+    },
+    "M010101020013": {
+      "vnum": "M010101020013",
+      "name": {
+        "pt": "Carna Varela, padeira",
+        "en": "Carna Varela, padeira"
+      },
+      "description": {
+        "pt": "Carna assa primeiro para quem trabalha no dique e depois para quem sabe pedir sem mentir.",
+        "en": "Carna assa primeiro para quem trabalha no dique e depois para quem sabe pedir sem mentir."
+      },
+      "aliases": [
+        "carna",
+        "varela",
+        "padeira"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020027",
+      "civic_role": [
+        "civilian",
+        "baker",
+        "food"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020027",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020027",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "baker",
+        "food"
+      ]
+    },
+    "M010101020014": {
+      "vnum": "M010101020014",
+      "name": {
+        "pt": "Ilyon Merê, alquimista",
+        "en": "Ilyon Merê, alquimista"
+      },
+      "description": {
+        "pt": "Ilyon não chama uma mistura de milagre até que ela sobreviva a três pacientes e uma enchente.",
+        "en": "Ilyon não chama uma mistura de milagre até que ela sobreviva a três pacientes e uma enchente."
+      },
+      "aliases": [
+        "ilyon",
+        "merê",
+        "alquimista"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020030",
+      "civic_role": [
+        "civilian",
+        "alchemist",
+        "healer"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020030",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020030",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "alchemist",
+        "healer"
+      ]
+    },
+    "M010101020015": {
+      "vnum": "M010101020015",
+      "name": {
+        "pt": "Sálvia do Junco, taberneira",
+        "en": "Sálvia do Junco, taberneira"
+      },
+      "description": {
+        "pt": "Ela guarda nomes em copos vazios e só os devolve quando alguém precisa reconhecer uma voz.",
+        "en": "Ela guarda nomes em copos vazios e só os devolve quando alguém precisa reconhecer uma voz."
+      },
+      "aliases": [
+        "sálvia",
+        "do",
+        "junco",
+        "taberneira"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020029",
+      "civic_role": [
+        "civilian",
+        "innkeeper",
+        "trader"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020029",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020029",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "innkeeper",
+        "trader"
+      ]
+    },
+    "M010101020016": {
+      "vnum": "M010101020016",
+      "name": {
+        "pt": "Lopo, arquivista da Baixada",
+        "en": "Lopo, arquivista da Baixada"
+      },
+      "description": {
+        "pt": "Lopo trata mapas como testemunhas: todos omitem alguma coisa, mas nenhum mente sozinho.",
+        "en": "Lopo trata mapas como testemunhas: todos omitem alguma coisa, mas nenhum mente sozinho."
+      },
+      "aliases": [
+        "lopo",
+        "arquivista",
+        "da",
+        "baixada"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020032",
+      "civic_role": [
+        "civilian",
+        "scholar",
+        "logistics"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020032",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020032",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "scholar",
+        "logistics"
+      ]
+    },
+    "M010101020017": {
+      "vnum": "M010101020017",
+      "name": {
+        "pt": "Eça Risco, mensageira",
+        "en": "Eça Risco, mensageira"
+      },
+      "description": {
+        "pt": "Eça leva cartas depressa, mas nunca sem uma cópia escondida em outra rota.",
+        "en": "Eça leva cartas depressa, mas nunca sem uma cópia escondida em outra rota."
+      },
+      "aliases": [
+        "eça",
+        "risco",
+        "mensageira"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020033",
+      "civic_role": [
+        "civilian",
+        "messenger"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020033",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020033",
+          "R010101020014"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "civilian",
+        "messenger"
+      ]
+    },
+    "M010101020018": {
+      "vnum": "M010101020018",
+      "name": {
+        "pt": "Breno da Vigília",
+        "en": "Breno da Vigília"
+      },
+      "description": {
+        "pt": "Breno conta água, gente e flechas antes de declarar que um turno está tranquilo.",
+        "en": "Breno conta água, gente e flechas antes de declarar que um turno está tranquilo."
+      },
+      "aliases": [
+        "breno",
+        "da",
+        "vigília"
+      ],
+      "level": 2,
+      "health": 46,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020039",
+      "civic_role": [
+        "guard",
+        "patrol"
+      ],
+      "agenda": {
+        "day": [
+          "R010101020039",
+          "R010101020002",
+          "R010101020003"
+        ],
+        "night": [
+          "R010101020039",
+          "R010101020011"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "citadel",
+        "zone.02",
+        "guard",
+        "patrol"
       ]
     }
   }

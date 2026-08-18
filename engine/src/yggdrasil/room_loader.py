@@ -72,6 +72,50 @@ class RoomLoader:
         project = state.get("projects", {}).get(str(project_key), {}) if isinstance(state, dict) else {}
         return project.get("status") == "complete"
 
+    def access_status(
+        self,
+        vnum: str,
+        *,
+        phase: str | None = None,
+        unlocked: set[str] | None = None,
+        reputation: dict[str, int] | None = None,
+        civic_state: dict[str, Any] | None = None,
+    ) -> tuple[bool, str]:
+        """Resolve acesso contextual a uma sala sem esconder seu VNUM canônico.
+
+        Obras são globais; senhas são descobertas por sessão; reputação vem de
+        Týr; decisões persistidas vêm de Citadel; e passagens de Kairós dependem
+        do período atual. Esse ponto único mantém movimento, look, fuga e
+        pathfinding coerentes, inclusive quando novas cidades usarem o mesmo
+        contrato declarativo.
+        """
+        if not self.is_available(vnum):
+            return False, self.unavailable_reason(vnum)
+        room = self.get(vnum) or {}
+        access = room.get("access", {})
+        if not isinstance(access, dict):
+            return True, ""
+        if access.get("kind") == "passphrase" and vnum not in (unlocked or set()):
+            return False, "Uma pedra sem fecho não cede a força; talvez ela espere uma frase certa."
+        faction = access.get("faction")
+        minimum = access.get("reputation_min")
+        if faction and minimum is not None:
+            standing = int((reputation or {}).get(str(faction), 0))
+            if standing < int(minimum):
+                return False, "O selo da passagem não reconhece serviço suficiente à facção que a guarda."
+        policy = access.get("civic_policy")
+        if policy:
+            state = civic_state if isinstance(civic_state, dict) else load_json("citadel/sarn.json", {})
+            active_policy = state.get("policy", {}).get("priority") if isinstance(state, dict) else None
+            if active_policy != policy:
+                return False, "O jardim ainda não recebeu a decisão que a Câmara precisa sustentar."
+        allowed = access.get("time_phases")
+        if isinstance(allowed, list) and (phase not in allowed):
+            label = {"dawn": "aurora", "day": "dia", "dusk": "crepúsculo", "night": "noite"}
+            needed = " ou ".join(label.get(str(value), str(value)) for value in allowed)
+            return False, f"A passagem só se mostra durante {needed}."
+        return True, ""
+
     def unavailable_reason(self, vnum: str) -> str:
         room = self.get(vnum) or {}
         project_key = room.get("requires_project")

@@ -1,8 +1,8 @@
 {
   "zone_path": "01/01/01/02",
   "zone_name": {
-    "pt": "Omphália",
-    "en": "Omphália"
+    "pt": "Valedouro",
+    "en": "Valedouro"
   },
   "zone_description": {
     "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
@@ -106,6 +106,60 @@
       "respawn_ticks": 40
     },
     {
+      "vnum": "M010101020013",
+      "type": "mob",
+      "rooms": [
+        "R010101020027"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
+      "vnum": "M010101020014",
+      "type": "mob",
+      "rooms": [
+        "R010101020030"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
+      "vnum": "M010101020015",
+      "type": "mob",
+      "rooms": [
+        "R010101020029"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
+      "vnum": "M010101020016",
+      "type": "mob",
+      "rooms": [
+        "R010101020032"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
+      "vnum": "M010101020017",
+      "type": "mob",
+      "rooms": [
+        "R010101020033"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
+      "vnum": "M010101020018",
+      "type": "mob",
+      "rooms": [
+        "R010101020039"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
       "vnum": "N010101020001",
       "type": "node",
       "rooms": [
@@ -126,6 +180,38 @@
       "type": "node",
       "rooms": [
         "R010101020005"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101020004",
+      "type": "node",
+      "rooms": [
+        "R010101020027"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101020005",
+      "type": "node",
+      "rooms": [
+        "R010101020030"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101020006",
+      "type": "node",
+      "rooms": [
+        "R010101020029"
+      ],
+      "qty": 1
+    },
+    {
+      "vnum": "N010101020007",
+      "type": "node",
+      "rooms": [
+        "R010101020016"
       ],
       "qty": 1
     }
