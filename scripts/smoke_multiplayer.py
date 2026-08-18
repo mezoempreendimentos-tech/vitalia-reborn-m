@@ -70,7 +70,7 @@ def open_player(character_key: str, display_name: str, heritage: str, vocation: 
 
 
 def assert_corruption_visible(output: str, stage: str) -> None:
-    required = ('"corrupted"', '"corruption"', '"amount":12', '"source":"obsidiana_de_khar"')
+    required = ('"corrupted"', '"corruption"', '"amount":', '"source":"obsidiana_de_khar"', '"corruption_multiplier":')
     for expected in required:
         if expected not in output:
             raise AssertionError(f"A corrupção de Angra não chegou ao cliente em {stage}: faltou {expected!r}; saída={output!r}")

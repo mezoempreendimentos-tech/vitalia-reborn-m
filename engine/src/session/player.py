@@ -1255,6 +1255,11 @@ class PlayerSession:
             }
             if corruption_amount > 0 else None
         )
+        raw_calendar = self._tag_store.get("WORLD", "jordh.calendar", "{}")
+        try:
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+        except json.JSONDecodeError:
+            calendar = {}
         return {
             "characterName": self.web_session.get("displayName", self.entity_id) if self.web_session else self.entity_id,
             "characterKey": self.web_session.get("characterKey", self.entity_id) if self.web_session else self.entity_id,
@@ -1272,6 +1277,7 @@ class PlayerSession:
             "systems": {
                 "wallet": int(wallets.get(self.entity_id, 40)) if isinstance(wallets, dict) else 40,
                 "timePhase": str(self._tag_store.get("WORLD", "kairos.phase", "dawn")),
+                "calendar": calendar,
                 "className": str(archetype.get("name", "errante")) if archetype else "errante",
                 "heritage": heritage.tags if heritage else {},
                 "abilities": abilities.tags if abilities else {},

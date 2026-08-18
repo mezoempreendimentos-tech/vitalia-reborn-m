@@ -14,6 +14,7 @@ from typing import Any
 from .bus import EventBus
 from .fallback import FallbackPolicy
 from .protocol import Engine
+from shared.live_state import load_json
 
 log = logging.getLogger("yggdrasil.engine_host")
 
@@ -114,8 +115,12 @@ class EngineHost:
 
     async def tick_all(self, tick_number: int) -> None:
         """Chama on_tick em todos os motores saudáveis (isolando falhas)."""
+        controls = load_json("admin/controls.json", {})
+        engine_controls = controls.get("engines", {}) if isinstance(controls, dict) else {}
         for name, engine in self._engines.items():
             if not self._healthy.get(name, False):
+                continue
+            if isinstance(engine_controls, dict) and engine_controls.get(name, True) is False:
                 continue
             try:
                 await engine.on_tick(tick_number)

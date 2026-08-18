@@ -63,14 +63,14 @@ def register(registry: Any, host: "EngineHost | None" = None) -> None:
         env = component_mod.get(session._tag_store, current_room, "Environment")
         weather = env.tags.get("weather", "?") if env else "?"
         d = jordh.describe(jordh._state.tick)
-        await session.write_line(session.t(
-            "jordh.time.line",
-            day=d["day_of_year"] + 1,  # 1-indexed pra display
-            total=DAYS_PER_YEAR,
-            season=d["season"],
-            hour=d["hour_of_day"],
-            weather=weather,
-        ))
+        await session.write_line(
+            f"Ano {d['year']} de Aetherion — dia {d['day_in_month']} de {d['month_name']} "
+            f"({d['month_epithet']}); {d['season_name']}."
+        )
+        await session.write_line(
+            f"Kairós: hora {d['hour_of_day']:02d}; clima: {weather}; "
+            f"Vael {d['moon_a_phase_name']} e Dusca {d['moon_b_phase_name']}."
+        )
 
     # --- season ---
 
@@ -82,8 +82,7 @@ def register(registry: Any, host: "EngineHost | None" = None) -> None:
             return
         d = jordh.describe(jordh._state.tick)
         season = d["season"]
-        key = f"jordh.season.{season}"
-        await session.write_line(session.t(key))
+        await session.write_line(f"{d['season_name']} — {d['season_climate']}. {d['season_lore']}")
         table = jordh.get_season_modifiers_table()
         if table:
             import json as _json

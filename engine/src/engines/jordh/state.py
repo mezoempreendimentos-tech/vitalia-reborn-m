@@ -37,19 +37,45 @@ TICKS_PER_DAY: int = TICKS_PER_HOUR * HOURS_PER_DAY  # 480
 TICKS_PER_MONTH: int = TICKS_PER_DAY * DAYS_PER_MONTH  # 13.440
 TICKS_PER_YEAR: int = TICKS_PER_DAY * DAYS_PER_YEAR  # 174.720
 
-# 7 seasons canônicas (geradas pelo Aetherion LORE-Agent, multi-root, sem AS)
+# Sete estações canônicas. Os identificadores são estáveis para dados e
+# efeitos; nome, clima e apresentação pertencem ao metadado logo abaixo.
 SEASONS: tuple[str, ...] = (
-    "verge",    # borda/limite — início do ano
-    "loam",     # terra/argila — plantio
-    "cairn",    # pedra/monumento — solstício
-    "hale",     # saudável/inteiro — pleno
-    "shorn",    # cortado/colhido — declínio
-    "brume",    # névoa — transição
-    "hollow",   # oco/vazio — fim do ano
+    "ashfall",     # calor extremo, cinza e tempestades
+    "highsun",     # verão pleno
+    "leafwane",    # outono e colheita
+    "pale_frost",  # inverno regular
+    "longnight",   # super-inverno
+    "thawtide",    # primavera de degelo
+    "greenfire",   # explosão das plantas
 )
 
-# 13 meses — nomes placeholder; podem ser ajustados depois (TBD com user)
-MONTHS: tuple[str, ...] = tuple(f"month_{i+1}" for i in range(MONTHS_PER_YEAR))
+# Treze meses de Aetherion — nomes próprios de inspiração alto-fantástica,
+# sem depender de calendário externo. Os limites de estações atravessam meses:
+# 52 dias não são um múltiplo de 28, mantendo o ano menos mecânico.
+MONTHS: tuple[str, ...] = (
+    "Elarin", "Thaelor", "Nharovel", "Calanor", "Serevan", "Mellareth",
+    "Dunharel", "Hithor", "Foren", "Morvael", "Laeriel", "Esgaril", "Galaven",
+)
+
+SEASON_METADATA: dict[str, dict[str, str]] = {
+    "ashfall": {"name": "A Queda das Cinzas", "climate": "calor severo e tempestades de cobre", "lore": "O céu racha com trovões secos e a poeira das serras procura cada telhado."},
+    "highsun": {"name": "Sol Alto", "climate": "verão claro e rios baixos", "lore": "Estradas ficam cheias, pomares amadurecem e a cidade mede cada jarra de água."},
+    "leafwane": {"name": "Folha Cadente", "climate": "outono de ventos dourados", "lore": "As colheitas retornam, juramentos vencem e os mercados cobram suas antigas dívidas."},
+    "pale_frost": {"name": "Geada Pálida", "climate": "inverno de névoa e gelo", "lore": "O primeiro frio prova as muralhas, os celeiros e os pactos entre vizinhos."},
+    "longnight": {"name": "Longa Noite", "climate": "super-inverno de nevasca e escassez", "lore": "A luz se torna moeda e até Vael parece uma brasa presa no gelo."},
+    "thawtide": {"name": "Maré do Degelo", "climate": "primavera de chuva e enxurrada", "lore": "Córregos retornam, pontes são refeitas e toda semente exige sua chance."},
+    "greenfire": {"name": "Fogo Verde", "climate": "explosão de plantas, flores e insetos", "lore": "A terra cresce depressa demais para ser domada e prepara o retorno das cinzas."},
+}
+
+MONTH_METADATA: dict[str, dict[str, str]] = {
+    "Elarin": {"epithet": "da Primeira Brasa"}, "Thaelor": {"epithet": "dos Céus de Cobre"},
+    "Nharovel": {"epithet": "dos Trovões Longos"}, "Calanor": {"epithet": "do Sol Imóvel"},
+    "Serevan": {"epithet": "dos Rios Baixos"}, "Mellareth": {"epithet": "da Folha Dourada"},
+    "Dunharel": {"epithet": "das Colheitas Baixas"}, "Hithor": {"epithet": "da Primeira Geada"},
+    "Foren": {"epithet": "da Neve Pesada"}, "Morvael": {"epithet": "da Noite Comprida"},
+    "Laeriel": {"epithet": "das Águas que Voltam"}, "Esgaril": {"epithet": "dos Brotos"},
+    "Galaven": {"epithet": "da Terra Desperta"},
+}
 
 # 2 luas
 MOONS: dict[str, dict[str, Any]] = {
@@ -65,6 +91,17 @@ MOONS: dict[str, dict[str, Any]] = {
     },
 }
 
+MOON_METADATA: dict[str, dict[str, str]] = {
+    "vael": {"name": "Vael", "epithet": "a Lua de Prata", "lore": "Marca caminhos, juramentos e o retorno das marés."},
+    "dusca": {"name": "Dusca", "epithet": "a Lua Velada", "lore": "Pesa sobre túneis, sonhos e tudo o que a cidade prefere esquecer."},
+}
+
+MOON_PHASE_LABELS: dict[str, str] = {
+    "new": "nova", "waxing_crescent": "crescente fina", "first_quarter": "quarto crescente",
+    "waxing_gibbous": "gibosa crescente", "full": "cheia", "waning_gibbous": "gibosa minguante",
+    "last_quarter": "quarto minguante", "waning_crescent": "minguante fina",
+}
+
 # 8 fases canônicas das luas
 MOON_PHASES: tuple[str, ...] = (
     "new",                 # 0-12.5% do cycle
@@ -76,6 +113,40 @@ MOON_PHASES: tuple[str, ...] = (
     "last_quarter",        # 75-87.5%
     "waning_crescent",     # 87.5-100%
 )
+
+# O calendário é a fonte única dos modificadores cruzados. Os consumidores
+# leem `influences` do snapshot publicado por Jörð, sem recalcular estações ou
+# fases por conta própria. Os valores são multiplicadores moderados para que o
+# mundo mude de ritmo sem invalidar atributos, receitas ou economia existentes.
+SEASON_INFLUENCES: dict[str, dict[str, Any]] = {
+    "ashfall": {"harvest_multiplier": 0.70, "food_consumption_multiplier": 1.15, "corruption_multiplier": 1.20, "magic_multiplier": 1.00, "weather_bias": "storm"},
+    "highsun": {"harvest_multiplier": 0.90, "food_consumption_multiplier": 1.08, "corruption_multiplier": 1.00, "magic_multiplier": 1.00, "weather_bias": "heat_haze"},
+    "leafwane": {"harvest_multiplier": 1.25, "food_consumption_multiplier": 1.00, "corruption_multiplier": 0.95, "magic_multiplier": 1.00, "weather_bias": "wind"},
+    "pale_frost": {"harvest_multiplier": 0.82, "food_consumption_multiplier": 1.10, "corruption_multiplier": 0.90, "magic_multiplier": 1.00, "weather_bias": "fog"},
+    "longnight": {"harvest_multiplier": 0.48, "food_consumption_multiplier": 1.30, "corruption_multiplier": 0.85, "magic_multiplier": 1.05, "weather_bias": "blizzard"},
+    "thawtide": {"harvest_multiplier": 1.12, "food_consumption_multiplier": 1.03, "corruption_multiplier": 1.00, "magic_multiplier": 1.00, "weather_bias": "rain"},
+    "greenfire": {"harvest_multiplier": 1.35, "food_consumption_multiplier": 0.95, "corruption_multiplier": 1.08, "magic_multiplier": 1.00, "weather_bias": "bloom"},
+}
+
+
+def cosmic_influences(season: str, moon_a_phase: str, moon_b_phase: str) -> dict[str, Any]:
+    """Combina estação e duas luas num contrato serializável para os motores."""
+    base = dict(SEASON_INFLUENCES[season])
+    lunar_notes: list[str] = []
+    if moon_a_phase == "full":
+        base["magic_multiplier"] = round(float(base["magic_multiplier"]) * 1.20, 3)
+        lunar_notes.append("Vael cheia fortalece feitiços.")
+    if moon_a_phase == "new":
+        lunar_notes.append("Vael nova favorece os limiares entre vida e morte.")
+    if moon_b_phase == "new":
+        base["harvest_multiplier"] = round(float(base["harvest_multiplier"]) * 1.15, 3)
+        lunar_notes.append("Dusca nova favorece coleta e rebrote.")
+    if moon_b_phase == "full":
+        base["corruption_multiplier"] = round(float(base["corruption_multiplier"]) * 1.15, 3)
+        lunar_notes.append("Dusca cheia aviva corrupções e sonhos escuros.")
+        base["weather_bias"] = "fog"
+    base["lunar_notes"] = lunar_notes
+    return base
 
 
 @dataclass
@@ -141,6 +212,7 @@ def derive_state(tick_number: int, days_elapsed: int = 0, season_log: list | Non
     # Dia do ano (0..363) — quantos dias inteiros se passaram
     days_since_start = tick_number // TICKS_PER_DAY
     day_of_year = days_since_start % DAYS_PER_YEAR
+    year = days_since_start // DAYS_PER_YEAR + 1
     # Dia do mês e mês
     month = day_of_year // DAYS_PER_MONTH
     day_of_month = day_of_year % DAYS_PER_MONTH
@@ -153,13 +225,22 @@ def derive_state(tick_number: int, days_elapsed: int = 0, season_log: list | Non
     moon_b_day = (day_of_year + MOONS["dusca"]["offset_days"]) % MOONS["dusca"]["cycle_days"]
     moon_a_phase = _phase_for(moon_a_day, MOONS["vael"]["cycle_days"])
     moon_b_phase = _phase_for(moon_b_day, MOONS["dusca"]["cycle_days"])
+    influences = cosmic_influences(season, moon_a_phase, moon_b_phase)
     return {
         "tick": tick_number,
         "hour_of_day": hour_of_day,
         "day_of_month": day_of_month,
+        "day_in_month": day_of_month + 1,
         "month": month,
+        "month_number": month + 1,
+        "month_name": MONTHS[month],
+        "month_epithet": MONTH_METADATA[MONTHS[month]]["epithet"],
+        "year": year,
         "day_of_year": day_of_year,
         "season": season,
+        "season_name": SEASON_METADATA[season]["name"],
+        "season_climate": SEASON_METADATA[season]["climate"],
+        "season_lore": SEASON_METADATA[season]["lore"],
         "season_index": season_index,
         "day_of_season": day_of_season,
         "days_elapsed": days_elapsed,
@@ -169,6 +250,11 @@ def derive_state(tick_number: int, days_elapsed: int = 0, season_log: list | Non
         "moon_b_phase": moon_b_phase,
         "moon_a_name": "vael",
         "moon_b_name": "dusca",
+        "moon_a_display_name": MOON_METADATA["vael"]["name"],
+        "moon_b_display_name": MOON_METADATA["dusca"]["name"],
+        "moon_a_phase_name": MOON_PHASE_LABELS[moon_a_phase],
+        "moon_b_phase_name": MOON_PHASE_LABELS[moon_b_phase],
+        "influences": influences,
     }
 
 

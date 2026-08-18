@@ -1,6 +1,7 @@
 """Comandos dos motores de expansão: economia, destino, política e mutação."""
 from __future__ import annotations
 
+import json
 from typing import Any
 
 
@@ -101,7 +102,24 @@ def register(registry: Any, host: Any = None) -> None:
     async def world_time(session: Any, args: list[str]) -> None:
         phase = session._tag_store.get("WORLD", "kairos.phase", "dawn")
         labels = {"dawn": "aurora", "day": "dia", "dusk": "crepúsculo", "night": "noite"}
-        await session.write_line(f"Kairós marca {labels.get(str(phase), str(phase))} sobre Aethernus.")
+        raw_calendar = session._tag_store.get("WORLD", "jordh.calendar", "{}")
+        try:
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+        except json.JSONDecodeError:
+            calendar = {}
+        if not isinstance(calendar, dict) or not calendar:
+            await session.write_line(f"Kairós marca {labels.get(str(phase), str(phase))} sobre Aethernus.")
+            return
+        moons = calendar.get("moons", {}) if isinstance(calendar.get("moons"), dict) else {}
+        vael, dusca = moons.get("vael", {}), moons.get("dusca", {})
+        await session.write_line(
+            f"Ano {calendar.get('year', 1)}, dia {calendar.get('day', 1)} de {calendar.get('month', 'Elarin')} "
+            f"({calendar.get('monthEpithet', '')}). Kairós marca {labels.get(str(phase), str(phase))}."
+        )
+        await session.write_line(
+            f"Estação: {calendar.get('seasonName', calendar.get('season', ''))} — {calendar.get('seasonClimate', '')}. "
+            f"Vael está {vael.get('phaseName', 'oculta')}; Dusca está {dusca.get('phaseName', 'oculta')}."
+        )
 
     async def whisper(session: Any, args: list[str]) -> None:
         """Experimenta uma senha em passagens adjacentes declaradas no mapa."""

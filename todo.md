@@ -150,3 +150,15 @@
 - [x] Implementar ao menos um segredo de Valedouro condicionado à reputação de facção da personagem, com regressão.
 - [x] Implementar ao menos um segredo de Valedouro condicionado à decisão cívica persistida, com regressão.
 - [x] Impedir que fuga, olhar e movimento contornem quaisquer condições de acesso de Valedouro.
+- [x] Auditar Kairós e os contratos de tempo existentes antes de definir o calendário canônico de Aetherion.
+- [x] Definir treze meses de vinte e oito dias, sete estações e duas luas com nomenclatura e lore próprios.
+- [x] Implementar persistência e recuperação offline do calendário, das luas e das transições sazonais.
+- [x] Integrar efeitos sazonais a clima, zonas, Valedouro, comandos e telemetria web.
+- [x] Cobrir com testes e smoke as transições de mês, estação, lua e recuperação do relógio de Aetherion.
+- [x] Propagar efeitos de clima, estações e luas aos motores ambientais, de magia, corrupção, colheita e economia sem duplicar regras.
+- [x] Definir as qualidades Comum, Incomum, Raro, Épico, Lendário, Obra-prima e Divino, com chances e multiplicadores declarativos.
+- [x] Aplicar qualidade a itens de spawn e de fabricação, preservando proveniência, atributos de receita e compatibilidade com inventário.
+- [x] Garantir uma única Obra-prima por receita, autoria persistida inclusive para NPCs e impossibilidade de Obra-prima em spawn.
+- [x] Restringir itens Divinos a premiações administrativas de eventos, sem chance em spawn ou fabricação comum.
+- [x] Criar rotas e painel administrativo protegidos para ligar, desligar e observar subsistemas do mundo e qualidades.
+- [x] Cobrir com testes e smoke as probabilidades, unicidade, autoria, permissões administrativas e efeitos cruzados dos sistemas.

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ENGINE_ROOT / "src"))
 from engines.athena import Engine as AthenaEngine
 from engines.angra import Angra
 from engines.angra.craft import try_craft
+from engines.angra.quality import BY_KEY, claim_masterpiece, masterpiece_record, roll_normal, select_crafted_quality, validate_divine_grant
 from engines.ares import Ares
 from engines.ares.damage import mitigate_damage
 from engines.citadel import Engine as CitadelEngine
@@ -25,6 +26,8 @@ from engines.hecate import Hecate
 from engines.hecate.mana import init_mana
 from engines.kali import Engine as KaliEngine
 from engines.kairos import Engine as KairosEngine
+from engines.jordh import Jordh as JordhEngine
+from engines.jordh.state import DAYS_PER_MONTH, DAYS_PER_SEASON, MONTHS, SEASONS, TICKS_PER_DAY, derive_state
 from engines.midas import Engine as MidasEngine
 from engines.moiras import Engine as MoirasEngine
 from engines.tyr import Engine as TyrEngine
@@ -36,12 +39,14 @@ from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, component, heritage, inventory as inv_mod, skills
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
+from yggdrasil.engine_host import EngineHost
 from yggdrasil.material_loader import MaterialLoader
 from yggdrasil.node_loader import NodeLoader
 from yggdrasil.object_loader import ObjectLoader
 from yggdrasil.recipe_loader import RecipeLoader
 from yggdrasil.room_loader import RoomLoader
 from yggdrasil.tag_store import TagStore
+from yggdrasil.tick import TickGenerator
 from yggdrasil.zone_manifest import ZoneManifest
 
 
@@ -210,6 +215,7 @@ class WorldExpansionTests(unittest.TestCase):
             tags, player, "E010101020001", {"madeira": "A010101030001", "resina": "A010101050002"}, "R010101020004",
             node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=MaterialLoader(), object_loader=Objects(),
             skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
+            quality_rng=lambda: 0.0,
         )
 
         self.assertTrue(result["ok"])
@@ -283,6 +289,7 @@ class WorldExpansionTests(unittest.TestCase):
             {"metal": "A010101130001", "madeira": "A010101070001", "couro": "A010101100001", "gema": "A010101190001"},
             "R010101020004", "elfic_longblade", node_loader=Nodes(), recipe_loader=RecipeLoader(), material_loader=Materials(), object_loader=Objects(),
             skill_check_fn=lambda _skill, _difficulty: ("success", 20), xp_per_success=1, xp_per_critical=2, xp_per_narrow=0,
+            quality_rng=lambda: 0.0,
         )
 
         self.assertTrue(result["ok"])
@@ -321,6 +328,84 @@ class WorldExpansionTests(unittest.TestCase):
         kairos = KairosEngine({"phase_ticks": 2}, EventBus(), tags)
         asyncio.run(kairos.on_tick(6))
         self.assertEqual("night", tags.get("WORLD", "kairos.phase"))
+
+    def test_calendario_de_aetherion_tem_treze_meses_sete_estacoes_e_duas_luas(self) -> None:
+        self.assertEqual(13, len(MONTHS))
+        self.assertEqual(28, DAYS_PER_MONTH)
+        self.assertEqual(7, len(SEASONS))
+        first = derive_state(0)
+        self.assertEqual((1, "Elarin", "ashfall"), (first["year"], first["month_name"], first["season"]))
+        second_month = derive_state(TICKS_PER_DAY * DAYS_PER_MONTH)
+        self.assertEqual("Thaelor", second_month["month_name"])
+        found_seasons = {derive_state(TICKS_PER_DAY * DAYS_PER_SEASON * index)["season"] for index in range(7)}
+        self.assertEqual(set(SEASONS), found_seasons)
+        self.assertEqual({"vael", "dusca"}, {first["moon_a_name"], first["moon_b_name"]})
+
+    def test_jordh_publica_calendario_e_relogio_recupera_ticks_offline(self) -> None:
+        tags = TagStore()
+        jordh = JordhEngine({}, EventBus(), tags)
+        asyncio.run(jordh.on_tick(TICKS_PER_DAY * DAYS_PER_SEASON * 4))
+        calendar = json.loads(tags.get("WORLD", "jordh.calendar", "{}"))
+        self.assertEqual("Longa Noite", calendar["seasonName"])
+        self.assertEqual("Vael", calendar["moons"]["vael"]["name"])
+        self.assertGreater(calendar["influences"]["food_consumption_multiplier"], 1.0)
+
+    def test_qualidades_de_angra_respeitam_probabilidades_unicidade_e_divino(self) -> None:
+        self.assertEqual("common", roll_normal(lambda: 0.0).key)
+        self.assertEqual("uncommon", roll_normal(lambda: 0.50).key)
+        self.assertEqual("rare", roll_normal(lambda: 0.85).key)
+        self.assertEqual("epic", roll_normal(lambda: 0.95).key)
+        self.assertEqual("legendary", roll_normal(lambda: 0.999).key)
+        self.assertEqual(100.0, sum(BY_KEY[key].chance for key in ("common", "uncommon", "rare", "epic", "legendary")))
+
+        recipe_vnum = "E010101020002"
+        self.assertEqual("masterpiece", select_crafted_quality(recipe_vnum, lambda: 0.0, allow_masterpiece=True).key)
+        self.assertTrue(claim_masterpiece(recipe_vnum, "N010101020003", "Mestre Forjador", "craf_test"))
+        self.assertEqual("Mestre Forjador", masterpiece_record(recipe_vnum)["creator_name"])
+        self.assertFalse(claim_masterpiece(recipe_vnum, "PTEST", "Jogador", "craf_second"))
+        self.assertNotEqual("masterpiece", select_crafted_quality(recipe_vnum, lambda: 0.0, allow_masterpiece=True).key)
+        with self.assertRaises(PermissionError):
+            validate_divine_grant("divine", admin_event=False)
+        self.assertEqual("divine", validate_divine_grant("divine", admin_event=True).key)
+
+        tags = TagStore()
+        angra = Angra({}, EventBus(), tags, object_loader=ObjectLoader(ENGINE_ROOT / "data"))
+        angra._quality_rng = lambda: 0.999
+        spawned = angra.spawn_item("PQUALITY", "O010101020001")
+        self.assertTrue(spawned["ok"])
+        self.assertEqual("legendary", spawned["quality"])
+        save_json("admin/controls.json", {"quality": {"spawn": False, "craft": True, "masterpiece": True}})
+        common_spawn = angra.spawn_item("PQUALITY", "O010101020001")
+        self.assertTrue(common_spawn["ok"])
+        self.assertEqual("common", common_spawn["quality"])
+        divine = angra.grant_divine_item("PQUALITY", "O010101020001", event_id="aurora-001", admin_event=True)
+        self.assertTrue(divine["ok"])
+        self.assertEqual("divine", divine["quality"])
+
+    def test_controles_persistidos_pausam_motor_sem_apagar_estado(self) -> None:
+        class ControlledEngine:
+            name = "angra"
+            def __init__(self) -> None: self.ticks = 0
+            async def on_start(self) -> None: return None
+            async def on_stop(self) -> None: return None
+            async def on_event(self, event: dict) -> None: return None
+            async def on_tick(self, tick_number: int) -> None: self.ticks += 1
+
+        save_json("admin/controls.json", {"engines": {"angra": False}, "quality": {"spawn": True, "craft": True, "masterpiece": True}})
+        host, engine = EngineHost(EventBus()), ControlledEngine()
+        host.register(engine)
+        asyncio.run(host.tick_all(1))
+        self.assertEqual(0, engine.ticks)
+        save_json("admin/controls.json", {"engines": {"angra": True}})
+        asyncio.run(host.tick_all(2))
+        self.assertEqual(1, engine.ticks)
+
+        save_json("world/test-calendar.json", {"tick": 12, "saved_at": 100.0})
+        clock = TickGenerator(EventBus(), interval_seconds=3, state_path="world/test-calendar.json", clock=lambda: 115.0)
+        clock._recover_offline_ticks()
+        self.assertEqual(17, clock.tick_number)
+        persisted = load_json("world/test-calendar.json", {})
+        self.assertEqual(5, persisted["recovered_ticks"])
 
     def test_athena_define_intencao_para_npc_posicionado(self) -> None:
         tags = TagStore()

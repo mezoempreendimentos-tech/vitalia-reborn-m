@@ -55,6 +55,21 @@ type MudStatus = {
   systems: {
     wallet: number;
     timePhase: string;
+    calendar?: {
+      year: number;
+      dayOfYear: number;
+      day: number;
+      month: string;
+      monthNumber: number;
+      monthEpithet: string;
+      season: string;
+      seasonName: string;
+      seasonClimate: string;
+      seasonLore: string;
+      dayOfSeason: number;
+      hour: number;
+      moons: Record<string, { name: string; phase: string; phaseName: string; day: number }>;
+    };
     className: string;
     quests: Array<{ id: string; progress: number; done: boolean }>;
     factions: Record<string, number>;
@@ -182,6 +197,7 @@ function CombatPanel({ entries }: { entries: string[] }) {
 
 function SystemsPanel({ status }: { status: MudStatus | null }) {
   const systems = status?.systems;
+  const calendar = systems?.calendar;
   const phaseLabels: Record<string, string> = { dawn: "Aurora", day: "Dia", dusk: "Crepúsculo", night: "Noite" };
   const questTitles: Record<string, string> = { first_steps: "Primeiros passos", witness_of_steel: "Testemunha do aço", hands_of_the_land: "Mãos da terra" };
   const questTitle = (id: string) => questTitles[id] ?? id.replaceAll("_", " ");
@@ -193,6 +209,17 @@ function SystemsPanel({ status }: { status: MudStatus | null }) {
         <div className="stat-cell"><span className="flex items-center gap-1"><Clock3 size={10} /> KAIRÓS</span><strong>{systems ? phaseLabels[systems.timePhase] ?? systems.timePhase : "—"}</strong></div>
         <div className="stat-cell"><span className="flex items-center gap-1"><BookOpen size={10} /> CAMINHO</span><strong className="truncate text-[11px]">{systems?.className ?? "errante"}</strong></div>
         <div className="stat-cell"><span className="flex items-center gap-1"><Dna size={10} /> MUTAÇÃO</span><strong className="truncate text-[11px]">{systems?.mutation.name ?? "latente"}</strong></div>
+      </div>
+      <div className="rounded-xl border border-cyan-300/[0.09] bg-cyan-300/[0.025] p-4">
+        <p className="terminal-label">CALENDÁRIO DE AETHERION</p>
+        {calendar ? <>
+          <p className="mt-2 font-serif text-base text-cyan-50">Ano {calendar.year} · {calendar.day} de {calendar.month}</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-cyan-200/70">{calendar.monthEpithet} · {calendar.seasonName}</p>
+          <p className="mt-3 text-xs leading-5 text-slate-400">{calendar.seasonClimate}. {calendar.seasonLore}</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-cyan-200/[0.08] pt-3 font-mono text-[10px] text-slate-300">
+            {Object.values(calendar.moons).map(moon => <span key={moon.name}>{moon.name.toUpperCase()} · {moon.phaseName.toUpperCase()}</span>)}
+          </div>
+        </> : <p className="mt-2 text-xs leading-5 text-slate-500">O céu de Aetherion será revelado no próximo pulso do mundo.</p>}
       </div>
       <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><ScrollText size={12} /> TRAMAS</p>{systems?.quests.length ? systems.quests.map(quest => <div key={quest.id} className="rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5"><p className="text-xs text-slate-200">{questTitle(quest.id)}</p><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">{quest.done ? "CONCLUÍDA" : `PROGRESSO ${quest.progress}`}</p></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>quests</code> para conhecer as tramas disponíveis.</p>}</div>
       <div className="space-y-2"><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> FACÇÕES</p>{systems && Object.keys(systems.factions).length ? Object.entries(systems.factions).map(([faction, standing]) => <div key={faction} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{faction}</span><span className="font-mono text-cyan-200">{standing > 0 ? `+${standing}` : standing}</span></div>) : <p className="rounded-lg border border-dashed border-white/[0.1] p-3 text-xs text-slate-500">Use <code>facções</code> e <code>jurar &lt;nome&gt;</code> para firmar um vínculo.</p>}</div>

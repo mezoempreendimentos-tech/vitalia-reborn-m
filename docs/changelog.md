@@ -18,7 +18,20 @@
 | `0.7.1-global-crafting` | 2026-08-17 | `6c240635` | Ingredientes interzonais por categoria e efeitos compostos persistidos. |
 | `0.7.2-recipe-vnums-styles` | 2026-08-17 | `27f14305` | Receitas por VNUM, cobertura de objetos fabricáveis e estilos de forja. |
 | `0.8.0-omphalia` | 2026-08-17 | `2ce95076` | Cidade-base viva inicial com logística, Alphas, obras e estado regional persistente. |
-| `0.9.0-valedouro` | 2026-08-17 | `a registrar` | Rebatismo público, 48 salas, serviços urbanos e segredos por senha e Kairós. |
+| `0.9.0-valedouro` | 2026-08-17 | `b7e8d830` | Rebatismo público, 48 salas, serviços urbanos e segredos por senha e Kairós. |
+| `1.0.0-aetherion-regency` | 2026-08-17 | `a registrar` | Calendário cósmico, qualidade de Angra e painel administrativo de regência. |
+
+## `1.0.0-aetherion-regency` — tempo, forja e regência
+
+**Calendário influente.** Aetherion ganhou 13 meses de 28 dias, sete estações de 52 dias e duas luas com ciclos distintos: Vael, de 28 dias, e Dusca, de 35. Queda das Cinzas, Sol Alto, Folha Cadente, Geada Pálida, Longa Noite, Maré do Degelo e Fogo Verde compõem o ano. Jörð persiste e recupera o relógio local, publica uma fotografia canônica e evita que outros motores recalcularem o tempo por conta própria.
+
+**Efeitos reais.** Tlaloc lê o viés climático sazonal e lunar; Hécate consome o multiplicador mágico; Angra aplica a pressão de corrupção; e Valedouro usa os modificadores de colheita e consumo. Vael cheia amplia magia; Dusca nova favorece rebrote; Dusca cheia agrava corrupção e névoa. O status OSC, o terminal e o painel de jogo mostram data, estação e duas luas.
+
+**Qualidade e autoria.** Angra atribui Comum, Incomum, Raro, Épico e Lendário com 50%, 35%, 10%, 4,6% e 0,4%, respectivamente. Cada qualidade amplia os atributos-base da receita; Lendário aplica 2×. Obra-prima é exclusiva da forja, acontece uma única vez por receita e guarda autor mesmo quando o criador é NPC. Divino não é rolável e só nasce de concessão administrativa de evento.
+
+**Regência protegida.** A rota `/regencia` fornece uma interface administrativa autenticada para observar e pausar motores, controlar qualidade e enfileirar premiações Divinas. O host consulta o estado persistido antes de cada tick, e a API rejeita operações sem privilégio administrativo.
+
+**Validação.** A entrega aprovou **34 regressões Python**, incluindo calendário, recuperação, efeitos cósmicos, distribuição e aplicação de qualidade, Obra-prima, Divino e controles do host. O smoke multiplayer voltou a aprovar após validar a corrupção variável por lua; os **16 testes Vitest**, a checagem TypeScript e o build de produção também foram aprovados.
 
 ## `0.9.0-valedouro` — a cidade do dique
 

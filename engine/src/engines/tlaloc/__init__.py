@@ -9,6 +9,7 @@ motores saibam da mudança.
 from __future__ import annotations
 
 import logging
+import json
 from datetime import datetime, timezone
 from typing import Any
 
@@ -18,6 +19,16 @@ from yggdrasil.component import Component
 from yggdrasil.tag_store import TagStore
 
 log = logging.getLogger("yggdrasil.engines.tlaloc")
+
+SEASONAL_WEATHER: dict[str, list[str]] = {
+    "ashfall": ["heat_haze", "storm", "storm", "clear"],
+    "highsun": ["clear", "clear", "heat_haze", "rain"],
+    "leafwane": ["wind", "rain", "fog", "clear"],
+    "pale_frost": ["frost", "fog", "rain", "clear"],
+    "longnight": ["snow", "blizzard", "frost", "fog"],
+    "thawtide": ["rain", "rain", "storm", "fog"],
+    "greenfire": ["rain", "clear", "bloom", "storm"],
+}
 
 
 class Tlaloc:
@@ -64,8 +75,22 @@ class Tlaloc:
             return
         # Escolhe o weather pelo tick (ciclo determinístico, fácil de testar).
         # tick 1 → idx 0 (primeira escolha), tick 2 → idx 1, etc.
-        idx = ((tick_number - 1) // self.interval_ticks) % len(self.weather_choices)
-        weather = self.weather_choices[idx]
+        raw_calendar = self._tag_store.get("WORLD", "jordh.calendar", "{}")
+        try:
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+        except json.JSONDecodeError:
+            calendar = {}
+        season = calendar.get("season") if isinstance(calendar, dict) else None
+        choices = SEASONAL_WEATHER.get(str(season), self.weather_choices)
+        influences = calendar.get("influences", {}) if isinstance(calendar, dict) else {}
+        bias = influences.get("weather_bias") if isinstance(influences, dict) else None
+        if isinstance(bias, str) and bias:
+            # Uma ocorrência adicional altera a probabilidade sem deixar o
+            # clima inteiramente previsível; a estação continua definindo a
+            # paleta base de Tlaloc.
+            choices = [*choices, bias]
+        idx = ((tick_number - 1) // self.interval_ticks) % len(choices)
+        weather = choices[idx]
         # Escreve no componente Environment da sala
         component.attach(
             self._tag_store,

@@ -73,7 +73,8 @@ def _find_inventory_item(session, query: str) -> dict | None:
             return {"bp": bp, "vnum": vnum, "qty": int(it.get("qty", 1)),
                     "is_crafted": bool(crafted_id),
                     "is_stackable": it.get("is_stackable", True),
-                    "name_dict": name_dict, "desc_dict": desc_dict}
+                    "name_dict": name_dict, "desc_dict": desc_dict,
+                    "quality": ((crafted or {}).get("metadata") or {}).get("quality", {})}
     return None
 
 
@@ -116,6 +117,7 @@ def _describe_target(session, room_vnum: str, query: str):
             "category": bp.get("category", "?"),
             "is_crafted": found["is_crafted"],
             "qty": found["qty"],
+            "quality": found.get("quality", {}),
         }
     return None
 
@@ -209,6 +211,11 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             cat = target.get("category", "?")
             vnum = target.get("vnum", "")
             await session.write_line(session.t("examine.item_meta", category=cat, vnum=vnum))
+            quality = target.get("quality", {})
+            if quality:
+                await session.write_line(f"Qualidade: {quality.get('label', quality.get('key', 'Comum'))} · bônus ×{quality.get('multiplier', 1)}")
+                if quality.get("creator_name"):
+                    await session.write_line(f"Criador: {quality['creator_name']}")
         else:
             await session.write_line(session.t("examine.node_header", name=tname))
             await session.write_line(session.t("examine.node_body", description=tdesc))

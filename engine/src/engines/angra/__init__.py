@@ -22,14 +22,19 @@ Roadmap (v0.2+):
 from __future__ import annotations
 
 import logging
+import json
+import random
+import uuid
 import time
 from datetime import datetime, timezone
 from typing import Any
 
 from yggdrasil.bus import EventBus
 from yggdrasil.tag_store import TagStore
+from shared.live_state import load_json, save_json
 
 from .craft import try_craft
+from .quality import BY_KEY, apply_quality_to_recipe_effects, decorate_name, quality_metadata, roll_normal, validate_divine_grant
 from .gather import try_gather, try_skin
 from .skill_check import skill_check
 
@@ -62,6 +67,7 @@ class Angra:
         # Jordh (engine world state) — injetado via set_jordh() pós-load (Slice E3).
         # Quando None, gather não aplica moon modifier.
         self._jordh: Any = None
+        self._quality_rng = random.random
         self.xp_per_success: int = int(config.get("xp_per_success", 3))
         self.xp_per_critical: int = int(config.get("xp_per_critical", 6))
         self.xp_per_narrow: int = int(config.get("xp_per_narrow", 1))
@@ -74,6 +80,7 @@ class Angra:
 
     async def on_tick(self, tick_number: int) -> None:
         """Expira corrupções ambientais sem depender de uma sessão conectada."""
+        self._process_admin_grants()
         now = time.time()
         for entity_id in self._tag_store.entities():
             amount = int(self._tag_store.get(entity_id, "component.AngraCorruption.amount", 0) or 0)
@@ -134,6 +141,15 @@ class Angra:
         e sobreviverem a reconexões sem exigir um segundo formato de debuff.
         """
         applied_amount = max(0, int(amount))
+        # A Lua Velada cheia e as estações hostis alteram a pressão da
+        # corrupção por meio do snapshot único de Jörð.
+        raw_calendar = self._tag_store.get("WORLD", "jordh.calendar", "{}")
+        try:
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+            influence = float((calendar.get("influences") or {}).get("corruption_multiplier", 1.0))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            influence = 1.0
+        applied_amount = max(0, int(round(applied_amount * influence)))
         duration = max(0, int(duration_seconds))
         if not entity_id or applied_amount <= 0 or duration <= 0:
             return {"applied": False, "amount": 0}
@@ -302,6 +318,7 @@ class Angra:
         slot_choices: {slot_name: material_vnum}
         current_room: vnum da sala atual (pra checar station)
         """
+        controls = self._quality_controls()
         return try_craft(
             self._tag_store, entity_id, recipe_vnum, slot_choices, current_room, style_id,
             node_loader=self._node_loader,
@@ -312,4 +329,97 @@ class Angra:
             xp_per_success=self.xp_per_success,
             xp_per_critical=self.xp_per_critical,
             xp_per_narrow=self.xp_per_narrow,
+            quality_rng=self._quality_rng,
+            creator_name=entity_id,
+            quality_enabled=bool(controls.get("craft", True)),
+            masterpiece_enabled=bool(controls.get("masterpiece", True)),
         )
+
+    @staticmethod
+    def _quality_controls() -> dict[str, bool]:
+        controls = load_json("admin/controls.json", {})
+        quality = controls.get("quality", {}) if isinstance(controls, dict) else {}
+        return quality if isinstance(quality, dict) else {}
+
+    def spawn_item(self, entity_id: str, object_vnum: str, *, source: str = "world_spawn") -> dict[str, Any]:
+        """Materializa um item de mundo como instância única com qualidade normal.
+
+        Este é o ponto obrigatório para futuros baús, drops e vendedores de
+        evento. Materiais empilháveis continuam no fluxo de coleta, pois sua
+        qualidade é ingrediente, não uma instância de equipamento.
+        """
+        from yggdrasil import inventory as inv_mod
+        blueprint = self._object_loader.get(object_vnum) if self._object_loader else None
+        if not blueprint:
+            return {"ok": False, "reason": "no_object"}
+        quality = roll_normal(self._quality_rng) if self._quality_controls().get("spawn", True) else BY_KEY["common"]
+        base_effects = dict(blueprint.get("effects") or {})
+        effects = apply_quality_to_recipe_effects(base_effects, base_effects, quality.multiplier)
+        base_name = blueprint.get("name", {}).get("pt", object_vnum)
+        crafted_id = f"spawn_{uuid.uuid4().hex[:12]}"
+        inv_mod.Inventory.add_crafted_item(
+            self._tag_store, entity_id, crafted_id=crafted_id, vnum=object_vnum,
+            name=decorate_name(base_name, quality),
+            description=blueprint.get("description", {}).get("pt", ""),
+            effects=effects, qty=1,
+            metadata={"quality": quality_metadata(quality, source=source)},
+        )
+        if not inv_mod.Inventory.add_item(
+            self._tag_store, entity_id, object_vnum, 1, is_stackable=False,
+            target_container=None, object_loader=self._object_loader, crafted_id=crafted_id,
+        ):
+            inv_mod.Inventory.remove_crafted_item(self._tag_store, entity_id, crafted_id, 1)
+            return {"ok": False, "reason": "no_space"}
+        return {"ok": True, "crafted_id": crafted_id, "quality": quality.key, "quality_label": quality.label, "effects": effects}
+
+    def grant_divine_item(self, entity_id: str, object_vnum: str, *, event_id: str, admin_event: bool = False) -> dict[str, Any]:
+        """Concede um item Divino exclusivamente durante evento administrativo."""
+        from yggdrasil import inventory as inv_mod
+        try:
+            quality = validate_divine_grant("divine", admin_event=admin_event)
+        except PermissionError:
+            return {"ok": False, "reason": "admin_event_required"}
+        blueprint = self._object_loader.get(object_vnum) if self._object_loader else None
+        if not blueprint or not event_id:
+            return {"ok": False, "reason": "no_object_or_event"}
+        base_effects = dict(blueprint.get("effects") or {})
+        effects = apply_quality_to_recipe_effects(base_effects, base_effects, quality.multiplier)
+        crafted_id = f"div_{uuid.uuid4().hex[:12]}"
+        inv_mod.Inventory.add_crafted_item(
+            self._tag_store, entity_id, crafted_id=crafted_id, vnum=object_vnum,
+            name=decorate_name(blueprint.get("name", {}).get("pt", object_vnum), quality),
+            description=blueprint.get("description", {}).get("pt", ""), effects=effects, qty=1,
+            metadata={"quality": quality_metadata(quality, source="admin_event"), "event_id": event_id},
+        )
+        added = inv_mod.Inventory.add_item(
+            self._tag_store, entity_id, object_vnum, 1, is_stackable=False,
+            target_container=None, object_loader=self._object_loader, crafted_id=crafted_id,
+        )
+        return {"ok": bool(added), "reason": "ok" if added else "no_space", "crafted_id": crafted_id, "quality": quality.key, "event_id": event_id}
+
+    def _process_admin_grants(self) -> None:
+        """Processa a fila gravada pelo painel sem abrir um canal privilegiado ao jogador.
+
+        Apenas o painel protegido pode escrever solicitações. Angra é a única
+        autoridade que converte uma delas em item Divino, e só quando o alvo
+        está materializado no mundo.
+        """
+        queue = load_json("admin/divine_grants.json", [])
+        if not isinstance(queue, list) or not queue:
+            return
+        changed = False
+        for grant in queue:
+            if not isinstance(grant, dict) or grant.get("status") != "pending":
+                continue
+            target = str(grant.get("recipient_entity_id", ""))
+            if target not in self._tag_store.entities():
+                continue
+            result = self.grant_divine_item(
+                target, str(grant.get("object_vnum", "")), event_id=str(grant.get("event_id", "")), admin_event=True
+            )
+            grant["status"] = "granted" if result.get("ok") else "failed"
+            grant["result"] = result
+            grant["processed_at"] = int(time.time())
+            changed = True
+        if changed:
+            save_json("admin/divine_grants.json", queue)

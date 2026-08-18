@@ -42,12 +42,14 @@ from __future__ import annotations
 
 import re
 import uuid
+import random
 from typing import Any, Callable
 
 from yggdrasil.tag_store import TagStore
 from yggdrasil import inventory as inv_mod
 from yggdrasil import skills as skills_mod
 from yggdrasil import character as char_mod
+from .quality import BY_KEY, apply_quality_to_recipe_effects, claim_masterpiece, decorate_name, quality_metadata, select_crafted_quality
 
 
 def compute_dynamic_effects(
@@ -161,6 +163,10 @@ def try_craft(
     xp_per_success: int,
     xp_per_critical: int,
     xp_per_narrow: int,
+    quality_rng: Callable[[], float] = random.random,
+    creator_name: str | None = None,
+    quality_enabled: bool = True,
+    masterpiece_enabled: bool = True,
 ) -> dict[str, Any]:
     """Tenta craftar uma recipe. slot_choices: {slot_name: material_vnum}.
 
@@ -429,6 +435,15 @@ def try_craft(
     )
     dynamic_effects = apply_craft_style(dynamic_effects, selected_style)
 
+    # A qualidade amplifica somente os atributos de origem da receita; efeitos
+    # de material e estilo continuam com sua própria identidade.
+    quality = BY_KEY["common"] if not quality_enabled else select_crafted_quality(
+        recipe_vnum=str(recipe.get("vnum") or recipe_ref), rng=quality_rng,
+        allow_masterpiece=masterpiece_enabled and result == "critical",
+    )
+    dynamic_effects = apply_quality_to_recipe_effects(dynamic_effects, base_effects, quality.multiplier)
+    output_name = decorate_name(output_name, quality)
+
     if selected_style:
         suffix = selected_style.get("name_suffix", "")
         if suffix:
@@ -461,6 +476,7 @@ def try_craft(
             }
             for inp in inputs
         ],
+        "quality": quality_metadata(quality, source="craft", creator_id=entity_id, creator_name=creator_name or entity_id),
     }
     if recipe.get("food"):
         crafted_metadata["food"] = True
@@ -490,6 +506,20 @@ def try_craft(
         )
         return {"ok": False, "reason": "no_space"}
 
+    if quality.key == "masterpiece":
+        # Não há awaits entre seleção, entrada no inventário e claim: no loop
+        # único do mundo a primeira criação vencedora é a única registrada.
+        if not claim_masterpiece(recipe_vnum, entity_id, creator_name or entity_id, crafted_id):
+            # Uma defesa adicional caso um processo externo tenha registrado a
+            # receita: mantém o item, mas rebaixa sua qualidade de metadado.
+            crafted = inv_mod.Inventory.get_crafted_item(tag_store, entity_id, crafted_id) or {}
+            metadata = dict(crafted.get("metadata") or {})
+            metadata["quality"] = quality_metadata(
+                select_crafted_quality(recipe_vnum, lambda: 0.0, allow_masterpiece=False),
+                source="craft", creator_id=entity_id, creator_name=creator_name or entity_id,
+            )
+            crafted["metadata"] = metadata
+
     # 12. XP
     if result == "critical":
         xp = xp_per_critical
@@ -515,6 +545,8 @@ def try_craft(
         "recipe_id": recipe_vnum,
         "recipe_vnum": recipe_vnum,
         "style_id": selected_style_id or None,
+        "quality": quality.key,
+        "quality_label": quality.label,
     }
 
 

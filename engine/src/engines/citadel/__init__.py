@@ -8,6 +8,8 @@ obras e forças como unidades agregadas; NPCs individuais continuam sob Athena.
 
 from copy import deepcopy
 from datetime import datetime, timezone
+import json
+import math
 from typing import Any
 
 from shared.live_state import load_json, save_json
@@ -195,7 +197,20 @@ class Engine:
         state["cycle"] = int(state.get("cycle", 0)) + 1
         cycle = state["cycle"]
         citizens = int(state["population"].get("citizens", 0))
-        food_need = max(1, citizens // 90)
+        raw_calendar = self._tag_store.get("WORLD", "jordh.calendar", "{}")
+        try:
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+            influences = calendar.get("influences", {}) if isinstance(calendar, dict) else {}
+            food_multiplier = float(influences.get("food_consumption_multiplier", 1.0))
+            harvest_multiplier = float(influences.get("harvest_multiplier", 1.0))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            food_multiplier, harvest_multiplier = 1.0, 1.0
+        food_need = max(1, math.ceil((citizens // 90) * food_multiplier))
+        state["seasonal_pressure"] = {
+            "season": str(calendar.get("season", "unknown")) if isinstance(calendar, dict) else "unknown",
+            "food_multiplier": round(food_multiplier, 3),
+            "harvest_multiplier": round(harvest_multiplier, 3),
+        }
         grain = state["stocks"]["grain"]
         food = state["stocks"]["food"]
         consumed_grain = min(food_need, int(grain["amount"]))

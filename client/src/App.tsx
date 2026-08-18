@@ -4,6 +4,7 @@ import Game from "@/pages/Game";
 import GameplayPreview from "@/pages/GameplayPreview";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
+import WorldControl from "@/pages/WorldControl";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/jogar" component={Game} />
+      <Route path="/regencia" component={WorldControl} />
       {import.meta.env.DEV && <Route path="/_ui/gameplay-panels" component={GameplayPreview} />}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

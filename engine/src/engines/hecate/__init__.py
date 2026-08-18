@@ -137,6 +137,11 @@ class Hecate:
         if not hasattr(self, "_jordh") or self._jordh is None:
             return 1.0, None
         try:
+            raw_calendar = self._tag_store.get("WORLD", "jordh.calendar", "{}")
+            calendar = json.loads(raw_calendar) if isinstance(raw_calendar, str) else {}
+            influences = calendar.get("influences", {}) if isinstance(calendar, dict) else {}
+            if isinstance(influences, dict) and "magic_multiplier" in influences:
+                return float(influences["magic_multiplier"]), self._jordh.get_moon_state(self._current_tick)
             moon = self._jordh.get_moon_state(self._current_tick)
         except (AttributeError, Exception):
             return 1.0, None

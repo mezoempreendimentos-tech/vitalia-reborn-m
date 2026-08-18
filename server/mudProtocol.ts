@@ -28,6 +28,21 @@ export type MudStatus = {
   systems: {
     wallet: number;
     timePhase: string;
+    calendar?: {
+      year: number;
+      dayOfYear: number;
+      day: number;
+      month: string;
+      monthNumber: number;
+      monthEpithet: string;
+      season: string;
+      seasonName: string;
+      seasonClimate: string;
+      seasonLore: string;
+      dayOfSeason: number;
+      hour: number;
+      moons: Record<string, { name: string; phase: string; phaseName: string; day: number }>;
+    };
     className: string;
     heritage?: Record<string, unknown>;
     abilities?: Record<string, unknown>;

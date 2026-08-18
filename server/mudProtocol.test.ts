@@ -19,6 +19,15 @@ const status: MudStatus = {
   systems: {
     wallet: 0,
     timePhase: "aurora",
+    calendar: {
+      year: 1, dayOfYear: 1, day: 1, month: "Elarin", monthNumber: 1,
+      monthEpithet: "da Primeira Brasa", season: "ashfall", seasonName: "A Queda das Cinzas",
+      seasonClimate: "calor severo e tempestades de cobre", seasonLore: "O céu racha.", dayOfSeason: 1, hour: 0,
+      moons: {
+        vael: { name: "Vael", phase: "new", phaseName: "nova", day: 1 },
+        dusca: { name: "Dusca", phase: "full", phaseName: "cheia", day: 1 },
+      },
+    },
     className: "Errante",
     quests: [],
     factions: {},
@@ -83,6 +92,16 @@ describe("mudProtocol", () => {
       population: { citizens: 340 },
       mayor: { name: "Aurelia Varo" },
       campaign: { status: "mobilizing", committed_units: 12 },
+    });
+  });
+
+  it("preserva o calendário de treze meses e as duas luas no contrato AET_STATUS", () => {
+    const result = consumeMudFrames(`${MUD_STATUS_PREFIX}${JSON.stringify(status)}${MUD_STATUS_SUFFIX}`);
+    expect(result.statuses[0]?.systems.calendar).toMatchObject({
+      year: 1,
+      month: "Elarin",
+      season: "ashfall",
+      moons: { vael: { phase: "new" }, dusca: { phase: "full" } },
     });
   });
 

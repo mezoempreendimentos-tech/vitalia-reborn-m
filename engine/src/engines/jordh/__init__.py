@@ -34,6 +34,7 @@ Escuta: `TICK` (via engine_host).
 from __future__ import annotations
 
 import logging
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -50,7 +51,7 @@ from .moon import get_moons_state, are_moons_opposite
 from .reactions import DEFAULT_REGEN_MODIFIER, Reactions
 from .state import (
     DAYS_PER_MONTH, DAYS_PER_SEASON, DAYS_PER_YEAR, HOURS_PER_DAY,
-    MOONS, SEASONS, TICKS_PER_DAY, TICKS_PER_HOUR, MONTHS_PER_YEAR,
+    MOONS, MOON_METADATA, SEASONS, TICKS_PER_DAY, TICKS_PER_HOUR, MONTHS_PER_YEAR,
     WorldState, derive_state,
 )
 
@@ -205,6 +206,7 @@ class Jordh:
 
     async def on_start(self) -> None:
         """Inicializa o engine."""
+        self._publish_calendar(self.describe())
         # Slice 2: aplica weather inicial
         await self._apply_current_weather()
         log.info(
@@ -228,6 +230,7 @@ class Jordh:
         self._state.tick = tick_number
         # Calcula state completo
         d = self.describe(tick_number)
+        self._publish_calendar(d)
         current_hour = d["hour_of_day"]
         current_day_of_year = d["day_of_year"]
         current_season = d["season"]
@@ -372,6 +375,24 @@ class Jordh:
             self._last_moon_a_phase = current_moon_a
             self._last_moon_b_phase = current_moon_b
         self._prev_tick = tick_number
+
+    def _publish_calendar(self, d: dict[str, Any]) -> None:
+        """Publica um snapshot serializável para comandos, interface e clima."""
+        calendar = {
+            "year": int(d["year"]), "dayOfYear": int(d["day_of_year"]) + 1,
+            "day": int(d["day_in_month"]), "month": d["month_name"],
+            "monthNumber": int(d["month_number"]), "monthEpithet": d["month_epithet"],
+            "season": d["season"], "seasonName": d["season_name"],
+            "seasonClimate": d["season_climate"], "seasonLore": d["season_lore"],
+            "dayOfSeason": int(d["day_of_season"]) + 1,
+            "hour": int(d["hour_of_day"]),
+            "influences": d.get("influences", {}),
+            "moons": {
+                "vael": {"name": MOON_METADATA["vael"]["name"], "phase": d["moon_a_phase"], "phaseName": d["moon_a_phase_name"], "day": int(d["moon_a_day"]) + 1},
+                "dusca": {"name": MOON_METADATA["dusca"]["name"], "phase": d["moon_b_phase"], "phaseName": d["moon_b_phase_name"], "day": int(d["moon_b_day"]) + 1},
+            },
+        }
+        self._tag_store.set("WORLD", "jordh.calendar", json.dumps(calendar, ensure_ascii=False, sort_keys=True))
 
     async def _emit_hour_changed(self, tick_number: int, d: dict[str, Any]) -> None:
         await self._bus.emit({

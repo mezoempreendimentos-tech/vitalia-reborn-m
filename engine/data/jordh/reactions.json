@@ -20,46 +20,52 @@
       "tree":   {"regen_modifier": 0.0, "growth_bonus": 0},
       "crop":   {"regen_modifier": 0.0, "wither_chance": 0.3}
     },
-    "fog":   {"*": {"regen_modifier": 0.5}}
+    "fog":   {"*": {"regen_modifier": 0.5}},
+    "heat_haze": {"well": {"regen_modifier": 0.45}, "tree": {"regen_modifier": 0.65}, "crop": {"regen_modifier": 0.35, "wither_chance": 0.15}},
+    "wind": {"tree": {"regen_modifier": 0.8}, "crop": {"regen_modifier": 0.75}},
+    "frost": {"well": {"regen_modifier": 0.7}, "tree": {"regen_modifier": 0.45}, "crop": {"regen_modifier": 0.3, "wither_chance": 0.08}},
+    "snow": {"well": {"regen_modifier": 0.55}, "tree": {"regen_modifier": 0.25}, "crop": {"regen_modifier": 0.1}},
+    "blizzard": {"well": {"regen_modifier": 0.35}, "tree": {"regen_modifier": 0.0}, "crop": {"regen_modifier": 0.0, "wither_chance": 0.25}},
+    "bloom": {"well": {"regen_modifier": 1.15}, "tree": {"regen_modifier": 1.75, "growth_bonus": 3}, "crop": {"regen_modifier": 1.9, "growth_bonus": 3}}
   },
   "season_effects": {
-    "verge": {
+    "ashfall": {
       "well":   {"regen_modifier": 1.1},
       "tree":   {"regen_modifier": 1.4, "growth_bonus": 1},
       "crop":   {"regen_modifier": 1.3, "growth_bonus": 1},
       "soil_recovery_modifier": 1.5
     },
-    "loam": {
+    "highsun": {
       "well":   {"regen_modifier": 1.0},
       "tree":   {"regen_modifier": 1.5, "growth_bonus": 2},
       "crop":   {"regen_modifier": 1.6, "growth_bonus": 2},
       "soil_recovery_modifier": 2.0
     },
-    "cairn": {
+    "leafwane": {
       "well":   {"regen_modifier": 0.8},
       "tree":   {"regen_modifier": 1.2},
       "crop":   {"regen_modifier": 1.0},
       "soil_recovery_modifier": 1.0
     },
-    "hale": {
+    "pale_frost": {
       "well":   {"regen_modifier": 0.7},
       "tree":   {"regen_modifier": 1.0},
       "crop":   {"regen_modifier": 0.7, "harvest_bonus": 2},
       "soil_recovery_modifier": 0.6
     },
-    "shorn": {
+    "longnight": {
       "well":   {"regen_modifier": 0.6},
       "tree":   {"regen_modifier": 0.5},
       "crop":   {"regen_modifier": 0.4, "harvest_bonus": 3},
       "soil_recovery_modifier": 0.4
     },
-    "brume": {
+    "thawtide": {
       "well":   {"regen_modifier": 0.7},
       "tree":   {"regen_modifier": 0.3},
       "crop":   {"regen_modifier": 0.2},
       "soil_recovery_modifier": 0.2
     },
-    "hollow": {
+    "greenfire": {
       "well":   {"regen_modifier": 0.5, "wither": true},
       "tree":   {"regen_modifier": 0.0, "wither": true},
       "crop":   {"regen_modifier": 0.0, "wither": true},
