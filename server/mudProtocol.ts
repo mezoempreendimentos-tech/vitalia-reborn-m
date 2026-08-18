@@ -22,6 +22,8 @@ export type MudStatus = {
   location: {
     id: string;
     name: string;
+    zoneId: string;
+    zoneName: string;
     exits: string[];
   };
   inventory: MudInventoryItem[];

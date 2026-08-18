@@ -21,6 +21,7 @@ class RoomLoader:
     def __init__(self, data_root: Path) -> None:
         self.data_root = data_root
         self._cache: dict[str, dict[str, Any]] = {}
+        self._zone_cache: dict[str, dict[str, Any]] = {}
 
     def _vnum_to_path(self, vnum: str) -> Path | None:
         """Deriva o path do arquivo JSON a partir da VNUM."""
@@ -53,6 +54,28 @@ class RoomLoader:
         if room is not None:
             self._cache[vnum] = room
         return room
+
+    def zone_for_room(self, room_vnum: str) -> dict[str, Any] | None:
+        """Retorna o manifesto da zona à qual uma sala declarada pertence."""
+        rooms_path = self._vnum_to_path(room_vnum)
+        if rooms_path is None:
+            return None
+        zone_path = rooms_path.with_name("zone.json")
+        cache_key = str(zone_path)
+        if cache_key in self._zone_cache:
+            return self._zone_cache[cache_key]
+        if not zone_path.exists():
+            return None
+        try:
+            with open(zone_path, encoding="utf-8") as handle:
+                zone = json.load(handle)
+        except (OSError, json.JSONDecodeError) as exc:
+            log.error("falha ao ler manifesto de zona %s: %s", zone_path, exc)
+            return None
+        if isinstance(zone, dict):
+            self._zone_cache[cache_key] = zone
+            return zone
+        return None
 
     def is_available(self, vnum: str) -> bool:
         """Retorna se uma sala declarada já pode ser acessada no mundo vivo.

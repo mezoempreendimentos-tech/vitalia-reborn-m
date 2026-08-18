@@ -66,22 +66,22 @@
   },
   "city_id": "omphalia",
   "civic_routines": {
-    "cycle": 6,
+    "cycle": 11,
     "guild": "Maela Ferralta: distribuição de encomendas e aprendizes.",
     "last_response": "",
     "market": "Orsino das Balanças: revisão de escassez e rotas de carga.",
-    "patrol": "Capitão Varo: Portão do Eixo → Muralha Norte"
+    "patrol": "Capitão Varo: Doca das Amarras → Portão do Eixo"
   },
-  "cycle": 6,
+  "cycle": 11,
   "defense": {
     "garrison": 48,
     "horde_units": 0,
     "last_muster_cycle": 0,
-    "readiness": 67
+    "readiness": 72
   },
   "facilities": {},
-  "last_processed_at": 1787071950,
-  "last_world_tick": 73,
+  "last_processed_at": 1787072290,
+  "last_world_tick": 186,
   "leaders": {
     "guard": {
       "institution": "guarda",
@@ -114,15 +114,15 @@
   },
   "market": {
     "prices": {
-      "food": 1.32,
+      "food": 1.27,
       "gem": 1.49,
-      "grain": 1.34,
+      "grain": 1.35,
       "leather": 1.37,
       "metal": 1.59,
       "reagent": 1.54,
-      "wood": 1.76
+      "wood": 1.71
     },
-    "scarcity": 1.49
+    "scarcity": 1.47
   },
   "name": "Valedouro",
   "policy": {
@@ -131,7 +131,7 @@
   },
   "population": {
     "citizens": 360,
-    "morale": 68,
+    "morale": 73,
     "refugees": 0,
     "workers": 96
   },
@@ -139,7 +139,7 @@
     "granary_annex": {
       "crew": 10,
       "name": "Anexo dos celeiros",
-      "progress": 18,
+      "progress": 33,
       "required": {
         "metal": 25,
         "reagent": 10,
@@ -201,20 +201,26 @@
       "cycle": 6,
       "kind": "civic_routine",
       "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+    },
+    {
+      "at": 1787072162,
+      "cycle": 8,
+      "kind": "caravans",
+      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
     }
   ],
   "relations": {
     "bosque_de_tior": {
       "stance": "trade",
       "tension": 7,
-      "trade": 43,
-      "trust": 62
+      "trade": 53,
+      "trust": 67
     },
     "campos_de_vey": {
       "stance": "trade",
       "tension": 4,
-      "trade": 50,
-      "trust": 68
+      "trade": 60,
+      "trust": 73
     },
     "cratera_de_khar": {
       "stance": "watch",
@@ -225,8 +231,8 @@
     "feira_das_sete_amarras": {
       "stance": "trade",
       "tension": 8,
-      "trade": 58,
-      "trust": 60
+      "trade": 68,
+      "trust": 65
     },
     "omphalia": {
       "stance": "home",
@@ -243,10 +249,10 @@
   },
   "stocks": {
     "food": {
-      "amount": 272,
+      "amount": 282,
       "origins": {
         "Bosque de Tior": 80,
-        "Feira das Sete Amarras": 12,
+        "Feira das Sete Amarras": 22,
         "Rio das Sete Amarras": 180
       },
       "target": 340
@@ -259,9 +265,9 @@
       "target": 55
     },
     "grain": {
-      "amount": 411,
+      "amount": 406,
       "origins": {
-        "Campos de Vey": 231,
+        "Campos de Vey": 251,
         "Feira das Sete Amarras": 210
       },
       "target": 520
@@ -288,9 +294,9 @@
       "target": 100
     },
     "wood": {
-      "amount": 116,
+      "amount": 123,
       "origins": {
-        "Bosque de Tior": 186
+        "Bosque de Tior": 193
       },
       "target": 220
     }

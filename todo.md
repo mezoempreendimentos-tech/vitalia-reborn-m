@@ -183,3 +183,5 @@
 - [x] Diagnosticar por que uma sessão conectada pode exibir uma sala no cabeçalho, mas manter `current_room` inválida no terminal.
 - [x] Corrigir a criação e a restauração de personagem para sempre reconciliar a posição persistida com uma sala carregada.
 - [x] Cobrir criação, reconexão e movimento inicial com regressão e smoke multiplayer; documentar e registrar checkpoint.
+- [x] Expor o nome canônico da zona atual no status do mundo e exibi-lo no cabeçalho do terminal web durante a navegação.
+- [x] Cobrir a atualização do cabeçalho por mudança de sala, validar interface e registrar checkpoint.

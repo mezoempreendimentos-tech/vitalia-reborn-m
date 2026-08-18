@@ -159,6 +159,10 @@ class WorldExpansionTests(unittest.TestCase):
 
         self.assertIn("01/01/01/21", manifest.all_zones())
         self.assertEqual("Portão do Dique", room_loader.get("R010101020001")["name"]["pt"])
+        zone = room_loader.zone_for_room("R010101020001")
+        self.assertIsNotNone(zone)
+        self.assertEqual("Valedouro", zone["zone_name"]["pt"])
+        self.assertEqual("01/01/01/02", zone["zone_path"])
         self.assertEqual(
             ["N010101210001"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],

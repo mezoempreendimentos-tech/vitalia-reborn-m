@@ -1224,6 +1224,9 @@ class PlayerSession:
         stamina = component_mod.get(self._tag_store, self.entity_id, "Stamina")
         room = self._room_loader.get(self.current_room) or {}
         room_name = self.pick(room.get("name", {}), self.lang) or self.current_room
+        zone = self._room_loader.zone_for_room(self.current_room) or {}
+        zone_name = self.pick(zone.get("zone_name", {}), self.lang) or "Zona desconhecida"
+        zone_id = str(zone.get("zone_path", ""))
         exits = room.get("exits", {})
         exits_list = list(exits.keys()) if isinstance(exits, dict) else []
         inventory: list[dict[str, Any]] = []
@@ -1302,7 +1305,13 @@ class PlayerSession:
             "level": int(char_mod.get_level(self._tag_store, self.entity_id)),
             "xp": int(char_mod.get_xp(self._tag_store, self.entity_id)),
             "xpToNext": int(char_mod.get_xp_to_next(self._tag_store, self.entity_id)),
-            "location": {"id": self.current_room, "name": room_name, "exits": exits_list},
+            "location": {
+                "id": self.current_room,
+                "name": room_name,
+                "zoneId": zone_id,
+                "zoneName": zone_name,
+                "exits": exits_list,
+            },
             "inventory": inventory,
             "systems": {
                 "wallet": int(wallets.get(self.entity_id, 40)) if isinstance(wallets, dict) else 40,

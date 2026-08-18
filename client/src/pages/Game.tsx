@@ -50,7 +50,7 @@ type MudStatus = {
   level: number;
   xp: number;
   xpToNext: number;
-  location: { id: string; name: string; exits: string[] };
+  location: { id: string; name: string; zoneId: string; zoneName: string; exits: string[] };
   inventory: MudInventoryItem[];
   systems: {
     wallet: number;
@@ -426,7 +426,7 @@ export default function Game() {
       <section className="game-stage">
         <div className="terminal-window">
           <div className="terminal-header">
-            <div className="flex items-center gap-2"><span className="terminal-orb" /><span>CONSOLE · {status?.location.name?.toUpperCase() ?? "YGGDRASIL"}</span></div>
+          <div className="flex items-center gap-2"><span className="terminal-orb" /><span title={status?.location.name}>CONSOLE · {status?.location.zoneName?.toUpperCase() ?? status?.location.name?.toUpperCase() ?? "YGGDRASIL"}</span></div>
             <div className="flex items-center gap-2 text-slate-600"><Wifi size={12} /> WS/UTF-8</div>
           </div>
           <div ref={outputRef} className="terminal-output" aria-live="polite">

@@ -206,6 +206,8 @@ def main() -> None:
             clients.append(second)
             if "Cratera de Khar" not in first_output or "Portão do Dique" not in second_output:
                 raise AssertionError(f"As sessões não iniciaram nas salas esperadas da cartografia reconstruída. primeira={first_output!r} segunda={second_output!r}")
+            if '"zoneName":"Valedouro"' not in second_output:
+                raise AssertionError(f"O status inicial não enviou o nome da zona atual: {second_output!r}")
             for expected, output in (("postura_firme", first_output), ("centelha", second_output)):
                 if expected not in output or '"vocationTree"' not in output:
                     raise AssertionError(f"A árvore de vocação não foi enviada à sessão web: {output!r}")
@@ -234,6 +236,8 @@ def main() -> None:
             moved_output = send_commands(second, "leste", "leste", "leste", "olhar")
             if "Rua dos Ofícios" not in moved_output:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
+            if '"zoneName":"Valedouro"' not in moved_output:
+                raise AssertionError(f"O status não preservou o nome da zona após navegação: {moved_output!r}")
 
             # O percurso acima termina na Rua dos Ofícios, que abriga a forja
             # comunal de Valedouro. Não retornamos ao portão antes de fabricar.
