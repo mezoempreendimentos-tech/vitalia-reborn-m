@@ -21,6 +21,17 @@
 | `0.9.0-valedouro` | 2026-08-17 | `b7e8d830` | Rebatismo público, 48 salas, serviços urbanos e segredos por senha e Kairós. |
 | `1.0.0-aetherion-regency` | 2026-08-17 | `a registrar` | Calendário cósmico, qualidade de Angra e painel administrativo de regência. |
 | `1.1.0-world-ecology-afterlife` | 2026-08-18 | `a registrar` | Microclima por sala, ecologia das sete estações e pós-vida jogável. |
+| `1.2.0-spiritual-legacies` | 2026-08-18 | `a registrar` | Rito declarativo de ressurreição, almas errantes persistentes e legados aplicados. |
+
+## `1.2.0-spiritual-legacies` — ritos, errantes e legados ativos
+
+**Ressurreição por catálogo.** O comando `ressuscitar` deixou de definir qualquer regra de magia. Ele procura no catálogo de efeitos de Hécate o rito com `spiritual_effect: resurrection` e encaminha a conjuração regular. Custo, alcance, sala ritualística, conhecimento, alvo e resultado continuam governados pelas mesmas entradas declarativas que definem as demais magias. Depois do `spell_cast` válido, Izanami restitui a personagem no Santuário das Três Chamas.
+
+**Zona que continua viva.** As almas errantes possuem contratos de spawn com salas de origem, cadência de retorno e intenções distintas. Izanami processa esse retorno no próprio tick assíncrono do mundo, sem serviços paralelos, e repõe apenas as entidades espirituais vencidas. Assim, as câmaras continuam oferecendo caça sem inflar o conjunto de zonas públicas nem reusar os spawns ordinários.
+
+**Legados que importam.** As esferas agora são consumidores reais, centralizados em uma leitura canônica: Força altera dano físico; Cura, Velocidade e Coragem alcançam cura, recarga e corrupção; Coleta, Sorte e Forja modulam coleta, raridade e qualidade; Sabedoria amplia experiência de personagem e perícia. Resistência e Éter entram na reconstrução da próxima vida, preservando a separação entre corpo morto e legado espiritual.
+
+**Validação.** A entrega aprovou **40 regressões Python**, incluindo rito declarativo, retorno de almas e consumidores das esferas; o smoke multiplayer de duas identidades; **18 testes Vitest**; checagem TypeScript; e build de produção.
 
 ## `1.1.0-world-ecology-afterlife` — microclima, colheita e retorno
 

@@ -13,7 +13,10 @@
     "resistance_pct": "resistência temporária decimal ou percentual (ex.: 0.25 ou 25)",
     "resist_types": "tipos de dano cobertos pela resistência temporária",
     "absorb_dice": "dado de absorção de escudo por acerto compatível",
-    "absorb_types": "tipos de dano cobertos pelo escudo"
+    "absorb_types": "tipos de dano cobertos pelo escudo",
+    "spiritual_effect": "efeito espiritual declarado, consumido por motores compatíveis",
+    "target_remote_player": "permite que o resolvedor de alvo procure personagens online fora da sala",
+    "required_room": "VNUM de sala obrigatório para a conjuração declarada"
   },
   "effects": {
     "cast.ignis": {
@@ -107,7 +110,10 @@
     "abjure.aqua": {
       "kind": "heal",
       "element": "water",
-      "dice": "1d6+1"
+      "dice": "1d6+1",
+      "spiritual_effect": "resurrection",
+      "target_remote_player": true,
+      "required_room": "R010101020016"
     },
     "abjure.glacies": {
       "kind": "buff",

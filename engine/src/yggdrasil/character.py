@@ -102,6 +102,9 @@ def add_xp(tag_store: TagStore, entity_id: str, amount: int) -> tuple[bool, bool
     ch = _get(tag_store, entity_id)
     if ch is None:
         return False, False
+    from engines.izanami.spheres import get_sphere_bonuses
+    xp_multiplier = 1.0 + float(get_sphere_bonuses(entity_id).get("xp_gain", 0.0))
+    amount = max(0, int(round(int(amount) * xp_multiplier)))
     lvl = int(ch.get("level", 1))
     if lvl >= CHAR_LEVEL_MAX:
         return False, False

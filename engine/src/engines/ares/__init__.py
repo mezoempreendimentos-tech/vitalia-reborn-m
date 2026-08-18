@@ -387,6 +387,8 @@ class Ares:
         if not target_id or not component.has(self._tag_store, target_id, "Health"):
             return
         health = component.get(self._tag_store, target_id, "Health")
-        heal_amount = roll_dice(str(effect.get("dice", "1d4")))
+        from engines.izanami.spheres import get_sphere_bonuses
+        healing_multiplier = 1.0 + float(get_sphere_bonuses(target_id).get("healing_effectiveness", 0.0))
+        heal_amount = max(1, int(round(roll_dice(str(effect.get("dice", "1d4"))) * healing_multiplier)))
         new_hp = min(int(health.get("max_hp", 0)), int(health.get("hp", 0)) + heal_amount)
         set_hp(self._tag_store, target_id, new_hp)

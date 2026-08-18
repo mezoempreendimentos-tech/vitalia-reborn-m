@@ -227,8 +227,11 @@ def register(registry: Any, host: Any = None) -> None:
         await session.write_line("Legado da próxima vida: " + (" · ".join(f"{effect} +{value:.0%}" for effect, value in bonuses.items()) if bonuses else "nenhuma esfera vinculada."))
 
     async def spheres(session: Any, args: list[str]) -> None:
+        from engines.izanami.ghost import is_ghost
         from engines.izanami.spheres import list_spheres
         rows = list_spheres(session.entity_id)
+        state = "aguarda o próximo ressurgimento" if is_ghost(session._tag_store, session.entity_id) else "está ativo nos motores do mundo"
+        await session.write_line(f"Legado espiritual: {state}.")
         for index, sphere in enumerate(rows, start=1):
             if sphere is None:
                 await session.write_line(f"Espaço {index}: vazio.")
@@ -236,29 +239,32 @@ def register(registry: Any, host: Any = None) -> None:
             await session.write_line(f"Espaço {index}: {sphere['name']} · grau {sphere['level']}/3 · {sphere['effect']} +{sphere['value']:.0%}.")
 
     async def resurrect(session: Any, args: list[str]) -> None:
-        from engines.izanami.ghost import is_ghost
-        from yggdrasil import component as component_mod
-        izanami = host.get("izanami") if host else None
         hecate = host.get("hecate") if host else None
-        if not izanami or not hecate:
+        if not hecate:
             await session.write_line("O rito de retorno ainda não responde às chamas de Hécate.")
             return
         if not args:
-            await session.write_line("Uso: ressuscitar <nome ou id da personagem>.")
+            await session.write_line("Uso: ressuscitar <nome ou id da personagem online>.")
             return
-        if session.current_room != izanami.resurrection_room:
-            await session.write_line("A ressurreição só pode ser ancorada no Santuário das Três Chamas.")
+        rites = [
+            (verb, element) for verb, element in hecate.effects.known_effects()
+            if (hecate.effects.get(verb, element) or {}).get("spiritual_effect") == "resurrection"
+        ]
+        if len(rites) != 1 or session._bus is None:
+            await session.write_line("Nenhum rito de retorno inequívoco foi declarado no catálogo de Hécate.")
             return
-        query = " ".join(args).casefold()
-        candidates = [entity for entity in session._tag_store.entities() if component_mod.get(session._tag_store, entity, "Character") is not None]
-        target = next((entity for entity in candidates if entity.casefold() == query or query in entity.casefold()), "")
-        if not target or not is_ghost(session._tag_store, target):
-            await session.write_line("Nenhuma alma extraída com esse nome aguarda no templo.")
-            return
-        if await izanami.resurrect_player(target, tick=int(getattr(session, "current_tick", 0) or 0), method="magic", caster=session.entity_id):
-            await session.write_line(f"As Três Chamas respondem. {target} volta a respirar no santuário.")
-        else:
-            await session.write_line("O vínculo não encontrou um corpo que pudesse receber essa alma.")
+        verb, element = rites[0]
+        target = args[0]
+        await session._bus.emit({
+            "type": "cast_attempt", "source": session.entity_id, "target": session.entity_id,
+            "tick": int(getattr(session, "current_tick", 0) or 0),
+            "payload": {
+                "caster": session.entity_id,
+                "raw_input": f"{verb} {element} no alvo {target}",
+                "codex_fusions": list(session.codex.get("known_fusions", set())),
+            },
+        })
+        await session.write_line(f"Você invoca o rito declarado de Hécate: {verb} {element}. O catálogo decide custo, alcance e resultado.")
 
     registry.register("wallet", wallet, aliases=["carteira", "gold", "ouro", "moedas"], domain="world")
     registry.register("buy", buy, aliases=["comprar", "loja"], domain="world")

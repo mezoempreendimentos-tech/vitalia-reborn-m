@@ -98,6 +98,9 @@ def add_xp(tag_store: TagStore, entity_id: str, skill: str, amount: int) -> bool
     sk = _get(tag_store, entity_id)
     if sk is None:
         return False
+    from engines.izanami.spheres import get_sphere_bonuses
+    xp_multiplier = 1.0 + float(get_sphere_bonuses(entity_id).get("xp_gain", 0.0))
+    amount = max(0, int(round(int(amount) * xp_multiplier)))
     if skill not in ALL_SKILLS:
         return False
     current_lvl = int(sk.get(skill, 0))

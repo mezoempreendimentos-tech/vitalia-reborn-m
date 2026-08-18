@@ -7,6 +7,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 
@@ -18,9 +19,9 @@ sys.path.insert(0, str(ENGINE_ROOT / "src"))
 from engines.athena import Engine as AthenaEngine
 from engines.angra import Angra
 from engines.angra.craft import try_craft
-from engines.angra.quality import BY_KEY, claim_masterpiece, masterpiece_record, roll_normal, select_crafted_quality, validate_divine_grant
+from engines.angra.quality import BY_KEY, bias_quality_roll, claim_masterpiece, masterpiece_record, roll_normal, select_crafted_quality, validate_divine_grant
 from engines.ares import Ares
-from engines.ares.damage import mitigate_damage
+from engines.ares.damage import calculate_damage, mitigate_damage
 from engines.citadel import Engine as CitadelEngine
 from engines.hecate import Hecate
 from engines.hecate.mana import init_mana
@@ -48,6 +49,7 @@ from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
 from yggdrasil.engine_host import EngineHost
 from yggdrasil.material_loader import MaterialLoader
+from yggdrasil.mob_loader import MobLoader
 from yggdrasil.node_loader import NodeLoader
 from yggdrasil.object_loader import ObjectLoader
 from yggdrasil.recipe_loader import RecipeLoader
@@ -413,6 +415,7 @@ class WorldExpansionTests(unittest.TestCase):
         component.attach(tags, player, Component(name="Health", tags={"hp": 0, "max_hp": 80, "regen": 0}))
         component.attach(tags, player, Component(name="Inventory", tags={"body_slots": 10, "body_weight": 50.0, "body_weight_current": 1.0, "items": '[{"vnum":"O010101020001","qty":1,"container":null}]', "containers": ""}))
         component.attach(tags, player, Component(name="CraftedItems", tags={"items": '[{"crafted_id":"crafted-1","vnum":"O010101020001","qty":1}]'}))
+        init_mana(tags, player, max_mp=80)
         position_mod.set_position(tags, player, "R010101020003", tick=4)
         izanami = Izanami({"ghost_duration_ticks": 10}, bus, tags)
         asyncio.run(izanami._on_death({"target": player, "tick": 5, "payload": {"entity": player}}))
@@ -429,11 +432,119 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("evolved", add_sphere(player, "strength")["action"])
         self.assertEqual(0.12, get_sphere_bonuses(player)["physical_damage"])
         self.assertEqual(3, list_spheres(player)[0]["level"])
+        self.assertTrue(add_sphere(player, "resistance")["ok"])
+        self.assertEqual("evolved", add_sphere(player, "resistance")["action"])
+        self.assertEqual("evolved", add_sphere(player, "resistance")["action"])
+        self.assertTrue(add_sphere(player, "aether")["ok"])
+        self.assertEqual("evolved", add_sphere(player, "aether")["action"])
+        self.assertEqual("evolved", add_sphere(player, "aether")["action"])
 
         self.assertTrue(asyncio.run(izanami.resurrect_player(player, tick=8, method="magic", caster="P_clerigo")))
         self.assertEqual("R010101020016", position_mod.get_position(tags, player))
-        self.assertEqual(20, component.get(tags, player, "Health").get("hp"))
+        self.assertEqual(90, component.get(tags, player, "Health").get("max_hp"))
+        self.assertEqual(22, component.get(tags, player, "Health").get("hp"))
+        self.assertEqual(90, component.get(tags, player, "Mana").get("max_mp"))
+        self.assertEqual(22, component.get(tags, player, "Mana").get("mp"))
         self.assertIn("O010101020001", component.get(tags, player, "Inventory").get("items"))
+
+    def test_esferas_modificam_os_consumidores_canônicos_sem_duplicar_estados(self) -> None:
+        tags = TagStore()
+        attacker, defender = "P_ESFERA_FORCA", "P_ALVO"
+        for entity in (attacker, defender):
+            character.init_character(tags, entity)
+            component.attach(tags, entity, Component(name="Health", tags={"hp": 200, "max_hp": 200, "regen": 0}))
+        component.attach(tags, attacker, Component(name="Weapon", tags={"damage_dice": "1d100", "damage_type": "slash", "speed": 5}))
+        self.assertTrue(add_sphere(attacker, "strength")["ok"])
+        self.assertEqual("evolved", add_sphere(attacker, "strength")["action"])
+        self.assertEqual("evolved", add_sphere(attacker, "strength")["action"])
+        with mock.patch("engines.ares.damage.roll_dice", return_value=100):
+            damage = calculate_damage(tags, attacker, defender)
+        self.assertEqual(112, damage["amount"])
+        self.assertEqual(1.12, damage["sphere_physical_multiplier"])
+
+        brave = "P_ESFERA_CORAGEM"
+        character.init_character(tags, brave)
+        self.assertTrue(add_sphere(brave, "courage")["ok"])
+        self.assertEqual("evolved", add_sphere(brave, "courage")["action"])
+        self.assertEqual("evolved", add_sphere(brave, "courage")["action"])
+        corrupted = Angra({}, EventBus(), tags).apply_corruption(brave, amount=50, duration_seconds=30, now=1)
+        self.assertEqual(44, corrupted["added"])
+
+        scholar = "P_ESFERA_SABEDORIA"
+        skills.init_skills(tags, scholar)
+        self.assertTrue(add_sphere(scholar, "wisdom")["ok"])
+        self.assertEqual("evolved", add_sphere(scholar, "wisdom")["action"])
+        self.assertEqual("evolved", add_sphere(scholar, "wisdom")["action"])
+        skills.add_xp(tags, scholar, "gather", 10)
+        self.assertEqual(1.0, skills.get_xp(tags, scholar, "gather"))
+        self.assertEqual(0.87912, bias_quality_roll(lambda: 0.999, 0.12))
+
+    def test_hecate_ressuscita_por_efeito_declarativo_no_santuario(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        caster, soul = "PTEST_RITUAL", "PTEST_ALMA"
+        for entity, room in ((caster, "R010101020016"), (soul, "R010101020003")):
+            character.init_character(tags, entity)
+            attach(tags, entity, Component(name="Health", tags={"hp": 40, "max_hp": 40, "regen": 0}))
+            position_mod.set_position(tags, entity, room, tick=0)
+        init_mana(tags, caster, max_mp=80)
+
+        class SoulSession:
+            entity_id = soul
+            web_session = {"displayName": "herdeiro"}
+
+        class Sessions:
+            @staticmethod
+            def all():
+                return [SoulSession()]
+
+        async def cast_rite() -> None:
+            izanami = Izanami({"ghost_duration_ticks": 10}, bus, tags)
+            hecate = Hecate(
+                {}, bus, tags, data_root=ENGINE_ROOT / "data",
+                live_root=Path(TEST_LIVE_ROOT.name), session_registry=Sessions(),
+            )
+            bus.subscribe("death", izanami.on_event)
+            bus.subscribe("spell_cast", izanami.on_event)
+            await izanami.on_start()
+            await bus.emit({"type": "death", "target": soul, "tick": 1, "payload": {"entity": soul}})
+            self.assertEqual("R010101000001", position_mod.get_position(tags, soul))
+            await hecate.on_start()
+            await bus.emit({
+                "type": "cast_attempt", "source": caster,
+                "payload": {"caster": caster, "raw_input": "abjure aqua no alvo herdeiro"},
+            })
+
+        asyncio.run(cast_rite())
+        self.assertEqual("R010101020016", position_mod.get_position(tags, soul))
+        self.assertEqual(10, int(component.get(tags, soul, "Health").get("hp")))
+
+    def test_izanami_reconstroi_alma_errante_pelo_manifesto_e_executa_comportamento(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        data_root = ENGINE_ROOT / "data"
+        manifest = ZoneManifest.load_all(data_root)
+        rooms = RoomLoader(data_root)
+        mobs = MobLoader(data_root, manifest)
+        soul_id = "M010101000001"
+        from yggdrasil.mob_spawn import spawn_mob
+
+        spawn_mob(tags, mobs.get(soul_id) or {}, room="R010101000002", tick=1)
+        izanami = Izanami(
+            {"soul_behavior_interval_ticks": 1}, bus, tags,
+            mob_loader=mobs, zone_manifest=manifest, room_loader=rooms,
+        )
+
+        async def cycle() -> None:
+            await izanami._on_death({"target": soul_id, "tick": 4, "payload": {"entity": soul_id, "killer": "P_ghost"}})
+            self.assertIsNone(component.get(tags, soul_id, "Mob"))
+            self.assertEqual(12, tags.get("WORLD", f"izanami.soul_respawn.{soul_id}"))
+            await izanami.on_tick(12)
+
+        asyncio.run(cycle())
+        mob = component.get(tags, soul_id, "Mob")
+        self.assertIsNotNone(mob)
+        self.assertEqual("flee", mob.get("soul_behavior"))
+        self.assertEqual("evade", mob.get("intent"))
+        self.assertNotEqual("R010101000002", position_mod.get_position(tags, soul_id))
 
     def test_qualidades_de_angra_respeitam_probabilidades_unicidade_e_divino(self) -> None:
         self.assertEqual("common", roll_normal(lambda: 0.0).key)

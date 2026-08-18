@@ -70,6 +70,7 @@ class Hecate:
         live_root: Path | None = None,
         rng: "random.Random | None" = None,
         mob_loader: Any = None,
+        session_registry: Any = None,
     ) -> None:
         self._config = config
         self._bus = bus
@@ -77,6 +78,10 @@ class Hecate:
         # Mob loader (opcional, injetado via extra_engine_kwargs do server).
         # Usado pra resolver target_name → entity_id quando user digita "cast ignis espectro".
         self._mob_loader = mob_loader
+        # Registro opcional de jogadores online. Alguns efeitos declarativos
+        # podem autorizar alvos remotos, sem transformar o motor em uma lista
+        # de magias especiais.
+        self._session_registry = session_registry
         # Resolve data path: <data_root>/hecate/*.json
         if data_root is None:
             # Fallback: relative to cwd
@@ -461,16 +466,30 @@ class Hecate:
         # Custo (verb_base + todos os elementos, com stacking)
         cost = self.get_cost(verb, [primary] + additional, adv)
         cd = self.get_cooldown(cost)
+        from engines.izanami.spheres import get_sphere_bonuses
+        cooldown_reduction = float(get_sphere_bonuses(caster_id).get("cooldown_reduction", 0.0))
+        if cd > 0 and cooldown_reduction > 0:
+            cd = max(1, int(round(cd * (1.0 - cooldown_reduction))))
 
         # === PRÉ-VALIDAÇÃO: target existe? (antes de gastar MP) ===
         # Padrão MUD: cast sem alvo válido = erro, MP NÃO gasto.
         if adv.key == "target" and target_name:
-            pre_id, _ = self._resolve_target(caster_id, target_name, adv)
+            pre_id, _ = self._resolve_target(
+                caster_id, target_name, adv,
+                allow_remote_player=bool(primary_effect.get("target_remote_player", False)),
+            )
             if not pre_id:
                 await self._fail(
                     caster_id, "no_target",
                     target_name=target_name,
                 )
+                return
+
+        required_room = str(primary_effect.get("required_room", "")).strip()
+        if required_room:
+            from yggdrasil import position as pos_mod
+            if pos_mod.get_position(self._tag_store, caster_id) != required_room:
+                await self._fail(caster_id, "required_location", required_room=required_room)
                 return
 
         # Valida caster (MP + cd)
@@ -539,7 +558,10 @@ class Hecate:
         # Nota: target_name_pt é desempacotado mas não usado aqui — o handler
         # (player.py) usa o `target_name` original do payload. Mantido pra
         # extensibilidade (slice 5+ pode usar PT name pra mensagens).
-        target_id, _target_name_pt = self._resolve_target(caster_id, target_name, adv)
+        target_id, _target_name_pt = self._resolve_target(
+            caster_id, target_name, adv,
+            allow_remote_player=bool(primary_effect.get("target_remote_player", False)),
+        )
 
         # Se user deu target_name explícito mas engine não resolveu (= mob não existe),
         # falha com no_target. Discworld/MUDE-style: cast sem alvo válido = erro, MP não gasto.
@@ -700,6 +722,7 @@ class Hecate:
 
     def _resolve_target(
         self, caster_id: str, target_name: str | None, adv: Adverb,
+        *, allow_remote_player: bool = False,
     ) -> tuple[str | None, str | None]:
         """Resolve target_id (entity_id) do target_name.
 
@@ -728,7 +751,16 @@ class Hecate:
                         vnum = mob.get("vnum")
                         name_pt = mob.get("name", {}).get("pt") or mob.get("name", {}).get("en") or target_name
                         return vnum, name_pt
-                # Não achou mob no room
+            if allow_remote_player and self._session_registry is not None:
+                query = target_name.casefold()
+                for session in self._session_registry.all():
+                    entity_id = str(getattr(session, "entity_id", ""))
+                    web_session = getattr(session, "web_session", None)
+                    display_name = str(web_session.get("displayName", "")) if isinstance(web_session, dict) else ""
+                    if query in {entity_id.casefold(), display_name.casefold()}:
+                        return entity_id, display_name or entity_id
+            if self._mob_loader is not None:
+                # Nenhum alvo local nem jogador remoto permitido respondeu.
                 return None, target_name
             # Fallback sem mob_loader: assume target_name já é entity_id (v0.2 behavior)
             return target_name, target_name

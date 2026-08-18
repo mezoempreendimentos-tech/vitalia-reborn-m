@@ -150,6 +150,10 @@ class Angra:
         except (TypeError, ValueError, json.JSONDecodeError):
             influence = 1.0
         applied_amount = max(0, int(round(applied_amount * influence)))
+        from engines.izanami.spheres import get_sphere_bonuses
+        courage = float(get_sphere_bonuses(entity_id).get("corruption_resistance", 0.0))
+        if courage > 0:
+            applied_amount = max(0, int(round(applied_amount * (1.0 - courage))))
         duration = max(0, int(duration_seconds))
         if not entity_id or applied_amount <= 0 or duration <= 0:
             return {"applied": False, "amount": 0}

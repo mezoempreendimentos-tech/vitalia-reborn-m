@@ -18,7 +18,9 @@ Jörð é o integrador do ecossistema. Depois de publicar a fotografia `jordh.ca
 
 Na morte de uma personagem, Izanami guarda os pertences no cadáver persistente, ancora o corpo no **Santuário das Três Chamas** (`R010101020016`) e cria o estado `Ghost`. A sessão acompanha o evento `ghost_entered` e passa a operar no **Portal das Almas** (`R010101000001`), dentro da zona especial `01/01/01/00`. A alma não carrega o inventário corporal. Quando retorna, Izanami restaura o inventário salvo, repõe uma fração segura de vitalidade e coloca a personagem no templo.
 
-A Zona das Almas contém portal, sete câmaras de caça e o Limiar do Retorno. Almas errantes NPC podem conceder esferas ao serem derrotadas por uma alma de personagem. Ressurreição pode ocorrer automaticamente ao vencer `ghost_duration_ticks` ou por `ressuscitar <nome-ou-id>` no templo. O manifesto declara tanto os dois VNUMs de destino quanto a escuta de `death` e `spell_cast`.
+A Zona das Almas contém portal, sete câmaras de caça e o Limiar do Retorno. Almas errantes NPC podem conceder esferas ao serem derrotadas por uma alma de personagem. Seus tipos, salas de origem, demora de retorno e intenções de patrulha ou perseguição são declarados no manifesto de spawn; Izanami somente agenda e materializa os contratos no tick já existente. Ressurreição pode ocorrer automaticamente ao vencer `ghost_duration_ticks` ou por `ressuscitar <nome-ou-id>` no templo.
+
+O comando `ressuscitar` não contém uma magia embutida. Ele descobre o único efeito de Hécate cujo campo declarativo `spiritual_effect` é `resurrection`, emite o `cast_attempt` habitual e deixa Hécate validar custo, alvo, local, conhecimento e efeito. Izanami consome o `spell_cast` resultante e efetiva o retorno; portanto, novos ritos podem ser criados, balanceados ou revogados no catálogo sem alterar o motor nem o comando.
 
 | Evento | Origem | Efeito na sessão ou no mundo |
 | --- | --- | --- |
@@ -44,13 +46,15 @@ Cada personagem possui três slots persistidos em `live/izanami/souls/<entity_id
 | Coragem | Resistência à corrupção | 5% / 8% / 12% |
 | Sabedoria | Experiência recebida | 5% / 8% / 12% |
 
+Os valores não são apenas informativos. `get_sphere_bonuses()` é a leitura canônica e sem escrita do legado: Ares a consulta para dano físico e cura; Hécate para recarga; Angra para coleta, raridade, qualidade de forja e resistência à corrupção; e os módulos de personagem e perícia para experiência. Resistência e Éter são aplicadas somente na reconstrução da próxima vida por Izanami, preservando o contrato de que a evolução espiritual não altera retroativamente o corpo que morreu.
+
 ## Comandos, telemetria e validação
 
 O terminal disponibiliza `alma`, `esferas` e `ressuscitar`. O frame `AET_STATUS` publica `systems.soul` com flag de ghost, sala espiritual, expiração, ciclos restantes, três slots e bônus agregados. A interface web exibe a aba **Alma** somente enquanto `isGhost` estiver ativo e retorna automaticamente a pessoa à aba de status quando o corpo é reatado.
 
 | Verificação | Resultado registrado nesta entrega |
 | --- | --- |
-| Regressões Python `engine.tests.test_world_expansion` | 37 testes aprovados. |
+| Regressões Python `engine.tests.test_world_expansion` | 40 testes aprovados. |
 | Smoke multiplayer | Duas identidades concorrentes aprovadas. |
 | Vitest | 18 testes aprovados. |
 | TypeScript e build de produção | Aprovados. |

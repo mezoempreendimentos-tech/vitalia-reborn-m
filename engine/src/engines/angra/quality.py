@@ -60,6 +60,16 @@ def roll_normal(rng: Callable[[], float]) -> Quality:
     return BY_KEY["legendary"]
 
 
+def bias_quality_roll(rng: Callable[[], float], bonus: float = 0.0) -> float:
+    """Retorna uma rolagem deslocada para raridades maiores, com limite seguro.
+
+    A tabela de Angra não é alterada: a Esfera de Forja apenas reduz o ponto
+    sorteado em até 12%, mantendo os mesmos limiares públicos de qualidade.
+    """
+    reduction = max(0.0, min(0.12, float(bonus)))
+    return max(0.0, min(0.999999999, float(rng()) * (1.0 - reduction)))
+
+
 def masterpiece_record(recipe_vnum: str) -> dict[str, Any] | None:
     records = load_json(MASTERPIECES_PATH, {})
     record = records.get(str(recipe_vnum)) if isinstance(records, dict) else None

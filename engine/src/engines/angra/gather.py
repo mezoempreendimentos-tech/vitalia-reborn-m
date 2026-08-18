@@ -170,6 +170,11 @@ def try_gather(
             pass
     if moon_modifier != 1.0:
         qty = max(1, int(round(qty * moon_modifier)))
+    from engines.izanami.spheres import get_sphere_bonuses
+    sphere_bonuses = get_sphere_bonuses(entity_id)
+    gather_multiplier = 1.0 + float(sphere_bonuses.get("gather_yield", 0.0))
+    if gather_multiplier != 1.0:
+        qty = max(1, int(round(qty * gather_multiplier)))
 
     # 10. Adiciona ao inventário
     is_stackable = True  # materials são sempre stackable
@@ -200,6 +205,7 @@ def try_gather(
         "leveled_up": leveled,
         "remaining_resource": -1 if use_infinite else new_res,  # -1 = infinito
         "moon_modifier": moon_modifier,
+        "sphere_gather_multiplier": round(gather_multiplier, 3),
     }
 
 
@@ -285,6 +291,8 @@ def try_skin(
         vnum_y = y.get("vnum", "")
         qty_y = int(y.get("qty", 1))
         chance = float(y.get("chance", 1.0))
+        from engines.izanami.spheres import get_sphere_bonuses
+        chance = min(1.0, chance + float(get_sphere_bonuses(entity_id).get("drop_rarity", 0.0)))
         if random.random() <= chance:
             added = inv_mod.Inventory.add_item(
                 tag_store, entity_id, vnum_y, qty_y,

@@ -100,10 +100,16 @@ def list_spheres(entity_id: str) -> list[dict[str, Any] | None]:
 
 
 def get_sphere_bonuses(entity_id: str) -> dict[str, float]:
+    """Agrega bônus sem escrever estado durante loops de combate ou coleta."""
     bonuses: dict[str, float] = {}
-    for slot in list_spheres(entity_id):
-        if slot is None:
+    raw = load_json(_path(entity_id), {})
+    slots = raw.get("slots", []) if isinstance(raw, dict) else []
+    for slot in slots[:MAX_SLOTS]:
+        if not isinstance(slot, dict) or slot.get("key") not in SPHERE_TYPES:
             continue
-        effect = str(slot["effect"])
-        bonuses[effect] = round(bonuses.get(effect, 0.0) + float(slot["value"]), 3)
+        level = max(1, min(MAX_LEVEL, int(slot.get("level", 1))))
+        definition = SPHERE_TYPES[str(slot["key"])]
+        effect = str(definition["effect"])
+        value = float(definition["values"][level - 1])
+        bonuses[effect] = round(bonuses.get(effect, 0.0) + value, 3)
     return bonuses

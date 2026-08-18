@@ -174,3 +174,9 @@
 - [x] Implementar almas NPC caçáveis, drops de esferas, ressurgimento mágico e ressurgimento automático com espera configurada.
 - [x] Expor clima, ecologia, estado pós-vida e esferas por comandos, telemetria e interface.
 - [x] Cobrir com regressões e smoke os efeitos zonais, coleta sazonal, morte, caça de almas, esferas e ressurgimento.
+- [x] Auditar os contratos declarativos de Hécate, os spawns de almas e os pontos de aplicação dos bônus de esfera.
+- [x] Declarar a magia de ressurreição no catálogo de Hécate e conectá-la a Izanami sem regras de magia hardcoded.
+- [x] Implementar respawn controlado e comportamentos distintos para as almas errantes da Zona das Almas.
+- [x] Aplicar os bônus persistentes de esfera a combate, coleta, forja, cura, corrupção e experiência.
+- [x] Expor as novas regras espirituais por comandos, telemetria e interface web.
+- [x] Cobrir a expansão com regressões, smoke multiplayer, testes web, tipos e build; atualizar documentação e checkpoint.

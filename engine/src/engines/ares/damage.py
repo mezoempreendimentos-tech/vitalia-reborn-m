@@ -13,6 +13,7 @@ from typing import Any
 
 from yggdrasil import component
 from yggdrasil.tag_store import TagStore
+from engines.izanami.spheres import get_sphere_bonuses
 
 
 DAMAGE_TYPES = ("blunt", "slash", "pierce", "fire", "ice", "lightning", "holy", "shadow", "true")
@@ -182,8 +183,11 @@ def calculate_damage(tag_store: TagStore, attacker_id: str, defender_id: str) ->
     if tag_store.has(attacker_id, f"component.States.{STATE_PRONE}"):
         bonus -= 2
 
-    pre_mitigation = max(0, raw + bonus)
     damage_type = weapon["damage_type"]
+    physical_multiplier = 1.0
+    if damage_type in PHYSICAL_DAMAGE_TYPES:
+        physical_multiplier += float(get_sphere_bonuses(attacker_id).get("physical_damage", 0.0))
+    pre_mitigation = max(0, int(round((raw + bonus) * physical_multiplier)))
     mitigated = mitigate_damage(
         tag_store,
         defender_id,
@@ -196,4 +200,5 @@ def calculate_damage(tag_store: TagStore, attacker_id: str, defender_id: str) ->
         "damage_type": damage_type,
         "raw": raw,
         "combat_bonus": bonus,
+        "sphere_physical_multiplier": round(physical_multiplier, 3),
     }

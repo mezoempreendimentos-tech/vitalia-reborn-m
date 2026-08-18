@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
 from commands._base import needs_args, stub
+from engines.hecate.casting import CANONICAL_VERBS
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -59,11 +60,11 @@ def register(registry: Any, host: "EngineHost | None" = None) -> None:
         if session._bus is None:
             await session.write_line(session.t("hecate.error.no_bus"))
             return
-        # O dispatcher já consumiu o nome do comando (cast/lançar/conjurar/etc).
-        # Mas o engine espera o verbo D&D (cast/evoke/abjure/...) como args[0]
-        # do parse_cast_input. Prependemos "cast" — o cmd_cast cobre o verbo D&D "cast".
-        # Pra evoke/abjure/etc, o usuário precisaria de outro comando (futuro).
-        raw_input = "cast " + _join_args(args)
+        # O primeiro token pode ser um verbo Hécate explícito. Sem ele,
+        # preservamos o atalho histórico que assume `cast`.
+        raw_input = _join_args(args)
+        if args[0].casefold() not in CANONICAL_VERBS:
+            raw_input = "cast " + raw_input
 
         # Slice 2: passa codex pro engine (known_fusions check)
         codex_fusions = list(session.codex.get("known_fusions", set()))

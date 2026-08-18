@@ -437,8 +437,16 @@ def try_craft(
 
     # A qualidade amplifica somente os atributos de origem da receita; efeitos
     # de material e estilo continuam com sua própria identidade.
+    from engines.angra.quality import bias_quality_roll
+    from engines.izanami.spheres import get_sphere_bonuses
+    forging_bonus = float(get_sphere_bonuses(entity_id).get("quality_chance", 0.0))
+
+    def sphere_quality_rng() -> float:
+        """Desloca o sorteio para qualidade maior, preservando a tabela canônica."""
+        return bias_quality_roll(quality_rng, forging_bonus)
+
     quality = BY_KEY["common"] if not quality_enabled else select_crafted_quality(
-        recipe_vnum=str(recipe.get("vnum") or recipe_ref), rng=quality_rng,
+        recipe_vnum=str(recipe.get("vnum") or recipe_ref), rng=sphere_quality_rng,
         allow_masterpiece=masterpiece_enabled and result == "critical",
     )
     dynamic_effects = apply_quality_to_recipe_effects(dynamic_effects, base_effects, quality.multiplier)

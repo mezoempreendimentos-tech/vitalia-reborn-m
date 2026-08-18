@@ -107,6 +107,7 @@ def spawn_mob(
             "civic_role": ",".join(str(role) for role in blueprint.get("civic_role", [])),
             "agenda": json.dumps(blueprint.get("agenda", {}), ensure_ascii=False, sort_keys=True),
             "home_room": str(blueprint.get("home_room", room)),
+            "soul_behavior": str(blueprint.get("soul_behavior", "")),
         }),
     )
 

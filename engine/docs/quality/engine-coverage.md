@@ -6,11 +6,11 @@
 | --- | --- | --- |
 | Tlaloc | Clima e ambiente por sala, zona e setor. | `Environment.weather`, `tlaloc.zone_weather`, `zone_weather_changed`. |
 | Ares | Combate, dano e integração de efeitos mágicos. | `attack`, `state_change`, `spell_cast`. |
-| Izanami | Morte, corpo no templo, alma na zona especial, esferas e ressurgimento. | `death`, `ghost_entered`, `soul_sphere_acquired`, `resurrection`. |
+| Izanami | Morte, corpo no templo, alma na zona especial, esferas, respawn espiritual e ressurgimento. | `death`, `ghost_entered`, `soul_sphere_acquired`, `resurrection`. |
 | Interactions | Nós interagíveis, regeneração e exaustão contextual. | Clima por sala, estação e estado de nós por tick. |
 | Angra | Coleta, crafting, checks de habilidade e XP de uso. | Dados de inventário e habilidade. |
 | Hermes | Canais, correio, idioma e mensageiro. | `player_message`. |
-| Hécate | Conjuração, alvo hostil, dano/DoT e salvaguardas. | `cast_attempt`. |
+| Hécate | Conjuração declarativa, alvo hostil ou espiritual, dano/DoT, cura e salvaguardas. | `cast_attempt`, `spell_cast`. |
 | Jordh | Calendário, estações, luas, cultivo e solo. | Estado mundial por tick. |
 | Kairós | Fases temporais determinísticas. | Fase global e `time_phase`. |
 | Midas | Carteira de cobre e economia local. | `quest_completed`; estado persistido. |
@@ -22,7 +22,7 @@
 
 ## Cobertura vigente
 
-`engine/tests/test_world_expansion.py` contém 37 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação, estado cívico, microclima por sala, pressão sazonal, separação corpo–alma, esferas persistentes e ressurgimento no templo. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
+`engine/tests/test_world_expansion.py` contém 40 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação, estado cívico, microclima por sala, pressão sazonal, separação corpo–alma, rito declarativo de ressurreição, respawn espiritual, esferas persistentes e seus consumidores canônicos. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
 
 O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.
 

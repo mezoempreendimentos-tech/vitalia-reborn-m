@@ -30,7 +30,10 @@ class Izanami:
 
     name = "izanami"
 
-    def __init__(self, config: dict[str, Any], bus: EventBus, tag_store: TagStore) -> None:
+    def __init__(
+        self, config: dict[str, Any], bus: EventBus, tag_store: TagStore,
+        mob_loader: Any = None, zone_manifest: Any = None, room_loader: Any = None,
+    ) -> None:
         self.corpse_decay_ticks = int(config.get("corpse_decay_ticks", 30))
         self.ghost_duration_ticks = int(config.get("ghost_duration_ticks", 15))
         self.ghost_template_vnum = str(config.get("ghost_template_vnum", ""))
@@ -38,11 +41,15 @@ class Izanami:
         self.soul_zone_room = str(config.get("soul_zone_room", "R010101000001"))
         self.resurrection_room = str(config.get("resurrection_room", "R010101020016"))
         self.resurrection_hp_ratio = float(config.get("resurrection_hp_ratio", 0.25))
+        self.soul_behavior_interval_ticks = max(1, int(config.get("soul_behavior_interval_ticks", 2)))
         if self.corpse_decay_ticks < 1 or self.ghost_duration_ticks < 1:
             raise ValueError("corpse_decay_ticks e ghost_duration_ticks devem ser >= 1")
         self._bus = bus
         self._tag_store = tag_store
         self._jordh: Any = None
+        self._mob_loader = mob_loader
+        self._zone_manifest = zone_manifest
+        self._room_loader = room_loader
 
     async def on_start(self) -> None:
         # Eventos declarados em engines.toml são encaminhados pelo EngineHost
@@ -60,6 +67,9 @@ class Izanami:
         # preserva compatibilidade de configuração para mundos antigos.
         for entity_id in get_expired_ghosts(self._tag_store, tick_number):
             await self.resurrect_player(entity_id, tick=tick_number, method="auto")
+        await self._respawn_wandering_souls(tick_number)
+        if tick_number % self.soul_behavior_interval_ticks == 0:
+            await self._advance_wandering_souls(tick_number)
 
     async def on_event(self, event: dict) -> None:
         if event.get("type") == "death":
@@ -88,6 +98,7 @@ class Izanami:
             log.warning("death event sem entity: %r", event)
             return
         if self._is_wandering_soul(entity_id):
+            await self._schedule_wandering_soul_respawn(entity_id, tick)
             await self._grant_wandering_soul_reward(entity_id, killer_id, tick)
             return
 
@@ -135,7 +146,22 @@ class Izanami:
         position_mod.set_position(self._tag_store, entity_id, self.resurrection_room, tick=tick)
         health = component.get(self._tag_store, entity_id, "Health")
         if health is not None:
-            component.attach(self._tag_store, entity_id, Component(name="Health", tags={**health.tags, "hp": max(1, int(int(health.get("max_hp", 1)) * self.resurrection_hp_ratio))}))
+            bonuses = get_sphere_bonuses(entity_id)
+            base_max_hp = max(1, int(health.get("izanami_base_max_hp", health.get("max_hp", 1))))
+            max_hp = max(1, int(round(base_max_hp * (1.0 + float(bonuses.get("max_hp", 0.0))))))
+            component.attach(self._tag_store, entity_id, Component(name="Health", tags={
+                **health.tags, "izanami_base_max_hp": base_max_hp, "max_hp": max_hp,
+                "hp": max(1, int(max_hp * self.resurrection_hp_ratio)),
+            }))
+        mana = component.get(self._tag_store, entity_id, "Mana")
+        if mana is not None:
+            bonuses = get_sphere_bonuses(entity_id)
+            base_max_mana = max(1, int(mana.get("izanami_base_max_mana", mana.get("max_mp", 1))))
+            max_mana = max(1, int(round(base_max_mana * (1.0 + float(bonuses.get("max_mana", 0.0))))))
+            component.attach(self._tag_store, entity_id, Component(name="Mana", tags={
+                **mana.tags, "izanami_base_max_mana": base_max_mana, "max_mp": max_mana,
+                "mp": max(1, int(max_mana * self.resurrection_hp_ratio)),
+            }))
         mob_comp = component.get(self._tag_store, entity_id, "Mob")
         if mob_comp is not None:
             component.attach(self._tag_store, entity_id, Component(name="Mob", tags={**mob_comp.tags, "is_alive": True}))
@@ -147,7 +173,11 @@ class Izanami:
 
     async def _on_magic_event(self, event: dict) -> None:
         payload = event.get("payload", {})
-        effect_kind = str(payload.get("effect_kind", payload.get("effect", ""))).lower()
+        effect = payload.get("effect", {})
+        effect_kind = str(
+            effect.get("spiritual_effect", "") if isinstance(effect, dict)
+            else payload.get("effect_kind", payload.get("effect", ""))
+        ).lower()
         if effect_kind not in {"resurrection", "resurrect", "revive"}:
             return
         target = str(payload.get("target") or event.get("target") or "")
@@ -177,8 +207,74 @@ class Izanami:
             component.attach(self._tag_store, entity_id, Component(name="CraftedItems", tags=payload["crafted"]))
 
     def _is_wandering_soul(self, entity_id: str) -> bool:
+        return entity_id.startswith("M010101000") and component.get(self._tag_store, entity_id, "Mob") is not None
+
+    async def _schedule_wandering_soul_respawn(self, soul_id: str, tick: int) -> None:
+        """Remove uma alma vencida e agenda seu retorno pelo manifesto da zona."""
+        spawn = self._zone_manifest.spawn_of(soul_id) if self._zone_manifest is not None else None
+        delay = max(1, int(getattr(spawn, "respawn_ticks", 8) or 8))
+        self._tag_store.set("WORLD", f"izanami.soul_respawn.{soul_id}", tick + delay)
+        from yggdrasil.mob_spawn import despawn_mob
+        despawn_mob(self._tag_store, soul_id)
+        await self._emit("wandering_soul_departed", soul_id, tick, {
+            "entity": soul_id, "returns_at": tick + delay, "reason": "defeated",
+        }, priority="low")
+
+    async def _respawn_wandering_souls(self, tick: int) -> None:
+        """Reconstitui almas vencidas no quarto definido pelo spawn declarativo."""
+        if self._zone_manifest is None or self._mob_loader is None:
+            return
+        for key, due_tick in self._tag_store.get_by_prefix("WORLD", "izanami.soul_respawn.").items():
+            if int(due_tick) > tick:
+                continue
+            soul_id = key.rsplit(".", 1)[-1]
+            spawn = self._zone_manifest.spawn_of(soul_id)
+            blueprint = self._mob_loader.get(soul_id)
+            if spawn is None or blueprint is None or not spawn.rooms:
+                self._tag_store.delete("WORLD", key)
+                continue
+            from yggdrasil.mob_spawn import respawn_mob
+            respawn_mob(self._tag_store, blueprint, room=spawn.rooms[0], tick=tick)
+            self._tag_store.delete("WORLD", key)
+            await self._emit("wandering_soul_returned", soul_id, tick, {
+                "entity": soul_id, "room": spawn.rooms[0], "behavior": blueprint.get("soul_behavior", "wander"),
+            }, priority="low")
+
+    async def _advance_wandering_souls(self, tick: int) -> None:
+        """Executa intenções leves e movimentos válidos das almas ainda ativas."""
+        if self._room_loader is None:
+            return
         from yggdrasil import position as position_mod
-        return bool((position_mod.get_position(self._tag_store, entity_id) or "").startswith("R01010100") and component.get(self._tag_store, entity_id, "Mob"))
+        for soul_id in sorted(entity for entity in self._tag_store.entities() if entity.startswith("M010101000")):
+            mob = component.get(self._tag_store, soul_id, "Mob")
+            room_vnum = position_mod.get_position(self._tag_store, soul_id)
+            if mob is None or not room_vnum or not bool(mob.get("is_alive", True)):
+                continue
+            behavior = str(mob.get("soul_behavior", "wander"))
+            home_room = str(mob.get("home_room", room_vnum))
+            intent, destination = self._soul_intent(behavior, room_vnum, home_room, tick)
+            if destination and destination != room_vnum:
+                position_mod.set_position(self._tag_store, soul_id, destination, tick=tick)
+            component.attach(self._tag_store, soul_id, Component(name="Mob", tags={**mob.tags, "intent": intent}))
+            await self._emit("npc_intent", soul_id, tick, {
+                "entity": soul_id, "intent": intent, "behavior": behavior,
+                "room": destination or room_vnum,
+            }, priority="low")
+
+    def _soul_intent(self, behavior: str, room_vnum: str, home_room: str, tick: int) -> tuple[str, str | None]:
+        """Converte o comportamento do blueprint em uma única ação por ciclo."""
+        if behavior == "guard":
+            return "guard", home_room if room_vnum != home_room else None
+        room = self._room_loader.get(room_vnum) if self._room_loader is not None else None
+        exits = self._room_loader.available_exits(room) if isinstance(room, dict) else {}
+        destinations = sorted(str(destination) for destination in exits.values() if str(destination).startswith("R01010100"))
+        if not destinations:
+            return ("stalk" if behavior == "stalk" else "linger"), None
+        if behavior == "flee":
+            return "evade", destinations[-1]
+        if behavior == "stalk":
+            return "stalk", destinations[0]
+        return "wander", destinations[tick % len(destinations)]
 
     async def _grant_wandering_soul_reward(self, soul_id: str, killer_id: str, tick: int) -> None:
         if not killer_id or not is_ghost(self._tag_store, killer_id):
