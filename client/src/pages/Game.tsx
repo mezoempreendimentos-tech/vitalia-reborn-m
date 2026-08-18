@@ -50,7 +50,16 @@ type MudStatus = {
   level: number;
   xp: number;
   xpToNext: number;
-  location: { id: string; name: string; zoneId: string; zoneName: string; exits: string[] };
+  location: {
+    id: string;
+    name: string;
+    zoneId: string;
+    zoneName: string;
+    continentName: string;
+    regionName: string;
+    districtName: string;
+    exits: string[];
+  };
   inventory: MudInventoryItem[];
   systems: {
     wallet: number;
@@ -426,7 +435,10 @@ export default function Game() {
       <section className="game-stage">
         <div className="terminal-window">
           <div className="terminal-header">
-          <div className="flex items-center gap-2"><span className="terminal-orb" /><span title={status?.location.name}>CONSOLE · {status?.location.zoneName?.toUpperCase() ?? status?.location.name?.toUpperCase() ?? "YGGDRASIL"}</span></div>
+          <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-2"><span className="terminal-orb" /><span className="truncate" title={status ? `${status.location.continentName} › ${status.location.regionName} › ${status.location.zoneName}` : undefined}>CONSOLE · {status ? [status.location.continentName, status.location.regionName, status.location.zoneName].filter(Boolean).join(" › ").toUpperCase() : "YGGDRASIL"}</span></div>
+            <div className="ml-5 mt-0.5 truncate font-mono text-[9px] tracking-[0.12em] text-slate-500" title={status ? `${status.location.districtName} · ${status.location.name}` : undefined}>{status ? `${status.location.districtName} · ${status.location.name}` : "AGUARDANDO VÍNCULO"}</div>
+          </div>
             <div className="flex items-center gap-2 text-slate-600"><Wifi size={12} /> WS/UTF-8</div>
           </div>
           <div ref={outputRef} className="terminal-output" aria-live="polite">

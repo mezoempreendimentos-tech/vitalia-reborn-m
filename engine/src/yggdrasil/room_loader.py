@@ -77,6 +77,48 @@ class RoomLoader:
             return zone
         return None
 
+    def location_context(self, room_vnum: str) -> dict[str, Any]:
+        """Resolve a hierarquia espacial declarada de uma sala.
+
+        A VNUM continua sendo o endereço técnico. Esta projeção reúne somente
+        os metadados que o jogador precisa para se orientar no terminal:
+        continente, região, zona, distrito e sala. O distrito pode ser
+        declarado pela sala; Valedouro também preserva seus seis setores
+        urbanos históricos como um fallback determinístico.
+        """
+        room = self.get(room_vnum) or {}
+        zone = self.zone_for_room(room_vnum) or {}
+        lore = room.get("components", {}).get("Lore", {})
+        if not isinstance(lore, dict):
+            lore = {}
+        zone_path = str(zone.get("zone_path", ""))
+        return {
+            "room_id": room_vnum,
+            "room_name": room.get("name", {}),
+            "zone_id": zone_path,
+            "zone_name": zone.get("zone_name", {}),
+            "continent_name": lore.get("continent", "Continente desconhecido"),
+            "region_name": lore.get("region", zone.get("region", "Região desconhecida")),
+            "district_name": room.get("district") or self._district_for_room(room_vnum, zone_path, zone),
+        }
+
+    @staticmethod
+    def _district_for_room(room_vnum: str, zone_path: str, zone: dict[str, Any]) -> str:
+        """Fornece um distrito legível quando a sala ainda não o declara."""
+        if zone_path == "01/01/01/02" and room_vnum[-4:].isdigit():
+            districts = (
+                "Dique de Valedouro",
+                "Mercado das Convergências",
+                "Bairro dos Ofícios",
+                "Muralhas de Vigília",
+                "Docas do Vale",
+                "Baixo Valedouro",
+            )
+            index = min(5, max(0, (int(room_vnum[-4:]) - 1) // 8))
+            return districts[index]
+        microclimate = str(zone.get("microclimate", "")).replace("_", " ").strip()
+        return microclimate.title() if microclimate else "Distrito da zona"
+
     def is_available(self, vnum: str) -> bool:
         """Retorna se uma sala declarada já pode ser acessada no mundo vivo.
 

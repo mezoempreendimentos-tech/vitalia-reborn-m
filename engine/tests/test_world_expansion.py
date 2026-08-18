@@ -163,6 +163,11 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertIsNotNone(zone)
         self.assertEqual("Valedouro", zone["zone_name"]["pt"])
         self.assertEqual("01/01/01/02", zone["zone_path"])
+        context = room_loader.location_context("R010101020001")
+        self.assertEqual("R010101020001", context["room_id"])
+        self.assertEqual("Portão do Dique", context["room_name"]["pt"])
+        self.assertEqual("Valedouro", context["zone_name"]["pt"])
+        self.assertEqual("Dique de Valedouro", context["district_name"])
         self.assertEqual(
             ["N010101210001"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
@@ -175,6 +180,25 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("E010101020001", recipe["vnum"])
         self.assertEqual("O010101020001", recipe["output"]["vnum"])
         self.assertEqual(recipe, recipe_loader.get("sarn_02_oficio"))
+
+    def test_sessao_anuncia_apenas_a_travessia_para_outra_zona(self) -> None:
+        session = PlayerSession.__new__(PlayerSession)
+        session._room_loader = RoomLoader(ENGINE_ROOT / "data")
+        session.current_room = "R010101020001"
+        session.lang = "pt"
+        messages: list[str] = []
+
+        async def capture(message: str) -> None:
+            messages.append(message)
+
+        session.write_line = capture  # type: ignore[method-assign]
+        asyncio.run(session._announce_zone_transition("R010101010001"))
+        self.assertEqual(1, len(messages))
+        self.assertIn("O horizonte se altera", messages[0])
+        self.assertIn("Valedouro", messages[0])
+
+        asyncio.run(session._announce_zone_transition("R010101020002"))
+        self.assertEqual(1, len(messages))
 
     def test_receita_interzonal_aceita_material_de_outra_zona_da_mesma_categoria(self) -> None:
         tags, player = TagStore(), "PTEST_REGIONAL_CRAFT"

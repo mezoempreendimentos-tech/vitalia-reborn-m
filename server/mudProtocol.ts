@@ -24,6 +24,9 @@ export type MudStatus = {
     name: string;
     zoneId: string;
     zoneName: string;
+    continentName: string;
+    regionName: string;
+    districtName: string;
     exits: string[];
   };
   inventory: MudInventoryItem[];

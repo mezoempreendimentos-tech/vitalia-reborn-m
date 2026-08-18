@@ -185,3 +185,7 @@
 - [x] Cobrir criação, reconexão e movimento inicial com regressão e smoke multiplayer; documentar e registrar checkpoint.
 - [x] Expor o nome canônico da zona atual no status do mundo e exibi-lo no cabeçalho do terminal web durante a navegação.
 - [x] Cobrir a atualização do cabeçalho por mudança de sala, validar interface e registrar checkpoint.
+- [x] Auditar e expor os metadados canônicos de continente, região, zona, distrito e sala no status do mundo.
+- [x] Implementar no cabeçalho uma trilha continente › região › zona e uma linha compacta de distrito e sala atual.
+- [x] Emitir uma transição textual breve e imersiva somente ao entrar em uma nova zona.
+- [x] Cobrir a navegação intra/interzonal, protocolo e interface com regressões, smoke, tipos, build e checkpoint.

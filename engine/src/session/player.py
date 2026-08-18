@@ -1222,11 +1222,8 @@ class PlayerSession:
         health = component_mod.get(self._tag_store, self.entity_id, "Health")
         mana = component_mod.get(self._tag_store, self.entity_id, "Mana")
         stamina = component_mod.get(self._tag_store, self.entity_id, "Stamina")
+        location = self._location_context()
         room = self._room_loader.get(self.current_room) or {}
-        room_name = self.pick(room.get("name", {}), self.lang) or self.current_room
-        zone = self._room_loader.zone_for_room(self.current_room) or {}
-        zone_name = self.pick(zone.get("zone_name", {}), self.lang) or "Zona desconhecida"
-        zone_id = str(zone.get("zone_path", ""))
         exits = room.get("exits", {})
         exits_list = list(exits.keys()) if isinstance(exits, dict) else []
         inventory: list[dict[str, Any]] = []
@@ -1307,9 +1304,12 @@ class PlayerSession:
             "xpToNext": int(char_mod.get_xp_to_next(self._tag_store, self.entity_id)),
             "location": {
                 "id": self.current_room,
-                "name": room_name,
-                "zoneId": zone_id,
-                "zoneName": zone_name,
+                "name": location["roomName"],
+                "zoneId": location["zoneId"],
+                "zoneName": location["zoneName"],
+                "continentName": location["continentName"],
+                "regionName": location["regionName"],
+                "districtName": location["districtName"],
                 "exits": exits_list,
             },
             "inventory": inventory,
@@ -1357,6 +1357,39 @@ class PlayerSession:
             return
         frame = json.dumps(self._web_status(), ensure_ascii=False, separators=(",", ":"))
         await self.write(f"\x1b]9;AET_STATUS;{frame}\x07")
+
+    def _location_context(self) -> dict[str, str]:
+        """Projeta os metadados de cartografia para a língua da sessão."""
+        raw = self._room_loader.location_context(self.current_room)
+
+        def text(value: Any, fallback: str) -> str:
+            if isinstance(value, dict):
+                return self.pick(value, self.lang) or fallback
+            return str(value or fallback)
+
+        return {
+            "roomName": text(raw.get("room_name"), self.current_room),
+            "zoneId": str(raw.get("zone_id", "")),
+            "zoneName": text(raw.get("zone_name"), "Zona desconhecida"),
+            "continentName": text(raw.get("continent_name"), "Continente desconhecido"),
+            "regionName": text(raw.get("region_name"), "Região desconhecida"),
+            "districtName": text(raw.get("district_name"), "Distrito da zona"),
+        }
+
+    async def _announce_zone_transition(self, previous_room: str) -> None:
+        """Escreve uma única transição breve quando um comando cruza de zona."""
+        if previous_room == self.current_room:
+            return
+        previous = self._room_loader.location_context(previous_room)
+        current = self._location_context()
+        if str(previous.get("zone_id", "")) == current["zoneId"]:
+            return
+        previous_name = self.pick(previous.get("zone_name", {}), self.lang) or "a zona anterior"
+        if self.lang == "en":
+            message = f"— The horizon changes: you leave {previous_name} and enter {current['zoneName']}, in {current['districtName']}."
+        else:
+            message = f"— O horizonte se altera: você deixa {previous_name} e entra em {current['zoneName']}, em {current['districtName']}."
+        await self.write_line(message)
 
     def pick(self, text: dict[str, Any], lang: str | None = None) -> str:
         from yggdrasil import i18n as i18n_mod
@@ -1610,9 +1643,11 @@ class PlayerSession:
                 if not text:
                     await self.show_prompt()
                     continue
+                previous_room = self.current_room
                 await self._registry.dispatch(self, text)
                 if not self.alive:
                     break
+                await self._announce_zone_transition(previous_room)
                 await self._emit_web_status()
                 await self.show_prompt()
         except (ConnectionError, asyncio.IncompleteReadError, asyncio.CancelledError):
