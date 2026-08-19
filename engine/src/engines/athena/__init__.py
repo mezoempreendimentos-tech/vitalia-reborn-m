@@ -18,6 +18,13 @@ class Engine:
         self._bus, self._tag_store, self._room_loader = bus, tag_store, room_loader
         self.interval = max(1, int(config.get("decision_interval_ticks", 4)))
         self.hunter_interval = max(self.interval, int(config.get("hunter_interval_ticks", 6)))
+        # Agendas civis devem sugerir vida urbana, não teletransportar uma
+        # multidão a cada decisão. Um passo adjacente por cadência mantém a
+        # cidade legível e deixa espaço para o jogador interagir com os NPCs.
+        self.civic_move_interval = max(
+            self.interval * 4, int(config.get("civic_move_interval_ticks", 16))
+        )
+        self._last_move_tick: dict[str, int] = {}
 
     async def on_start(self) -> None:
         self._bus.subscribe("death", self._on_death)
@@ -32,13 +39,20 @@ class Engine:
             position = component.get(self._tag_store, entity_id, "Position")
             if position is None:
                 continue
+            current_room = str(position.get("room", ""))
+            response_destination = str(self._tag_store.get(entity_id, "athena.response_destination", ""))
+            if response_destination:
+                if await self._step_toward(entity_id, current_room, response_destination, tick_number, "respond"):
+                    if response_destination == str(component.get(self._tag_store, entity_id, "Position").get("room", "")):
+                        self._tag_store.set(entity_id, "athena.response_destination", "")
+                continue
             hunter = bool(self._tag_store.get(entity_id, "athena.hunter", False)) or "hunter" in entity_id.lower()
             if hunter and tick_number % self.hunter_interval == 0:
-                await self._hunt(entity_id, str(position.get("room", "")), players, tick_number)
+                await self._hunt(entity_id, current_room, players, tick_number)
                 continue
             mob = component.get(self._tag_store, entity_id, "Mob")
             if mob is not None and self._civic_roles(mob.tags):
-                await self._follow_civic_agenda(entity_id, mob.tags, str(position.get("room", "")), tick_number)
+                await self._follow_civic_agenda(entity_id, mob.tags, current_room, tick_number)
                 continue
             intent = "guard" if tick_number % (self.interval * 3) else "patrol"
             self._tag_store.set(entity_id, "athena.intent", intent)
@@ -59,18 +73,51 @@ class Engine:
                 agenda = {}
         if not isinstance(agenda, dict):
             return
-        phase = "day" if (tick // self.interval) % 2 else "night"
+        # Cidadãos de serviço permanecem onde podem ser encontrados. Uma rota
+        # só vira deslocamento físico quando o próprio blueprint a habilita;
+        # listas de agenda legadas descrevem turno/intenção, não permissão para
+        # abandonar balcões, portas ou postos a cada tick.
+        if not bool(agenda.get("allow_roam", False)):
+            roles = self._civic_roles(tags)
+            self._tag_store.set(entity_id, "athena.intent", "stationary")
+            self._tag_store.set(entity_id, "athena.civic_phase", "stationary")
+            await self._emit(
+                "npc_intent", entity_id, tick,
+                {"intent": "stationary", "room": current_room, "roles": roles},
+            )
+            return
+        phase = "day" if (tick // self.civic_move_interval) % 2 else "night"
         route = agenda.get(phase) or agenda.get("day") or []
         if not isinstance(route, list) or not route:
             return
-        destination = str(route[(tick // self.interval) % len(route)])
-        if destination != current_room:
-            set_position(self._tag_store, entity_id, destination, tick=tick)
+        destination = str(route[(tick // self.civic_move_interval) % len(route)])
+        await self._step_toward(entity_id, current_room, destination, tick, "civic_agenda")
         roles = self._civic_roles(tags)
         label = "patrol" if "guard" in roles or "commander" in roles else "civic_agenda"
         self._tag_store.set(entity_id, "athena.intent", label)
         self._tag_store.set(entity_id, "athena.civic_phase", phase)
-        await self._emit("npc_intent", entity_id, tick, {"intent": label, "room": destination, "phase": phase, "roles": roles})
+        actual = component.get(self._tag_store, entity_id, "Position")
+        room = actual.get("room", current_room) if actual is not None else current_room
+        await self._emit("npc_intent", entity_id, tick, {"intent": label, "room": room, "phase": phase, "roles": roles})
+
+    async def _step_toward(self, entity_id: str, current_room: str, destination: str, tick: int, intent: str) -> bool:
+        """Move no máximo uma sala adjacente depois da cadência permitida."""
+        if not destination or current_room == destination:
+            self._tag_store.set(entity_id, "athena.intent", intent)
+            return False
+        last = self._last_move_tick.get(entity_id, -self.civic_move_interval)
+        if tick - last < self.civic_move_interval:
+            self._tag_store.set(entity_id, "athena.intent", "wait")
+            return False
+        next_room = self._next_step(current_room, destination)
+        if not next_room:
+            self._tag_store.set(entity_id, "athena.intent", "blocked")
+            return False
+        set_position(self._tag_store, entity_id, next_room, tick=tick)
+        self._last_move_tick[entity_id] = tick
+        self._tag_store.set(entity_id, "athena.intent", intent)
+        await self._emit("npc_intent", entity_id, tick, {"intent": intent, "room": next_room, "destination": destination})
+        return True
 
     @staticmethod
     def _civic_roles(tags: dict[str, Any]) -> list[str]:
@@ -101,11 +148,11 @@ class Engine:
             await self._bus.emit({"type": "attack", "source": self.name, "target": target_id, "tick": tick, "timestamp": datetime.now(timezone.utc).isoformat(), "priority": "high", "payload": {"attacker": hunter_id, "defender": target_id, "reason": "bounty"}})
             await self._emit("npc_intent", hunter_id, tick, {"intent": "engage", "target": target_id, "room": hunter_room})
             return
-        next_room = self._next_step(hunter_room, target_room)
-        if next_room:
-            set_position(self._tag_store, hunter_id, next_room, tick=tick)
-            self._tag_store.set(hunter_id, "athena.intent", "hunt")
-            await self._emit("npc_intent", hunter_id, tick, {"intent": "hunt", "target": target_id, "room": next_room})
+        moved = await self._step_toward(hunter_id, hunter_room, target_room, tick, "hunt")
+        if moved:
+            position = component.get(self._tag_store, hunter_id, "Position")
+            room = position.get("room", hunter_room) if position is not None else hunter_room
+            await self._emit("npc_intent", hunter_id, tick, {"intent": "hunt", "target": target_id, "room": room})
 
     def _next_step(self, start: str, goal: str) -> str | None:
         if self._room_loader is None or not start or not goal:
@@ -181,8 +228,10 @@ class Engine:
             mob = component.get(self._tag_store, entity_id, "Mob")
             if mob is None or role not in self._civic_roles(mob.tags):
                 continue
-            set_position(self._tag_store, entity_id, destination, tick=0)
-            self._tag_store.set(entity_id, "athena.intent", "respond")
+            self._tag_store.set(entity_id, "athena.response_destination", destination)
+            self._tag_store.set(entity_id, "athena.intent", "respond_pending")
             self._tag_store.set(entity_id, "athena.civic_response", reason)
-            await self._emit("npc_intent", entity_id, 0, {"intent": "respond", "room": destination, "reason": reason})
+            position = component.get(self._tag_store, entity_id, "Position")
+            room = position.get("room", "") if position is not None else ""
+            await self._emit("npc_intent", entity_id, 0, {"intent": "respond_pending", "room": room, "destination": destination, "reason": reason})
     async def on_stop(self) -> None: return None

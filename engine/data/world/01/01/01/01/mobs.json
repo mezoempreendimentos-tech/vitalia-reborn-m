@@ -81,6 +81,45 @@
         "enabled": false
       },
       "aliases": ["aprendiz", "apprentice", "espectro", "wraith", "sombra", "shadow"]
+    },
+    "M010101010003": {
+      "vnum": "M010101010003",
+      "name": {"en": "a fruit collector", "pt": "uma coletora de frutas"},
+      "description": {"en": "She follows the orchard and kitchen route with a wicker basket.", "pt": "Ela percorre o pomar e a cozinha com um cesto de vime."},
+      "max_hp": 24,
+      "armor_class": 0,
+      "xp_reward": 0,
+      "gold_drop": 0,
+      "is_hostile": false,
+      "artisan": {"level": 1, "skills": {}},
+      "home_room": "R010101010002",
+      "aliases": ["coletora", "coletor", "frutas", "collector"]
+    },
+    "M010101010004": {
+      "vnum": "M010101010004",
+      "name": {"en": "the Limbo baker", "pt": "o padeiro do Limbo"},
+      "description": {"en": "A baker keeps the oven warm and buys fruit from the collector.", "pt": "Um padeiro mantém o forno quente e compra frutas da coletora."},
+      "max_hp": 28,
+      "armor_class": 0,
+      "xp_reward": 0,
+      "gold_drop": 0,
+      "is_hostile": false,
+      "artisan": {"level": 1, "skills": {}},
+      "home_room": "R010101010004",
+      "aliases": ["padeiro", "baker", "forno"]
+    },
+    "M010101010005": {
+      "vnum": "M010101010005",
+      "name": {"en": "a contraband caravan", "pt": "uma caravana de contrabando"},
+      "description": {"en": "Covered wagons from distant cities wait briefly under armed discretion.", "pt": "Carroças cobertas de cidades distantes aguardam por pouco tempo sob discrição armada."},
+      "max_hp": 60,
+      "armor_class": 4,
+      "xp_reward": 0,
+      "gold_drop": 0,
+      "is_hostile": false,
+      "artisan": {"level": 1, "skills": {}},
+      "home_room": "R010101010001",
+      "aliases": ["caravana", "contrabando", "carroça", "wagon"]
     }
   }
 }

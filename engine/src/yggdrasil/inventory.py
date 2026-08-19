@@ -524,6 +524,41 @@ class Inventory:
         return removed
 
     @staticmethod
+    def remove_entry(
+        tag_store: TagStore, entity_id: str, entry: dict[str, Any], qty: int = 1,
+    ) -> int:
+        """Remove uma entrada exata, sem confundir uma peça fabricada com seu blueprint comum."""
+        inv = Inventory._inv(tag_store, entity_id)
+        if inv is None:
+            return 0
+        wanted_vnum = str(entry.get("vnum", ""))
+        wanted_crafted = str(entry.get("crafted_id", "") or "")
+        wanted_container = entry.get("container")
+        remaining = max(1, int(qty))
+        removed = 0
+        rewritten: list[dict[str, Any]] = []
+        for current in inv.get("items", []):
+            same = (
+                str(current.get("vnum", "")) == wanted_vnum
+                and str(current.get("crafted_id", "") or "") == wanted_crafted
+                and current.get("container") == wanted_container
+            )
+            if not same or remaining <= 0:
+                rewritten.append(current)
+                continue
+            have = max(0, int(current.get("qty", 0)))
+            take = min(have, remaining)
+            remaining -= take
+            removed += take
+            if have > take:
+                revised = dict(current)
+                revised["qty"] = have - take
+                rewritten.append(revised)
+        inv["items"] = rewritten
+        Inventory._save(tag_store, entity_id, inv)
+        return removed
+
+    @staticmethod
     def count_item(
         tag_store: TagStore, entity_id: str, vnum: str, container: str | None = None
     ) -> int:

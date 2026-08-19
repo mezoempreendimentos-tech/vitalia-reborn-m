@@ -746,17 +746,25 @@ class Hecate:
                 from yggdrasil import position as pos_mod
                 caster_room = pos_mod.get_position(self._tag_store, caster_id)
                 if caster_room:
-                    mob = self._mob_loader.find_by_name(caster_room, target_name)
+                    from commands._helpers import parse_ordinal
+                    ordinal, target_query = parse_ordinal(target_name)
+                    mob = self._mob_loader.find_by_name(caster_room, target_query)
                     if mob is not None:
                         vnum = mob.get("vnum")
-                        name_pt = mob.get("name", {}).get("pt") or mob.get("name", {}).get("en") or target_name
+                        name_pt = mob.get("name", {}).get("pt") or mob.get("name", {}).get("en") or target_query
                         # O loader encontra o *blueprint*. Ares, porém, só
                         # aceita a entidade runtime que possui Health. Em
                         # populações recorrentes os dois IDs diferem; enviar o
                         # VNUM aqui fazia a magia parecer visualmente correta,
                         # mas sem dano nem evento de morte.
                         from yggdrasil.mob_spawn import is_mob_alive, mob_instances_in_room
-                        for entity_id in mob_instances_in_room(self._tag_store, caster_room, str(vnum)):
+                        candidates = [
+                            entity_id for entity_id in mob_instances_in_room(self._tag_store, caster_room, str(vnum))
+                            if is_mob_alive(self._tag_store, entity_id)
+                        ]
+                        if len(candidates) >= ordinal:
+                            return candidates[ordinal - 1], name_pt
+                        for entity_id in candidates:
                             if is_mob_alive(self._tag_store, entity_id):
                                 return entity_id, name_pt
                         return None, name_pt

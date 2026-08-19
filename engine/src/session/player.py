@@ -1468,6 +1468,13 @@ class PlayerSession:
             needs_mod.tick_needs(self._tag_store, self.entity_id)
         except Exception as e:  # noqa: BLE001
             log.exception("tick_needs falhou para %s: %s", self.entity_id, e)
+        try:
+            from yggdrasil.movement import recover_stamina
+            combat = component_mod.get(self._tag_store, self.entity_id, "Combat")
+            if combat is None or not bool(combat.get("in_combat", False)):
+                recover_stamina(self._tag_store, self.entity_id)
+        except Exception as e:  # noqa: BLE001
+            log.exception("recover_stamina falhou para %s: %s", self.entity_id, e)
         await self._emit_web_status()
 
     async def _on_damage(self, event: dict) -> None:

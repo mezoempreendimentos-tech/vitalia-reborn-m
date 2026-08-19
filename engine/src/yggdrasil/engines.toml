@@ -140,3 +140,15 @@ civil_interval_ticks = 12
 offline_cycle_seconds = 300
 max_offline_cycles = 4032
 election_interval_cycles = 96
+
+[engines.limbo_trade]
+enabled = true
+critical = false
+on_failure = "log"
+listen_to = []
+
+[engines.limbo_trade.config]
+interval_ticks = 6
+caravan_interval_ticks = 30
+caravan_stay_ticks = 12
+state_path = "live/limbo_trade/state.json"

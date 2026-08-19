@@ -10,6 +10,15 @@ from yggdrasil.mob_spawn import is_mob_alive, mob_instances_in_room, spawn_mob
 log = logging.getLogger("yggdrasil.commands.helpers")
 
 
+def parse_ordinal(query: str) -> tuple[int, str]:
+    """Separa o seletor MUD ``2.alvo`` em índice humano e texto do alvo."""
+    raw = str(query or "").strip()
+    prefix, dot, remainder = raw.partition(".")
+    if dot and prefix.isdigit() and int(prefix) > 0 and remainder.strip():
+        return int(prefix), remainder.strip()
+    return 1, raw
+
+
 def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_dead: bool = False) -> list[dict]:
     """Resolve blueprints e instâncias concretas presentes na sala."""
     loader = getattr(session, "_mob_loader", None)
@@ -35,9 +44,10 @@ def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_
 
 
 def find_mob_in_room(session: Any, room_vnum: str, query: str, *, include_dead: bool = False) -> dict | None:
-    """Acha a primeira instância de mob na sala pelo nome, ou a primeira viva."""
-    found = live_mobs_in_room(session, room_vnum, query, include_dead=include_dead)
-    return found[0] if found else None
+    """Acha uma instância viva, aceitando o seletor ordinal ``2.alvo``."""
+    ordinal, needle = parse_ordinal(query)
+    found = live_mobs_in_room(session, room_vnum, needle, include_dead=include_dead)
+    return found[ordinal - 1] if len(found) >= ordinal else None
 
 
 def find_node_in_room(session: Any, room_vnum: str, query: str) -> dict | None:
@@ -129,7 +139,9 @@ def describe_target(session: Any, room_vnum: str, query: str) -> dict | None:
                             crafted_map[cid] = ci
             except Exception:
                 pass
-            q = query.lower()
+            ordinal, q = parse_ordinal(query)
+            q = q.lower()
+            matches: list[dict] = []
             for it in inv_data.get("items", []):
                 vnum = it.get("vnum", "")
                 bp_obj = session._object_loader.get(vnum)
@@ -172,7 +184,7 @@ def describe_target(session: Any, room_vnum: str, query: str) -> dict | None:
                             desc_dict = {"en": str(cd), "pt": str(cd)}
                     else:
                         desc_dict = bp.get("description", {})
-                    return {
+                    matches.append({
                         "type": "item",
                         "vnum": vnum,
                         "name": name_dict,
@@ -181,7 +193,9 @@ def describe_target(session: Any, room_vnum: str, query: str) -> dict | None:
                         "category": bp.get("category", "?"),
                         "is_crafted": bool(crafted_id),
                         "qty": int(it.get("qty", 1)),
-                    }
+                    })
+            if len(matches) >= ordinal:
+                return matches[ordinal - 1]
     return None
 
 
@@ -203,7 +217,15 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
         vnum = str(bp.get("vnum", ""))
         existing = set(mob_instances_in_room(tag_store, room_vnum, vnum))
         for index in range(1, quantity + 1):
-            entity_id = vnum if quantity == 1 and not component_mod.has(tag_store, vnum, "Health") else f"{vnum}@{room_vnum[-4:]}-{index}"
+            # NPC único é uma única entidade no mundo, não uma cópia por
+            # entrada de sala. Se ele já existe (vivo, morto ou em outra
+            # posição), o manifesto não pode criar uma versão sufixada.
+            if quantity == 1:
+                if component_mod.has(tag_store, vnum, "Health"):
+                    continue
+                entity_id = vnum
+            else:
+                entity_id = f"{vnum}@{room_vnum[-4:]}-{index}"
             if entity_id in existing:
                 continue
             eid = spawn_mob(tag_store, bp, room=room_vnum, tick=tick, entity_id=entity_id)
@@ -214,6 +236,6 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
 
 __all__ = [
     "find_mob_in_room", "find_node_in_room",
-    "find_drinkable", "find_edible", "live_mobs_in_room",
+    "find_drinkable", "find_edible", "live_mobs_in_room", "parse_ordinal",
     "describe_target", "pick_localized", "spawn_mobs_in_room",
 ]
