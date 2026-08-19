@@ -38,7 +38,9 @@ _DEFAULT_DATA_ROOT = _SRC_DIR.parent / "data"
 _DEFAULT_ALIASES_TOML = _THIS_DIR / "command_aliases.toml"
 DEFAULT_TELNET_HOST = "0.0.0.0"
 DEFAULT_TELNET_PORT = 4000
-DEFAULT_SPAWN_ROOM = "R010101020001"
+# Limbo é o ponto seguro e repetível para sessões de desenvolvimento. Em
+# produção, jogadores continuam chegando ao Portão do Dique de Valedouro.
+DEFAULT_SPAWN_ROOM = "R010101010001" if os.environ.get("YGGDRASIL_DEV") == "1" else "R010101020001"
 DEFAULT_LANG = "pt"
 
 

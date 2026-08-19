@@ -750,7 +750,16 @@ class Hecate:
                     if mob is not None:
                         vnum = mob.get("vnum")
                         name_pt = mob.get("name", {}).get("pt") or mob.get("name", {}).get("en") or target_name
-                        return vnum, name_pt
+                        # O loader encontra o *blueprint*. Ares, porém, só
+                        # aceita a entidade runtime que possui Health. Em
+                        # populações recorrentes os dois IDs diferem; enviar o
+                        # VNUM aqui fazia a magia parecer visualmente correta,
+                        # mas sem dano nem evento de morte.
+                        from yggdrasil.mob_spawn import is_mob_alive, mob_instances_in_room
+                        for entity_id in mob_instances_in_room(self._tag_store, caster_room, str(vnum)):
+                            if is_mob_alive(self._tag_store, entity_id):
+                                return entity_id, name_pt
+                        return None, name_pt
             if allow_remote_player and self._session_registry is not None:
                 query = target_name.casefold()
                 for session in self._session_registry.all():

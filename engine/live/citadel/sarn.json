@@ -57,87 +57,536 @@
       }
     ]
   },
+  "artisan_orders": {
+    "next_id": 1,
+    "records": []
+  },
+  "artisan_workshop_state": {
+    "M010101020014:apothecary_counter:O010101020010": {
+      "last_production_cycle": 443
+    },
+    "M010101020030:forge_counter:O010101020009": {
+      "last_production_cycle": 441
+    }
+  },
   "campaign": {
-    "committed_units": 0,
-    "objective": null,
-    "started_cycle": 0,
-    "status": "idle",
-    "target": null
+    "committed_units": 12,
+    "objective": "coercive_trade_or_siege",
+    "started_cycle": 178,
+    "status": "mobilized",
+    "target": "cratera_de_khar"
+  },
+  "caravans": {
+    "arrived": [
+      {
+        "arrival_cycle": 64,
+        "cost": 30,
+        "dispatched_cycle": 62,
+        "id": "CV000004",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 64,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 65,
+        "cost": 8,
+        "dispatched_cycle": 62,
+        "id": "CV000001",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 65,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 65,
+        "cost": 15,
+        "dispatched_cycle": 62,
+        "id": "CV000002",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Bosque de Tior",
+        "quantity": 5,
+        "received_cycle": 65,
+        "resource": "wood",
+        "route": "bosque_de_tior"
+      },
+      {
+        "arrival_cycle": 66,
+        "cost": 32,
+        "dispatched_cycle": 62,
+        "id": "CV000003",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 66,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 66,
+        "cost": 30,
+        "dispatched_cycle": 64,
+        "id": "CV000005",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 66,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 68,
+        "cost": 8,
+        "dispatched_cycle": 65,
+        "id": "CV000006",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 68,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 68,
+        "cost": 15,
+        "dispatched_cycle": 65,
+        "id": "CV000007",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Bosque de Tior",
+        "quantity": 5,
+        "received_cycle": 68,
+        "resource": "wood",
+        "route": "bosque_de_tior"
+      },
+      {
+        "arrival_cycle": 68,
+        "cost": 30,
+        "dispatched_cycle": 66,
+        "id": "CV000009",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 68,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 70,
+        "cost": 32,
+        "dispatched_cycle": 66,
+        "id": "CV000008",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 70,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 70,
+        "cost": 30,
+        "dispatched_cycle": 68,
+        "id": "CV000012",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 70,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 71,
+        "cost": 8,
+        "dispatched_cycle": 68,
+        "id": "CV000010",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 71,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 71,
+        "cost": 15,
+        "dispatched_cycle": 68,
+        "id": "CV000011",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Bosque de Tior",
+        "quantity": 5,
+        "received_cycle": 71,
+        "resource": "wood",
+        "route": "bosque_de_tior"
+      },
+      {
+        "arrival_cycle": 72,
+        "cost": 30,
+        "dispatched_cycle": 70,
+        "id": "CV000014",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 72,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 74,
+        "cost": 32,
+        "dispatched_cycle": 70,
+        "id": "CV000013",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 74,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 74,
+        "cost": 8,
+        "dispatched_cycle": 71,
+        "id": "CV000015",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 74,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 74,
+        "cost": 30,
+        "dispatched_cycle": 72,
+        "id": "CV000016",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 74,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 76,
+        "cost": 30,
+        "dispatched_cycle": 74,
+        "id": "CV000019",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 76,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 77,
+        "cost": 8,
+        "dispatched_cycle": 74,
+        "id": "CV000017",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 77,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 78,
+        "cost": 32,
+        "dispatched_cycle": 74,
+        "id": "CV000018",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 78,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 78,
+        "cost": 30,
+        "dispatched_cycle": 76,
+        "id": "CV000020",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 78,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 80,
+        "cost": 8,
+        "dispatched_cycle": 77,
+        "id": "CV000021",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 80,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 80,
+        "cost": 30,
+        "dispatched_cycle": 78,
+        "id": "CV000023",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 80,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 82,
+        "cost": 32,
+        "dispatched_cycle": 78,
+        "id": "CV000022",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 82,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 82,
+        "cost": 30,
+        "dispatched_cycle": 80,
+        "id": "CV000025",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 82,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 83,
+        "cost": 8,
+        "dispatched_cycle": 80,
+        "id": "CV000024",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 83,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 86,
+        "cost": 32,
+        "dispatched_cycle": 82,
+        "id": "CV000026",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 86,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 86,
+        "cost": 8,
+        "dispatched_cycle": 83,
+        "id": "CV000027",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 86,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 88,
+        "cost": 30,
+        "dispatched_cycle": 86,
+        "id": "CV000031",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 88,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      },
+      {
+        "arrival_cycle": 89,
+        "cost": 8,
+        "dispatched_cycle": 86,
+        "id": "CV000028",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Campos de Vey",
+        "quantity": 8,
+        "received_cycle": 89,
+        "resource": "grain",
+        "route": "campos_de_vey"
+      },
+      {
+        "arrival_cycle": 89,
+        "cost": 15,
+        "dispatched_cycle": 86,
+        "id": "CV000029",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Bosque de Tior",
+        "quantity": 5,
+        "received_cycle": 89,
+        "resource": "wood",
+        "route": "bosque_de_tior"
+      },
+      {
+        "arrival_cycle": 90,
+        "cost": 32,
+        "dispatched_cycle": 86,
+        "id": "CV000030",
+        "label": "O comprador da guilda",
+        "mode": "guild_purchase",
+        "origin": "Colinas de Sarn",
+        "quantity": 4,
+        "received_cycle": 90,
+        "resource": "metal",
+        "route": "colinas_de_sarn"
+      },
+      {
+        "arrival_cycle": 90,
+        "cost": 30,
+        "dispatched_cycle": 88,
+        "id": "CV000032",
+        "label": "Uma caravana contratada",
+        "mode": "caravan_contract",
+        "origin": "Feira das Sete Amarras",
+        "quantity": 5,
+        "received_cycle": 90,
+        "resource": "reagent",
+        "route": "boticarios_da_feira"
+      }
+    ],
+    "in_transit": [],
+    "next_id": 33
   },
   "city_id": "omphalia",
   "civic_routines": {
-    "cycle": 61,
+    "cycle": 443,
     "guild": "Maela Ferralta: distribuição de encomendas e aprendizes.",
     "last_response": "",
     "market": "Orsino das Balanças: revisão de escassez e rotas de carga.",
-    "patrol": "Capitão Varo: Muralha Norte → Doca das Amarras"
+    "patrol": "Capitão Varo: Doca das Amarras → Portão do Eixo"
   },
-  "cycle": 61,
+  "cycle": 443,
   "defense": {
     "garrison": 48,
-    "horde_units": 0,
-    "last_muster_cycle": 0,
-    "readiness": 100
+    "horde_units": 12,
+    "last_muster_cycle": 163,
+    "readiness": 0
   },
   "facilities": {
     "granary_annex": {
       "opened_cycle": 34,
       "room": "R010101020022",
       "service": "reserva_de_graos"
+    },
+    "north_watch": {
+      "opened_cycle": 134,
+      "room": "R010101020023",
+      "service": "vigia_norte"
+    },
+    "route_archive": {
+      "opened_cycle": 84,
+      "room": "R010101020024",
+      "service": "mapas_de_caravana"
+    },
+    "second_forge": {
+      "opened_cycle": 109,
+      "room": "R010101020021",
+      "service": "forja_comunal"
     }
   },
-  "last_processed_at": 1787074602,
-  "last_world_tick": 955,
+  "last_processed_at": 1787179224,
+  "last_world_tick": 35826,
   "leaders": {
     "guard": {
       "institution": "guarda",
-      "legitimacy": 67,
+      "legitimacy": 42,
       "name": "Capitão Varo",
       "npc_vnum": "M010101020006",
-      "term_until": 96
+      "term_until": 480
     },
     "guild": {
       "institution": "guildas",
       "legitimacy": 55,
       "name": "Maela Ferralta",
       "npc_vnum": "M010101020005",
-      "term_until": 72
+      "term_until": 480
     },
     "market": {
       "institution": "mercado",
-      "legitimacy": 58,
+      "legitimacy": 100,
       "name": "Orsino das Balanças",
       "npc_vnum": "M010101020004",
-      "term_until": 72
+      "term_until": 480
     },
     "mayor": {
       "institution": "prefeitura",
-      "legitimacy": 63,
+      "legitimacy": 45,
       "name": "Livia Marro",
       "npc_vnum": "M010101020003",
-      "term_until": 48
+      "term_until": 480
     }
   },
   "market": {
     "prices": {
-      "food": 1.0,
+      "food": 2.6,
       "gem": 1.49,
-      "grain": 1.5,
-      "leather": 1.37,
-      "metal": 1.59,
-      "reagent": 1.86,
-      "wood": 1.31
+      "grain": 2.6,
+      "leather": 1.77,
+      "metal": 2.6,
+      "reagent": 1.4,
+      "wood": 2.01
     },
-    "scarcity": 1.45
+    "scarcity": 2.07
   },
   "name": "Valedouro",
   "policy": {
-    "last_decision_cycle": 35,
-    "priority": "route_archive"
+    "last_decision_cycle": 110,
+    "priority": "north_watch"
   },
   "population": {
     "citizens": 360,
-    "morale": 100,
+    "morale": 0,
     "refugees": 0,
     "workers": 96
   },
@@ -158,163 +607,523 @@
     "north_watch": {
       "crew": 14,
       "name": "Torre da Vigília Norte",
-      "progress": 0,
+      "progress": 100,
       "required": {
         "leather": 30,
         "metal": 65,
         "wood": 55
       },
       "service": "vigia_norte",
-      "status": "planned",
+      "status": "complete",
       "unlocks_room": "R010101020023"
     },
     "route_archive": {
       "crew": 8,
       "name": "Arquivo das Rotas",
-      "progress": 54,
+      "progress": 100,
       "required": {
         "food": 30,
         "reagent": 20,
         "wood": 45
       },
       "service": "mapas_de_caravana",
-      "status": "building",
+      "status": "complete",
       "unlocks_room": "R010101020024"
     },
     "second_forge": {
       "crew": 12,
       "name": "Segunda forja comunal",
-      "progress": 0,
+      "progress": 100,
       "required": {
         "metal": 80,
         "reagent": 20,
         "wood": 55
       },
       "service": "forja_comunal",
-      "status": "planned",
+      "status": "complete",
       "unlocks_room": "R010101020021"
     }
   },
   "recent_events": [
     {
-      "at": 1787071766,
-      "cycle": 1,
-      "kind": "project_started",
-      "text": "A prefeitura destinou recursos para Anexo dos celeiros."
-    },
-    {
-      "at": 1787071947,
-      "cycle": 6,
+      "at": 1787178697,
+      "cycle": 432,
       "kind": "civic_routine",
       "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     },
     {
-      "at": 1787072162,
-      "cycle": 8,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787072820,
-      "cycle": 12,
-      "kind": "offline_recovery",
-      "text": "Valedouro recompôs 1 ciclo(s) locais enquanto o mundo esteve desligado."
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787072955,
-      "cycle": 16,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787073028,
-      "cycle": 18,
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178733,
+      "cycle": 433,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178769,
+      "cycle": 434,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178805,
+      "cycle": 435,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178841,
+      "cycle": 436,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178877,
+      "cycle": 437,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787178914,
+      "cycle": 438,
       "kind": "civic_routine",
       "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     },
     {
-      "at": 1787073244,
-      "cycle": 24,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787073244,
-      "cycle": 24,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787073461,
-      "cycle": 30,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787073533,
-      "cycle": 32,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787073605,
-      "cycle": 34,
-      "kind": "project_complete",
-      "text": "Anexo dos celeiros foi concluída; R010101020022 passa a servir a Cidadela."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787073641,
-      "cycle": 35,
-      "kind": "project_started",
-      "text": "A prefeitura destinou recursos para Arquivo das Rotas."
+      "at": 1787178950,
+      "cycle": 439,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787073678,
-      "cycle": 36,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787073822,
-      "cycle": 40,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787073894,
-      "cycle": 42,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787074111,
-      "cycle": 48,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787074111,
-      "cycle": 48,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787074328,
-      "cycle": 54,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787178986,
+      "cycle": 440,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787074400,
-      "cycle": 56,
-      "kind": "caravans",
-      "text": "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem."
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787074544,
-      "cycle": 60,
-      "kind": "civic_routine",
-      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787179022,
+      "cycle": 441,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_restock",
+      "text": "Botica da Nascente concluiu uma peça para o balcão com materiais dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020030 retirou 1 unidade(s) de metal dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020030 retirou 1 unidade(s) de reagent dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020030 retirou 1 unidade(s) de wood dos armazéns."
+    },
+    {
+      "at": 1787179148,
+      "cycle": 441,
+      "kind": "artisan_restock",
+      "text": "Forja de Beren concluiu uma peça para o balcão com materiais dos armazéns."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787179169,
+      "cycle": 442,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "artisan_withdrawal",
+      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
+    },
+    {
+      "at": 1787179205,
+      "cycle": 443,
+      "kind": "artisan_restock",
+      "text": "Botica da Nascente concluiu uma peça para o balcão com materiais dos armazéns."
     }
   ],
   "relations": {
@@ -332,7 +1141,7 @@
     },
     "cratera_de_khar": {
       "stance": "watch",
-      "tension": 45,
+      "tension": 100,
       "trade": 8,
       "trust": 12
     },
@@ -351,13 +1160,13 @@
   },
   "schema_version": 2,
   "seasonal_pressure": {
-    "food_multiplier": 1.15,
-    "harvest_multiplier": 0.7,
-    "season": "ashfall"
+    "food_multiplier": 1.08,
+    "harvest_multiplier": 0.9,
+    "season": "highsun"
   },
   "stocks": {
     "food": {
-      "amount": 402,
+      "amount": 0,
       "origins": {
         "Bosque de Tior": 80,
         "Feira das Sete Amarras": 172,
@@ -373,38 +1182,38 @@
       "target": 55
     },
     "grain": {
-      "amount": 356,
+      "amount": 0,
       "origins": {
-        "Campos de Vey": 451,
+        "Campos de Vey": 523,
         "Feira das Sete Amarras": 210
       },
       "target": 520
     },
     "leather": {
-      "amount": 92,
+      "amount": 62,
       "origins": {
         "Pântano das Corças": 92
       },
       "target": 120
     },
     "metal": {
-      "amount": 120,
+      "amount": 0,
       "origins": {
-        "Colinas de Sarn": 145
+        "Colinas de Sarn": 173
       },
       "target": 190
     },
     "reagent": {
-      "amount": 46,
+      "amount": 75,
       "origins": {
-        "Feira das Sete Amarras": 76
+        "Feira das Sete Amarras": 136
       },
       "target": 100
     },
     "wood": {
-      "amount": 178,
+      "amount": 81,
       "origins": {
-        "Bosque de Tior": 293
+        "Bosque de Tior": 313
       },
       "target": 220
     }
@@ -412,21 +1221,60 @@
   "trade_routes": {
     "bosque_de_tior": {
       "active": true,
+      "cargo": 5,
+      "mode": "guild_purchase",
       "origin": "Bosque de Tior",
       "per_cycle": 1,
-      "resource": "wood"
+      "reorder_at": 185,
+      "resource": "wood",
+      "travel_cycles": 3,
+      "unit_price": 3
+    },
+    "boticarios_da_feira": {
+      "active": true,
+      "cargo": 5,
+      "mode": "caravan_contract",
+      "origin": "Feira das Sete Amarras",
+      "reorder_at": 85,
+      "resource": "reagent",
+      "travel_cycles": 2,
+      "unit_price": 6
     },
     "campos_de_vey": {
       "active": true,
+      "cargo": 8,
+      "mode": "caravan_contract",
       "origin": "Campos de Vey",
       "per_cycle": 3,
-      "resource": "grain"
+      "reorder_at": 470,
+      "resource": "grain",
+      "travel_cycles": 3,
+      "unit_price": 1
+    },
+    "colinas_de_sarn": {
+      "active": true,
+      "cargo": 4,
+      "mode": "guild_purchase",
+      "origin": "Colinas de Sarn",
+      "reorder_at": 165,
+      "resource": "metal",
+      "travel_cycles": 4,
+      "unit_price": 8
     },
     "feira_das_sete_amarras": {
       "active": true,
+      "cargo": 6,
+      "mode": "caravan_contract",
       "origin": "Feira das Sete Amarras",
       "per_cycle": 2,
-      "resource": "food"
+      "reorder_at": 300,
+      "resource": "food",
+      "travel_cycles": 2,
+      "unit_price": 2
     }
+  },
+  "treasury": {
+    "coppers": 4,
+    "reserved_for_orders": 0
   }
 }

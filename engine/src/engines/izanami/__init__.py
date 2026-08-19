@@ -113,7 +113,10 @@ class Izanami:
         death_room = death_room or "R010101010001"
         is_player = component.get(self._tag_store, entity_id, "Character") is not None
         corpse_room = self.resurrection_room if is_player else death_room
-        possessions = self._extract_body_possessions(entity_id) if is_player else ""
+        # Todo ser com inventário pode deixar um corpo saqueável. Jogadores
+        # mantêm a restauração pela ressurreição; mobs transferem o saque
+        # declarativo do spawn para o cadáver da sala em que morreram.
+        possessions = self._extract_body_possessions(entity_id)
         corpse_id = create_corpse(
             self._tag_store, of=entity_id, killed_by=killer_id, room=corpse_room,
             tick=tick, decay_in=self.corpse_decay_ticks, fertility=self._get_fertility_modifier(tick),

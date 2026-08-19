@@ -115,6 +115,24 @@ def spawn_mob(
         }),
     )
 
+    # Saque é declarado no blueprint e fica no inventário físico da instância.
+    # Izanami transportará o mesmo conteúdo para o cadáver ao receber `death`.
+    corpse_loot = blueprint.get("corpse_loot", [])
+    if isinstance(corpse_loot, list) and corpse_loot:
+        from yggdrasil.inventory import Inventory
+
+        Inventory.init(tag_store, entity_id)
+        for entry in corpse_loot:
+            if not isinstance(entry, dict):
+                continue
+            loot_vnum = str(entry.get("vnum", ""))
+            quantity = max(1, int(entry.get("qty", 1) or 1))
+            if loot_vnum:
+                Inventory.add_item(
+                    tag_store, entity_id, loot_vnum, quantity,
+                    is_stackable=bool(entry.get("stackable", True)),
+                )
+
     # Artesãos usam exatamente os mesmos componentes de personagem que os
     # jogadores: inventário, nível e perícias. O blueprint apenas declara suas
     # capacidades; a produção continua no pipeline canônico de Angra.

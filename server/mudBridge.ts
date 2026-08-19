@@ -140,6 +140,7 @@ class AethernusBridge {
           YGGDRASIL_TELNET_HOST: TELNET_HOST,
           YGGDRASIL_TELNET_PORT: String(TELNET_PORT),
           YGGDRASIL_TICK_SECONDS: process.env.AETHERNUS_TICK_SECONDS ?? "3",
+          YGGDRASIL_DEV: process.env.NODE_ENV === "production" ? "0" : "1",
         },
         stdio: ["ignore", "pipe", "pipe"],
       });

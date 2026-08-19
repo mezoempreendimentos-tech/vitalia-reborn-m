@@ -37,7 +37,12 @@ import { Link, useLocation } from "wouter";
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
 type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "soul" | "citadel" | "vocation" | "bounty" | "party";
-type MudInventoryItem = { name: string; quantity: number; vnum?: string };
+type MudInventoryItem = {
+  name: string;
+  quantity: number;
+  vnum?: string;
+  quality?: { key: string; label: string; multiplier: number; creatorName?: string };
+};
 type MudStatus = {
   characterName: string;
   characterKey: string;
@@ -173,13 +178,25 @@ function StatusPanel({ status }: { status: MudStatus | null }) {
 }
 
 function InventoryPanel({ inventory }: { inventory?: MudInventoryItem[] }) {
+  const qualityTone: Record<string, string> = {
+    common: "border-slate-500/30 bg-slate-300/10 text-slate-300",
+    uncommon: "border-emerald-400/30 bg-emerald-300/10 text-emerald-200",
+    rare: "border-cyan-400/30 bg-cyan-300/10 text-cyan-200",
+    epic: "border-violet-400/30 bg-violet-300/10 text-violet-200",
+    legendary: "border-amber-400/35 bg-amber-300/10 text-amber-200",
+    masterpiece: "border-rose-400/35 bg-rose-300/10 text-rose-200",
+    divine: "border-sky-200/45 bg-sky-100/10 text-sky-100",
+  };
   return (
     <div className="space-y-4">
       <div><p className="terminal-label">INVENTÁRIO</p><p className="mt-2 text-xs leading-5 text-slate-500">Objetos carregados por sua personagem nesta sessão.</p></div>
       {inventory?.length ? inventory.map((item, index) => (
-        <div key={`${item.vnum}-${index}`} className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5">
-          <span className="flex min-w-0 items-center gap-2 text-xs text-slate-200"><Package size={13} className="shrink-0 text-amber-300" /><span className="truncate">{item.name}</span></span>
-          <span className="font-mono text-[11px] text-slate-500">×{item.quantity}</span>
+        <div key={`${item.vnum}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5">
+          <span className="min-w-0">
+            <span className="flex items-center gap-2 text-xs text-slate-200"><Package size={13} className="shrink-0 text-amber-300" /><span className="truncate">{item.name}</span></span>
+            {item.quality ? <span className={`mt-1 inline-flex rounded border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.08em] ${qualityTone[item.quality.key] ?? qualityTone.common}`} title={item.quality.creatorName ? `Criador: ${item.quality.creatorName}` : undefined}>{item.quality.label.toUpperCase()} · ×{item.quality.multiplier.toFixed(2)}{item.quality.creatorName ? ` · ${item.quality.creatorName}` : ""}</span> : null}
+          </span>
+          <span className="shrink-0 font-mono text-[11px] text-slate-500">×{item.quantity}</span>
         </div>
       )) : <div className="empty-panel"><Package size={18} /><span>Seu inventário será revelado após o primeiro estado do mundo.</span></div>}
     </div>

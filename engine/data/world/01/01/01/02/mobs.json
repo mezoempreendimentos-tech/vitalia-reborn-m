@@ -846,7 +846,8 @@
       "aliases": ["rato", "rato cinzento", "verme"],
       "level": 1, "health": 10, "xp": 3, "aggressive": true, "is_hostile": true, "is_npc": false,
       "weapon": {"damage_dice": "1d2", "damage_type": "bite", "speed": 7}, "armor_class": 0,
-      "tags": ["sarn", "vermin", "hostile", "recurring"]
+      "tags": ["sarn", "vermin", "hostile", "recurring"],
+      "corpse_loot": [{"vnum": "A010101020002", "qty": 1, "stackable": true}]
     },
     "M010101020025": {
       "vnum": "M010101020025",
@@ -863,7 +864,8 @@
       "aliases": ["rato", "esgoto", "rato de esgoto"],
       "level": 2, "health": 18, "xp": 6, "aggressive": true, "is_hostile": true, "is_npc": false,
       "weapon": {"damage_dice": "1d3", "damage_type": "bite", "speed": 6}, "armor_class": 1,
-      "tags": ["sarn", "sewer", "vermin", "hostile", "recurring"]
+      "tags": ["sarn", "sewer", "vermin", "hostile", "recurring"],
+      "corpse_loot": [{"vnum": "A010101020002", "qty": 2, "stackable": true}, {"vnum": "A010101020003", "qty": 1, "stackable": true}]
     },
     "M010101020027": {
       "vnum": "M010101020027",
@@ -872,7 +874,8 @@
       "aliases": ["goblin", "batedor", "saqueador"],
       "level": 2, "health": 28, "xp": 10, "aggressive": true, "is_hostile": true, "is_npc": false,
       "weapon": {"damage_dice": "1d5", "damage_type": "slash", "speed": 5}, "armor_class": 1,
-      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"]
+      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"],
+      "corpse_loot": [{"vnum": "A010101020001", "qty": 1, "stackable": true}, {"vnum": "A010101020003", "qty": 1, "stackable": true}]
     },
     "M010101020028": {
       "vnum": "M010101020028",
@@ -881,7 +884,8 @@
       "aliases": ["goblin", "arqueiro", "arco"],
       "level": 3, "health": 34, "xp": 15, "aggressive": true, "is_hostile": true, "is_npc": false,
       "weapon": {"damage_dice": "1d6", "damage_type": "pierce", "speed": 5}, "armor_class": 1,
-      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"]
+      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"],
+      "corpse_loot": [{"vnum": "A010101020001", "qty": 1, "stackable": true}, {"vnum": "A010101020002", "qty": 1, "stackable": true}]
     },
     "M010101020029": {
       "vnum": "M010101020029",

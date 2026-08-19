@@ -988,6 +988,7 @@ class PlayerSession:
         self.lang: str = default_lang
         self._spawn_room: str = spawn_room
         self.current_room: str = spawn_room
+        self.magic_debug: bool = os.environ.get("YGGDRASIL_DEV") == "1"
         self.alive: bool = True
         peer = writer.get_extra_info("peername")
         self.peer = f"{peer[0]}:{peer[1]}" if peer else "?"
@@ -1186,7 +1187,11 @@ class PlayerSession:
                     self._session_registry.register(self.entity_id, self)
             persisted_room = persisted.get("current_room") if isinstance(persisted, dict) else None
             component_room = position_mod.get_position(self._tag_store, self.entity_id)
-            requested_room = persisted_room if isinstance(persisted_room, str) else component_room
+            # Desenvolvimento sempre parte do Limbo, ainda que a personagem
+            # tenha uma posição persistida. O fluxo público segue normal.
+            requested_room = self._spawn_room if os.environ.get("YGGDRASIL_DEV") == "1" else (
+                persisted_room if isinstance(persisted_room, str) else component_room
+            )
             self.current_room = self._reconcile_room(requested_room)
             position_mod.set_position(self._tag_store, self.entity_id, self.current_room, tick=0)
             self.web_session = {
@@ -1239,11 +1244,29 @@ class PlayerSession:
                 blueprint = self._object_loader.get(vnum)
                 if blueprint is not None:
                     name = self.pick(blueprint.get("name", {}), self.lang) or name
-            inventory.append({
+            if name == vnum and self._material_loader is not None and vnum:
+                material = self._material_loader.get(vnum)
+                if material is not None:
+                    name = self.pick(material.get("name", {}), self.lang) or name
+            crafted_id = str(item.get("crafted_id", ""))
+            crafted = inv_mod.Inventory.get_crafted_item(self._tag_store, self.entity_id, crafted_id) if crafted_id else None
+            metadata = dict(crafted.get("metadata", {})) if isinstance(crafted, dict) else {}
+            quality = metadata.get("quality", {}) if isinstance(metadata.get("quality", {}), dict) else {}
+            if isinstance(crafted, dict):
+                name = str(crafted.get("name", name) or name)
+            serialized_item: dict[str, Any] = {
                 "name": name,
                 "quantity": int(item.get("qty", item.get("quantity", 1)) or 1),
                 "vnum": vnum,
-            })
+            }
+            if quality:
+                serialized_item["quality"] = {
+                    "key": str(quality.get("key", "common")),
+                    "label": str(quality.get("label", "Comum")),
+                    "multiplier": float(quality.get("multiplier", 1)),
+                    "creatorName": str(quality.get("creator_name", "")),
+                }
+            inventory.append(serialized_item)
         wallets = load_json("midas/wallets.json", {})
         quests = load_json("moiras/quests.json", {})
         reputations = load_json("tyr/reputation.json", {})
@@ -1461,6 +1484,12 @@ class PlayerSession:
             return
         if attacker == self.entity_id and self._is_mob(defender):
             name = self._mob_display_name(defender)
+            if self.magic_debug and payload.get("via") == "spell":
+                health = component_mod.get(self._tag_store, defender, "Health")
+                remaining = int(health.get("hp", 0)) if health is not None else 0
+                await self.write_line(
+                    f"[DEPURAÇÃO/HÉCATE] dano aplicado: alvo={defender}, dano={amount}, vida_restante={remaining}."
+                )
             if amount > 0:
                 await self.write_line(self.t("attack.you_hit", name=name, amount=amount))
             else:
@@ -1505,6 +1534,13 @@ class PlayerSession:
         element_word_pt = payload.get("element_word_pt", payload.get("element_word", "?"))
         scope = payload.get("scope", "self")
         cost = int(payload.get("mp_cost", 0))
+        if self.magic_debug:
+            target = str(payload.get("target") or event.get("target") or "sem alvo")
+            targets = payload.get("targets", [])
+            await self.write_line(
+                f"[DEPURAÇÃO/HÉCATE] conjuração resolvida: verbo={verb}, elemento={element_word_pt}, "
+                f"alvo_runtime={target}, alvos={targets}, custo_éter={cost}, escopo={scope}."
+            )
 
         # v0.2.0+: usa a lore key do engine (romanceada, com cor) se disponível.
         # Fallback: mensagem genérica "hecate.cast.ok" (preserva compat).
@@ -1539,6 +1575,9 @@ class PlayerSession:
         if caster != self.entity_id:
             return
         reason = payload.get("reason", "unknown")
+        if self.magic_debug:
+            target = str(payload.get("target") or event.get("target") or "sem alvo")
+            await self.write_line(f"[DEPURAÇÃO/HÉCATE] conjuração falhou: motivo={reason}, alvo={target}.")
         # Slice 2: fizzle tem flavor_key próprio; renderiza flavor em vez da msg de erro
         if reason == "fizzle":
             flavor_key = payload.get("flavor_key", "hecate.fizzle.flavor_1")

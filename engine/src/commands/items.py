@@ -1,12 +1,12 @@
-"""Comandos de itens — get, drop, put, give, wear, wield, hold, etc.
-
-Stubs: tudo (drink/eat já estão em commands/needs.py).
-"""
+"""Comandos de itens; saque de cadáveres usa Inventário e Izanami canônicos."""
 from __future__ import annotations
 
+import json
 from typing import TYPE_CHECKING, Any
 
 from commands._base import stub
+from yggdrasil import component as component_mod
+from yggdrasil.inventory import Inventory
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -37,29 +37,102 @@ _ITEMS_ALIASES: dict[str, list[str]] = {
 }
 
 _ITEM_TO_MOTOR: dict[str, str] = {
-    "get": "yggdrasil", "drop": "yggdrasil", "put": "yggdrasil",
-    "give": "yggdrasil", "wear": "yggdrasil", "wield": "yggdrasil",
-    "hold": "yggdrasil", "grab": "yggdrasil", "remove": "yggdrasil",
-    "sip": "interactions", "taste": "interactions",
-    "pour": "interactions", "fill": "interactions",
-    "quaff": "hecate", "recite": "hecate", "use": "hecate",
-    "envenom": "hecate", "taint": "hecate",
-    "junk": "yggdrasil", "donate": "hermes", "sacrifice": "yggdrasil",
+    "get": "yggdrasil", "drop": "yggdrasil", "put": "yggdrasil", "give": "yggdrasil",
+    "wear": "yggdrasil", "wield": "yggdrasil", "hold": "yggdrasil", "grab": "yggdrasil",
+    "remove": "yggdrasil", "sip": "interactions", "taste": "interactions", "pour": "interactions",
+    "fill": "interactions", "quaff": "hecate", "recite": "hecate", "use": "hecate",
+    "envenom": "hecate", "taint": "hecate", "junk": "yggdrasil", "donate": "hermes",
+    "sacrifice": "yggdrasil",
 }
 
 
+def _display_corpse(session: Any, corpse: dict[str, Any]) -> str:
+    fallen = str(corpse.get("of", "criatura"))
+    mob = component_mod.get(session._tag_store, fallen, "Mob")
+    return session._mob_display_name(str(mob.get("vnum", fallen))) if mob is not None else fallen
+
+
+def _decode_items(tags: dict[str, Any] | None) -> list[dict[str, Any]]:
+    try:
+        return json.loads((tags or {}).get("items", "") or "[]")
+    except (TypeError, json.JSONDecodeError):
+        return []
+
+
 def register(registry: Any, host: "EngineHost | None") -> None:
-    """Registra todos os comandos de itens no registry."""
+    """Registra itens e o saque físico de cadáveres."""
     DOMAIN = "items"
+
+    async def cmd_loot(session: Any, args: list[str]) -> None:
+        from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+
+        candidates = [(corpse_id, corpse_metadata(session._tag_store, corpse_id)) for corpse_id in get_corpse_in_room(session._tag_store, session.current_room)]
+        if not candidates:
+            await session.write_line("Não há cadáveres aqui para saquear.")
+            return
+        query = " ".join(args).casefold()
+        if query:
+            candidates = [
+                pair for pair in candidates
+                if query in pair[0].casefold() or query in _display_corpse(session, pair[1]).casefold()
+            ]
+        if not candidates:
+            await session.write_line("Nenhum cadáver correspondente está aqui.")
+            return
+        corpse_id, corpse = candidates[0]
+        try:
+            possessions = json.loads(str(corpse.get("possessions", "") or "{}"))
+        except json.JSONDecodeError:
+            possessions = {}
+        normal_tags = possessions.get("inventory") if isinstance(possessions.get("inventory"), dict) else {}
+        crafted_tags = possessions.get("crafted") if isinstance(possessions.get("crafted"), dict) else {}
+        normal_items = _decode_items(normal_tags)
+        crafted_items = _decode_items(crafted_tags)
+        remaining_normal: list[dict[str, Any]] = []
+        remaining_crafted: list[dict[str, Any]] = []
+        taken = 0
+
+        for item in normal_items:
+            if not isinstance(item, dict) or item.get("crafted_id"):
+                continue
+            vnum = str(item.get("vnum", ""))
+            qty = max(1, int(item.get("qty", 1) or 1))
+            if vnum and Inventory.add_item(session._tag_store, session.entity_id, vnum, qty, is_stackable=True, object_loader=session._object_loader):
+                taken += qty
+            else:
+                remaining_normal.append(item)
+        for item in crafted_items:
+            if not isinstance(item, dict):
+                continue
+            vnum = str(item.get("vnum", ""))
+            crafted_id = str(item.get("crafted_id", ""))
+            qty = max(1, int(item.get("qty", 1) or 1))
+            fits, _ = Inventory.can_fit(session._tag_store, session.entity_id, vnum, qty, is_stackable=False, object_loader=session._object_loader)
+            if not vnum or not crafted_id or not fits:
+                remaining_crafted.append(item)
+                continue
+            Inventory.add_crafted_item(session._tag_store, session.entity_id, crafted_id, vnum, str(item.get("name", vnum)), str(item.get("description", "")), dict(item.get("effects", {})), qty=qty, metadata=dict(item.get("metadata", {})))
+            Inventory.add_item(session._tag_store, session.entity_id, vnum, qty, is_stackable=False, object_loader=session._object_loader, crafted_id=crafted_id)
+            taken += qty
+
+        normal_tags["items"] = json.dumps(remaining_normal, ensure_ascii=False)
+        crafted_tags["items"] = json.dumps(remaining_crafted, ensure_ascii=False)
+        possessions["inventory"] = normal_tags
+        possessions["crafted"] = crafted_tags
+        corpse_comp = component_mod.get(session._tag_store, corpse_id, "Corpse")
+        if corpse_comp is not None:
+            corpse_comp.tags["possessions"] = json.dumps(possessions, ensure_ascii=False, sort_keys=True)
+            corpse_comp.tags["looted"] = not remaining_normal and not remaining_crafted
+            component_mod.attach(session._tag_store, corpse_id, corpse_comp)
+        if taken:
+            await session.write_line(f"Você saqueia {taken} item(ns) do cadáver de {_display_corpse(session, corpse)}.")
+        else:
+            await session.write_line("O cadáver não tem nada que caiba em seu inventário.")
+
+    registry.register("loot", cmd_loot, aliases=["saquear", "pilhar", "vasculhar", "loot"], domain=DOMAIN)
     for cmd_name in _ITEM_TO_MOTOR:
         registry.register(
             cmd_name,
-            stub(
-                cmd_name,
-                motor=_ITEM_TO_MOTOR[cmd_name],
-                help_pt=f"Use: {cmd_name} <alvo>. Aguarda motor {_ITEM_TO_MOTOR[cmd_name]}.",
-                help_en=f"Use: {cmd_name} <target>. Awaits {_ITEM_TO_MOTOR[cmd_name]} engine.",
-            ),
-            aliases=_ITEMS_ALIASES[cmd_name],
-            domain=DOMAIN,
+            stub(cmd_name, motor=_ITEM_TO_MOTOR[cmd_name], help_pt=f"Use: {cmd_name} <alvo>. Aguarda motor {_ITEM_TO_MOTOR[cmd_name]}.", help_en=f"Use: {cmd_name} <target>. Awaits {_ITEM_TO_MOTOR[cmd_name]} engine."),
+            aliases=_ITEMS_ALIASES[cmd_name], domain=DOMAIN,
         )

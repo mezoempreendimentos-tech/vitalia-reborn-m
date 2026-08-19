@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 from pathlib import Path
+from types import SimpleNamespace
 
 
 ENGINE_ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,7 @@ from engines.moiras import Engine as MoirasEngine
 from engines.tlaloc import Tlaloc
 from engines.interactions import Interactions
 from engines.izanami import Izanami
-from engines.izanami.corpse import get_corpse_for
+from engines.izanami.corpse import corpse_metadata, get_corpse_for
 from engines.izanami.spheres import add_sphere, get_sphere_bonuses, list_spheres
 from engines.tyr import Engine as TyrEngine
 from commands.movement import register as register_movement
@@ -825,6 +826,43 @@ class WorldExpansionTests(unittest.TestCase):
         asyncio.run(cast())
         self.assertLess(int(tags.get(hostile, "component.Health.hp")), 30)
         self.assertEqual(30, int(tags.get(caster, "component.Health.hp")))
+
+    def test_hecate_resolve_blueprint_para_entidade_runtime_viva(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        caster, runtime_mob = "PTEST_CONJURADOR", "MTEST_RATO_1"
+        attach(tags, caster, Component(name="Position", tags={"room": "R010101020001"}))
+        attach(tags, runtime_mob, Component(name="Position", tags={"room": "R010101020001"}))
+        attach(tags, runtime_mob, Component(name="Health", tags={"hp": 9, "max_hp": 9}))
+        attach(tags, runtime_mob, Component(name="Mob", tags={"vnum": "MTEST_RATO", "is_hostile": True}))
+
+        class Loader:
+            @staticmethod
+            def find_by_name(room: str, target: str) -> dict:
+                return {"vnum": "MTEST_RATO", "name": {"pt": "rato de teste"}}
+
+        hecate = Hecate({}, bus, tags, data_root=ENGINE_ROOT / "data", live_root=Path(TEST_LIVE_ROOT.name), mob_loader=Loader())
+        target, name = hecate._resolve_target(caster, "rato", SimpleNamespace(scope="single"))
+
+        self.assertEqual(runtime_mob, target)
+        self.assertEqual("rato de teste", name)
+
+    def test_izanami_deixa_o_saque_do_mob_no_cadaver_da_sala(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        mob = "MTEST_GOBLIN_LOOT"
+        component.attach(tags, mob, Component(name="Health", tags={"hp": 0, "max_hp": 12, "regen": 0}))
+        component.attach(tags, mob, Component(name="Mob", tags={"vnum": "MTEST_GOBLIN", "is_hostile": True}))
+        position_mod.set_position(tags, mob, "R010101020005", tick=3)
+        inv_mod.Inventory.init(tags, mob)
+        self.assertTrue(inv_mod.Inventory.add_item(tags, mob, "A010101020002", 2, is_stackable=True))
+
+        izanami = Izanami({}, bus, tags)
+        asyncio.run(izanami._on_death({"target": mob, "tick": 4, "payload": {"entity": mob}}))
+
+        corpse = corpse_metadata(tags, get_corpse_for(tags, mob))
+        possessions = json.loads(corpse["possessions"])
+        self.assertEqual("R010101020005", corpse["room"])
+        self.assertEqual("A010101020002", json.loads(possessions["inventory"]["items"])[0]["vnum"])
+        self.assertEqual("", component.get(tags, mob, "Inventory").get("items"))
 
     def test_ares_mitiga_dano_elemental_por_resistencia_e_escudo(self) -> None:
         tags, target = TagStore(), "MTEST_WARDED"

@@ -144,6 +144,16 @@ async def _look_room(session):
             await session.write_line(
                 session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
             )
+    # Cadáveres são entidades físicas de Izanami e podem carregar o inventário
+    # que o mob possuía ao morrer. Exibi-los torna o saque descobrível.
+    from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+    for corpse_id in get_corpse_in_room(session._tag_store, session.current_room):
+        corpse = corpse_metadata(session._tag_store, corpse_id)
+        fallen = str(corpse.get("of", "criatura"))
+        mob = component_mod.get(session._tag_store, fallen, "Mob")
+        vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
+        name = session._mob_display_name(vnum)
+        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {corpse_id}' para vasculhá-lo.")
     # Nodes
     if session._node_loader is not None:
         for n in session._node_loader.get_in_room(session.current_room):

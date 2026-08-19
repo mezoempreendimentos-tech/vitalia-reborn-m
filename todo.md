@@ -212,3 +212,11 @@
 - [x] Criar encomendas persistentes de forja e botica com reserva de pagamento, fabricação real, prazo, retirada e devolução segura.
 - [x] Expor consultas de logística e encomendas por comandos declarativos, sem itens ou textos especializados hardcoded nos handlers.
 - [x] Cobrir recursos, caravanas, produção, encomendas, pagamento, retirada, persistência e isolamento multiplayer com regressões, smoke, tipos, build e checkpoint.
+- [x] Auditar a trilha de conjuração, dano, morte e saque para identificar por que magias não reduzem vida e cadáveres não ficam disponíveis.
+- [x] Instrumentar depuração de desenvolvimento para expor resolução de magia, dano, mitigação, morte e criação de cadáveres no terminal.
+- [x] Corrigir a aplicação de dano mágico e criar cadáveres persistentes, localizados e saqueáveis após morte de mobs.
+- [x] Preservar o Limbo como ponto de spawn exclusivo de desenvolvimento, sem alterar o retorno público normal do mundo.
+- [x] Expor qualidade de Angra de forma visível em fabricação, inventário e inspeção de itens, com cores e metadados acessíveis.
+- [x] Cobrir dano mágico, morte, cadáver, saque, spawn no Limbo, telemetria de depuração e visualização de qualidade com testes, smoke, tipos, build e checkpoint.
+- [ ] Sincronizar a versão validada desta iteração ao diretório do usuário e enviar o commit correspondente ao repositório GitHub vinculado.
+- [x] Remover a personagem legada Kasper que reapareceu na sessão de desenvolvimento e validar o perfil de teste correto no Limbo.

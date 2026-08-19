@@ -27,6 +27,19 @@
 | `1.4.0-declarative-speech-commerce` | 2026-08-19 | `a registrar` | Falas por VNUM S, conversas contextuais e comércio básico declarado nos moradores de Valedouro. |
 | `1.5.0-crafted-specialist-services` | 2026-08-19 | `a registrar` | Ferreiro e boticário com balcões declarativos e estoque fabricado a partir de reservas urbanas. |
 | `1.6.0-artisan-logistics-orders` | 2026-08-19 | `a registrar` | Reposição rastreável por compra e caravana, produção contínua e encomendas persistentes de ofício. |
+| `1.7.0-combat-corpse-dev-observability` | 2026-08-19 | `a registrar` | Dano mágico em entidades runtime, cadáveres saqueáveis, Limbo de desenvolvimento e qualidade visível de Angra. |
+
+## `1.7.0-combat-corpse-dev-observability` — dano verificável, corpos saqueáveis e proveniência visível
+
+**Magia passa a atingir quem está na sala.** Hécate agora resolve o blueprint textual do alvo até a entidade viva materializada no runtime antes de emitir o evento de dano. Isso evita que Ares receba um VNUM de catálogo sem componente de vida — situação que fazia a narrativa da conjuração aparecer, mas não reduzia HP nem emitia morte. Em desenvolvimento, o terminal acrescenta linhas `[DEPURAÇÃO/HÉCATE]` para a conjuração resolvida, incluindo alvo runtime, alvos, custo e escopo; para dano aplicado, incluindo dano e vida restante; e para falhas, incluindo motivo e alvo.
+
+**Mortes deixam algo real no chão.** Izanami extrai o inventário de qualquer criatura derrotada antes de criar seu cadáver, preservando no cadáver localizado na sala os materiais e itens declarados no blueprint de spawn. `olhar` passou a listar os cadáveres e o fluxo de itens transfere o saque ao inventário sem criar cópias. Jogadores continuam com o tratamento próprio de ressurreição; os móveis de mobs permanecem disponíveis até a decomposição normal do corpo.
+
+**Limbo é a oficina de testes.** A bridge envia `YGGDRASIL_DEV=1` ao núcleo em desenvolvimento. Nessa condição, toda nova sessão ignora posição persistida e parte do Limbo; a regra pública de reconciliação espacial permanece inalterada. A personagem legada Kasper e seus dados vivos foram removidos novamente; a sessão autenticada retorna ao rito de criação, como verificado visualmente.
+
+**Qualidade que pode ser lida.** O painel de inventário recebe metadados de Angra e mostra uma etiqueta cromática com qualidade, multiplicador e autoria da peça fabricada. Comum, Incomum, Raro, Épico, Lendário, Obra-prima e Divino têm tratamentos visuais distintos, enquanto a ausência de metadado continua compatível com itens antigos.
+
+**Validação.** A suíte do núcleo passou a **48 regressões Python**, incluindo resolução de alvo runtime e saque preservado em cadáver de mob. O smoke multiplayer, **18 testes Vitest**, checagem TypeScript, build e a inspeção visual do fluxo de criação foram aprovados.
 
 ## `1.6.0-artisan-logistics-orders` — materiais em trânsito, oficinas em trabalho
 
