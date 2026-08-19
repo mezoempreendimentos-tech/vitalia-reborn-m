@@ -153,6 +153,19 @@
       "is_stackable": false,
       "is_equippable": false,
       "effects": {}
+    },
+    "O010101010010": {
+      "vnum": "O010101010010",
+      "name": {"en": "a fruit bread", "pt": "um pão de frutas"},
+      "name_plural": {"en": "fruit breads", "pt": "pães de frutas"},
+      "description": {"en": "A small loaf baked from fruit gathered in the Limbo orchard.", "pt": "Um pão pequeno assado com frutas colhidas no pomar do Limbo."},
+      "category": "food",
+      "consumable": true,
+      "weight": 1,
+      "value": 3,
+      "is_stackable": true,
+      "is_equippable": false,
+      "effects": {"hp_bonus": 8}
     }
   }
 }

@@ -139,6 +139,7 @@ class Hermes:
 
     async def on_start(self) -> None:
         self._bus.subscribe("player_message", self._on_player_message)
+        self._bus.subscribe("system_zone_broadcast", self._on_system_zone_broadcast)
         self._listening = True
         log.info(
             "Hermes iniciado (canais: %s, max_msg=%d, gossip=%s)",
@@ -146,6 +147,19 @@ class Hermes:
             self.max_message_len,
             self.allow_gossip,
         )
+
+    async def _on_system_zone_broadcast(self, event: dict[str, Any]) -> None:
+        """Entrega anúncios de mundo sem atribuí-los a um personagem."""
+        payload = event.get("payload", {})
+        if not isinstance(payload, dict):
+            return
+        zone = str(payload.get("zone", ""))
+        text = str(payload.get("text", "")).strip()
+        if not zone or not text:
+            return
+        for session in self._sessions.in_zone(zone):
+            if session.alive:
+                await session.write_line(f"[MUNDO] {text}")
 
     async def on_stop(self) -> None:
         log.info("Hermes parando")

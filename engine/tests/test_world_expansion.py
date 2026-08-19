@@ -31,6 +31,7 @@ from engines.kairos import Engine as KairosEngine
 from engines.jordh import Jordh as JordhEngine
 from engines.jordh.reactions import Reactions
 from engines.jordh.state import DAYS_PER_MONTH, DAYS_PER_SEASON, MONTHS, SEASONS, TICKS_PER_DAY, derive_state
+from engines.limbo_trade import LimboTradeEngine
 from engines.midas import Engine as MidasEngine
 from engines.moiras import Engine as MoirasEngine
 from engines.tlaloc import Tlaloc
@@ -43,9 +44,10 @@ from commands.movement import register as register_movement
 from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
 from commands.world import register as register_world
+from commands._helpers import parse_ordinal, spawn_mobs_in_room
 from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
-from yggdrasil import character, component, heritage, inventory as inv_mod, skills
+from yggdrasil import character, component, heritage, inventory as inv_mod, movement as movement_mod, skills
 from yggdrasil import position as position_mod
 from yggdrasil.bus import EventBus
 from yggdrasil.component import Component, attach
@@ -766,6 +768,41 @@ class WorldExpansionTests(unittest.TestCase):
         asyncio.run(athena.on_tick(12))
         self.assertEqual("patrol", tags.get("MTEST_GUARD", "athena.intent"))
 
+    def test_athena_mantem_artesao_no_posto_sem_allow_roam_explicito(self) -> None:
+        tags = TagStore()
+        artisan, counter = "MTEST_ARTISAN", "R010101020014"
+        attach(tags, artisan, Component(name="Position", tags={"room": counter}))
+        attach(tags, artisan, Component(name="Mob", tags={
+            "civic_role": "artisan",
+            "agenda": json.dumps({"day": ["R010101020001"], "night": [counter]}),
+        }))
+        athena = AthenaEngine({"decision_interval_ticks": 1}, EventBus(), tags)
+
+        asyncio.run(athena.on_tick(4))
+
+        self.assertEqual(counter, tags.get(artisan, "component.Position.room"))
+        self.assertEqual("stationary", tags.get(artisan, "athena.intent"))
+
+    def test_spawn_de_sala_nao_clona_npc_unico_ja_existente(self) -> None:
+        data_root = ENGINE_ROOT / "data"
+        mob_loader = MobLoader(data_root, manifest=ZoneManifest.load_all(data_root))
+        artisan = mob_loader.get("M010101020014")
+        self.assertIsNotNone(artisan)
+
+        class SingleArtisanLoader:
+            @staticmethod
+            def spawn_entries_in_room(room: str):
+                return [(artisan, 1)]
+
+        tags = TagStore()
+        first = spawn_mobs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=1)
+        position_mod.set_position(tags, "M010101020014", "R010101020001", tick=2)
+        second = spawn_mobs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=3)
+
+        self.assertEqual(["M010101020014"], first)
+        self.assertEqual([], second)
+        self.assertFalse(component.has(tags, "M010101020014@2014-1", "Health"))
+
     def test_cacador_persegue_jogador_entre_salas_e_fica_mais_forte_ao_vencer(self) -> None:
         tags, bus = TagStore(), EventBus()
         hunter, player = "MTEST_HUNTER", "PTEST_PREY"
@@ -1215,18 +1252,22 @@ class WorldExpansionTests(unittest.TestCase):
         tags, bus = TagStore(), EventBus()
         livia, varo = "M010101020003", "M010101020006"
         for entity, room, roles, agenda in (
-            (livia, "R010101020003", ["alpha", "mayor", "civic"], {"day": ["R010101020003", "R010101020002"]}),
-            (varo, "R010101020011", ["alpha", "guard", "commander"], {"day": ["R010101020011", "R010101020002"]}),
+            (livia, "R010101020003", ["alpha", "mayor", "civic"], {"allow_roam": True, "day": ["R010101020003", "R010101020002"]}),
+            (varo, "R010101020011", ["alpha", "guard", "commander"], {}),
         ):
             attach(tags, entity, Component(name="Health", tags={"hp": 74, "max_hp": 74}))
             attach(tags, entity, Component(name="Mob", tags={"civic_role": ",".join(roles), "agenda": json.dumps(agenda)}))
             attach(tags, entity, Component(name="Position", tags={"room": room, "entered_at": 0}))
-        athena = AthenaEngine({}, bus, tags)
-        asyncio.run(athena.on_tick(4))
+        athena = AthenaEngine({}, bus, tags, RoomLoader(ENGINE_ROOT / "data"))
+        asyncio.run(athena.on_tick(16))
         self.assertEqual("R010101020002", component.get(tags, livia, "Position").get("room"))
         self.assertEqual("civic_agenda", tags.get(livia, "athena.intent"))
         asyncio.run(athena.on_event({"type": "attack", "source": "player", "payload": {"room": "R010101020005"}}))
-        self.assertEqual("R010101020005", component.get(tags, varo, "Position").get("room"))
+        self.assertEqual("R010101020011", component.get(tags, varo, "Position").get("room"))
+        self.assertEqual("respond_pending", tags.get(varo, "athena.intent"))
+        self.assertEqual("R010101020005", tags.get(varo, "athena.response_destination"))
+        asyncio.run(athena.on_tick(32))
+        self.assertNotEqual("R010101020011", component.get(tags, varo, "Position").get("room"))
         self.assertEqual("respond", tags.get(varo, "athena.intent"))
 
     def test_obras_de_omphalia_bloqueiam_e_liberam_movimento_real(self) -> None:
@@ -1283,6 +1324,79 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertFalse(loader.access_status(moon_garden, phase="dawn", unlocked=set())[0])
         self.assertIn("Câmara", loader.access_status(moon_garden, phase="dawn", unlocked=set())[1])
         self.assertTrue(loader.access_status(moon_garden, phase="dawn", unlocked=set(), civic_state=civic_state)[0])
+
+    def test_stamina_e_travessia_declarativa_controlam_deslocamento(self) -> None:
+        tags, player = TagStore(), "PTEST_STAMINA"
+        attach(tags, player, Component(name="Stamina", tags={"stamina": 12, "max_stamina": 12, "regen": 3}))
+
+        self.assertEqual((True, 2, 12), movement_mod.spend_stamina(tags, player, 10))
+        self.assertEqual((False, 2, 12), movement_mod.spend_stamina(tags, player, 3))
+        self.assertEqual((5, 12), movement_mod.recover_stamina(tags, player))
+
+        passage = {"travel_requirements": {"all_of": ["fly"], "message": "O abismo exige voo."}}
+        self.assertEqual((False, "O abismo exige voo."), movement_mod.passage_status(tags, player, passage))
+        movement_mod.set_traversal_mode(tags, player, "fly", True)
+        self.assertEqual((True, ""), movement_mod.passage_status(tags, player, passage))
+        self.assertEqual((2, "rato"), parse_ordinal("2.rato"))
+        self.assertEqual((1, "rato"), parse_ordinal("rato"))
+        self.assertEqual((1, "0.rato"), parse_ordinal("0.rato"))
+
+    def test_rota_do_limbo_troca_frutas_por_pao_e_anuncia_caravana_materializada(self) -> None:
+        from yggdrasil.mob_spawn import spawn_mob
+
+        tags, bus = TagStore(), EventBus()
+        object_loader, mob_loader = ObjectLoader(ENGINE_ROOT / "data"), MobLoader(ENGINE_ROOT / "data")
+        collector = spawn_mob(tags, mob_loader.get("M010101010003") or {}, room="R010101010002")
+        baker = spawn_mob(tags, mob_loader.get("M010101010004") or {}, room="R010101010004")
+        self.assertIsNotNone(collector)
+        self.assertIsNotNone(baker)
+        inv_mod.Inventory.init(tags, str(collector))
+        inv_mod.Inventory.init(tags, str(baker))
+
+        class Wallet:
+            def __init__(self) -> None:
+                self.balance = {str(collector): 0, str(baker): 20}
+
+            def debit(self, entity_id: str, amount: int) -> bool:
+                if self.balance.get(entity_id, 0) < amount:
+                    return False
+                self.balance[entity_id] -= amount
+                return True
+
+            def credit(self, entity_id: str, amount: int) -> None:
+                self.balance[entity_id] = self.balance.get(entity_id, 0) + amount
+
+        wallet, broadcasts = Wallet(), []
+
+        class Host:
+            @staticmethod
+            def get(name: str):
+                return wallet if name == "midas" else None
+
+        async def capture(event: dict) -> None:
+            broadcasts.append(event)
+
+        async def simulate() -> None:
+            bus.subscribe("system_zone_broadcast", capture)
+            engine = LimboTradeEngine({
+                "interval_ticks": 1,
+                "caravan_interval_ticks": 4,
+                "caravan_stay_ticks": 2,
+                "state_path": str(Path(TEST_LIVE_ROOT.name) / "limbo_trade_contract.json"),
+            }, bus, tags)
+            engine.set_context(Host(), object_loader, mob_loader)
+            engine._state.update({"phase": 3, "last_caravan_tick": 0})
+            for tick in range(1, 5):
+                await engine.on_tick(tick)
+
+        asyncio.run(simulate())
+        collector_items = json.loads(component.get(tags, str(collector), "Inventory").get("items", "[]"))
+        self.assertTrue(any(item["vnum"] == "O010101010010" for item in collector_items))
+        caravan = next(entity for entity in tags.entities() if component.get(tags, entity, "Mob") and component.get(tags, entity, "Mob").get("vnum") == "M010101010005")
+        caravan_items = json.loads(component.get(tags, caravan, "Inventory").get("items", "[]"))
+        self.assertTrue(any(item["vnum"] == "O010101010009" for item in caravan_items))
+        self.assertEqual(1, len(broadcasts))
+        self.assertEqual("R01010101", broadcasts[0]["payload"]["zone"])
 
 
 if __name__ == "__main__":

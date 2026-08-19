@@ -28,6 +28,19 @@
 | `1.5.0-crafted-specialist-services` | 2026-08-19 | `a registrar` | Ferreiro e boticário com balcões declarativos e estoque fabricado a partir de reservas urbanas. |
 | `1.6.0-artisan-logistics-orders` | 2026-08-19 | `a registrar` | Reposição rastreável por compra e caravana, produção contínua e encomendas persistentes de ofício. |
 | `1.7.0-combat-corpse-dev-observability` | 2026-08-19 | `a registrar` | Dano mágico em entidades runtime, cadáveres saqueáveis, Limbo de desenvolvimento e qualidade visível de Angra. |
+| `1.8.0-movement-items-limbo-trade` | 2026-08-19 | `a registrar` | Stamina, travessias declarativas, itens físicos, seleção ordinal, rota econômica do Limbo e caravana zonal. |
+
+## `1.8.0-movement-items-limbo-trade` — deslocamento contido, objetos físicos e comércio do Limbo
+
+**Deslocamento deixa de ser ilimitado.** O módulo canônico de movimento passa a consumir stamina configurável para cada saída e a recuperar esse recurso durante os pulsos de repouso. Salas podem declarar custo próprio e requisitos de travessia; os comandos `fly`, `land`, `swim`, `dive`, `surface`, `board` e `disembark` alteram o modo da personagem, enquanto a passagem em si fornece uma mensagem de bloqueio quando o requisito não está satisfeito. A fuga obedece ao mesmo custo de stamina, evitando contornar o limite por combate.
+
+**Cidadãos ficam disponíveis onde trabalham.** Agendas de Athena agora registram intenção cívica, mas só causam deslocamento físico quando o blueprint declara explicitamente `allow_roam`. Comerciantes, artesãos e demais cidadãos permanecem nos postos por padrão, preservando os balcões de Beren e Ilyon durante uma sessão. A resposta a ataques e os caçadores continuam sendo comportamentos móveis separados. Ao entrar numa sala, o manifesto pode materializar a população ausente, porém uma entidade única já viva, morta ou deslocada nunca recebe uma cópia sufixada; cadáveres e inventários continuam preservados.
+
+**Itens e alvos são concretos.** `drop` move uma entrada exata do inventário para o contêiner virtual `GROUND::<sala>`; `junk` a remove definitivamente. `olhar` apresenta os itens do chão e o seletor `2.alvo` passa a escolher ocorrências repetidas em criaturas, inventário e resolução de alvo de Hécate. Isso permite, por exemplo, inspecionar ou interagir com a segunda criatura de mesmo nome sem depender de nomes artificiais.
+
+**O Limbo ganha uma pequena economia observável.** O coletor obtém frutas, vende-as fisicamente ao padeiro por cobres, e depois compra pão produzido a partir desses insumos. O ciclo é processado em quatro fases pelo novo motor `limbo_trade`, sem geração direta de mercadoria no inventário do jogador. A caravana de contrabando é uma entidade materializada com permanência configurável; Hermes encaminha a chegada e a partida como mensagens `[MUNDO]` a todas as sessões vivas da zona.
+
+**Validação.** A entrega aprovou **52 regressões Python**, entre elas os novos casos de stamina, travessia, rota de comércio, caravana, cidadão estacionário e unicidade de spawn. O smoke multiplayer voltou a concluir o diálogo dos dois balcões com duas identidades concorrentes. A camada web aprovou **18 testes Vitest**, a checagem TypeScript e o build de produção.
 
 ## `1.7.0-combat-corpse-dev-observability` — dano verificável, corpos saqueáveis e proveniência visível
 

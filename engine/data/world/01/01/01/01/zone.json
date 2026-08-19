@@ -28,6 +28,20 @@
       "respawn_ticks": 45
     },
     {
+      "vnum": "M010101010003",
+      "type": "mob",
+      "rooms": ["R010101010002"],
+      "qty": 1,
+      "respawn_ticks": 30
+    },
+    {
+      "vnum": "M010101010004",
+      "type": "mob",
+      "rooms": ["R010101010004"],
+      "qty": 1,
+      "respawn_ticks": 30
+    },
+    {
       "vnum": "N010101010001",
       "type": "node",
       "rooms": ["R010101010001"],

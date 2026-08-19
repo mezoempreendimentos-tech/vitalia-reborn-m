@@ -8,7 +8,7 @@ from shared.live_state import load_json
 from yggdrasil import inventory as inv_mod
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
-from commands._helpers import find_mob_in_room, live_mobs_in_room
+from commands._helpers import find_mob_in_room, live_mobs_in_room, parse_ordinal
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -39,7 +39,9 @@ def _find_inventory_item(session, query: str) -> dict | None:
                     crafted_map[cid] = ci
         except Exception:
             pass
-    q = query.lower()
+    ordinal, needle = parse_ordinal(query)
+    q = needle.lower()
+    matches: list[dict] = []
     for it in inv_data.get("items", []):
         vnum = it.get("vnum", "")
         bp_obj = session._object_loader.get(vnum)
@@ -71,12 +73,12 @@ def _find_inventory_item(session, query: str) -> dict | None:
                 desc_dict = cd if isinstance(cd, dict) else {"en": str(cd), "pt": str(cd)}
             else:
                 desc_dict = bp.get("description", {})
-            return {"bp": bp, "vnum": vnum, "qty": int(it.get("qty", 1)),
-                    "is_crafted": bool(crafted_id),
-                    "is_stackable": it.get("is_stackable", True),
-                    "name_dict": name_dict, "desc_dict": desc_dict,
-                    "quality": ((crafted or {}).get("metadata") or {}).get("quality", {})}
-    return None
+            matches.append({"bp": bp, "vnum": vnum, "qty": int(it.get("qty", 1)),
+                            "is_crafted": bool(crafted_id), "crafted_id": crafted_id,
+                            "entry": dict(it), "is_stackable": it.get("is_stackable", True),
+                            "name_dict": name_dict, "desc_dict": desc_dict,
+                            "quality": ((crafted or {}).get("metadata") or {}).get("quality", {})})
+    return matches[ordinal - 1] if len(matches) >= ordinal else None
 
 
 def _describe_target(session, room_vnum: str, query: str):
@@ -154,6 +156,16 @@ async def _look_room(session):
         vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
         name = session._mob_display_name(vnum)
         await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {corpse_id}' para vasculhá-lo.")
+    ground_id = f"GROUND::{session.current_room}"
+    ground = inv_mod.Inventory._inv(session._tag_store, ground_id)
+    if isinstance(ground, dict):
+        for item in ground.get("items", []):
+            vnum = str(item.get("vnum", ""))
+            blueprint = (session._object_loader.get(vnum) if session._object_loader else None)
+            if blueprint is None and session._material_loader is not None:
+                blueprint = session._material_loader.get(vnum)
+            label = session.pick((blueprint or {}).get("name", {}), session.lang) or vnum
+            await session.write_line(f"No chão: {int(item.get('qty', 1))}× {label}.")
     # Nodes
     if session._node_loader is not None:
         for n in session._node_loader.get_in_room(session.current_room):

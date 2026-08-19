@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from yggdrasil import component as component_mod
 from yggdrasil import position as position_mod
+from yggdrasil import movement as movement_mod
 from commands.registry import CommandRegistry
 from shared.live_state import load_json
 
@@ -42,14 +43,34 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         if not allowed:
             await session.write_line(reason)
             return
+        target_room = session._room_loader.get(target_vnum)
+        traversable, travel_reason = movement_mod.passage_status(
+            session._tag_store, session.entity_id, target_room
+        )
+        if not traversable:
+            await session.write_line(travel_reason)
+            return
+        stamina_cost = movement_mod.movement_cost(target_room)
+        moved, remaining, maximum = movement_mod.spend_stamina(
+            session._tag_store, session.entity_id, stamina_cost
+        )
+        if not moved:
+            await session.write_line(
+                f"Você está exausto para seguir adiante ({remaining}/{maximum} de stamina; "
+                f"precisa de {stamina_cost}). Descanse alguns pulsos."
+            )
+            return
         session.current_room = target_vnum
         position_mod.set_position(session._tag_store, session.entity_id, target_vnum, tick=0)
         direction_name = session.t(f"direction.{direction}")
         await session.write_line(session.t("move.you_went", direction=direction_name))
-        # Spawn mobs na sala nova
+        # Materializa apenas entradas ausentes do manifesto. O helper nunca
+        # clona entidades únicas já existentes e preserva mortos/cadáveres.
+        from commands._helpers import spawn_mobs_in_room
         if session._mob_loader is not None:
-            from commands._helpers import spawn_mobs_in_room
-            spawn_mobs_in_room(session._mob_loader, session._tag_store, target_vnum, tick=0)
+            spawn_mobs_in_room(
+                session._mob_loader, session._tag_store, target_vnum, tick=0
+            )
         # Auto-look
         from commands.look import _look_room
         await _look_room(session)
@@ -78,6 +99,17 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             if exits:
                 chosen = random.choice(list(exits.keys()))
                 target_vnum = exits[chosen]
+                target_room = session._room_loader.get(target_vnum)
+                stamina_cost = movement_mod.movement_cost(target_room)
+                moved, remaining, maximum = movement_mod.spend_stamina(
+                    session._tag_store, session.entity_id, stamina_cost
+                )
+                if not moved:
+                    await session.write_line(
+                        f"Você encontra uma saída, mas está exausto para fugir "
+                        f"({remaining}/{maximum} de stamina)."
+                    )
+                    return
                 session.current_room = target_vnum
                 position_mod.set_position(session._tag_store, session.entity_id, target_vnum, tick=0)
                 dir_name = session.t(f"direction.{chosen}")
@@ -103,9 +135,50 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             return
         await session.write_line(session.t("surrender.you_surrender"))
 
+    async def cmd_travel_mode(session, args, mode: str, enabled: bool, text: str):
+        movement_mod.set_traversal_mode(session._tag_store, session.entity_id, mode, enabled)
+        await session.write_line(text)
+
+    async def cmd_fly(session, args):
+        await cmd_travel_mode(session, args, "fly", True, "Você se eleva do chão e passa a voar.")
+
+    async def cmd_land(session, args):
+        await cmd_travel_mode(session, args, "fly", False, "Você pousa com cuidado.")
+
+    async def cmd_swim(session, args):
+        await cmd_travel_mode(session, args, "swim", True, "Você se prepara para nadar.")
+
+    async def cmd_dive(session, args):
+        await cmd_travel_mode(session, args, "dive", True, "Você prende o fôlego e se prepara para mergulhar.")
+
+    async def cmd_surface(session, args):
+        movement_mod.set_traversal_mode(session._tag_store, session.entity_id, "dive", False)
+        await session.write_line("Você retorna à superfície.")
+
+    async def cmd_board(session, args):
+        if not args:
+            await session.write_line("Uso: embarcar <barco>.")
+            return
+        from commands.look import _find_inventory_item
+        boat = _find_inventory_item(session, " ".join(args))
+        if boat is None or not bool(boat.get("bp", {}).get("flags", {}).get("boat", False)):
+            await session.write_line("Você precisa carregar uma embarcação apropriada.")
+            return
+        await cmd_travel_mode(session, args, "boat", True, "Você embarca e passa a navegar com ela.")
+
+    async def cmd_disembark(session, args):
+        await cmd_travel_mode(session, args, "boat", False, "Você desembarca.")
+
     registry.register("go", cmd_go, aliases=["go", "ir", "mover", "andar", "walk", "move", "caminhar", "viajar", "vai", "vou"], domain="movement")
     registry.register("flee", cmd_flee, aliases=["flee", "fugir", "foge", "correr", "corre", "escapar", "escapa", "run", "retreat"], domain="combat")
     registry.register("surrender", cmd_surrender, aliases=["surrender", "render", "rende", "rendição", "rendicao", "desistir", "desiste", "entregar-se", "entregar se"], domain="combat")
+    registry.register("fly", cmd_fly, aliases=_stub_aliases("fly"), domain="movement")
+    registry.register("land", cmd_land, aliases=_stub_aliases("land"), domain="movement")
+    registry.register("swim", cmd_swim, aliases=["swim", "nadar", "nade"], domain="movement")
+    registry.register("dive", cmd_dive, aliases=["dive", "mergulhar", "mergulhe"], domain="movement")
+    registry.register("surface", cmd_surface, aliases=["surface", "subir à superfície", "subir a superficie", "emergir"], domain="movement")
+    registry.register("board", cmd_board, aliases=["board", "embarcar", "embarque"], domain="movement")
+    registry.register("disembark", cmd_disembark, aliases=["disembark", "desembarcar", "desembarque"], domain="movement")
 
     # Stubs de movimento secundário (postura, voo, etc)
     from commands._base import stub
@@ -114,7 +187,6 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         ("sleep", "ares"), ("wake", "ares"), ("meditate", "hecate"),
         ("enter", "yggdrasil"), ("leave", "yggdrasil"),
         ("follow", "yggdrasil"), ("unfollow", "yggdrasil"),
-        ("fly", "hecate"), ("land", "hecate"),
         ("recall", "yggdrasil"), ("map", "yggdrasil"),
         ("home", "yggdrasil"), ("sethome", "yggdrasil"),
     ):

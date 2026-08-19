@@ -220,3 +220,13 @@
 - [x] Cobrir dano mágico, morte, cadáver, saque, spawn no Limbo, telemetria de depuração e visualização de qualidade com testes, smoke, tipos, build e checkpoint.
 - [x] Sincronizar a versão validada desta iteração ao diretório do usuário e enviar o commit correspondente ao repositório GitHub vinculado.
 - [x] Remover a personagem legada Kasper que reapareceu na sessão de desenvolvimento e validar o perfil de teste correto no Limbo.
+- [x] Auditar o motor de movimentação, o consumo de stamina, as intenções móveis de NPCs e a causa da duplicação de mobs.
+- [x] Implementar custo e recuperação de stamina para deslocamento de jogadores, além de limites e cadência coerentes para movimento de mobs.
+- [x] Corrigir a origem da duplicação de mobs e cobrir o spawn e a reconciliação com regressões.
+- [x] Implementar os comandos `drop` e `junk` preservando inventário, chão, capacidade e proveniência de itens fabricados.
+- [x] Generalizar a resolução ordinal `2.alvo` para entidades e itens com nomes repetidos em sala, inventário e recipientes.
+- [x] Declarar e aplicar requisitos de saída para `fly`, `dive`, `swim` e barco, com mensagens de bloqueio e testes.
+- [x] Criar no Limbo uma rota contínua de frutas, coletor, padeiro, cobres e pães baseada em inventário e trocas físicas.
+- [x] Criar uma caravana de contrabando de cidades externas, com chegada materializada e broadcast a todos na zona.
+- [x] Cobrir por motor stamina, mobs, itens, alvos ordinais, travessias, rota do Limbo e caravana com regressões, smoke, tipos, build, checkpoint e sincronização.
+- [x] Fixar cidadãos de serviço nos postos por padrão e garantir que a entrada em sala não clone NPCs únicos.

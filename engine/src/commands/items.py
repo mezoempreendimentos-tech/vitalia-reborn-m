@@ -129,8 +129,75 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         else:
             await session.write_line("O cadáver não tem nada que caiba em seu inventário.")
 
+    def ground_id(session: Any) -> str:
+        return f"GROUND::{session.current_room}"
+
+    def ensure_ground(session: Any) -> str:
+        entity_id = ground_id(session)
+        if Inventory._inv(session._tag_store, entity_id) is None:
+            Inventory.init(session._tag_store, entity_id, body_slots=10_000, body_weight=1_000_000.0)
+        return entity_id
+
+    async def cmd_drop(session: Any, args: list[str]) -> None:
+        if not args:
+            await session.write_line("Uso: largar <item> — use 2.item quando houver nomes repetidos.")
+            return
+        from commands.look import _find_inventory_item
+        found = _find_inventory_item(session, " ".join(args))
+        if found is None:
+            await session.write_line("Você não possui esse item.")
+            return
+        target = ensure_ground(session)
+        entry = dict(found.get("entry", {}))
+        crafted_id = str(found.get("crafted_id", "") or "")
+        if crafted_id:
+            moved = Inventory.transfer_crafted_item(
+                session._tag_store, session.entity_id, target, crafted_id,
+                object_loader=session._object_loader,
+            )
+            if not moved:
+                await session.write_line("Não foi possível largar essa peça fabricada agora.")
+                return
+        else:
+            removed = Inventory.remove_entry(session._tag_store, session.entity_id, entry, qty=1)
+            if removed != 1 or not Inventory.add_item(
+                session._tag_store, target, str(found["vnum"]), 1,
+                is_stackable=bool(found.get("is_stackable", True)), object_loader=session._object_loader,
+            ):
+                if removed:
+                    Inventory.add_item(session._tag_store, session.entity_id, str(found["vnum"]), removed,
+                                       is_stackable=bool(found.get("is_stackable", True)), object_loader=session._object_loader)
+                await session.write_line("Não foi possível largar esse item agora.")
+                return
+        name = session.pick(found.get("name_dict", {}), session.lang) or str(found["vnum"])
+        await session.write_line(f"Você larga {name} no chão.")
+
+    async def cmd_junk(session: Any, args: list[str]) -> None:
+        if not args:
+            await session.write_line("Uso: junk <item> — esta ação destrói o item sem retorno.")
+            return
+        from commands.look import _find_inventory_item
+        found = _find_inventory_item(session, " ".join(args))
+        if found is None:
+            await session.write_line("Você não possui esse item.")
+            return
+        entry = dict(found.get("entry", {}))
+        removed = Inventory.remove_entry(session._tag_store, session.entity_id, entry, qty=1)
+        if removed != 1:
+            await session.write_line("O item não pôde ser destruído agora.")
+            return
+        crafted_id = str(found.get("crafted_id", "") or "")
+        if crafted_id:
+            Inventory.remove_crafted_item(session._tag_store, session.entity_id, crafted_id, removed)
+        name = session.pick(found.get("name_dict", {}), session.lang) or str(found["vnum"])
+        await session.write_line(f"Você destrói {name}. Não há como recuperá-lo.")
+
     registry.register("loot", cmd_loot, aliases=["saquear", "pilhar", "vasculhar", "loot"], domain=DOMAIN)
+    registry.register("drop", cmd_drop, aliases=_ITEMS_ALIASES["drop"], domain=DOMAIN)
+    registry.register("junk", cmd_junk, aliases=_ITEMS_ALIASES["junk"], domain=DOMAIN)
     for cmd_name in _ITEM_TO_MOTOR:
+        if cmd_name in {"drop", "junk"}:
+            continue
         registry.register(
             cmd_name,
             stub(cmd_name, motor=_ITEM_TO_MOTOR[cmd_name], help_pt=f"Use: {cmd_name} <alvo>. Aguarda motor {_ITEM_TO_MOTOR[cmd_name]}.", help_en=f"Use: {cmd_name} <target>. Awaits {_ITEM_TO_MOTOR[cmd_name]} engine."),

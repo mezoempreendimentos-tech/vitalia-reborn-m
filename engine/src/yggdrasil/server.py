@@ -196,6 +196,11 @@ async def run(tick_interval: float | None = None) -> None:
         citadel_instance.set_artisan_context(host, workshops)
         log.info("Wiring: citadel.set_artisan_context com %d oficina(s)", len(workshops))
 
+    limbo_trade_instance = host.get("limbo_trade") if registered else None
+    if limbo_trade_instance is not None and hasattr(limbo_trade_instance, "set_context"):
+        limbo_trade_instance.set_context(host, object_loader, mob_loader)
+        log.info("Wiring: limbo_trade.set_context(midas, object_loader, mob_loader) ok")
+
     # Wiring cross-engine (Jordh → Interactions, slice 2)
     # Jordh precisa de uma referência ao Interactions pra aplicar weather modifiers.
     # Feito pós-load porque o loader cria engines em ordem alfabética.
