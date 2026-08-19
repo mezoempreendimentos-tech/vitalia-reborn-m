@@ -218,5 +218,5 @@
 - [x] Preservar o Limbo como ponto de spawn exclusivo de desenvolvimento, sem alterar o retorno público normal do mundo.
 - [x] Expor qualidade de Angra de forma visível em fabricação, inventário e inspeção de itens, com cores e metadados acessíveis.
 - [x] Cobrir dano mágico, morte, cadáver, saque, spawn no Limbo, telemetria de depuração e visualização de qualidade com testes, smoke, tipos, build e checkpoint.
-- [ ] Sincronizar a versão validada desta iteração ao diretório do usuário e enviar o commit correspondente ao repositório GitHub vinculado.
+- [x] Sincronizar a versão validada desta iteração ao diretório do usuário e enviar o commit correspondente ao repositório GitHub vinculado.
 - [x] Remover a personagem legada Kasper que reapareceu na sessão de desenvolvimento e validar o perfil de teste correto no Limbo.
