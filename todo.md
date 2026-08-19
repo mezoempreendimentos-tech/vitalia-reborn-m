@@ -195,3 +195,9 @@
 - [x] Reformular o cliente do jogo para eliminar a dependência de rolagem contínua durante a sessão e tornar painéis e terminal confortáveis.
 - [x] Excluir a personagem Kasper e todos os dados jogáveis vinculados a ela, preservando o restante dos perfis.
 - [x] Cobrir os dados, a criação, a sessão e o cliente reconstruídos com testes, smoke, validação visual e checkpoint.
+- [x] Auditar VNUMs, NPCs, inventário, moeda e comandos para definir o contrato declarativo de falas `S` e comércio.
+- [x] Criar catálogo canônico de falas com VNUM `S010101<ZZ><NNNN>` e referências declarativas nos mobs, sem texto narrativo hardcoded em comandos.
+- [x] Implementar interação de diálogo para resolver falas, opções e respostas exclusivamente por dados carregados.
+- [x] Implementar serviços básicos de comércio para moradores comuns, com catálogo, preço, estoque e vínculo declarativo ao mob.
+- [x] Povoar Valedouro com conversas e serviços de comércio coerentes, preservando a hostilidade contextual e os NPCs cívicos existentes.
+- [x] Cobrir o carregamento de falas, diálogo, compra, venda, isolamento multiplayer e protocolo com regressões, smoke, tipos, build e checkpoint.

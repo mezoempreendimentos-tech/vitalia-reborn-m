@@ -23,6 +23,7 @@ from .node_loader import NodeLoader
 from .object_loader import ObjectLoader
 from .recipe_loader import RecipeLoader
 from .room_loader import RoomLoader
+from .speech_loader import SpeechLoader
 from .tag_store import TagStore
 from .telnet_server import TelnetServer
 from .tick import TickGenerator
@@ -119,6 +120,7 @@ async def run(tick_interval: float | None = None) -> None:
     material_loader = MaterialLoader(data_root=data_root)
     object_loader = ObjectLoader(data_root=data_root)
     recipe_loader = RecipeLoader(data_root=data_root)
+    speech_loader = SpeechLoader(data_root=data_root)
 
     # SessionRegistry — registry de sessões ativas, usado pelo Hermes
     # pra entregar mensagens diretas (tell, gossip). Criado ANTES dos
@@ -143,6 +145,7 @@ async def run(tick_interval: float | None = None) -> None:
             "material_loader": material_loader,
             "object_loader": object_loader,
             "recipe_loader": recipe_loader,
+            "speech_loader": speech_loader,
             "room_loader": room_loader,
             "session_registry": session_registry,
             "mail_dir": _DEFAULT_DATA_ROOT.parent / "live" / "hermes" / "mail",
@@ -183,6 +186,7 @@ async def run(tick_interval: float | None = None) -> None:
         node_loader=node_loader, mob_loader=mob_loader,
         material_loader=material_loader, object_loader=object_loader,
         recipe_loader=recipe_loader,
+        speech_loader=speech_loader,
         session_registry=session_registry,
         hermes=hermes_instance,
         default_lang=DEFAULT_LANG, spawn_room=DEFAULT_SPAWN_ROOM,

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from yggdrasil.node_loader import NodeLoader
     from yggdrasil.object_loader import ObjectLoader
     from yggdrasil.recipe_loader import RecipeLoader
+    from yggdrasil.speech_loader import SpeechLoader
 
     from ..session.player import PlayerSession
 
@@ -45,6 +46,7 @@ class TelnetServer:
         material_loader: "MaterialLoader | None" = None,
         object_loader: "ObjectLoader | None" = None,
         recipe_loader: "RecipeLoader | None" = None,
+        speech_loader: "SpeechLoader | None" = None,
         session_registry: "SessionRegistry | None" = None,
         hermes: "Hermes | None" = None,
         default_lang: str = "pt",
@@ -61,6 +63,7 @@ class TelnetServer:
         self._material_loader = material_loader
         self._object_loader = object_loader
         self._recipe_loader = recipe_loader
+        self._speech_loader = speech_loader
         self._session_registry = session_registry
         self._hermes = hermes
         self._default_lang = default_lang
@@ -84,6 +87,7 @@ class TelnetServer:
             material_loader=self._material_loader,
             object_loader=self._object_loader,
             recipe_loader=self._recipe_loader,
+            speech_loader=self._speech_loader,
             session_registry=self._session_registry,
             hermes=self._hermes,
             default_lang=self._default_lang,

@@ -234,7 +234,20 @@ def main() -> None:
             clients.append(reconnected)
             assert_corruption_visible(reconnect_output, "após a reconexão")
 
-            moved_output = send_commands(second, "leste", "leste", "leste", "olhar")
+            merchant_output = send_commands(
+                second,
+                "leste",
+                "falar mercador ambulante 1",
+                "comprar pão do dique",
+            )
+            for expected in ("Carroça de provisões de Valedouro", "pão do dique", "Você compra"):
+                if expected not in merchant_output:
+                    raise AssertionError(
+                        "O diálogo ou o comércio declarado do morador não respondeu "
+                        f"como esperado ({expected!r}): {merchant_output!r}"
+                    )
+
+            moved_output = send_commands(second, "leste", "leste", "olhar")
             if "Rua dos Ofícios" not in moved_output:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
             if '"zoneName":"Valedouro"' not in moved_output:

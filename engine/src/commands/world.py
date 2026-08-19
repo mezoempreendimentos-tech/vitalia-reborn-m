@@ -5,7 +5,126 @@ import json
 from typing import Any
 
 
+def _speech_for_target(session: Any, target: str) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """Resolve a instância local e a fala referenciada pelo seu blueprint."""
+    from commands._helpers import find_mob_in_room
+
+    mob = find_mob_in_room(session, session.current_room, target)
+    if mob is None:
+        return None
+    speech_vnum = str(mob.get("speech", ""))
+    loader = getattr(session, "_speech_loader", None)
+    speech = loader.get(speech_vnum) if loader is not None and speech_vnum else None
+    if not isinstance(speech, dict):
+        return None
+    return mob, speech
+
+
+def _pick(session: Any, value: Any) -> str:
+    return session.pick(value, session.lang) if isinstance(value, dict) else str(value or "")
+
+
+def _shop_from_context(session: Any) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    context = getattr(session, "dialogue_context", None)
+    loader = getattr(session, "_speech_loader", None)
+    if not isinstance(context, dict) or loader is None:
+        return None
+    speech = loader.get(str(context.get("speech_vnum", "")))
+    service_id = str(context.get("service", ""))
+    services = speech.get("services", {}) if isinstance(speech, dict) else {}
+    service = services.get(service_id) if isinstance(services, dict) else None
+    if isinstance(speech, dict) and isinstance(service, dict) and service.get("kind") == "shop":
+        return speech, service
+    return None
+
+
 def register(registry: Any, host: Any = None) -> None:
+    async def talk(session: Any, args: list[str]) -> None:
+        if not args:
+            await session.write_line("Uso: falar <morador> [opção].")
+            return
+        option_id = ""
+        target_parts = list(args)
+        resolved = _speech_for_target(session, " ".join(target_parts))
+        # Tenta o maior nome de morador possível e deixa o sufixo como a
+        # resposta. Assim o catálogo pode introduzir aliases sem alterar o
+        # parser (ex.: "falar mercador ambulante comércio").
+        if resolved is None and len(args) > 1:
+            for split_at in range(len(args) - 1, 0, -1):
+                candidate = _speech_for_target(session, " ".join(args[:split_at]))
+                if candidate is not None:
+                    resolved = candidate
+                    target_parts = args[:split_at]
+                    option_id = " ".join(args[split_at:]).casefold()
+                    break
+        if resolved is None:
+            await session.write_line("Essa pessoa não parece disponível para conversar aqui.")
+            return
+        mob, speech = resolved
+        options = speech.get("options", [])
+        if not isinstance(options, list):
+            options = []
+        if not option_id:
+            opening = _pick(session, speech.get("opening", {}))
+            if opening:
+                await session.write_line(opening)
+            for index, option in enumerate(options, start=1):
+                if isinstance(option, dict):
+                    await session.write_line(f"[{index}] {_pick(session, option.get('label', {}))}")
+            await session.write_line("Use 'falar <morador> <número>' para responder.")
+            return
+        selected: dict[str, Any] | None = None
+        if option_id.isdigit():
+            index = int(option_id) - 1
+            if 0 <= index < len(options) and isinstance(options[index], dict):
+                selected = options[index]
+        else:
+            for option in options:
+                aliases = option.get("aliases", []) if isinstance(option, dict) else []
+                candidates = [str(option.get("id", "")).casefold(), *[str(alias).casefold() for alias in aliases]] if isinstance(option, dict) else []
+                if option_id in candidates:
+                    selected = option
+                    break
+        if selected is None:
+            await session.write_line("A pessoa não entende essa resposta. Escolha uma das opções apresentadas.")
+            return
+        reply = _pick(session, selected.get("reply", {}))
+        if reply:
+            await session.write_line(reply)
+        service_id = str(selected.get("service", ""))
+        session.dialogue_context = {
+            "speech_vnum": str(speech.get("vnum", "")),
+            "mob_vnum": str(mob.get("vnum", "")),
+            "service": service_id,
+        }
+        if service_id:
+            await shop(session, [])
+
+    async def shop(session: Any, args: list[str]) -> None:
+        midas = host.get("midas") if host else None
+        context = _shop_from_context(session)
+        if midas is None or context is None or session._object_loader is None:
+            await session.write_line("Converse primeiro com um comerciante que ofereça esse serviço.")
+            return
+        _, service = context
+        offers = service.get("offers", [])
+        if not isinstance(offers, list):
+            offers = []
+        title = _pick(session, service.get("title", {}))
+        if title:
+            await session.write_line(title)
+        for index, offer in enumerate(offers, start=1):
+            if not isinstance(offer, dict):
+                continue
+            item = session._object_loader.get(str(offer.get("object", "")))
+            if item is None:
+                continue
+            stock = midas.shop_stock(str(service.get("id", "")), str(offer.get("object", "")), offer.get("quantity"))
+            suffix = "esgotado" if stock == 0 else (f"{stock} disponível(is)" if stock is not None else "disponível")
+            price = midas.quote(int(offer.get("price", item.get("value", 1))))
+            await session.write_line(f"[{index}] {_pick(session, item.get('name', {}))} · {price} cobres · {suffix}")
+        await session.write_line("Use 'comprar <número ou nome>' ou 'vender <item>'.")
+
     async def wallet(session: Any, args: list[str]) -> None:
         midas = host.get("midas") if host else None
         if not midas:
@@ -16,26 +135,50 @@ def register(registry: Any, host: Any = None) -> None:
     async def buy(session: Any, args: list[str]) -> None:
         from yggdrasil.inventory import Inventory
         midas = host.get("midas") if host else None
-        if not midas or session._object_loader is None:
-            await session.write_line("Nenhum comerciante consegue te atender agora.")
+        context = _shop_from_context(session)
+        if not midas or session._object_loader is None or context is None:
+            await session.write_line("Converse primeiro com um comerciante que ofereça esse serviço.")
             return
-        local_vnum = f"O{session.current_room[1:9]}0001"
-        item = session._object_loader.get(local_vnum)
+        if not args:
+            await shop(session, [])
+            return
+        _, service = context
+        offers = [offer for offer in service.get("offers", []) if isinstance(offer, dict)]
+        query = " ".join(args).casefold()
+        offer: dict[str, Any] | None = None
+        if query.isdigit() and 0 < int(query) <= len(offers):
+            offer = offers[int(query) - 1]
+        else:
+            for candidate in offers:
+                item = session._object_loader.get(str(candidate.get("object", "")))
+                if item is None:
+                    continue
+                names = [_pick(session, item.get("name", {})).casefold(), str(candidate.get("object", "")).casefold(), *[str(alias).casefold() for alias in item.get("aliases", [])]]
+                if query in names or any(query and query in name for name in names):
+                    offer = candidate
+                    break
+        if offer is None:
+            await session.write_line("Essa mercadoria não consta no balcão atual.")
+            return
+        item_vnum = str(offer.get("object", ""))
+        item = session._object_loader.get(item_vnum)
         if item is None:
-            await session.write_line("Não há mercadoria catalogada nesta zona.")
+            await session.write_line("A mercadoria declarada não está disponível.")
             return
-        query = " ".join(args).lower()
-        item_name = session.pick(item.get("name", {}), session.lang) or local_vnum
-        if query and query not in {local_vnum.lower(), item_name.lower()}:
-            await session.write_line(f"O comerciante só oferece {item_name}.")
+        item_name = _pick(session, item.get("name", {})) or item_vnum
+        shop_id = str(service.get("id", ""))
+        if not midas.take_shop_stock(shop_id, item_vnum, offer.get("quantity")):
+            await session.write_line(f"{item_name} está esgotado.")
             return
-        price = midas.quote(int(item.get("value", 1)))
+        price = midas.quote(int(offer.get("price", item.get("value", 1))))
         if not midas.debit(session.entity_id, price):
+            midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
             await session.write_line(f"Você precisa de {price} cobres para {item_name}.")
             return
-        added = Inventory.add_item(session._tag_store, session.entity_id, local_vnum, is_stackable=bool(item.get("stackable", False)), object_loader=session._object_loader)
+        added = Inventory.add_item(session._tag_store, session.entity_id, item_vnum, is_stackable=bool(item.get("is_stackable", False)), object_loader=session._object_loader)
         if not added:
             midas.credit(session.entity_id, price)
+            midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
             await session.write_line("Seu inventário não comporta a compra.")
             return
         await session.write_line(f"Você compra {item_name} por {price} cobres.")
@@ -43,17 +186,29 @@ def register(registry: Any, host: Any = None) -> None:
     async def sell(session: Any, args: list[str]) -> None:
         from yggdrasil.inventory import Inventory
         midas = host.get("midas") if host else None
-        if not midas or session._object_loader is None or not args:
-            await session.write_line("Uso: vender <VNUM do item>.")
+        context = _shop_from_context(session)
+        if not midas or session._object_loader is None or context is None:
+            await session.write_line("Converse primeiro com um comerciante que compre mercadorias.")
             return
-        target = args[0]
-        item = session._object_loader.get(target)
-        if item is None or Inventory.remove_item(session._tag_store, session.entity_id, target, qty=1) != 1:
+        if not args:
+            await session.write_line("Uso: vender <VNUM ou nome do item>.")
+            return
+        _, service = context
+        if not bool(service.get("buyback", False)):
+            await session.write_line("Esse comerciante não compra mercadorias.")
+            return
+        target = " ".join(args).casefold()
+        from commands._helpers import describe_target
+        found = describe_target(session, session.current_room, target)
+        item_vnum = str(found.get("vnum", "")) if isinstance(found, dict) and found.get("type") == "item" else target
+        item = session._object_loader.get(item_vnum)
+        if item is None or Inventory.remove_item(session._tag_store, session.entity_id, item_vnum, qty=1) != 1:
             await session.write_line("Você não possui esse item para vender.")
             return
-        value = max(1, midas.quote(int(item.get("value", 1))) // 2)
+        multiplier = float(service.get("buyback_multiplier", 0.5))
+        value = max(1, round(midas.quote(int(item.get("value", 1))) * max(0.0, min(1.0, multiplier))))
         midas.credit(session.entity_id, value)
-        await session.write_line(f"Você vende {session.pick(item.get('name', {}), session.lang) or target} por {value} cobres.")
+        await session.write_line(f"Você vende {_pick(session, item.get('name', {})) or item_vnum} por {value} cobres.")
 
     async def quests(session: Any, args: list[str]) -> None:
         moiras = host.get("moiras") if host else None
@@ -267,7 +422,9 @@ def register(registry: Any, host: Any = None) -> None:
         await session.write_line(f"Você invoca o rito declarado de Hécate: {verb} {element}. O catálogo decide custo, alcance e resultado.")
 
     registry.register("wallet", wallet, aliases=["carteira", "gold", "ouro", "moedas"], domain="world")
-    registry.register("buy", buy, aliases=["comprar", "loja"], domain="world")
+    registry.register("talk", talk, aliases=["falar", "conversar", "dialogar"], domain="world")
+    registry.register("shop", shop, aliases=["loja", "mercadorias"], domain="world")
+    registry.register("buy", buy, aliases=["comprar"], domain="world")
     registry.register("sell", sell, aliases=["vender"], domain="world")
     registry.register("quests", quests, aliases=["quests", "missões", "missoes"], domain="world")
     registry.register("accept", accept, aliases=["aceitar"], domain="world")

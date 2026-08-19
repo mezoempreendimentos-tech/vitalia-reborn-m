@@ -803,7 +803,7 @@
       "aliases": ["guarda", "sentinela", "patrulha"],
       "level": 3, "health": 48, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
       "weapon": {"damage_dice": "1d6", "damage_type": "blunt", "speed": 5}, "armor_class": 2,
-      "civic_role": ["guard", "patrol"], "tags": ["sarn", "valedouro", "guard", "civilian", "recurring"]
+      "civic_role": ["guard", "patrol"], "speech": "S010101020001", "tags": ["sarn", "valedouro", "guard", "civilian", "recurring"]
     },
     "M010101020020": {
       "vnum": "M010101020020",
@@ -811,7 +811,7 @@
       "description": {"pt": "Uma pessoa carregando a rotina da cidade entre pão, notícias e pequenas urgências.", "en": "Someone carrying the city's routine between bread, news, and small urgencies."},
       "aliases": ["morador", "moradora", "cidadão", "cidadã", "pessoa"],
       "level": 1, "health": 20, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["civilian"], "tags": ["sarn", "valedouro", "civilian", "recurring"]
+      "civic_role": ["civilian"], "speech": "S010101020002", "tags": ["sarn", "valedouro", "civilian", "recurring"]
     },
     "M010101020021": {
       "vnum": "M010101020021",
@@ -819,7 +819,7 @@
       "description": {"pt": "Um mercador cobre a carroça contra a cinza e oferece conversa antes de negócio.", "en": "A merchant covers a cart against ash and offers conversation before trade."},
       "aliases": ["mercador", "mercadora", "ambulante", "vendedor"],
       "level": 1, "health": 22, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["merchant", "civilian"], "tags": ["sarn", "valedouro", "merchant", "recurring"]
+      "civic_role": ["merchant", "civilian"], "speech": "S010101020003", "tags": ["sarn", "valedouro", "merchant", "recurring"]
     },
     "M010101020022": {
       "vnum": "M010101020022",
@@ -827,7 +827,7 @@
       "description": {"pt": "Mãos manchadas de fuligem e resina denunciam alguém que aprendeu o ofício antes de aprender a falar dele.", "en": "Soot- and resin-stained hands reveal someone who learned the craft before learning to speak of it."},
       "aliases": ["oficial", "artesão", "artesã", "aprendiz"],
       "level": 2, "health": 28, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["artisan", "civilian"], "tags": ["sarn", "valedouro", "artisan", "recurring"]
+      "civic_role": ["artisan", "civilian"], "speech": "S010101020004", "tags": ["sarn", "valedouro", "artisan", "recurring"]
     },
     "M010101020023": {
       "vnum": "M010101020023",
@@ -835,7 +835,7 @@
       "description": {"pt": "Um visitante deixa uma moeda no templo e procura, em silêncio, por quem não voltou da estrada.", "en": "A visitor leaves a coin at the temple and silently looks for those who did not return from the road."},
       "aliases": ["peregrino", "viajante", "devoto"],
       "level": 1, "health": 18, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["visitor", "civilian"], "tags": ["sarn", "valedouro", "visitor", "recurring"]
+      "civic_role": ["visitor", "civilian"], "speech": "S010101020005", "tags": ["sarn", "valedouro", "visitor", "recurring"]
     },
     "M010101020024": {
       "vnum": "M010101020024",

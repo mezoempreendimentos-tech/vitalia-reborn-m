@@ -41,6 +41,7 @@ from engines.tyr import Engine as TyrEngine
 from commands.movement import register as register_movement
 from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
+from commands.world import register as register_world
 from session.player import PlayerSession
 from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, component, heritage, inventory as inv_mod, skills
@@ -54,6 +55,7 @@ from yggdrasil.node_loader import NodeLoader
 from yggdrasil.object_loader import ObjectLoader
 from yggdrasil.recipe_loader import RecipeLoader
 from yggdrasil.room_loader import RoomLoader
+from yggdrasil.speech_loader import SpeechLoader
 from yggdrasil.tag_store import TagStore
 from yggdrasil.tick import TickGenerator
 from yggdrasil.zone_manifest import ZoneManifest
@@ -171,6 +173,78 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertIn("R010101020001", spawn_by_vnum["M010101020019"]["rooms"])
         self.assertEqual(3, spawn_by_vnum["M010101020026"]["qty"])
         self.assertEqual(["R010101020040"], spawn_by_vnum["M010101020028"]["rooms"])
+
+    def test_valedouro_declara_falas_s_e_comercio_sem_texto_nos_mobs(self) -> None:
+        root = WORLD_ROOT / "01/01/01/02"
+        speeches = json.loads((root / "speeches.json").read_text(encoding="utf-8"))["speeches"]
+        mobs = json.loads((root / "mobs.json").read_text(encoding="utf-8"))["mobs"]
+        loader = SpeechLoader(ENGINE_ROOT / "data")
+
+        for vnum, speech in speeches.items():
+            self.assertRegex(vnum, VNUM)
+            self.assertEqual("S", vnum[0])
+            self.assertEqual(vnum, speech["vnum"])
+            self.assertTrue(speech.get("opening"))
+            self.assertIsNotNone(loader.get(vnum))
+        for mob_vnum in {"M010101020019", "M010101020020", "M010101020021", "M010101020022", "M010101020023"}:
+            self.assertIn("speech", mobs[mob_vnum])
+            self.assertIn(mobs[mob_vnum]["speech"], speeches)
+            self.assertNotIn("dialogue", mobs[mob_vnum])
+        merchant_speech = speeches[mobs["M010101020021"]["speech"]]
+        service = merchant_speech["services"]["street_stall"]
+        self.assertEqual("shop", service["kind"])
+        self.assertTrue(service["buyback"])
+        self.assertTrue(all(offer["object"].startswith("O01010102") for offer in service["offers"]))
+
+    def test_dialogo_do_mercador_abre_comercio_declarativo_e_compra_provisao(self) -> None:
+        from yggdrasil.mob_spawn import spawn_mob
+
+        class Host:
+            def __init__(self, midas: MidasEngine) -> None:
+                self.midas = midas
+
+            def get(self, name: str):
+                return self.midas if name == "midas" else None
+
+        tags = TagStore()
+        data_root = ENGINE_ROOT / "data"
+        manifest = ZoneManifest.load_all(data_root)
+        mob_loader = MobLoader(data_root, manifest=manifest)
+        object_loader = ObjectLoader(data_root)
+        midas = MidasEngine({"starting_copper": 40}, EventBus(), tags, object_loader)
+        merchant = mob_loader.get("M010101020021")
+        self.assertIsNotNone(merchant)
+        spawn_mob(tags, merchant, room="R010101020001", entity_id="MTEST_MERCHANT")
+
+        session = PlayerSession.__new__(PlayerSession)
+        session._tag_store = tags
+        session.entity_id = "PTEST_SPEECH_SHOP"
+        session.current_room = "R010101020001"
+        session.lang = "pt"
+        session._mob_loader = mob_loader
+        session._object_loader = object_loader
+        session._material_loader = None
+        session._speech_loader = SpeechLoader(data_root)
+        session.dialogue_context = None
+        session.craft_state = None
+        session.pick = lambda value, lang: value.get(lang) or value.get("pt") or value.get("en") if isinstance(value, dict) else str(value)
+        session.t = lambda key: key
+        lines: list[str] = []
+
+        async def capture(text: str) -> None:
+            lines.append(text)
+
+        session.write_line = capture
+        inv_mod.Inventory.init(tags, session.entity_id)
+        registry = CommandRegistry()
+        register_world(registry, host=Host(midas))
+
+        asyncio.run(registry.dispatch(session, "falar mercador ambulante 1"))
+        self.assertEqual("street_stall", session.dialogue_context["service"])
+        self.assertTrue(any("pão do dique" in line for line in lines))
+        asyncio.run(registry.dispatch(session, "comprar pão"))
+        self.assertEqual(37, midas.balance(session.entity_id))
+        self.assertEqual("O010101020006", inv_mod.Inventory.get_items(tags, session.entity_id)[0]["vnum"])
 
     def test_carregadores_resolvem_conteudo_na_arvore_vnum_da_marca_de_sarn(self) -> None:
         data_root = ENGINE_ROOT / "data"

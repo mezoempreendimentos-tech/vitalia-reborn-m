@@ -24,6 +24,17 @@
 | `1.2.0-spiritual-legacies` | 2026-08-18 | `a registrar` | Rito declarativo de ressurreição, almas errantes persistentes e legados aplicados. |
 | `1.2.1-session-position-reconciliation` | 2026-08-18 | `a registrar` | Saneamento de posição persistida e retorno seguro ao ponto inicial. |
 | `1.3.0-valedouro-population-and-identity` | 2026-08-18 | `a registrar` | População recorrente, espécies e classes canônicas, e interface de jogo sem rolagem global. |
+| `1.4.0-declarative-speech-commerce` | 2026-08-19 | `a registrar` | Falas por VNUM S, conversas contextuais e comércio básico declarado nos moradores de Valedouro. |
+
+## `1.4.0-declarative-speech-commerce` — moradores que respondem e negociam
+
+**Falas como conteúdo, não código.** O prefixo `S` passa a identificar *speech records* canônicos no formato `S010101<ZZ><NNNN>`. Cada entrada de `speeches.json` declara abertura, opções, aliases, respostas e, quando necessário, uma referência a serviço. Os blueprints de mob carregam somente a chave `speech`; o carregador resolve o registro pela zona em que a criatura foi definida. Assim, diálogo, texto e escolhas podem ser expandidos em dados sem inserir narrativa nos handlers de comando.
+
+**Interação contextual.** `falar <morador> [opção]` resolve a instância presente na sala, carrega a fala indicada por seu blueprint e expõe as escolhas declaradas. Aliases e respostas de múltiplas palavras pertencem ao catálogo; o terminal não precisa conhecer previamente nomes de distritos, assuntos ou comerciantes. Guardas, moradores, artesãos, peregrinos e o mercador recorrente de Valedouro receberam falas próprias.
+
+**Comércio local.** Um serviço `shop` declara título, ofertas, preços, estoque opcional, recompra e multiplicador de venda. Após escolher uma oferta na conversa, `loja`, `comprar` e `vender` operam apenas no contexto comercial ativo. Midas persiste saldo e estoque finito por serviço, enquanto o inventário mantém adição, remoção e reversão atômicas. A carroça de provisões disponibiliza pão, água e lamparinas sem exigir regras específicas por mercadoria no código.
+
+**Validação.** A suíte do núcleo agora cobre o formato dos VNUMs `S`, vínculos mob→fala, ausência de texto de diálogo nos mobs e a compra pela conversa declarativa. O smoke multiplayer conduz uma personagem até o mercador, abre o balcão e compra provisões; **45 regressões Python**, smoke, **18 testes Vitest**, TypeScript e build aprovam a entrega.
 
 ## `1.3.0-valedouro-population-and-identity` — uma cidade habitada e escolhas claras
 

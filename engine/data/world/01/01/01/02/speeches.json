@@ -1,0 +1,58 @@
+{
+  "zone_path": "01/01/01/02",
+  "zone_name": {"pt": "Valedouro", "en": "Valedouro"},
+  "speeches": {
+    "S010101020001": {
+      "vnum": "S010101020001",
+      "opening": {"pt": "A guarda baixa o queixo em cumprimento, sem relaxar a vigia.", "en": "The guard acknowledges you without relaxing the watch."},
+      "options": [
+        {"id": "directions", "aliases": ["direções", "direcoes"], "label": {"pt": "Perguntar pelos distritos", "en": "Ask about districts"}, "reply": {"pt": "A Praça da Fonte sustenta o centro; a taverna e a padaria ficam a oeste. Se quer problemas, siga para as bordas — mas não leve os problemas de volta.", "en": "Fountain Square anchors the center; tavern and bakery lie west. If you seek trouble, take it to the outskirts and do not bring it back."}},
+        {"id": "watch", "aliases": ["vigília", "vigilia"], "label": {"pt": "Perguntar pela vigília", "en": "Ask about the watch"}, "reply": {"pt": "A vigília protege pessoas e rotas. Criaturas acuadas e saqueadores nas bordas são assunto nosso; moradores não são alvo.", "en": "The watch protects people and routes. Cornered creatures and raiders at the edges are our concern; residents are not targets."}}
+      ]
+    },
+    "S010101020002": {
+      "vnum": "S010101020002",
+      "opening": {"pt": "O morador ajusta a carga nos braços e abre um sorriso cansado.", "en": "The resident shifts their burden and offers a tired smile."},
+      "options": [
+        {"id": "news", "aliases": ["notícias", "noticias"], "label": {"pt": "Pedir notícias da cidade", "en": "Ask for city news"}, "reply": {"pt": "Farinha chegou antes da chuva, e isso já é uma vitória. A cidade cresce quando as rotas ficam abertas e quem volta encontra uma porta acesa.", "en": "Flour arrived before the rain, and that is already a victory. The city grows when routes stay open and returning folk find a lit door."}},
+        {"id": "work", "aliases": ["trabalho", "ofício", "oficio"], "label": {"pt": "Perguntar por trabalho", "en": "Ask about work"}, "reply": {"pt": "Todo distrito precisa de mãos: leve recursos à cidade, conheça os ofícios e escute quem mantém as rotas em pé.", "en": "Every district needs hands: bring resources to the city, learn trades, and listen to those keeping the routes standing."}}
+      ]
+    },
+    "S010101020003": {
+      "vnum": "S010101020003",
+      "opening": {"pt": "O mercador destrava a carroça e organiza as provisões sob uma lona seca.", "en": "The merchant unlocks the cart and sets provisions beneath a dry canvas."},
+      "options": [
+        {"id": "street_stall", "aliases": ["comércio", "comercio", "loja"], "label": {"pt": "Ver as mercadorias do balcão", "en": "View the counter goods"}, "reply": {"pt": "Moeda honesta, mercadoria honesta. Veja o que trouxe para quem precisa seguir pela estrada.", "en": "Honest coin, honest goods. See what I brought for those who must keep to the road."}, "service": "street_stall"},
+        {"id": "routes", "aliases": ["rotas", "estrada"], "label": {"pt": "Perguntar pelas rotas", "en": "Ask about routes"}, "reply": {"pt": "A estrada muda com o tempo, mas água, pão e uma luz ainda valem mais que bravata quando a névoa fecha.", "en": "The road changes with the weather, but water, bread, and a light still matter more than bravado when fog closes in."}}
+      ],
+      "services": {
+        "street_stall": {
+          "id": "street_stall",
+          "kind": "shop",
+          "title": {"pt": "Carroça de provisões de Valedouro", "en": "Valedouro provisions cart"},
+          "buyback": true,
+          "buyback_multiplier": 0.5,
+          "offers": [
+            {"object": "O010101020006", "price": 3, "quantity": null},
+            {"object": "O010101020007", "price": 6, "quantity": 8},
+            {"object": "O010101020008", "price": 12, "quantity": 4}
+          ]
+        }
+      }
+    },
+    "S010101020004": {
+      "vnum": "S010101020004",
+      "opening": {"pt": "O oficial limpa a fuligem das mãos antes de responder.", "en": "The craft hand wipes soot from their palms before answering."},
+      "options": [
+        {"id": "craft", "aliases": ["ofício", "oficio", "forja"], "label": {"pt": "Perguntar pelos ofícios", "en": "Ask about trades"}, "reply": {"pt": "Material conta a história da peça. Receita dá a forma; a matéria, a procedência e a mão que trabalha decidem o resto.", "en": "Material tells the story of a piece. A recipe gives form; matter, provenance, and the hand at work decide the rest."}}
+      ]
+    },
+    "S010101020005": {
+      "vnum": "S010101020005",
+      "opening": {"pt": "O peregrino toca o pingente no peito antes de falar.", "en": "The pilgrim touches the pendant at their chest before speaking."},
+      "options": [
+        {"id": "temple", "aliases": ["templo", "retorno"], "label": {"pt": "Perguntar pelo templo", "en": "Ask about the temple"}, "reply": {"pt": "O templo guarda os nomes dos que partiram e dos que retornaram. Quem precisa de amparo encontra uma chama acesa por lá.", "en": "The temple keeps the names of those who left and returned. Those needing shelter find a flame kept there."}}
+      ]
+    }
+  }
+}

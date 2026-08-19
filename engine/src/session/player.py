@@ -962,6 +962,7 @@ class PlayerSession:
         material_loader: "MaterialLoader | None" = None,
         object_loader: "ObjectLoader | None" = None,
         recipe_loader: "RecipeLoader | None" = None,
+        speech_loader: "SpeechLoader | None" = None,
         session_registry: "SessionRegistry | None" = None,
         hermes: "Hermes | None" = None,
         default_lang: str = "pt",
@@ -978,6 +979,10 @@ class PlayerSession:
         self._material_loader = material_loader
         self._object_loader = object_loader
         self._recipe_loader = recipe_loader
+        self._speech_loader = speech_loader
+        # Contexto de conversa/comércio é apenas uma referência a registros
+        # declarativos; não contém falas nem regras de NPC codificadas.
+        self.dialogue_context: dict[str, str] | None = None
         self._registry = registry
         self._bus = bus
         self.lang: str = default_lang
