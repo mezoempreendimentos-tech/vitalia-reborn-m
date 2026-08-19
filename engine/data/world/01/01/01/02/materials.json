@@ -101,6 +101,22 @@
         "pt": "O óleo espesso mantém o ferro em movimento, mesmo no inverno.",
         "en": "O óleo espesso mantém o ferro em movimento, mesmo no inverno."
       }
+    },
+    "A010101020004": {
+      "vnum": "A010101020004", "name": {"pt": "barra de ferro de Sarn", "en": "Sarn iron bar"},
+      "name_plural": {"pt": "barras de ferro de Sarn", "en": "Sarn iron bars"}, "category": "metal",
+      "effects": {"damage": 1}, "weight": 2, "value": 14, "is_stackable": true, "quality": 1,
+      "origin": {"world": "Aetherion", "continent": "Thariel", "region": "Marca de Sarn", "zone": 2},
+      "tags": ["sarn.zone.02", "resource.metal", "city.supply"],
+      "flavor": {"pt": "Ferro das rotas de Sarn, refundido nas braseiras da cidade.", "en": "Iron from Sarn's roads, refired in the city's braziers."}
+    },
+    "A010101020005": {
+      "vnum": "A010101020005", "name": {"pt": "frasco de vidro grosso", "en": "thick glass vial"},
+      "name_plural": {"pt": "frascos de vidro grosso", "en": "thick glass vials"}, "category": "reagent",
+      "effects": {}, "weight": 1, "value": 5, "is_stackable": true, "quality": 1,
+      "origin": {"world": "Aetherion", "continent": "Thariel", "region": "Marca de Sarn", "zone": 2},
+      "tags": ["sarn.zone.02", "resource.reagent", "city.supply"],
+      "flavor": {"pt": "Vidro espesso, feito para não ceder à primeira viagem.", "en": "Thick glass, made not to yield on the first journey."}
     }
   }
 }

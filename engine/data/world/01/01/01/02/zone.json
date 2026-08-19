@@ -124,6 +124,15 @@
       "respawn_ticks": 40
     },
     {
+      "vnum": "M010101020030",
+      "type": "mob",
+      "rooms": [
+        "R010101020005"
+      ],
+      "qty": 1,
+      "respawn_ticks": 40
+    },
+    {
       "vnum": "M010101020015",
       "type": "mob",
       "rooms": [

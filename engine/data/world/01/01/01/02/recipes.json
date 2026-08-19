@@ -209,6 +209,24 @@
         }
       },
       "lore": "A espada longa de Sarn não é uma relíquia pronta: é uma técnica aberta aos materiais de todo o mundo e às escolas que o ferreiro aprendeu a respeitar."
+    },
+    "E010101020003": {
+      "id": "E010101020003", "vnum": "E010101020003", "legacy_ids": ["sarn_wall_staples"], "name": {"pt": "grampos de muralha", "en": "wall staples"},
+      "description_template": {"pt": "Grampos de ferro rebitados na forja de Valedouro.", "en": "Iron staples riveted in Valedouro's forge."},
+      "skill_required": "forge", "skill_min": 1, "level_min": 1, "difficulty": 1,
+      "station_required": "sarn-station-02", "tool_required": "forge_hammer", "effects": {"armor_bonus": 1}, "default_style": "sarn_standard", "styles": {"sarn_standard": {"id": "sarn_standard", "name": {"pt": "Tradição de Sarn", "en": "Sarn tradition"}, "aliases": ["sarn", "padrão", "padrao"], "effect_multipliers": {}, "effects": {}}},
+      "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
+      "inputs": [{"slot": "ferro", "role": "primary", "category": "metal", "qty": 1, "label_pt": "metal"}, {"slot": "óleo", "role": "binder", "category": "reagent", "qty": 1, "label_pt": "reagent"}, {"slot": "cabo", "role": "secondary", "category": "wood", "qty": 1, "label_pt": "wood secundário"}],
+      "primary_slot": "ferro", "output": {"vnum": "O010101020009", "qty": 1}, "lore": "Cada grampo nasce de metal registrado nos armazéns e serve a uma parede real."
+    },
+    "E010101020004": {
+      "id": "E010101020004", "vnum": "E010101020004", "legacy_ids": ["sarn_spring_balm"], "name": {"pt": "bálsamo da nascente", "en": "spring balm"},
+      "description_template": {"pt": "Bálsamo preparado na bancada da nascente.", "en": "Balm prepared on the spring bench."},
+      "skill_required": "alchemy", "skill_min": 1, "level_min": 1, "difficulty": 1,
+      "station_required": "valedouro-alchemy", "tool_required": "workknife", "effects": {"hp_bonus": 3}, "default_style": "nascente_cautelosa", "styles": {"nascente_cautelosa": {"id": "nascente_cautelosa", "name": {"pt": "Medição da Nascente", "en": "Spring measure"}, "aliases": ["nascente", "cautelosa", "padrão", "padrao"], "effect_multipliers": {}, "effects": {}}},
+      "ingredient_policy": {"scope": "worldwide", "matching": "category", "provenance": "metadata_only"},
+      "inputs": [{"slot": "base", "role": "primary", "category": "reagent", "qty": 1, "label_pt": "reagent base"}, {"slot": "frasco", "role": "binder", "category": "reagent", "qty": 1, "label_pt": "reagent ligante"}, {"slot": "calor", "role": "secondary", "category": "wood", "qty": 1, "label_pt": "wood secundária"}],
+      "primary_slot": "base", "output": {"vnum": "O010101020010", "qty": 1}, "lore": "O bálsamo não aparece no balcão: cada frasco exige reagente, vidro e a mão de quem conhece a nascente."
     }
   }
 }

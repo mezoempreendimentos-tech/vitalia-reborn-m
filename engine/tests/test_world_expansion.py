@@ -196,6 +196,29 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertTrue(service["buyback"])
         self.assertTrue(all(offer["object"].startswith("O01010102") for offer in service["offers"]))
 
+        recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))["recipes"]
+        materials = json.loads((root / "materials.json").read_text(encoding="utf-8"))["materials"]
+        for mob_vnum, service_id, output in (
+            ("M010101020030", "forge_counter", "O010101020009"),
+            ("M010101020014", "apothecary_counter", "O010101020010"),
+        ):
+            artisan = mobs[mob_vnum]
+            self.assertIn("artisan", artisan)
+            artisan_speech = speeches[artisan["speech"]]
+            crafted_service = artisan_speech["services"][service_id]
+            self.assertEqual("crafted_shop", crafted_service["kind"])
+            job = crafted_service["production"][0]
+            self.assertEqual(output, job["output"])
+            self.assertIn(job["recipe"], recipes)
+            self.assertEqual(len(recipes[job["recipe"]]["inputs"]), len(job["supplies"]))
+            self.assertEqual(
+                {entry["vnum"] for entry in job["supplies"]},
+                set(job["slot_choices"].values()),
+            )
+            for supply in job["supplies"]:
+                self.assertIn(supply["vnum"], materials)
+                self.assertGreater(supply["quantity"], 0)
+
     def test_dialogo_do_mercador_abre_comercio_declarativo_e_compra_provisao(self) -> None:
         from yggdrasil.mob_spawn import spawn_mob
 

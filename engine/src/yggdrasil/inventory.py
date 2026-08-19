@@ -446,6 +446,52 @@ class Inventory:
         return True
 
     @staticmethod
+    def transfer_crafted_item(
+        tag_store: TagStore,
+        source_id: str,
+        target_id: str,
+        crafted_id: str,
+        *,
+        object_loader=None,
+    ) -> bool:
+        """Move uma instância fabricada preservando autoria, qualidade e ingredientes.
+
+        O item só deixa o artesão depois de validar a capacidade do comprador;
+        nenhuma loja recria o blueprint durante a venda.
+        """
+        source = Inventory._inv(tag_store, source_id)
+        crafted = Inventory.get_crafted_item(tag_store, source_id, crafted_id)
+        if source is None or not isinstance(crafted, dict):
+            return False
+        entry = next((item for item in source.get("items", []) if item.get("crafted_id") == crafted_id), None)
+        if not isinstance(entry, dict):
+            return False
+        vnum = str(entry.get("vnum", ""))
+        quantity = int(entry.get("qty", 1))
+        can_fit, _ = Inventory.can_fit(
+            tag_store, target_id, vnum, quantity, is_stackable=False,
+            object_loader=object_loader,
+        )
+        if not can_fit:
+            return False
+        Inventory.add_crafted_item(
+            tag_store, target_id, crafted_id, vnum,
+            str(crafted.get("name", vnum)), str(crafted.get("description", "")),
+            dict(crafted.get("effects", {})), quantity,
+            metadata=dict(crafted.get("metadata", {})),
+        )
+        if not Inventory.add_item(
+            tag_store, target_id, vnum, quantity, is_stackable=False,
+            object_loader=object_loader, crafted_id=crafted_id,
+        ):
+            Inventory.remove_crafted_item(tag_store, target_id, crafted_id, quantity)
+            return False
+        source["items"] = [item for item in source.get("items", []) if item.get("crafted_id") != crafted_id]
+        Inventory._save(tag_store, source_id, source)
+        Inventory.remove_crafted_item(tag_store, source_id, crafted_id, quantity)
+        return True
+
+    @staticmethod
     def remove_item(
         tag_store: TagStore,
         entity_id: str,

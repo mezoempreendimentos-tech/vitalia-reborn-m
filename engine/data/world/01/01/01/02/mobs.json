@@ -590,6 +590,8 @@
         "alchemist",
         "healer"
       ],
+      "speech": "S010101020007",
+      "artisan": {"level": 6, "skills": {"alchemy": 8}},
       "agenda": {
         "day": [
           "R010101020030",
@@ -889,6 +891,16 @@
       "level": 2, "health": 34, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
       "weapon": {"damage_dice": "1d5", "damage_type": "pierce", "speed": 5}, "armor_class": 1,
       "civic_role": ["guard", "recruit"], "tags": ["sarn", "valedouro", "guard", "recurring"]
+    },
+    "M010101020030": {
+      "vnum": "M010101020030", "name": {"pt": "Beren Dobraferro, ferreiro", "en": "Beren Ironbender, smith"},
+      "description": {"pt": "Beren confere a origem de cada barra antes de aquecê-la. A oficina cheira a óleo, chuva e ferro honesto.", "en": "Beren checks every bar's origin before heating it. The workshop smells of oil, rain, and honest iron."},
+      "aliases": ["beren", "ferreiro", "ferreira", "dobraferro"], "level": 6, "health": 56, "xp": 0,
+      "aggressive": false, "is_hostile": false, "is_npc": true, "home_room": "R010101020005",
+      "civic_role": ["civilian", "artisan", "blacksmith"], "speech": "S010101020006",
+      "artisan": {"level": 6, "skills": {"forge": 8}},
+      "agenda": {"day": ["R010101020005"], "night": ["R010101020005", "R010101020002"]},
+      "tags": ["sarn", "valedouro", "civilian", "artisan", "blacksmith"]
     }
   }
 }

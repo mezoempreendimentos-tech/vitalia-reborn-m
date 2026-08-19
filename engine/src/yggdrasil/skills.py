@@ -19,7 +19,7 @@ from yggdrasil.tag_store import TagStore
 ALL_SKILLS: tuple[str, ...] = (
     "gather", "mine", "skin", "cook", "forge",
     "fish", "tan", "smelt", "butcher", "carve",
-    "weapon_mastery", "arcana", "survival", "tactics", "bountycraft",
+    "weapon_mastery", "arcana", "alchemy", "survival", "tactics", "bountycraft",
 )
 
 

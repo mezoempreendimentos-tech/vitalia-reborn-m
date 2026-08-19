@@ -192,6 +192,18 @@ class Engine:
         self._persist()
         return True, f"Valedouro registra {quantity} unidade(s) de {category} vindas de {source}."
 
+    def withdraw(self, category: str, quantity: int, consumer: str) -> tuple[bool, str]:
+        """Debita uma reserva urbana antes que um ofício a transforme em item."""
+        if quantity <= 0 or category not in self._state["stocks"]:
+            return False, "Reserva urbana inválida."
+        stock = self._state["stocks"][category]
+        if int(stock.get("amount", 0)) < quantity:
+            return False, f"Valedouro não possui {category} suficiente para esse trabalho."
+        stock["amount"] = int(stock.get("amount", 0)) - quantity
+        self._event("artisan_withdrawal", f"{consumer} retirou {quantity} unidade(s) de {category} dos armazéns.")
+        self._persist()
+        return True, f"Reserva de {category} debitada para {consumer}."
+
     def _advance_cycle(self, offline: bool) -> None:
         state = self._state
         state["cycle"] = int(state.get("cycle", 0)) + 1

@@ -123,6 +123,13 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as live_root:
         players_dir = Path(live_root) / "players"
         players_dir.mkdir(parents=True, exist_ok=True)
+        midas_dir = Path(live_root) / "midas"
+        midas_dir.mkdir(parents=True, exist_ok=True)
+        # O cenário percorre provisões, forja e botica. O saldo é explícito e
+        # isolado no estado temporário do smoke, sem alterar a economia real.
+        (midas_dir / "wallets.json").write_text(
+            json.dumps({"PWEB0000000002": 100}), encoding="utf-8"
+        )
         (players_dir / "PWEB0000000001.json").write_text(json.dumps({
             "current_room": "R010101210003",
             "tags": {
@@ -252,6 +259,31 @@ def main() -> None:
                 raise AssertionError(f"A conexão entre zonas não respondeu ao movimento multiplayer: {moved_output!r}")
             if '"zoneName":"Valedouro"' not in moved_output:
                 raise AssertionError(f"O status não preservou o nome da zona após navegação: {moved_output!r}")
+
+            # O percurso acima termina na Rua dos Ofícios. Beren só transfere
+            # o broquel depois de fabricá-lo por Angra com reservas da cidade.
+            forge_output = send_commands(second, "falar Beren 1", "comprar grampos de muralha")
+            for expected in ("Forja de Beren", "grampos de muralha", "Você compra"):
+                if expected not in forge_output:
+                    raise AssertionError(
+                        "O ferreiro não fabricou e transferiu sua oferta declarada "
+                        f"como esperado ({expected!r}): {forge_output!r}"
+                    )
+
+            # Da Rua dos Ofícios, a botica fica depois da Estalagem e do Pouso
+            # dos Recém-chegados. A compra cobre a produção real da poção por
+            # Ilyon na própria bancada.
+            apothecary_output = send_commands(second, "leste", "leste", "leste", "falar Ilyon 1", "comprar bálsamo da nascente")
+            for expected in ("Botica da Nascente", "bálsamo da nascente", "Você compra"):
+                if expected not in apothecary_output:
+                    raise AssertionError(
+                        "O boticário não preparou e transferiu sua oferta declarada "
+                        f"como esperado ({expected!r}): {apothecary_output!r}"
+                    )
+
+            # O jogador retorna à Rua dos Ofícios para exercer também a
+            # fabricação interzonal no mesmo smoke.
+            send_commands(second, "oeste", "oeste", "oeste")
 
             # O percurso acima termina na Rua dos Ofícios, que abriga a forja
             # comunal de Valedouro. Não retornamos ao portão antes de fabricar.

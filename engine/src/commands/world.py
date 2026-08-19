@@ -33,9 +33,70 @@ def _shop_from_context(session: Any) -> tuple[dict[str, Any], dict[str, Any]] | 
     service_id = str(context.get("service", ""))
     services = speech.get("services", {}) if isinstance(speech, dict) else {}
     service = services.get(service_id) if isinstance(services, dict) else None
-    if isinstance(speech, dict) and isinstance(service, dict) and service.get("kind") == "shop":
+    if isinstance(speech, dict) and isinstance(service, dict) and service.get("kind") in {"shop", "crafted_shop"}:
         return speech, service
     return None
+
+
+def _artisan_stock(session: Any, artisan_id: str, output_vnum: str) -> list[dict[str, Any]]:
+    """Lista apenas instâncias crafted que pertencem ao artesão concreto."""
+    from yggdrasil.inventory import Inventory
+
+    inventory = Inventory._inv(session._tag_store, artisan_id) or {}
+    crafted = {str(item.get("crafted_id", "")): item for item in Inventory.list_crafted_items(session._tag_store, artisan_id)}
+    return [
+        {**entry, "crafted": crafted.get(str(entry.get("crafted_id", "")), {})}
+        for entry in inventory.get("items", [])
+        if str(entry.get("vnum", "")) == output_vnum and str(entry.get("crafted_id", "")) in crafted
+    ]
+
+
+def _ensure_artisan_stock(session: Any, host: Any, service: dict[str, Any], output_vnum: str) -> bool:
+    """Produz uma unidade no artesão quando o balcão está vazio.
+
+    As matérias-primas são debitadas dos armazéns de Valedouro, entram no
+    inventário do NPC e passam por Angra.craft. Falhas devolvem a reserva.
+    """
+    from yggdrasil.inventory import Inventory
+
+    context = getattr(session, "dialogue_context", {})
+    artisan_id = str(context.get("mob_entity", "")) if isinstance(context, dict) else ""
+    if not artisan_id or _artisan_stock(session, artisan_id, output_vnum):
+        return bool(artisan_id)
+    production = next(
+        (row for row in service.get("production", []) if isinstance(row, dict) and str(row.get("output", "")) == output_vnum),
+        None,
+    )
+    angra = host.get("angra") if host else None
+    citadel = host.get("citadel") if host else None
+    if not isinstance(production, dict) or angra is None or citadel is None:
+        return False
+    withdrawn: list[dict[str, Any]] = []
+    for supply in production.get("supplies", []):
+        if not isinstance(supply, dict):
+            continue
+        vnum, quantity, category = str(supply.get("vnum", "")), int(supply.get("quantity", 0)), str(supply.get("category", ""))
+        ok, _ = citadel.withdraw(category, quantity, artisan_id)
+        if not ok or not Inventory.add_item(
+            session._tag_store, artisan_id, vnum, quantity, is_stackable=True,
+        ):
+            if ok:
+                citadel.deposit(category, quantity, artisan_id)
+            for previous in withdrawn:
+                Inventory.remove_item(session._tag_store, artisan_id, previous["vnum"], qty=previous["quantity"])
+                citadel.deposit(previous["category"], previous["quantity"], artisan_id)
+            return False
+        withdrawn.append({"vnum": vnum, "quantity": quantity, "category": category})
+    result = angra.craft(
+        artisan_id, str(production.get("recipe", "")),
+        dict(production.get("slot_choices", {})), str(production.get("room", session.current_room)),
+    )
+    if bool(result.get("ok")):
+        return True
+    for previous in withdrawn:
+        Inventory.remove_item(session._tag_store, artisan_id, previous["vnum"], qty=previous["quantity"])
+        citadel.deposit(previous["category"], previous["quantity"], artisan_id)
+    return False
 
 
 def register(registry: Any, host: Any = None) -> None:
@@ -95,6 +156,7 @@ def register(registry: Any, host: Any = None) -> None:
         session.dialogue_context = {
             "speech_vnum": str(speech.get("vnum", "")),
             "mob_vnum": str(mob.get("vnum", "")),
+            "mob_entity": str(mob.get("entity_id", "")),
             "service": service_id,
         }
         if service_id:
@@ -119,7 +181,13 @@ def register(registry: Any, host: Any = None) -> None:
             item = session._object_loader.get(str(offer.get("object", "")))
             if item is None:
                 continue
-            stock = midas.shop_stock(str(service.get("id", "")), str(offer.get("object", "")), offer.get("quantity"))
+            output_vnum = str(offer.get("object", ""))
+            if service.get("kind") == "crafted_shop":
+                _ensure_artisan_stock(session, host, service, output_vnum)
+                artisan_id = str(getattr(session, "dialogue_context", {}).get("mob_entity", ""))
+                stock = len(_artisan_stock(session, artisan_id, output_vnum))
+            else:
+                stock = midas.shop_stock(str(service.get("id", "")), output_vnum, offer.get("quantity"))
             suffix = "esgotado" if stock == 0 else (f"{stock} disponível(is)" if stock is not None else "disponível")
             price = midas.quote(int(offer.get("price", item.get("value", 1))))
             await session.write_line(f"[{index}] {_pick(session, item.get('name', {}))} · {price} cobres · {suffix}")
@@ -166,19 +234,38 @@ def register(registry: Any, host: Any = None) -> None:
             await session.write_line("A mercadoria declarada não está disponível.")
             return
         item_name = _pick(session, item.get("name", {})) or item_vnum
+        crafted_id = ""
         shop_id = str(service.get("id", ""))
-        if not midas.take_shop_stock(shop_id, item_vnum, offer.get("quantity")):
+        artisan_id = str(getattr(session, "dialogue_context", {}).get("mob_entity", ""))
+        if service.get("kind") == "crafted_shop":
+            _ensure_artisan_stock(session, host, service, item_vnum)
+            stock = _artisan_stock(session, artisan_id, item_vnum)
+            if not stock:
+                await session.write_line(f"{item_name} está esgotado; o artesão aguarda insumos reais.")
+                return
+            crafted_id = str(stock[0].get("crafted_id", ""))
+        elif not midas.take_shop_stock(shop_id, item_vnum, offer.get("quantity")):
             await session.write_line(f"{item_name} está esgotado.")
             return
         price = midas.quote(int(offer.get("price", item.get("value", 1))))
         if not midas.debit(session.entity_id, price):
-            midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
+            if service.get("kind") != "crafted_shop":
+                midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
             await session.write_line(f"Você precisa de {price} cobres para {item_name}.")
             return
-        added = Inventory.add_item(session._tag_store, session.entity_id, item_vnum, is_stackable=bool(item.get("is_stackable", False)), object_loader=session._object_loader)
+        added = (
+            Inventory.transfer_crafted_item(
+                session._tag_store, artisan_id, session.entity_id, crafted_id,
+                object_loader=session._object_loader,
+            ) if service.get("kind") == "crafted_shop" else Inventory.add_item(
+                session._tag_store, session.entity_id, item_vnum,
+                is_stackable=bool(item.get("is_stackable", False)), object_loader=session._object_loader,
+            )
+        )
         if not added:
             midas.credit(session.entity_id, price)
-            midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
+            if service.get("kind") != "crafted_shop":
+                midas.restore_shop_stock(shop_id, item_vnum, offer.get("quantity"))
             await session.write_line("Seu inventário não comporta a compra.")
             return
         await session.write_line(f"Você compra {item_name} por {price} cobres.")

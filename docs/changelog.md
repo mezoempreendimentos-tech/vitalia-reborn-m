@@ -25,6 +25,15 @@
 | `1.2.1-session-position-reconciliation` | 2026-08-18 | `a registrar` | Saneamento de posição persistida e retorno seguro ao ponto inicial. |
 | `1.3.0-valedouro-population-and-identity` | 2026-08-18 | `a registrar` | População recorrente, espécies e classes canônicas, e interface de jogo sem rolagem global. |
 | `1.4.0-declarative-speech-commerce` | 2026-08-19 | `a registrar` | Falas por VNUM S, conversas contextuais e comércio básico declarado nos moradores de Valedouro. |
+| `1.5.0-crafted-specialist-services` | 2026-08-19 | `a registrar` | Ferreiro e boticário com balcões declarativos e estoque fabricado a partir de reservas urbanas. |
+
+## `1.5.0-crafted-specialist-services` — oficinas que realmente trabalham
+
+**Profissionais declarados.** Beren, o ferreiro, e Ilyon, o boticário, são moradores recorrentes vinculados às salas de ofício de Valedouro. Seus blueprints referenciam falas `S` próprias, enquanto `speeches.json` declara a oferta, o serviço, o preço e a receita a ser produzida. A Forja de Beren oferece **grampos de muralha** e a Botica da Nascente prepara **bálsamo da nascente**; comandos não contêm texto ou produto específico desses profissionais.
+
+**Estoque não é geração.** Uma oferta marcada como artesanal não é adicionada ao jogador por VNUM. Antes de exibir o balcão, o serviço localiza a instância concreta do artesão, retira materiais das reservas persistentes de Valedouro, coloca os insumos em seu inventário e invoca o pipeline canônico de Angra com a receita e a estação apropriadas. Só a instância fabricada, com receita, ingredientes, qualidade e autoria do NPC preservados, pode ser transferida ao comprador. Falhas de fabricação devolvem materiais e reservas; sem insumos, a oferta deixa de existir.
+
+**Validação.** A suíte passou a comprovar vínculos de Beren e Ilyon, receitas, insumos físicos, produção rastreável e transferência de instâncias fabricadas. O smoke multiplayer percorre os dois balcões, compra as duas ofertas e confirma o inventário resultante. A entrega aprovou **45 regressões Python**, smoke multiplayer, **18 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `1.4.0-declarative-speech-commerce` — moradores que respondem e negociam
 

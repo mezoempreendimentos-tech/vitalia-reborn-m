@@ -156,6 +156,18 @@
       "value": 12,
       "is_stackable": false,
       "tags": ["light", "utility", "sarn.zone.02"]
+    },
+    "O010101020009": {
+      "vnum": "O010101020009", "name": {"pt": "grampos de muralha", "en": "wall staples"},
+      "description": {"pt": "Grampos de ferro rebitados à mão; úteis para reparos, vigias e portas que precisam ficar de pé.", "en": "Hand-riveted iron staples for repairs, watches, and doors that must stay standing."},
+      "category": "utility", "effects": {"armor_bonus": 1}, "weight": 2, "value": 18, "is_stackable": false,
+      "tags": ["utility", "forge", "sarn.zone.02"]
+    },
+    "O010101020010": {
+      "vnum": "O010101020010", "name": {"pt": "bálsamo da nascente", "en": "spring balm"},
+      "description": {"pt": "Um unguento amargo de fuligem lavada e ervas maceradas. Não substitui descanso, mas compra tempo.", "en": "A bitter salve of washed soot and crushed herbs. It cannot replace rest, but it buys time."},
+      "category": "provision", "consumable": true, "effects": {"hp_bonus": 3}, "weight": 1, "value": 15, "is_stackable": true,
+      "tags": ["provision", "medical", "alchemy", "sarn.zone.02"]
     }
   }
 }

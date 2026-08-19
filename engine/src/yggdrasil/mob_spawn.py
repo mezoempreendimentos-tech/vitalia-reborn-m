@@ -115,6 +115,28 @@ def spawn_mob(
         }),
     )
 
+    # Artesãos usam exatamente os mesmos componentes de personagem que os
+    # jogadores: inventário, nível e perícias. O blueprint apenas declara suas
+    # capacidades; a produção continua no pipeline canônico de Angra.
+    artisan = blueprint.get("artisan", {})
+    if isinstance(artisan, dict):
+        from yggdrasil.character import init_character
+        from yggdrasil.inventory import Inventory
+        from yggdrasil.skills import init_skills
+
+        init_character(tag_store, entity_id)
+        init_skills(tag_store, entity_id)
+        Inventory.init(tag_store, entity_id)
+        character = component.get(tag_store, entity_id, "Character")
+        if character is not None:
+            character.tags["level"] = max(1, int(artisan.get("level", 1)))
+            component.attach(tag_store, entity_id, character)
+        skills = component.get(tag_store, entity_id, "Skills")
+        if skills is not None:
+            for skill_name, skill_level in dict(artisan.get("skills", {})).items():
+                skills.tags[str(skill_name)] = max(0, int(skill_level))
+            component.attach(tag_store, entity_id, skills)
+
     log.info("spawn: mob %s (%s) em %s (HP=%d)", vnum, entity_id, room or "<nowhere>", max_hp)
     return entity_id
 

@@ -201,3 +201,8 @@
 - [x] Implementar serviços básicos de comércio para moradores comuns, com catálogo, preço, estoque e vínculo declarativo ao mob.
 - [x] Povoar Valedouro com conversas e serviços de comércio coerentes, preservando a hostilidade contextual e os NPCs cívicos existentes.
 - [x] Cobrir o carregamento de falas, diálogo, compra, venda, isolamento multiplayer e protocolo com regressões, smoke, tipos, build e checkpoint.
+- [x] Auditar receitas, materiais, inventário, forja e alquimia para definir o fluxo de produção NPC sem geração direta de itens.
+- [x] Criar ferreiro e boticário recorrentes de Valedouro com referências `S` e serviços declarativos especializados.
+- [x] Declarar falas, balcões e catálogos de ofertas para forja e botica, sem narrativa ou mercadoria específica hardcoded nos comandos.
+- [x] Implementar produção de estoque NPC consumindo materiais e receitas canônicas pelo mesmo pipeline de fabricação dos jogadores.
+- [x] Cobrir escassez de insumos, produção, compra, fala, persistência e isolamento multiplayer com regressões, smoke, tipos, build e checkpoint.
