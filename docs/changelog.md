@@ -26,6 +26,17 @@
 | `1.3.0-valedouro-population-and-identity` | 2026-08-18 | `a registrar` | População recorrente, espécies e classes canônicas, e interface de jogo sem rolagem global. |
 | `1.4.0-declarative-speech-commerce` | 2026-08-19 | `a registrar` | Falas por VNUM S, conversas contextuais e comércio básico declarado nos moradores de Valedouro. |
 | `1.5.0-crafted-specialist-services` | 2026-08-19 | `a registrar` | Ferreiro e boticário com balcões declarativos e estoque fabricado a partir de reservas urbanas. |
+| `1.6.0-artisan-logistics-orders` | 2026-08-19 | `a registrar` | Reposição rastreável por compra e caravana, produção contínua e encomendas persistentes de ofício. |
+
+## `1.6.0-artisan-logistics-orders` — materiais em trânsito, oficinas em trabalho
+
+**Nada surge nas prateleiras.** As rotas urbanas agora despacham compras de guilda ou caravanas contratadas apenas quando o armazém atinge seu limiar de reposição. Cada carga persistida traz origem, categoria, quantidade, custo, modo, ciclo de despacho e ciclo previsto de chegada. O tesouro paga no despacho; o estoque só aumenta ao receber a carga. Enquanto faltarem cobres ou a caravana estiver em trânsito, a cidade e seus artesãos aguardam — não há reposição espontânea.
+
+**Oficinas contínuas, dados declarativos.** O bootstrap do mundo descobre Beren e Ilyon no manifesto e associa cada oficina à sua fala `S` e ao serviço declarado. A cada ciclo cívico, a Forja de Beren e a Botica da Nascente priorizam suas encomendas pendentes e, em seguida, recompõem o balcão até a meta configurada. Toda tentativa consome reservas pela mesma chamada de Angra usada pelos jogadores; uma falha conserva a encomenda em espera de insumos e a próxima caravana pode destravá-la.
+
+**Encomendas recuperáveis.** Depois de abrir o balcão com `falar`, o jogador usa `encomendar <oferta>`, consulta `encomendas`, retira a peça com `retirar encomenda <EC...>` ou cancela apenas antes do início do trabalho. O preço sai da carteira e fica reservado, nunca creditado à cidade antes da retirada. A encomenda pronta referencia uma instância fabricada concreta e a entrega preserva autoria, qualidade e ingredientes. Caso o inventário esteja cheio, a peça continua guardada e pode ser retirada depois.
+
+**Validação.** A suíte do núcleo passou a ter **46 regressões Python**, incluindo despacho, chegada material, cadência de oficina, encomenda, cancelamento, conclusão e retirada. O smoke multiplayer cobre compra nos dois balcões, encomenda temporal de forja e transferência posterior da peça reservada. A camada web continua com **18 testes Vitest**, checagem TypeScript e build de produção aprovados.
 
 ## `1.5.0-crafted-specialist-services` — oficinas que realmente trabalham
 

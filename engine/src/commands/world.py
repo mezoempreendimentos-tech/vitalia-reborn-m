@@ -38,17 +38,12 @@ def _shop_from_context(session: Any) -> tuple[dict[str, Any], dict[str, Any]] | 
     return None
 
 
-def _artisan_stock(session: Any, artisan_id: str, output_vnum: str) -> list[dict[str, Any]]:
+def _artisan_stock(session: Any, artisan_id: str, output_vnum: str, citadel: Any = None) -> list[dict[str, Any]]:
     """Lista apenas instâncias crafted que pertencem ao artesão concreto."""
-    from yggdrasil.inventory import Inventory
+    from yggdrasil.artisan_workshop import artisan_stock
 
-    inventory = Inventory._inv(session._tag_store, artisan_id) or {}
-    crafted = {str(item.get("crafted_id", "")): item for item in Inventory.list_crafted_items(session._tag_store, artisan_id)}
-    return [
-        {**entry, "crafted": crafted.get(str(entry.get("crafted_id", "")), {})}
-        for entry in inventory.get("items", [])
-        if str(entry.get("vnum", "")) == output_vnum and str(entry.get("crafted_id", "")) in crafted
-    ]
+    reserved = citadel.reserved_crafted_ids(artisan_id) if citadel is not None and hasattr(citadel, "reserved_crafted_ids") else set()
+    return [row for row in artisan_stock(session._tag_store, artisan_id, output_vnum) if str(row.get("crafted_id", "")) not in reserved]
 
 
 def _ensure_artisan_stock(session: Any, host: Any, service: dict[str, Any], output_vnum: str) -> bool:
@@ -57,7 +52,7 @@ def _ensure_artisan_stock(session: Any, host: Any, service: dict[str, Any], outp
     As matérias-primas são debitadas dos armazéns de Valedouro, entram no
     inventário do NPC e passam por Angra.craft. Falhas devolvem a reserva.
     """
-    from yggdrasil.inventory import Inventory
+    from yggdrasil.artisan_workshop import craft_from_citadel
 
     context = getattr(session, "dialogue_context", {})
     artisan_id = str(context.get("mob_entity", "")) if isinstance(context, dict) else ""
@@ -67,36 +62,11 @@ def _ensure_artisan_stock(session: Any, host: Any, service: dict[str, Any], outp
         (row for row in service.get("production", []) if isinstance(row, dict) and str(row.get("output", "")) == output_vnum),
         None,
     )
-    angra = host.get("angra") if host else None
     citadel = host.get("citadel") if host else None
-    if not isinstance(production, dict) or angra is None or citadel is None:
+    if not isinstance(production, dict) or citadel is None:
         return False
-    withdrawn: list[dict[str, Any]] = []
-    for supply in production.get("supplies", []):
-        if not isinstance(supply, dict):
-            continue
-        vnum, quantity, category = str(supply.get("vnum", "")), int(supply.get("quantity", 0)), str(supply.get("category", ""))
-        ok, _ = citadel.withdraw(category, quantity, artisan_id)
-        if not ok or not Inventory.add_item(
-            session._tag_store, artisan_id, vnum, quantity, is_stackable=True,
-        ):
-            if ok:
-                citadel.deposit(category, quantity, artisan_id)
-            for previous in withdrawn:
-                Inventory.remove_item(session._tag_store, artisan_id, previous["vnum"], qty=previous["quantity"])
-                citadel.deposit(previous["category"], previous["quantity"], artisan_id)
-            return False
-        withdrawn.append({"vnum": vnum, "quantity": quantity, "category": category})
-    result = angra.craft(
-        artisan_id, str(production.get("recipe", "")),
-        dict(production.get("slot_choices", {})), str(production.get("room", session.current_room)),
-    )
-    if bool(result.get("ok")):
-        return True
-    for previous in withdrawn:
-        Inventory.remove_item(session._tag_store, artisan_id, previous["vnum"], qty=previous["quantity"])
-        citadel.deposit(previous["category"], previous["quantity"], artisan_id)
-    return False
+    result = craft_from_citadel(session._tag_store, host, citadel, artisan_id, production)
+    return bool(result.get("ok"))
 
 
 def register(registry: Any, host: Any = None) -> None:
@@ -185,7 +155,8 @@ def register(registry: Any, host: Any = None) -> None:
             if service.get("kind") == "crafted_shop":
                 _ensure_artisan_stock(session, host, service, output_vnum)
                 artisan_id = str(getattr(session, "dialogue_context", {}).get("mob_entity", ""))
-                stock = len(_artisan_stock(session, artisan_id, output_vnum))
+                citadel = host.get("citadel") if host else None
+                stock = len(_artisan_stock(session, artisan_id, output_vnum, citadel))
             else:
                 stock = midas.shop_stock(str(service.get("id", "")), output_vnum, offer.get("quantity"))
             suffix = "esgotado" if stock == 0 else (f"{stock} disponível(is)" if stock is not None else "disponível")
@@ -239,7 +210,8 @@ def register(registry: Any, host: Any = None) -> None:
         artisan_id = str(getattr(session, "dialogue_context", {}).get("mob_entity", ""))
         if service.get("kind") == "crafted_shop":
             _ensure_artisan_stock(session, host, service, item_vnum)
-            stock = _artisan_stock(session, artisan_id, item_vnum)
+            citadel = host.get("citadel") if host else None
+            stock = _artisan_stock(session, artisan_id, item_vnum, citadel)
             if not stock:
                 await session.write_line(f"{item_name} está esgotado; o artesão aguarda insumos reais.")
                 return
@@ -269,6 +241,105 @@ def register(registry: Any, host: Any = None) -> None:
             await session.write_line("Seu inventário não comporta a compra.")
             return
         await session.write_line(f"Você compra {item_name} por {price} cobres.")
+
+    def _offer_from_args(session: Any, service: dict[str, Any], args: list[str]) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+        """Resolve uma oferta declarada por índice, nome, alias ou VNUM."""
+        offers = [offer for offer in service.get("offers", []) if isinstance(offer, dict)]
+        if not args:
+            return None, None
+        query = " ".join(args).casefold()
+        if query.isdigit() and 0 < int(query) <= len(offers):
+            offer = offers[int(query) - 1]
+            return offer, session._object_loader.get(str(offer.get("object", ""))) if session._object_loader else None
+        for offer in offers:
+            item = session._object_loader.get(str(offer.get("object", ""))) if session._object_loader else None
+            if item is None:
+                continue
+            names = [_pick(session, item.get("name", {})).casefold(), str(offer.get("object", "")).casefold(), *[str(alias).casefold() for alias in item.get("aliases", [])]]
+            if query in names or any(query and query in name for name in names):
+                return offer, item
+        return None, None
+
+    async def order_item(session: Any, args: list[str]) -> None:
+        midas = host.get("midas") if host else None
+        citadel = host.get("citadel") if host else None
+        context = _shop_from_context(session)
+        if not midas or not citadel or context is None or session._object_loader is None:
+            await session.write_line("Converse primeiro com um ferreiro ou boticário que aceite encomendas.")
+            return
+        _, service = context
+        if service.get("kind") != "crafted_shop":
+            await session.write_line("Esse balcão não aceita encomendas artesanais.")
+            return
+        offer, item = _offer_from_args(session, service, args)
+        if offer is None or item is None:
+            await session.write_line("Uso: encomendar <número ou nome do item no balcão atual>.")
+            return
+        context_data = getattr(session, "dialogue_context", {})
+        workshop_key = f"{context_data.get('mob_vnum', '')}:{service.get('id', '')}:{offer.get('object', '')}"
+        price = midas.quote(int(offer.get("price", item.get("value", 1))))
+        if not midas.debit(session.entity_id, price):
+            await session.write_line(f"Você precisa de {price} cobres para registrar essa encomenda.")
+            return
+        ok, value = citadel.place_artisan_order(session.entity_id, workshop_key, str(offer.get("object", "")), price)
+        if not ok:
+            midas.credit(session.entity_id, price)
+            await session.write_line(str(value))
+            return
+        record = value if isinstance(value, dict) else {}
+        item_name = _pick(session, item.get("name", {})) or str(offer.get("object", ""))
+        await session.write_line(f"Encomenda {record.get('id')} registrada: {item_name}. {price} cobres ficam reservados até a retirada.")
+        await session.write_line(f"Previsão mínima: ciclo urbano {record.get('earliest_cycle')}. Use 'encomendas' para acompanhar e 'retirar encomenda {record.get('id')}' no balcão.")
+
+    async def orders(session: Any, args: list[str]) -> None:
+        citadel = host.get("citadel") if host else None
+        if not citadel:
+            await session.write_line("Os registros de encomenda ainda não respondem.")
+            return
+        rows = citadel.order_summary(session.entity_id).get("records", [])
+        if not rows:
+            await session.write_line("Você não possui encomendas registradas.")
+            return
+        for row in rows:
+            await session.write_line(f"{row.get('id')} · {row.get('status')} · {row.get('output')} · pedido no ciclo {row.get('created_cycle')}" + (f" · pronto no ciclo {row.get('ready_cycle')}" if row.get("ready_cycle") is not None else ""))
+
+    async def claim_order(session: Any, args: list[str]) -> None:
+        from yggdrasil.inventory import Inventory
+        citadel = host.get("citadel") if host else None
+        context = _shop_from_context(session)
+        if not citadel or context is None or session._object_loader is None or len(args) < 2 or args[0].casefold() not in {"encomenda", "pedido"}:
+            await session.write_line("Uso: retirar encomenda <EC000000> no balcão do artesão responsável.")
+            return
+        order_id = args[1].upper()
+        ok, value = citadel.claim_artisan_order(session.entity_id, order_id)
+        if not ok or not isinstance(value, dict):
+            await session.write_line(str(value))
+            return
+        _, service = context
+        dialogue = getattr(session, "dialogue_context", {})
+        if str(value.get("artisan_vnum", "")) != str(dialogue.get("mob_vnum", "")) or str(value.get("service", "")) != str(service.get("id", "")):
+            await session.write_line("A peça deve ser retirada no balcão do artesão que recebeu a encomenda.")
+            return
+        artisan_id, crafted_id = str(value.get("artisan_id", "")), str(value.get("crafted_id", ""))
+        if not Inventory.transfer_crafted_item(session._tag_store, artisan_id, session.entity_id, crafted_id, object_loader=session._object_loader):
+            await session.write_line("Seu inventário não comporta a encomenda; a peça continua guardada pela oficina.")
+            return
+        citadel.mark_order_claimed(session.entity_id, order_id)
+        await session.write_line(f"Você retira a encomenda {order_id}. A autoria, qualidade e ingredientes da peça permanecem registrados.")
+
+    async def cancel_order(session: Any, args: list[str]) -> None:
+        citadel = host.get("citadel") if host else None
+        midas = host.get("midas") if host else None
+        if not citadel or not midas or not args:
+            await session.write_line("Uso: cancelar encomenda <EC000000>.")
+            return
+        order_id = args[-1].upper()
+        ok, value = citadel.cancel_artisan_order(session.entity_id, order_id)
+        if not ok or not isinstance(value, dict):
+            await session.write_line(str(value))
+            return
+        midas.credit(session.entity_id, int(value.get("price", 0)))
+        await session.write_line(f"Encomenda {order_id} cancelada. {value.get('price', 0)} cobres foram devolvidos.")
 
     async def sell(session: Any, args: list[str]) -> None:
         from yggdrasil.inventory import Inventory
@@ -421,7 +492,10 @@ def register(registry: Any, host: Any = None) -> None:
             return
         if action in {"rotas", "comercio", "comércio"}:
             routes = getattr(citadel, "_state", {}).get("trade_routes", {})
-            await session.write_line(" · ".join(f"{route.get('origin', name)}: {route.get('resource')} +{route.get('per_cycle')}/ciclo" for name, route in routes.items() if route.get("active")) or "Nenhuma rota ativa.")
+            await session.write_line(" · ".join(f"{route.get('origin', name)}: compra {route.get('cargo', 0)} {route.get('resource')} ({route.get('mode', 'compra')})" for name, route in routes.items() if route.get("active")) or "Nenhuma rota ativa.")
+            caravans = citadel.caravan_summary()
+            if caravans.get("in_transit"):
+                await session.write_line("Em trânsito: " + " · ".join(f"{cargo.get('id')} {cargo.get('resource')}×{cargo.get('quantity')} chega no ciclo {cargo.get('arrival_cycle')}" for cargo in caravans["in_transit"]))
             return
         if action in {"entregar", "doar"}:
             if len(args) < 2 or session._material_loader is None:
@@ -513,6 +587,10 @@ def register(registry: Any, host: Any = None) -> None:
     registry.register("shop", shop, aliases=["loja", "mercadorias"], domain="world")
     registry.register("buy", buy, aliases=["comprar"], domain="world")
     registry.register("sell", sell, aliases=["vender"], domain="world")
+    registry.register("order", order_item, aliases=["encomendar", "encomenda", "pedir"], domain="world")
+    registry.register("orders", orders, aliases=["encomendas", "pedidos"], domain="world")
+    registry.register("claim", claim_order, aliases=["retirar", "recolher"], domain="world")
+    registry.register("cancel", cancel_order, aliases=["cancelar"], domain="world")
     registry.register("quests", quests, aliases=["quests", "missões", "missoes"], domain="world")
     registry.register("accept", accept, aliases=["aceitar"], domain="world")
     registry.register("factions", factions, aliases=["facções", "faccoes", "facções"], domain="world")

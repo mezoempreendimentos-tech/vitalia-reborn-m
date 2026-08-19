@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -167,7 +168,7 @@ def main() -> None:
                 "component.Skills.xp_forge": 0.0,
                 "component.Skills.recipes_known": json.dumps(["E010101020001", "E010101020002"]),
                 "component.Skills.craft_styles_known": json.dumps(["elfic_longblade"]),
-                "component.Inventory.body_slots": 10,
+                "component.Inventory.body_slots": 12,
                 "component.Inventory.body_weight": 50.0,
                 "component.Inventory.body_weight_current": 0.0,
                 "component.Inventory.items": json.dumps([
@@ -281,9 +282,30 @@ def main() -> None:
                         f"como esperado ({expected!r}): {apothecary_output!r}"
                     )
 
+            # A encomenda começa na forja, mas a espera vem após validar os
+            # dois balcões independentes. Assim o cenário mede só a fila de
+            # trabalho, não o estoque transitório de outro ofício.
+            send_commands(second, "oeste", "oeste", "oeste", "falar Beren 1")
+            order_output = send_commands(second, "encomendar grampos de muralha")
+            if "Encomenda EC" not in order_output or "cobres ficam reservados" not in order_output:
+                raise AssertionError(f"A forja não registrou a encomenda com pagamento reservado: {order_output!r}")
+            order_id_match = re.search(r"Encomenda (EC\d+)", order_output)
+            if not order_id_match:
+                raise AssertionError(f"O identificador persistente da encomenda não foi exibido: {order_output!r}")
+            order_id = order_id_match.group(1)
+            # Duas passagens cívicas acionam a cadência declarada da oficina.
+            # O tick do smoke é 0,4 s e a cidade avança a cada 12 ticks.
+            time.sleep(11.0)
+            order_status = send_commands(second, "encomendas")
+            if f"{order_id} · ready" not in order_status:
+                raise AssertionError(f"A encomenda não foi fabricada pelo ciclo urbano: {order_status!r}")
+            claim_output = send_commands(second, f"retirar encomenda {order_id}")
+            if "A autoria, qualidade e ingredientes" not in claim_output:
+                raise AssertionError(f"A forja não transferiu a instância reservada da encomenda: {claim_output!r}")
+
             # O jogador retorna à Rua dos Ofícios para exercer também a
             # fabricação interzonal no mesmo smoke.
-            send_commands(second, "oeste", "oeste", "oeste")
+            # Já estamos na Rua dos Ofícios após retirar a encomenda.
 
             # O percurso acima termina na Rua dos Ofícios, que abriga a forja
             # comunal de Valedouro. Não retornamos ao portão antes de fabricar.

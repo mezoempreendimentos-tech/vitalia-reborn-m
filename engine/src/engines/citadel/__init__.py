@@ -57,11 +57,16 @@ DEFAULT_STATE: dict[str, Any] = {
         ],
     },
     "policy": {"priority": "second_forge", "last_decision_cycle": 0},
+    "treasury": {"coppers": 720, "reserved_for_orders": 0},
     "trade_routes": {
-        "feira_das_sete_amarras": {"active": True, "resource": "food", "per_cycle": 2, "origin": "Feira das Sete Amarras"},
-        "campos_de_vey": {"active": True, "resource": "grain", "per_cycle": 3, "origin": "Campos de Vey"},
-        "bosque_de_tior": {"active": True, "resource": "wood", "per_cycle": 1, "origin": "Bosque de Tior"},
+        "feira_das_sete_amarras": {"active": True, "resource": "food", "cargo": 6, "origin": "Feira das Sete Amarras", "mode": "caravan_contract", "travel_cycles": 2, "unit_price": 2, "reorder_at": 300},
+        "campos_de_vey": {"active": True, "resource": "grain", "cargo": 8, "origin": "Campos de Vey", "mode": "caravan_contract", "travel_cycles": 3, "unit_price": 1, "reorder_at": 470},
+        "bosque_de_tior": {"active": True, "resource": "wood", "cargo": 5, "origin": "Bosque de Tior", "mode": "guild_purchase", "travel_cycles": 3, "unit_price": 3, "reorder_at": 185},
+        "colinas_de_sarn": {"active": True, "resource": "metal", "cargo": 4, "origin": "Colinas de Sarn", "mode": "guild_purchase", "travel_cycles": 4, "unit_price": 8, "reorder_at": 165},
+        "boticarios_da_feira": {"active": True, "resource": "reagent", "cargo": 5, "origin": "Feira das Sete Amarras", "mode": "caravan_contract", "travel_cycles": 2, "unit_price": 6, "reorder_at": 85},
     },
+    "caravans": {"next_id": 1, "in_transit": [], "arrived": []},
+    "artisan_orders": {"next_id": 1, "records": []},
     "projects": {
         "second_forge": {"name": "Segunda forja comunal", "status": "planned", "progress": 0, "required": {"metal": 80, "wood": 55, "reagent": 20}, "crew": 12, "unlocks_room": "R010101020021", "service": "forja_comunal"},
         "granary_annex": {"name": "Anexo dos celeiros", "status": "planned", "progress": 0, "required": {"wood": 70, "metal": 25, "reagent": 10}, "crew": 10, "unlocks_room": "R010101020022", "service": "reserva_de_graos"},
@@ -95,6 +100,24 @@ class Engine:
         self.max_offline_cycles = max(1, int(config.get("max_offline_cycles", 4032)))
         self.election_interval = max(12, int(config.get("election_interval_cycles", 96)))
         self._state: dict[str, Any] = deepcopy(DEFAULT_STATE)
+        self._host: Any = None
+        self._artisan_workshops: dict[str, dict[str, Any]] = {}
+
+    def set_artisan_context(self, host: Any, workshops: list[dict[str, Any]]) -> None:
+        """Recebe oficinas descobertas no manifesto e nas falas declarativas.
+
+        A configuração runtime não é persistida: os VNUMs, receitas, estações
+        e materiais permanecem nos catálogos de mundo; só filas e movimentação
+        econômica vão para o estado vivo da cidade.
+        """
+        self._host = host
+        normalized: dict[str, dict[str, Any]] = {}
+        for workshop in workshops:
+            key = str(workshop.get("key", ""))
+            if not key or not isinstance(workshop.get("production"), dict):
+                continue
+            normalized[key] = deepcopy(workshop)
+        self._artisan_workshops = normalized
 
     async def on_start(self) -> None:
         saved = load_json("citadel/sarn.json", {})
@@ -108,6 +131,7 @@ class Engine:
             for _ in range(elapsed_cycles):
                 self._advance_cycle(offline=True)
             self._event("offline_recovery", f"Valedouro recompôs {elapsed_cycles} ciclo(s) locais enquanto o mundo esteve desligado.")
+        self._advance_artisan_workshops(opening=True)
         self._state["last_processed_at"] = now
         self._persist()
 
@@ -171,6 +195,9 @@ class Engine:
             "market": dict(self._state["market"]),
             "defense": dict(self._state["defense"]),
             "campaign": dict(self._state["campaign"]),
+            "treasury": dict(self._state.get("treasury", {})),
+            "caravans": self.caravan_summary(),
+            "artisan_orders": self.order_summary(),
             "projects": {key: {field: value for field, value in project.items() if field != "required"} for key, project in self._state["projects"].items()},
             "relations": deepcopy(self._state["relations"]),
         }
@@ -180,6 +207,93 @@ class Engine:
 
     def leaders(self) -> dict[str, dict[str, Any]]:
         return deepcopy(self._state["leaders"])
+
+    def caravan_summary(self) -> dict[str, Any]:
+        caravans = self._state.setdefault("caravans", {"next_id": 1, "in_transit": [], "arrived": []})
+        transit = caravans.get("in_transit", [])
+        return {
+            "in_transit": [dict(row) for row in transit if isinstance(row, dict)],
+            "count": len(transit) if isinstance(transit, list) else 0,
+        }
+
+    def order_summary(self, player_id: str | None = None) -> dict[str, Any]:
+        orders = self._state.setdefault("artisan_orders", {"next_id": 1, "records": []})
+        records = orders.get("records", [])
+        selected = [dict(row) for row in records if isinstance(row, dict) and (player_id is None or str(row.get("player_id")) == player_id)]
+        return {"records": selected, "count": len(selected)}
+
+    def place_artisan_order(self, player_id: str, workshop_key: str, output_vnum: str, price: int) -> tuple[bool, dict[str, Any] | str]:
+        workshop = self._artisan_workshops.get(workshop_key)
+        if workshop is None or str(workshop.get("output", "")) != output_vnum:
+            return False, "A oficina não reconhece esta encomenda declarada."
+        orders = self._state.setdefault("artisan_orders", {"next_id": 1, "records": []})
+        sequence = max(1, int(orders.get("next_id", 1)))
+        orders["next_id"] = sequence + 1
+        record = {
+            "id": f"EC{sequence:06d}",
+            "player_id": player_id,
+            "workshop": workshop_key,
+            "artisan_vnum": str(workshop.get("artisan_vnum", "")),
+            "service": str(workshop.get("service", "")),
+            "output": output_vnum,
+            "price": max(0, int(price)),
+            "status": "scheduled",
+            "created_cycle": int(self._state.get("cycle", 0)),
+            "earliest_cycle": int(self._state.get("cycle", 0)) + max(1, int(workshop.get("order_cycles", 2))),
+            "ready_cycle": None,
+            "crafted_id": "",
+            "attempts": 0,
+        }
+        orders.setdefault("records", []).append(record)
+        treasury = self._state.setdefault("treasury", {"coppers": 0, "reserved_for_orders": 0})
+        treasury["reserved_for_orders"] = int(treasury.get("reserved_for_orders", 0)) + int(record["price"])
+        self._event("artisan_order_placed", f"A encomenda {record['id']} foi registrada para {workshop.get('label', workshop_key)}.")
+        self._persist()
+        return True, dict(record)
+
+    def cancel_artisan_order(self, player_id: str, order_id: str) -> tuple[bool, dict[str, Any] | str]:
+        record = self._order_for_player(player_id, order_id)
+        if record is None:
+            return False, "Nenhuma encomenda sua possui esse registro."
+        if record.get("status") not in {"scheduled", "awaiting_supplies"}:
+            return False, "Essa encomenda já entrou em trabalho ou está pronta para retirada."
+        record["status"] = "cancelled"
+        treasury = self._state.setdefault("treasury", {"coppers": 0, "reserved_for_orders": 0})
+        treasury["reserved_for_orders"] = max(0, int(treasury.get("reserved_for_orders", 0)) - int(record.get("price", 0)))
+        self._event("artisan_order_cancelled", f"A encomenda {record['id']} foi cancelada antes de consumir materiais.")
+        self._persist()
+        return True, dict(record)
+
+    def claim_artisan_order(self, player_id: str, order_id: str) -> tuple[bool, dict[str, Any] | str]:
+        record = self._order_for_player(player_id, order_id)
+        if record is None:
+            return False, "Nenhuma encomenda sua possui esse registro."
+        if record.get("status") != "ready":
+            return False, "Essa encomenda ainda não está pronta para retirada."
+        return True, record
+
+    def mark_order_claimed(self, player_id: str, order_id: str) -> None:
+        record = self._order_for_player(player_id, order_id)
+        if record is None:
+            return
+        record["status"] = "claimed"
+        treasury = self._state.setdefault("treasury", {"coppers": 0, "reserved_for_orders": 0})
+        price = int(record.get("price", 0))
+        treasury["reserved_for_orders"] = max(0, int(treasury.get("reserved_for_orders", 0)) - price)
+        treasury["coppers"] = int(treasury.get("coppers", 0)) + price
+        self._event("artisan_order_claimed", f"A encomenda {record['id']} foi retirada pelo solicitante.")
+        self._persist()
+
+    def reserved_crafted_ids(self, artisan_id: str) -> set[str]:
+        """Instâncias já vinculadas a encomendas prontas, fora do balcão livre."""
+        rows = self._state.setdefault("artisan_orders", {"next_id": 1, "records": []}).get("records", [])
+        return {
+            str(row.get("crafted_id", ""))
+            for row in rows if isinstance(row, dict)
+            and row.get("status") == "ready"
+            and str(row.get("artisan_id", "")) == artisan_id
+            and str(row.get("crafted_id", ""))
+        }
 
     def deposit(self, category: str, quantity: int, source: str) -> tuple[bool, str]:
         if quantity <= 0 or category not in self._state["stocks"]:
@@ -236,6 +350,7 @@ class Engine:
         else:
             state["population"]["morale"] = min(100, int(state["population"]["morale"]) + 1)
         self._advance_logistics()
+        self._advance_artisan_workshops()
         self._price_market()
         self._choose_and_progress_project()
         self._advance_relations()
@@ -258,26 +373,125 @@ class Engine:
         self._state["market"]["scarcity"] = round(sum(pressures) / max(1, len(pressures)), 2)
 
     def _advance_logistics(self) -> None:
-        """Faz rotas comerciais entregarem carga agregada, sem criar NPCs individuais de caravana."""
-        for route_name, route in self._state.get("trade_routes", {}).items():
-            if not route.get("active"):
+        """Despacha compras e recebe cargas somente após trânsito verificável."""
+        state = self._state
+        cycle = int(state.get("cycle", 0))
+        caravans = state.setdefault("caravans", {"next_id": 1, "in_transit": [], "arrived": []})
+        transit = caravans.setdefault("in_transit", [])
+        arrived = caravans.setdefault("arrived", [])
+        remaining: list[dict[str, Any]] = []
+        for cargo in transit:
+            if not isinstance(cargo, dict):
+                continue
+            if int(cargo.get("arrival_cycle", cycle + 1)) > cycle:
+                remaining.append(cargo)
+                continue
+            category = str(cargo.get("resource", ""))
+            quantity = max(0, int(cargo.get("quantity", 0)))
+            stock = state["stocks"].get(category)
+            if stock is None or quantity <= 0:
+                continue
+            stock["amount"] = int(stock.get("amount", 0)) + quantity
+            origin = str(cargo.get("origin", "origem não registrada"))
+            origins = stock.setdefault("origins", {})
+            origins[origin] = int(origins.get(origin, 0)) + quantity
+            route_name = str(cargo.get("route", ""))
+            relation = state.get("relations", {}).get(route_name)
+            if isinstance(relation, dict):
+                relation["trade"] = min(100, int(relation.get("trade", 0)) + 1)
+            cargo["received_cycle"] = cycle
+            arrived.append(cargo)
+            self._event("caravan_arrived", f"{cargo.get('label', 'Uma carga')} chegou de {origin} com {quantity} unidade(s) de {category}.")
+        caravans["in_transit"] = remaining
+        caravans["arrived"] = arrived[-80:]
+
+        active_routes = {str(cargo.get("route", "")) for cargo in remaining if isinstance(cargo, dict)}
+        treasury = state.setdefault("treasury", {"coppers": 0, "reserved_for_orders": 0})
+        for route_name, route in state.get("trade_routes", {}).items():
+            if not isinstance(route, dict) or not route.get("active") or route_name in active_routes:
                 continue
             resource = str(route.get("resource", ""))
-            stock = self._state["stocks"].get(resource)
-            relation = self._state["relations"].get(route_name)
-            if stock is None or relation is None:
+            stock = state["stocks"].get(resource)
+            if stock is None or int(stock.get("amount", 0)) > int(route.get("reorder_at", stock.get("target", 0))):
                 continue
-            trust = int(relation.get("trust", 50))
-            delivery = max(0, int(route.get("per_cycle", 0)) + (1 if trust >= 65 else 0))
-            if not delivery:
+            quantity = max(1, int(route.get("cargo", route.get("per_cycle", 1))))
+            unit_price = max(0, int(route.get("unit_price", 0)))
+            cost = quantity * unit_price
+            if int(treasury.get("coppers", 0)) < cost:
+                self._event("procurement_delayed", f"A rota de {route.get('origin', route_name)} aguardou fundos para comprar {resource}.")
                 continue
-            stock["amount"] = int(stock.get("amount", 0)) + delivery
-            origin = str(route.get("origin", route_name))
-            origins = stock.setdefault("origins", {})
-            origins[origin] = int(origins.get(origin, 0)) + delivery
-            relation["trade"] = min(100, int(relation.get("trade", 0)) + 1)
-        if self._state["cycle"] % 8 == 0:
-            self._event("caravans", "Caravanas civis entregaram suprimentos de zonas aliadas; cada carga foi registrada por origem.")
+            sequence = max(1, int(caravans.get("next_id", 1)))
+            caravans["next_id"] = sequence + 1
+            treasury["coppers"] = int(treasury.get("coppers", 0)) - cost
+            cargo = {
+                "id": f"CV{sequence:06d}", "route": route_name, "resource": resource, "quantity": quantity,
+                "origin": str(route.get("origin", route_name)), "mode": str(route.get("mode", "guild_purchase")),
+                "cost": cost, "dispatched_cycle": cycle,
+                "arrival_cycle": cycle + max(1, int(route.get("travel_cycles", 1))),
+                "label": "Uma caravana contratada" if str(route.get("mode", "")) == "caravan_contract" else "O comprador da guilda",
+            }
+            remaining.append(cargo)
+            self._event("procurement_dispatched", f"{cargo['label']} partiu para {cargo['origin']} com {cost} cobres para comprar {quantity} unidade(s) de {resource}.")
+
+    def _advance_artisan_workshops(self, opening: bool = False) -> None:
+        """Mantém balcões e encomendas no mesmo pipeline de Angra dos jogadores."""
+        if self._host is None or not self._artisan_workshops:
+            return
+        from yggdrasil.artisan_workshop import artisan_stock, craft_from_citadel, find_artisan_entity
+
+        cycle = int(self._state.get("cycle", 0))
+        state = self._state.setdefault("artisan_workshop_state", {})
+        records = self._state.setdefault("artisan_orders", {"next_id": 1, "records": []}).setdefault("records", [])
+        for workshop_key, workshop in self._artisan_workshops.items():
+            artisan_id = find_artisan_entity(self._tag_store, str(workshop.get("artisan_vnum", "")))
+            if not artisan_id:
+                continue
+            output = str(workshop.get("output", ""))
+            production = workshop.get("production", {})
+            if not output or not isinstance(production, dict):
+                continue
+            workshop_state = state.setdefault(workshop_key, {"last_production_cycle": -999999})
+            cadence = max(1, int(workshop.get("cadence_cycles", 1)))
+            can_work = opening or cycle - int(workshop_state.get("last_production_cycle", -999999)) >= cadence
+            free_stock = [row for row in artisan_stock(self._tag_store, artisan_id, output) if str(row.get("crafted_id", "")) not in self.reserved_crafted_ids(artisan_id)]
+            waiting = [
+                row for row in records if isinstance(row, dict)
+                and row.get("workshop") == workshop_key
+                and row.get("status") in {"scheduled", "awaiting_supplies"}
+                and int(row.get("earliest_cycle", 0)) <= cycle
+            ]
+            for order in waiting:
+                if free_stock:
+                    selected = free_stock.pop(0)
+                    order.update({"status": "ready", "crafted_id": str(selected.get("crafted_id", "")), "artisan_id": artisan_id, "ready_cycle": cycle})
+                    self._event("artisan_order_ready", f"A encomenda {order['id']} está pronta na {workshop.get('label', workshop_key)}.")
+                    continue
+                if not can_work:
+                    order["status"] = "awaiting_supplies"
+                    continue
+                result = craft_from_citadel(self._tag_store, self._host, self, artisan_id, production)
+                order["attempts"] = int(order.get("attempts", 0)) + 1
+                if result.get("ok"):
+                    order.update({"status": "ready", "crafted_id": str(result.get("crafted_id", "")), "artisan_id": artisan_id, "ready_cycle": cycle})
+                    workshop_state["last_production_cycle"] = cycle
+                    can_work = False
+                    self._event("artisan_order_ready", f"A encomenda {order['id']} foi concluída pela {workshop.get('label', workshop_key)}.")
+                else:
+                    order["status"] = "awaiting_supplies"
+                    order["last_reason"] = str(result.get("reason", "insumos indisponíveis"))
+            target = max(0, int(workshop.get("stock_target", 0)))
+            if can_work and len(free_stock) < target:
+                result = craft_from_citadel(self._tag_store, self._host, self, artisan_id, production)
+                if result.get("ok"):
+                    workshop_state["last_production_cycle"] = cycle
+                    self._event("artisan_restock", f"{workshop.get('label', workshop_key)} concluiu uma peça para o balcão com materiais dos armazéns.")
+
+    def _order_for_player(self, player_id: str, order_id: str) -> dict[str, Any] | None:
+        records = self._state.setdefault("artisan_orders", {"next_id": 1, "records": []}).get("records", [])
+        for row in records:
+            if isinstance(row, dict) and str(row.get("id", "")) == order_id and str(row.get("player_id", "")) == player_id:
+                return row
+        return None
 
     def _choose_and_progress_project(self) -> None:
         projects = self._state["projects"]

@@ -204,6 +204,7 @@ class WorldExpansionTests(unittest.TestCase):
         ):
             artisan = mobs[mob_vnum]
             self.assertIn("artisan", artisan)
+            self.assertIn(service_id, artisan["artisan"]["services"])
             artisan_speech = speeches[artisan["speech"]]
             crafted_service = artisan_speech["services"][service_id]
             self.assertEqual("crafted_shop", crafted_service["kind"])
@@ -215,6 +216,9 @@ class WorldExpansionTests(unittest.TestCase):
                 {entry["vnum"] for entry in job["supplies"]},
                 set(job["slot_choices"].values()),
             )
+            self.assertGreaterEqual(job["cadence_cycles"], 1)
+            self.assertGreaterEqual(job["stock_target"], 1)
+            self.assertGreaterEqual(job["order_cycles"], 1)
             for supply in job["supplies"]:
                 self.assertIn(supply["vnum"], materials)
                 self.assertGreater(supply["quantity"], 0)
@@ -1089,12 +1093,21 @@ class WorldExpansionTests(unittest.TestCase):
 
     def test_cidadela_processa_logistica_obras_lideranca_alpha_e_horda_agregada(self) -> None:
         citadel = CitadelEngine({}, EventBus(), TagStore())
-        food_before = citadel._state["stocks"]["food"]["amount"]
-
-        citadel._advance_cycle(offline=True)
-        self.assertGreaterEqual(citadel._state["stocks"]["food"]["amount"], food_before + 1)
-        self.assertGreater(citadel._state["stocks"]["grain"]["origins"]["Campos de Vey"], 210)
-        self.assertGreater(citadel._state["stocks"]["wood"]["origins"]["Bosque de Tior"], 180)
+        citadel._state["stocks"]["metal"]["amount"] = 0
+        citadel._state["trade_routes"] = {
+            "rota_de_teste": {"active": True, "resource": "metal", "cargo": 4, "origin": "Colinas de Teste", "mode": "guild_purchase", "travel_cycles": 2, "unit_price": 3, "reorder_at": 3},
+        }
+        citadel._state["treasury"] = {"coppers": 30, "reserved_for_orders": 0}
+        citadel._advance_logistics()
+        self.assertEqual(0, citadel._state["stocks"]["metal"]["amount"])
+        self.assertEqual(1, citadel.caravan_summary()["count"])
+        caravan = citadel.caravan_summary()["in_transit"][0]
+        self.assertEqual("guild_purchase", caravan["mode"])
+        self.assertEqual(18, citadel._state["treasury"]["coppers"])
+        citadel._state["cycle"] = caravan["arrival_cycle"]
+        citadel._advance_logistics()
+        self.assertEqual(4, citadel._state["stocks"]["metal"]["amount"])
+        self.assertEqual(0, citadel.caravan_summary()["count"])
         self.assertIn(citadel._state["policy"]["priority"], {"second_forge", "granary_annex", "north_watch"})
 
         citadel._state["alpha_candidates"]["market"][1]["civic_weight"] = 120
@@ -1115,6 +1128,38 @@ class WorldExpansionTests(unittest.TestCase):
         restored = CitadelEngine({}, EventBus(), TagStore())
         asyncio.run(restored.on_start())
         self.assertGreaterEqual(restored.summary()["cycle"], citadel.summary()["cycle"] + 2)
+
+    def test_oficina_temporal_reserva_encomenda_e_nao_expoe_peca_pronta_ao_balcon(self) -> None:
+        from yggdrasil.mob_spawn import spawn_mob
+
+        tags = TagStore()
+        artisan_vnum, artisan_id = "MTEST_WORKSHOP", "MTEST_WORKSHOP"
+        spawn_mob(tags, {"vnum": artisan_vnum, "health": 30, "is_hostile": False, "artisan": {"level": 4, "skills": {"forge": 6}}}, room="RTEST", entity_id=artisan_id)
+        citadel = CitadelEngine({}, EventBus(), tags)
+
+        class Host:
+            def get(self, _name: str):
+                return None
+
+        citadel.set_artisan_context(Host(), [{
+            "key": f"{artisan_vnum}:forge_counter:OTEST", "artisan_vnum": artisan_vnum,
+            "service": "forge_counter", "output": "OTEST", "label": "Forja de teste",
+            "cadence_cycles": 1, "stock_target": 0, "order_cycles": 1,
+            "production": {"recipe": "ETEST", "room": "RTEST", "supplies": []},
+        }])
+        ok, value = citadel.place_artisan_order("PTEST_ORDER", f"{artisan_vnum}:forge_counter:OTEST", "OTEST", 17)
+        self.assertTrue(ok)
+        self.assertEqual("scheduled", value["status"])
+        citadel._state["cycle"] = int(value["earliest_cycle"])
+        with mock.patch("yggdrasil.artisan_workshop.craft_from_citadel", return_value={"ok": True, "crafted_id": "CORDER001"}):
+            citadel._advance_artisan_workshops()
+        ready = citadel.order_summary("PTEST_ORDER")["records"][0]
+        self.assertEqual("ready", ready["status"])
+        self.assertEqual("CORDER001", ready["crafted_id"])
+        self.assertEqual({"CORDER001"}, citadel.reserved_crafted_ids(artisan_id))
+        claimed_ok, claimed = citadel.claim_artisan_order("PTEST_ORDER", ready["id"])
+        self.assertTrue(claimed_ok)
+        self.assertEqual("CORDER001", claimed["crafted_id"])
 
     def test_cidadela_reage_a_eventos_e_publica_rotinas_civicas(self) -> None:
         citadel = CitadelEngine({}, EventBus(), TagStore())

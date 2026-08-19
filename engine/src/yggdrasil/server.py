@@ -158,6 +158,42 @@ async def run(tick_interval: float | None = None) -> None:
     total_spawned = _spawn_all_mobs(manifest, mob_loader, tag_store, tick=0)
     log.info("Spawn inicial: %d mob(s) instanciado(s)", total_spawned)
 
+    # Oficinas declarativas: cada blueprint artesão aponta serviços de sua fala;
+    # o motor urbano só recebe receitas e cadência já registradas nos catálogos.
+    citadel_instance = host.get("citadel") if registered else None
+    if citadel_instance is not None and hasattr(citadel_instance, "set_artisan_context"):
+        workshops: list[dict[str, object]] = []
+        for spawn in manifest.all_spawns():
+            if spawn.type != "mob":
+                continue
+            blueprint = mob_loader.get(spawn.vnum)
+            artisan = blueprint.get("artisan", {}) if isinstance(blueprint, dict) else {}
+            speech_vnum = str(blueprint.get("speech", "")) if isinstance(blueprint, dict) else ""
+            speech = speech_loader.get(speech_vnum) if speech_vnum else None
+            if not isinstance(artisan, dict) or not isinstance(speech, dict):
+                continue
+            services = speech.get("services", {})
+            for service_id in artisan.get("services", []):
+                service = services.get(str(service_id)) if isinstance(services, dict) else None
+                if not isinstance(service, dict) or service.get("kind") != "crafted_shop":
+                    continue
+                for production in service.get("production", []):
+                    if not isinstance(production, dict) or not production.get("output"):
+                        continue
+                    workshops.append({
+                        "key": f"{spawn.vnum}:{service_id}:{production['output']}",
+                        "artisan_vnum": spawn.vnum,
+                        "service": str(service_id),
+                        "output": str(production["output"]),
+                        "production": production,
+                        "label": str(service.get("title", {}).get("pt", service_id)),
+                        "cadence_cycles": int(production.get("cadence_cycles", 2)),
+                        "stock_target": int(production.get("stock_target", 1)),
+                        "order_cycles": int(production.get("order_cycles", 2)),
+                    })
+        citadel_instance.set_artisan_context(host, workshops)
+        log.info("Wiring: citadel.set_artisan_context com %d oficina(s)", len(workshops))
+
     # Wiring cross-engine (Jordh → Interactions, slice 2)
     # Jordh precisa de uma referência ao Interactions pra aplicar weather modifiers.
     # Feito pós-load porque o loader cria engines em ordem alfabética.

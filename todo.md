@@ -206,3 +206,9 @@
 - [x] Declarar falas, balcões e catálogos de ofertas para forja e botica, sem narrativa ou mercadoria específica hardcoded nos comandos.
 - [x] Implementar produção de estoque NPC consumindo materiais e receitas canônicas pelo mesmo pipeline de fabricação dos jogadores.
 - [x] Cobrir escassez de insumos, produção, compra, fala, persistência e isolamento multiplayer com regressões, smoke, tipos, build e checkpoint.
+- [x] Auditar o ciclo urbano, as reservas e as rotas de caravana para definir reposição material não mágica dos artesãos.
+- [x] Modelar aquisição por compra local e entrega por caravana, com origem, trânsito, custo, prazo e registro persistente.
+- [x] Integrar recebimento temporal de materiais e produção contínua de Beren e Ilyon ao ciclo canônico da cidade.
+- [x] Criar encomendas persistentes de forja e botica com reserva de pagamento, fabricação real, prazo, retirada e devolução segura.
+- [x] Expor consultas de logística e encomendas por comandos declarativos, sem itens ou textos especializados hardcoded nos handlers.
+- [x] Cobrir recursos, caravanas, produção, encomendas, pagamento, retirada, persistência e isolamento multiplayer com regressões, smoke, tipos, build e checkpoint.
