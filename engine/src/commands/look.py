@@ -107,8 +107,8 @@ def _describe_target(session, room_vnum: str, query: str):
                 "kind": bp.get("kind", ""),
                 "resource": bp.get("resource", ""),
             }
-    # Cadáveres são entidades físicas na sala. Aceita "cadáver", o nome da
-    # criatura morta e o identificador C<R...>-<sequência> exibido por olhar.
+    # Cadáveres são entidades físicas na sala. Aceita "cadáver" e as mesmas
+    # palavras-chave que resolviam a criatura enquanto ela estava viva.
     from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
     ordinal, needle = parse_ordinal(query)
     needle = needle.casefold()
@@ -119,13 +119,17 @@ def _describe_target(session, room_vnum: str, query: str):
         mob = component_mod.get(session._tag_store, fallen, "Mob")
         fallen_vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
         fallen_name = session._mob_display_name(fallen_vnum)
-        aliases = [corpse_id, "cadáver", "cadaver", f"cadáver de {fallen_name}", f"cadaver de {fallen_name}", fallen_name]
+        blueprint = session._mob_loader.get(fallen_vnum) if session._mob_loader is not None else None
+        bp_name = (blueprint or {}).get("name", {})
+        names = [str(bp_name.get("pt", "")), str(bp_name.get("en", ""))] if isinstance(bp_name, dict) else [str(bp_name)]
+        aliases = ["cadáver", "cadaver", f"cadáver de {fallen_name}", f"cadaver de {fallen_name}", fallen_name, *names, *[str(alias) for alias in (blueprint or {}).get("aliases", [])]]
         if any(needle == value.casefold() or needle in value.casefold() for value in aliases if value):
             corpse_matches.append({
                 "type": "corpse", "vnum": corpse_id,
                 "name": {"pt": fallen_name, "en": fallen_name},
                 "description": {"pt": f"Os restos de {fallen_name} repousam aqui."},
                 "corpse": corpse,
+                "loot_query": query,
             })
     if len(corpse_matches) >= ordinal:
         return corpse_matches[ordinal - 1]
@@ -171,13 +175,17 @@ async def _look_room(session):
     # Cadáveres são entidades físicas de Izanami e podem carregar o inventário
     # que o mob possuía ao morrer. Exibi-los torna o saque descobrível.
     from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+    corpse_counts: dict[str, int] = {}
     for corpse_id in get_corpse_in_room(session._tag_store, session.current_room):
         corpse = corpse_metadata(session._tag_store, corpse_id)
         fallen = str(corpse.get("of", "criatura"))
         mob = component_mod.get(session._tag_store, fallen, "Mob")
         vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
         name = session._mob_display_name(vnum)
-        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {corpse_id}' para vasculhá-lo.")
+        key = name.casefold()
+        corpse_counts[key] = corpse_counts.get(key, 0) + 1
+        selector = name if corpse_counts[key] == 1 else f"{corpse_counts[key]}.{name}"
+        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {selector}' para vasculhá-lo.")
     ground_id = f"GROUND::{session.current_room}"
     ground = inv_mod.Inventory._inv(session._tag_store, ground_id)
     if isinstance(ground, dict):
@@ -261,14 +269,14 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                 if quality.get("creator_name"):
                     await session.write_line(f"Criador: {quality['creator_name']}")
         elif target["type"] == "corpse":
-            corpse_id = target.get("vnum", "")
             corpse = target.get("corpse", {})
-            await session.write_line(f"Cadáver de {tname} [{corpse_id}]")
+            loot_query = str(target.get("loot_query", "cadáver") or "cadáver")
+            await session.write_line(f"Cadáver de {tname}")
             await session.write_line(tdesc or "Restos mortais aguardam ser vasculhados.")
             if corpse.get("looted"):
                 await session.write_line("O cadáver já foi completamente saqueado.")
             else:
-                await session.write_line(f"Use 'saquear {corpse_id}' para vasculhá-lo.")
+                await session.write_line(f"Use 'saquear {loot_query}' para vasculhá-lo.")
         else:
             await session.write_line(session.t("examine.node_header", name=tname))
             await session.write_line(session.t("examine.node_body", description=tdesc))

@@ -53,6 +53,26 @@ def _display_corpse(session: Any, corpse: dict[str, Any]) -> str:
     return session._mob_display_name(str(mob.get("vnum", fallen))) if mob is not None else fallen
 
 
+def _corpse_keywords(session: Any, corpse: dict[str, Any]) -> list[str]:
+    """Retorna os mesmos termos com que o mob vivo podia ser encontrado."""
+    fallen = str(corpse.get("of", "criatura"))
+    mob = component_mod.get(session._tag_store, fallen, "Mob")
+    vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
+    blueprint = session._mob_loader.get(vnum) if getattr(session, "_mob_loader", None) else None
+    name = _display_corpse(session, corpse)
+    aliases = [str(alias) for alias in (blueprint or {}).get("aliases", [])]
+    bp_name = (blueprint or {}).get("name", {})
+    names = [str(bp_name.get("pt", "")), str(bp_name.get("en", ""))] if isinstance(bp_name, dict) else [str(bp_name)]
+    return ["cadáver", "cadaver", f"cadáver de {name}", f"cadaver de {name}", name, *names, *aliases]
+
+
+def _matches_corpse(session: Any, corpse: dict[str, Any], needle: str) -> bool:
+    query = needle.casefold().strip()
+    if not query:
+        return True
+    return any(query == term.casefold() or query in term.casefold() for term in _corpse_keywords(session, corpse) if term)
+
+
 def _decode_items(tags: dict[str, Any] | None) -> list[dict[str, Any]]:
     try:
         return json.loads((tags or {}).get("items", "") or "[]")
@@ -71,16 +91,19 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         if not candidates:
             await session.write_line("Não há cadáveres aqui para saquear.")
             return
-        query = " ".join(args).casefold()
+        ordinal, query = parse_ordinal(" ".join(args))
         if query:
             candidates = [
                 pair for pair in candidates
-                if query in pair[0].casefold() or query in _display_corpse(session, pair[1]).casefold()
+                if _matches_corpse(session, pair[1], query)
             ]
         if not candidates:
             await session.write_line("Nenhum cadáver correspondente está aqui.")
             return
-        corpse_id, corpse = candidates[0]
+        if len(candidates) < ordinal:
+            await session.write_line("Nenhum cadáver correspondente está aqui.")
+            return
+        corpse_id, corpse = candidates[ordinal - 1]
         try:
             possessions = json.loads(str(corpse.get("possessions", "") or "{}"))
         except json.JSONDecodeError:
