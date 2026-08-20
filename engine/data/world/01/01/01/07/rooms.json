@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/07",
+    "name": {
+      "pt": "Bosque de Tior",
+      "en": "Bosque de Tior"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "O Bosque de Tior não é denso nem escuro — é silencioso de um jeito que faz a cidade parecer barulhenta. A madeira daqui tem cheiro de chuva mesmo em dia de sol, e quem corta uma tior deixa a casca no chão como promessa de retorno."
+  },
   "zone_path": "01/01/01/07",
   "zone_name": {
     "pt": "Bosque de Tior",
     "en": "Bosque de Tior"
+  },
+  "zone_lore": {
+    "pt": "O Bosque de Tior não é denso nem escuro — é silencioso de um jeito que faz a cidade parecer barulhenta. A madeira daqui tem cheiro de chuva mesmo em dia de sol, e quem corta uma tior deixa a casca no chão como promessa de retorno.",
+    "en": "The Bosque de Tior is neither dense nor dark — it is silent in a way that makes the city seem noisy. The wood here smells of rain even on sunny days, and whoever cuts a tior leaves the bark on the ground as a promise of return."
   },
   "rooms": {
     "R010101070001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Bosque de Tior"
       },
       "description": {
-        "pt": "Troncos de tior elevam-se retos demais para uma mata antiga; entre eles, o solo guarda folhas em camadas cuidadosas.",
-        "en": "Troncos de tior elevam-se retos demais para uma mata antiga; entre eles, o solo guarda folhas em camadas cuidadosas."
+        "pt": "Você chega à entrada de Bosque de Tior e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Bosque de Tior e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "Cruzar para Bosque de Tior é aceitar uma regra antiga: nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Bosque de Tior é aceitar uma regra antiga: nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101070002",
@@ -30,9 +45,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Bosque de Tior é aceitar uma regra antiga: nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Bosque de Tior"
       },
       "description": {
-        "pt": "Uma fita vermelha amarrada em galho alto marca o limite que os lenhadores juram não ultrapassar desde o último inverno.",
-        "en": "Uma fita vermelha amarrada em galho alto marca o limite que os lenhadores juram não ultrapassar desde o último inverno."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Bosque de Tior tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Bosque de Tior tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "A pedra mais antiga de Bosque de Tior traz, na base, a anotação mais simples do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Bosque de Tior traz, na base, a anotação mais simples do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101070001",
@@ -62,9 +77,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Bosque de Tior traz, na base, a anotação mais simples do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Bosque de Tior"
       },
       "description": {
-        "pt": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta.",
-        "en": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta."
+        "pt": "Você ouve a batida antes de ver a banca. Bosque de Tior funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Bosque de Tior funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "A labuta diária em Bosque de Tior tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois se relaxa.",
+        "en": "A labuta diária em Bosque de Tior tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois se relaxa."
       },
       "exits": {
         "south": "R010101070002",
@@ -94,9 +109,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Bosque de Tior tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Bosque de Tior"
       },
       "description": {
-        "pt": "O cavalete de corte tem serra de arco e cunhas guardadas sob lona para que a umidade não lhes roube o fio.",
-        "en": "O cavalete de corte tem serra de arco e cunhas guardadas sob lona para que a umidade não lhes roube o fio."
+        "pt": "A tradição de Bosque de Tior cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Bosque de Tior cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "O ofício de Bosque de Tior foi fundado em volta do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Bosque de Tior foi fundado em volta do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101070002",
@@ -125,9 +140,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Bosque de Tior foi fundado em volta do que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Bosque de Tior"
       },
       "description": {
-        "pt": "Um javali de casca ronda a clareira, atraído pelo cheiro da seiva aberta.",
-        "en": "Um javali de casca ronda a clareira, atraído pelo cheiro da seiva aberta."
+        "pt": "Esta é a borda de Bosque de Tior — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Bosque de Tior — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "Beco, encosta, baixio — a margem de Bosque de Tior é onde a cidade esquece de planejar. É por isso que, aqui, nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Bosque de Tior é onde a cidade esquece de planejar. É por isso que, aqui, nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101070003"
@@ -155,9 +170,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Bosque de Tior é onde a cidade esquece de planejar. É por isso que, aqui, nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Bosque de Tior"
       },
       "description": {
-        "pt": "O bosque acaba em pedra pálida, onde a encosta já começa a devolver poeira aos viajantes.",
-        "en": "O bosque acaba em pedra pálida, onde a encosta já começa a devolver poeira aos viajantes."
+        "pt": "Você caminha pela principal via de Bosque de Tior. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Bosque de Tior. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "Pela estrada de Bosque de Tior passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Bosque de Tior passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101070004",
@@ -187,9 +202,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Bosque de Tior passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Bosque de Tior"
       },
       "description": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "O vestígio de Bosque de Tior não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Bosque de Tior não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "A escavação desta parte de Bosque de Tior revelou, ao terceiro palmo, o que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Bosque de Tior revelou, ao terceiro palmo, o que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101070003",
@@ -218,9 +233,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Bosque de Tior revelou, ao terceiro palmo, o que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Bosque de Tior"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Bosque de Tior à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Bosque de Tior à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Bosque de Tior não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Bosque de Tior não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+        "pt": "A travessa de Bosque de Tior liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
+        "en": "A travessa de Bosque de Tior liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
       },
       "exits": {
         "west": "R010101070007",
@@ -249,9 +264,9 @@
           "terrain": "forest-floor"
         },
         "Lore": {
-          "hint": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Bosque de Tior liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
         }
       }
     }

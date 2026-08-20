@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/17",
+    "name": {
+      "pt": "Garganta de Teral",
+      "en": "Garganta de Teral"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "A Garganta de Teral corta a montanha em ângulo reto, e o vento aqui não diminui — muda de ideia. Os passos que sobem precisam de três respirações para cada virada, e quem olha para baixo aprende que vertigem é conversa, não fraqueza."
+  },
   "zone_path": "01/01/01/17",
   "zone_name": {
     "pt": "Garganta de Teral",
     "en": "Garganta de Teral"
+  },
+  "zone_lore": {
+    "pt": "A Garganta de Teral corta a montanha em ângulo reto, e o vento aqui não diminui — muda de ideia. Os passos que sobem precisam de três respirações para cada virada, e quem olha para baixo aprende que vertigem é conversa, não fraqueza.",
+    "en": "The Garganta de Teral cuts the mountain at a right angle, and the wind here does not lessen — it changes its mind. The steps that climb require three breaths for each turn, and whoever looks down learns that vertigo is conversation, not weakness."
   },
   "rooms": {
     "R010101170001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Garganta de Teral"
       },
       "description": {
-        "pt": "Paredes de pedra apertam o caminho e devolvem o vento em rajadas que roubam palavras da boca.",
-        "en": "Paredes de pedra apertam o caminho e devolvem o vento em rajadas que roubam palavras da boca."
+        "pt": "Você chega à entrada de Garganta de Teral e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Garganta de Teral e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "Cruzar para Garganta de Teral é aceitar uma regra antiga: Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Garganta de Teral é aceitar uma regra antiga: Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101170002",
@@ -30,9 +45,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Garganta de Teral é aceitar uma regra antiga: Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Garganta de Teral"
       },
       "description": {
-        "pt": "Círculos de corda abandonada pendem de grampos antigos; alguns ainda seguram peso, outros só seguram lembrança.",
-        "en": "Círculos de corda abandonada pendem de grampos antigos; alguns ainda seguram peso, outros só seguram lembrança."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Garganta de Teral tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Garganta de Teral tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "A pedra mais antiga de Garganta de Teral traz, na base, a anotação mais simples do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Garganta de Teral traz, na base, a anotação mais simples do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101170001",
@@ -62,9 +77,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Garganta de Teral traz, na base, a anotação mais simples do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Garganta de Teral"
       },
       "description": {
-        "pt": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo.",
-        "en": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo."
+        "pt": "Você ouve a batida antes de ver a banca. Garganta de Teral funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Garganta de Teral funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "A labuta diária em Garganta de Teral tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha se relaxa.",
+        "en": "A labuta diária em Garganta de Teral tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha se relaxa."
       },
       "exits": {
         "south": "R010101170002",
@@ -94,9 +109,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Garganta de Teral tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Garganta de Teral"
       },
       "description": {
-        "pt": "Uma armação de cordoaria ocupa um nicho protegido, com roldanas que só giram quando o vento permite.",
-        "en": "Uma armação de cordoaria ocupa um nicho protegido, com roldanas que só giram quando o vento permite."
+        "pt": "A tradição de Garganta de Teral cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Garganta de Teral cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "O ofício de Garganta de Teral foi fundado em volta do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Garganta de Teral foi fundado em volta do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101170002",
@@ -125,9 +140,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Garganta de Teral foi fundado em volta do que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Garganta de Teral"
       },
       "description": {
-        "pt": "Um saqueador de penhasco corta cordas de carga para ver quem volta buscar o que caiu.",
-        "en": "Um saqueador de penhasco corta cordas de carga para ver quem volta buscar o que caiu."
+        "pt": "Esta é a borda de Garganta de Teral — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Garganta de Teral — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "Beco, encosta, baixio — a margem de Garganta de Teral é onde a cidade esquece de planejar. É por isso que, aqui, Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Garganta de Teral é onde a cidade esquece de planejar. É por isso que, aqui, Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101170003"
@@ -155,9 +170,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Garganta de Teral é onde a cidade esquece de planejar. É por isso que, aqui, Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Garganta de Teral"
       },
       "description": {
-        "pt": "A garganta se abre em lagoas rasas e espelhos de sal cobertos por névoa.",
-        "en": "A garganta se abre em lagoas rasas e espelhos de sal cobertos por névoa."
+        "pt": "Você caminha pela principal via de Garganta de Teral. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Garganta de Teral. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "Pela estrada de Garganta de Teral passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Garganta de Teral passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101170004",
@@ -187,9 +202,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Garganta de Teral passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Garganta de Teral"
       },
       "description": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "O vestígio de Garganta de Teral não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Garganta de Teral não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "A escavação desta parte de Garganta de Teral revelou, ao terceiro palmo, o que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Garganta de Teral revelou, ao terceiro palmo, o que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101170003",
@@ -218,9 +233,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Garganta de Teral revelou, ao terceiro palmo, o que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Garganta de Teral"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Garganta de Teral à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Garganta de Teral à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Garganta de Teral não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Garganta de Teral não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+        "pt": "A travessa de Garganta de Teral liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
+        "en": "A travessa de Garganta de Teral liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
       },
       "exits": {
         "west": "R010101170007",
@@ -249,9 +264,9 @@
           "terrain": "wind-carved"
         },
         "Lore": {
-          "hint": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Garganta de Teral liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
         }
       }
     }

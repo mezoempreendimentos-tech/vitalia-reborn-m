@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/18",
+    "name": {
+      "pt": "Salinas do Véu",
+      "en": "Salinas do Véu"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "As Salinas do Véu brilham tanto que o olhar precisa reaprender a distância. Os salineiros andam descalços, o sal nos pés não deixa de arder, e o trabalho é o mesmo há gerações — o que muda é a cor da bruma."
+  },
   "zone_path": "01/01/01/18",
   "zone_name": {
     "pt": "Salinas do Véu",
     "en": "Salinas do Véu"
+  },
+  "zone_lore": {
+    "pt": "As Salinas do Véu brilham tanto que o olhar precisa reaprender a distância. Os salineiros andam descalços, o sal nos pés não deixa de arder, e o trabalho é o mesmo há gerações — o que muda é a cor da bruma.",
+    "en": "The Salinas do Véu shine so brightly that the gaze must relearn distance. The salt-workers walk barefoot, the salt on their feet never stops stinging, and the work has been the same for generations — what changes is the color of the haze."
   },
   "rooms": {
     "R010101180001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Salinas do Véu"
       },
       "description": {
-        "pt": "Lagoas rasas refletem um céu que mal se vê; a névoa transforma trabalhadores em sombras de sal.",
-        "en": "Lagoas rasas refletem um céu que mal se vê; a névoa transforma trabalhadores em sombras de sal."
+        "pt": "Você chega à entrada de Salinas do Véu e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Salinas do Véu e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "Cruzar para Salinas do Véu é aceitar uma regra antiga: ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Salinas do Véu é aceitar uma regra antiga: ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101180002",
@@ -30,9 +45,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Salinas do Véu é aceitar uma regra antiga: ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Salinas do Véu"
       },
       "description": {
-        "pt": "Paredes baixas dividem os tanques por idade da água, e cada uma traz um entalhe para uma maré que não chegou ainda.",
-        "en": "Paredes baixas dividem os tanques por idade da água, e cada uma traz um entalhe para uma maré que não chegou ainda."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Salinas do Véu tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Salinas do Véu tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "A pedra mais antiga de Salinas do Véu traz, na base, a anotação mais simples do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Salinas do Véu traz, na base, a anotação mais simples do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101180001",
@@ -62,9 +77,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Salinas do Véu traz, na base, a anotação mais simples do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Salinas do Véu"
       },
       "description": {
-        "pt": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame.",
-        "en": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame."
+        "pt": "Você ouve a batida antes de ver a banca. Salinas do Véu funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Salinas do Véu funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "A labuta diária em Salinas do Véu tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora se relaxa.",
+        "en": "A labuta diária em Salinas do Véu tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora se relaxa."
       },
       "exits": {
         "south": "R010101180002",
@@ -94,9 +109,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Salinas do Véu tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Salinas do Véu"
       },
       "description": {
-        "pt": "A casa de evaporação tem grades de cobre e potes de vidro onde cada lote é provado antes de receber selo.",
-        "en": "A casa de evaporação tem grades de cobre e potes de vidro onde cada lote é provado antes de receber selo."
+        "pt": "A tradição de Salinas do Véu cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Salinas do Véu cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "O ofício de Salinas do Véu foi fundado em volta do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Salinas do Véu foi fundado em volta do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101180002",
@@ -125,9 +140,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Salinas do Véu foi fundado em volta do que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Salinas do Véu"
       },
       "description": {
-        "pt": "Um contrabandista de sal troca rótulos para fazer produto comum parecer colheita de lua nova.",
-        "en": "Um contrabandista de sal troca rótulos para fazer produto comum parecer colheita de lua nova."
+        "pt": "Esta é a borda de Salinas do Véu — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Salinas do Véu — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "Beco, encosta, baixio — a margem de Salinas do Véu é onde a cidade esquece de planejar. É por isso que, aqui, ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Salinas do Véu é onde a cidade esquece de planejar. É por isso que, aqui, ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101180003"
@@ -155,9 +170,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Salinas do Véu é onde a cidade esquece de planejar. É por isso que, aqui, ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Salinas do Véu"
       },
       "description": {
-        "pt": "O cheiro aberto do mar conduz a trilhas de pedra que descem para a Enseada da Vigia.",
-        "en": "O cheiro aberto do mar conduz a trilhas de pedra que descem para a Enseada da Vigia."
+        "pt": "Você caminha pela principal via de Salinas do Véu. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Salinas do Véu. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "Pela estrada de Salinas do Véu passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Salinas do Véu passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101180004",
@@ -187,9 +202,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Salinas do Véu passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Salinas do Véu"
       },
       "description": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "O vestígio de Salinas do Véu não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Salinas do Véu não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "A escavação desta parte de Salinas do Véu revelou, ao terceiro palmo, o que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Salinas do Véu revelou, ao terceiro palmo, o que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101180003",
@@ -218,9 +233,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Salinas do Véu revelou, ao terceiro palmo, o que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Salinas do Véu"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Salinas do Véu à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Salinas do Véu à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Salinas do Véu não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Salinas do Véu não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+        "pt": "A travessa de Salinas do Véu liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "A travessa de Salinas do Véu liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
       },
       "exits": {
         "west": "R010101180007",
@@ -249,9 +264,9 @@
           "terrain": "salt-flat"
         },
         "Lore": {
-          "hint": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Salinas do Véu liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
         }
       }
     }

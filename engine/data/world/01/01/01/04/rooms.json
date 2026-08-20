@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/04",
+    "name": {
+      "pt": "Feira das Sete Amarras",
+      "en": "Feira das Sete Amarras"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "A Feira das Sete Amarras funciona sob toldos remendados que cheiram a cera, cebola e poeira de lã. Não é bonita, mas é exata: cada banca tem dono, cada dono tem dívida, e o que se vende aqui se troca, se negocia ou se esquece — nunca se perde."
+  },
   "zone_path": "01/01/01/04",
   "zone_name": {
     "pt": "Feira das Sete Amarras",
     "en": "Feira das Sete Amarras"
+  },
+  "zone_lore": {
+    "pt": "A Feira das Sete Amarras funciona sob toldos remendados que cheiram a cera, cebola e poeira de lã. Não é bonita, mas é exata: cada banca tem dono, cada dono tem dívida, e o que se vende aqui se troca, se negocia ou se esquece — nunca se perde.",
+    "en": "The Feira das Sete Amarras works under patched awnings that smell of wax, onion, and wool dust. It is not pretty, but it is exact: each stall has an owner, each owner has a debt, and what is sold here is traded, negotiated, or forgotten — never lost."
   },
   "rooms": {
     "R010101040001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Feira das Sete Amarras"
       },
       "description": {
-        "pt": "Sete cordas atravessam a praça de um telhado a outro, sustentando toldos, recados e pequenos acordos que ninguém assina.",
-        "en": "Sete cordas atravessam a praça de um telhado a outro, sustentando toldos, recados e pequenos acordos que ninguém assina."
+        "pt": "Você chega à entrada de Feira das Sete Amarras e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Feira das Sete Amarras e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "Cruzar para Feira das Sete Amarras é aceitar uma regra antiga: a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Feira das Sete Amarras é aceitar uma regra antiga: a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101040002",
@@ -30,9 +45,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Feira das Sete Amarras é aceitar uma regra antiga: a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "A pedra central foi riscada por gerações de mercadores para registrar preços que não cabiam em palavra dada.",
-        "en": "A pedra central foi riscada por gerações de mercadores para registrar preços que não cabiam em palavra dada."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Feira das Sete Amarras tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Feira das Sete Amarras tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "A pedra mais antiga de Feira das Sete Amarras traz, na base, a anotação mais simples do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Feira das Sete Amarras traz, na base, a anotação mais simples do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101040001",
@@ -62,9 +77,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Feira das Sete Amarras traz, na base, a anotação mais simples do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "Fardos de linho recém-lavado secam no varal de uma tecelã que conta fios como quem conta dívidas.",
-        "en": "Fardos de linho recém-lavado secam no varal de uma tecelã que conta fios como quem conta dívidas."
+        "pt": "Você ouve a batida antes de ver a banca. Feira das Sete Amarras funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Feira das Sete Amarras funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "A labuta diária em Feira das Sete Amarras tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes se relaxa.",
+        "en": "A labuta diária em Feira das Sete Amarras tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes se relaxa."
       },
       "exits": {
         "south": "R010101040002",
@@ -94,9 +109,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Feira das Sete Amarras tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "O tear de amostra aceita reparos rápidos; a lançadeira só obedece a mãos que não puxam contra a trama.",
-        "en": "O tear de amostra aceita reparos rápidos; a lançadeira só obedece a mãos que não puxam contra a trama."
+        "pt": "A tradição de Feira das Sete Amarras cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Feira das Sete Amarras cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "O ofício de Feira das Sete Amarras foi fundado em volta do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Feira das Sete Amarras foi fundado em volta do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101040002",
@@ -125,9 +140,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Feira das Sete Amarras foi fundado em volta do que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "Um passador de fichas ronda as bancas procurando quem troque mercadoria por promessas de ganho fácil.",
-        "en": "Um passador de fichas ronda as bancas procurando quem troque mercadoria por promessas de ganho fácil."
+        "pt": "Esta é a borda de Feira das Sete Amarras — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Feira das Sete Amarras — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "Beco, encosta, baixio — a margem de Feira das Sete Amarras é onde a cidade esquece de planejar. É por isso que, aqui, a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Feira das Sete Amarras é onde a cidade esquece de planejar. É por isso que, aqui, a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101040003"
@@ -155,9 +170,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Feira das Sete Amarras é onde a cidade esquece de planejar. É por isso que, aqui, a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "Além dos toldos, a rua baixa acompanha o cheiro de sal e peixe até o cais.",
-        "en": "Além dos toldos, a rua baixa acompanha o cheiro de sal e peixe até o cais."
+        "pt": "Você caminha pela principal via de Feira das Sete Amarras. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Feira das Sete Amarras. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "Pela estrada de Feira das Sete Amarras passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Feira das Sete Amarras passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101040004",
@@ -187,9 +202,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Feira das Sete Amarras passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "O vestígio de Feira das Sete Amarras não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Feira das Sete Amarras não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "A escavação desta parte de Feira das Sete Amarras revelou, ao terceiro palmo, o que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Feira das Sete Amarras revelou, ao terceiro palmo, o que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101040003",
@@ -218,9 +233,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Feira das Sete Amarras revelou, ao terceiro palmo, o que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Feira das Sete Amarras"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Feira das Sete Amarras à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Feira das Sete Amarras à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Feira das Sete Amarras não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Feira das Sete Amarras não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
-        "en": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
+        "pt": "A travessa de Feira das Sete Amarras liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
+        "en": "A travessa de Feira das Sete Amarras liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
       },
       "exits": {
         "west": "R010101040007",
@@ -249,9 +264,9 @@
           "terrain": "market-square"
         },
         "Lore": {
-          "hint": "A sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Feira das Sete Amarras liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a sétima amarra não prende tecido algum: os velhos dizem que ela segura a feira no lugar durante enchentes."
         }
       }
     }

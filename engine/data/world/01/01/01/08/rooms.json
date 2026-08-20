@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/08",
+    "name": {
+      "pt": "Pedreira da Lua Baixa",
+      "en": "Pedreira da Lua Baixa"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "A Pedreira da Lua Baixa é uma cicatriz aberta na encosta, clara como um osso velho. Os cortadores sobem antes do amanheço e descem antes da poeira mudar de cor; quem trabalha aqui aprende a ouvir a pedra antes de tocá-la."
+  },
   "zone_path": "01/01/01/08",
   "zone_name": {
     "pt": "Pedreira da Lua Baixa",
     "en": "Pedreira da Lua Baixa"
+  },
+  "zone_lore": {
+    "pt": "A Pedreira da Lua Baixa é uma cicatriz aberta na encosta, clara como um osso velho. Os cortadores sobem antes do amanheço e descem antes da poeira mudar de cor; quem trabalha aqui aprende a ouvir a pedra antes de tocá-la.",
+    "en": "The Pedreira da Lua Baixa is an open scar on the slope, pale as old bone. The cutters climb before dawn and descend before the dust changes color; whoever works here learns to hear the stone before touching it."
   },
   "rooms": {
     "R010101080001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "A pedreira abre a encosta em degraus, todos pálidos sob o sol, como se a montanha tivesse sido cortada em páginas.",
-        "en": "A pedreira abre a encosta em degraus, todos pálidos sob o sol, como se a montanha tivesse sido cortada em páginas."
+        "pt": "Você chega à entrada de Pedreira da Lua Baixa e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Pedreira da Lua Baixa e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "Cruzar para Pedreira da Lua Baixa é aceitar uma regra antiga: a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Pedreira da Lua Baixa é aceitar uma regra antiga: a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101080002",
@@ -30,9 +45,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Pedreira da Lua Baixa é aceitar uma regra antiga: a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "No paredão principal, um veio em forma de lua foi deixado intacto por ordem de um mestre cuja placa já perdeu as letras.",
-        "en": "No paredão principal, um veio em forma de lua foi deixado intacto por ordem de um mestre cuja placa já perdeu as letras."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Pedreira da Lua Baixa tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Pedreira da Lua Baixa tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "A pedra mais antiga de Pedreira da Lua Baixa traz, na base, a anotação mais simples do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Pedreira da Lua Baixa traz, na base, a anotação mais simples do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101080001",
@@ -62,9 +77,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Pedreira da Lua Baixa traz, na base, a anotação mais simples do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa.",
-        "en": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa."
+        "pt": "Você ouve a batida antes de ver a banca. Pedreira da Lua Baixa funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Pedreira da Lua Baixa funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "A labuta diária em Pedreira da Lua Baixa tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira se relaxa.",
+        "en": "A labuta diária em Pedreira da Lua Baixa tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira se relaxa."
       },
       "exits": {
         "south": "R010101080002",
@@ -94,9 +109,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Pedreira da Lua Baixa tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos.",
-        "en": "Uma mesa de pedreiro mantém cinzéis organizados por som, não por tamanho; os aprendizes aprendem a distinguir ambos."
+        "pt": "A tradição de Pedreira da Lua Baixa cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Pedreira da Lua Baixa cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "O ofício de Pedreira da Lua Baixa foi fundado em volta do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Pedreira da Lua Baixa foi fundado em volta do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101080002",
@@ -125,9 +140,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Pedreira da Lua Baixa foi fundado em volta do que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam.",
-        "en": "Um ladrão de dinamite mexe em cargas antigas sem entender o que os avisos pintados na rocha significam."
+        "pt": "Esta é a borda de Pedreira da Lua Baixa — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Pedreira da Lua Baixa — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "Beco, encosta, baixio — a margem de Pedreira da Lua Baixa é onde a cidade esquece de planejar. É por isso que, aqui, a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Pedreira da Lua Baixa é onde a cidade esquece de planejar. É por isso que, aqui, a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101080003"
@@ -155,9 +170,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Pedreira da Lua Baixa é onde a cidade esquece de planejar. É por isso que, aqui, a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "Uma escada de pedra conduz a passagens mais escuras, de onde sopra o ar de Rask.",
-        "en": "Uma escada de pedra conduz a passagens mais escuras, de onde sopra o ar de Rask."
+        "pt": "Você caminha pela principal via de Pedreira da Lua Baixa. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Pedreira da Lua Baixa. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "Pela estrada de Pedreira da Lua Baixa passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Pedreira da Lua Baixa passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101080004",
@@ -187,9 +202,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Pedreira da Lua Baixa passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "O vestígio de Pedreira da Lua Baixa não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Pedreira da Lua Baixa não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "A escavação desta parte de Pedreira da Lua Baixa revelou, ao terceiro palmo, o que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Pedreira da Lua Baixa revelou, ao terceiro palmo, o que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101080003",
@@ -218,9 +233,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Pedreira da Lua Baixa revelou, ao terceiro palmo, o que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Pedreira da Lua Baixa"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Pedreira da Lua Baixa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Pedreira da Lua Baixa à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Pedreira da Lua Baixa não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Pedreira da Lua Baixa não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+        "pt": "A travessa de Pedreira da Lua Baixa liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A travessa de Pedreira da Lua Baixa liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
       },
       "exits": {
         "west": "R010101080007",
@@ -249,9 +264,9 @@
           "terrain": "limestone-slope"
         },
         "Lore": {
-          "hint": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Pedreira da Lua Baixa liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que a lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
         }
       }
     }

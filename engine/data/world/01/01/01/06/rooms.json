@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/06",
+    "name": {
+      "pt": "Várzea de Salgueiros",
+      "en": "Várzea de Salgueiros"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "A Várzea dos Salgueiros é um lugar onde se caminha com cuidado, porque o chão cede. Os lavradores conhecem cada lomba de memória; visitantes aprendem, na primeira chuva, que aqui confiança é planta, não pressa."
+  },
   "zone_path": "01/01/01/06",
   "zone_name": {
     "pt": "Várzea de Salgueiros",
     "en": "Várzea de Salgueiros"
+  },
+  "zone_lore": {
+    "pt": "A Várzea dos Salgueiros é um lugar onde se caminha com cuidado, porque o chão cede. Os lavradores conhecem cada lomba de memória; visitantes aprendem, na primeira chuva, que aqui confiança é planta, não pressa.",
+    "en": "The Várzea de Salgueiros is a place where one walks carefully, because the ground gives way. The farmers know every mound by heart; visitors learn, in the first rain, that here trust is a plant, not haste."
   },
   "rooms": {
     "R010101060001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Várzea de Salgueiros"
       },
       "description": {
-        "pt": "A terra cede levemente sob as botas e devolve água clara entre os talos; os salgueiros inclinam-se para ouvir o rio.",
-        "en": "A terra cede levemente sob as botas e devolve água clara entre os talos; os salgueiros inclinam-se para ouvir o rio."
+        "pt": "Você chega à entrada de Várzea de Salgueiros e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Várzea de Salgueiros e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "Cruzar para Várzea de Salgueiros é aceitar uma regra antiga: os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Várzea de Salgueiros é aceitar uma regra antiga: os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101060002",
@@ -30,9 +45,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Várzea de Salgueiros é aceitar uma regra antiga: os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Pequenas comportas de madeira repartem a cheia por campos que só existem porque alguém acorda cedo para abri-las.",
-        "en": "Pequenas comportas de madeira repartem a cheia por campos que só existem porque alguém acorda cedo para abri-las."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Várzea de Salgueiros tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Várzea de Salgueiros tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "A pedra mais antiga de Várzea de Salgueiros traz, na base, a anotação mais simples do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Várzea de Salgueiros traz, na base, a anotação mais simples do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101060001",
@@ -62,9 +77,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Várzea de Salgueiros traz, na base, a anotação mais simples do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha.",
-        "en": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha."
+        "pt": "Você ouve a batida antes de ver a banca. Várzea de Salgueiros funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Várzea de Salgueiros funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "A labuta diária em Várzea de Salgueiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento se relaxa.",
+        "en": "A labuta diária em Várzea de Salgueiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento se relaxa."
       },
       "exits": {
         "south": "R010101060002",
@@ -94,9 +109,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Várzea de Salgueiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Um moinho de pedal foi erguido sobre pedra baixa; sua roda trabalha devagar para não arrancar a margem.",
-        "en": "Um moinho de pedal foi erguido sobre pedra baixa; sua roda trabalha devagar para não arrancar a margem."
+        "pt": "A tradição de Várzea de Salgueiros cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Várzea de Salgueiros cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "O ofício de Várzea de Salgueiros foi fundado em volta do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Várzea de Salgueiros foi fundado em volta do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101060002",
@@ -125,9 +140,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Várzea de Salgueiros foi fundado em volta do que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Um cão-lama fareja os cestos de colheita e os passos de quem se afasta da estrada seca.",
-        "en": "Um cão-lama fareja os cestos de colheita e os passos de quem se afasta da estrada seca."
+        "pt": "Esta é a borda de Várzea de Salgueiros — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Várzea de Salgueiros — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "Beco, encosta, baixio — a margem de Várzea de Salgueiros é onde a cidade esquece de planejar. É por isso que, aqui, os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Várzea de Salgueiros é onde a cidade esquece de planejar. É por isso que, aqui, os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101060003"
@@ -155,9 +170,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Várzea de Salgueiros é onde a cidade esquece de planejar. É por isso que, aqui, os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "O terreno sobe junto a uma linha de árvores, onde a água perde espaço para raízes profundas.",
-        "en": "O terreno sobe junto a uma linha de árvores, onde a água perde espaço para raízes profundas."
+        "pt": "Você caminha pela principal via de Várzea de Salgueiros. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Várzea de Salgueiros. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "Pela estrada de Várzea de Salgueiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Várzea de Salgueiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101060004",
@@ -187,9 +202,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Várzea de Salgueiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "O vestígio de Várzea de Salgueiros não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Várzea de Salgueiros não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "A escavação desta parte de Várzea de Salgueiros revelou, ao terceiro palmo, o que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Várzea de Salgueiros revelou, ao terceiro palmo, o que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101060003",
@@ -218,9 +233,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Várzea de Salgueiros revelou, ao terceiro palmo, o que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Várzea de Salgueiros"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Várzea de Salgueiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Várzea de Salgueiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Várzea de Salgueiros não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Várzea de Salgueiros não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+        "pt": "A travessa de Várzea de Salgueiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "A travessa de Várzea de Salgueiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
       },
       "exits": {
         "west": "R010101060007",
@@ -249,9 +264,9 @@
           "terrain": "wet-meadow"
         },
         "Lore": {
-          "hint": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Várzea de Salgueiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
         }
       }
     }

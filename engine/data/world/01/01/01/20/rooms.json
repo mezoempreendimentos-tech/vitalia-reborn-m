@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/20",
+    "name": {
+      "pt": "Observatório de Dhor",
+      "en": "Observatório de Dhor"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "O Observatório de Dhor é construído onde a cidade termina e o céu começa. As cúpulas de cobre foram pensadas para abrir mesmo com neve; os astrônomos dormem pouco e falam menos, porque o que se vê daqui não cabe em conversa."
+  },
   "zone_path": "01/01/01/20",
   "zone_name": {
     "pt": "Observatório de Dhor",
     "en": "Observatório de Dhor"
+  },
+  "zone_lore": {
+    "pt": "O Observatório de Dhor é construído onde a cidade termina e o céu começa. As cúpulas de cobre foram pensadas para abrir mesmo com neve; os astrônomos dormem pouco e falam menos, porque o que se vê daqui não cabe em conversa.",
+    "en": "The Observatório de Dhor is built where the city ends and the sky begins. The copper domes were designed to open even in snow; the astronomers sleep little and speak less, because what is seen from here does not fit into conversation."
   },
   "rooms": {
     "R010101200001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Observatório de Dhor"
       },
       "description": {
-        "pt": "O observatório ocupa um platô onde o ar é fino e as estrelas parecem perto o bastante para exigir explicação.",
-        "en": "O observatório ocupa um platô onde o ar é fino e as estrelas parecem perto o bastante para exigir explicação."
+        "pt": "Você chega à entrada de Observatório de Dhor e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Observatório de Dhor e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "Cruzar para Observatório de Dhor é aceitar uma regra antiga: Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Observatório de Dhor é aceitar uma regra antiga: Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101200002",
@@ -30,9 +45,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Observatório de Dhor é aceitar uma regra antiga: Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Observatório de Dhor"
       },
       "description": {
-        "pt": "Discos de bronze gravados no piso apontam para constelações antigas, inclusive uma que não aparece mais em noite alguma.",
-        "en": "Discos de bronze gravados no piso apontam para constelações antigas, inclusive uma que não aparece mais em noite alguma."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Observatório de Dhor tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Observatório de Dhor tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "A pedra mais antiga de Observatório de Dhor traz, na base, a anotação mais simples do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Observatório de Dhor traz, na base, a anotação mais simples do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101200001",
@@ -62,9 +77,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Observatório de Dhor traz, na base, a anotação mais simples do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Observatório de Dhor"
       },
       "description": {
-        "pt": "Cacos de vidro-estelar são recolhidos das lentes quebradas, separados por cor e pelo modo como seguram a luz.",
-        "en": "Cacos de vidro-estelar são recolhidos das lentes quebradas, separados por cor e pelo modo como seguram a luz."
+        "pt": "Você ouve a batida antes de ver a banca. Observatório de Dhor funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Observatório de Dhor funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "A labuta diária em Observatório de Dhor tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta se relaxa.",
+        "en": "A labuta diária em Observatório de Dhor tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta se relaxa."
       },
       "exits": {
         "south": "R010101200002",
@@ -94,9 +109,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Observatório de Dhor tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Observatório de Dhor"
       },
       "description": {
-        "pt": "A bancada ótica conserva pinças, pó abrasivo e uma lâmpada cuja chama não se inclina com o vento.",
-        "en": "A bancada ótica conserva pinças, pó abrasivo e uma lâmpada cuja chama não se inclina com o vento."
+        "pt": "A tradição de Observatório de Dhor cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Observatório de Dhor cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "O ofício de Observatório de Dhor foi fundado em volta do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Observatório de Dhor foi fundado em volta do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101200002",
@@ -125,9 +140,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Observatório de Dhor foi fundado em volta do que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Observatório de Dhor"
       },
       "description": {
-        "pt": "Um colecionador de órbitas tenta arrancar placas inteiras para vendê-las a quem chama conhecimento de decoração.",
-        "en": "Um colecionador de órbitas tenta arrancar placas inteiras para vendê-las a quem chama conhecimento de decoração."
+        "pt": "Esta é a borda de Observatório de Dhor — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Observatório de Dhor — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "Beco, encosta, baixio — a margem de Observatório de Dhor é onde a cidade esquece de planejar. É por isso que, aqui, Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Observatório de Dhor é onde a cidade esquece de planejar. É por isso que, aqui, Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101200003"
@@ -155,9 +170,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Observatório de Dhor é onde a cidade esquece de planejar. É por isso que, aqui, Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Observatório de Dhor"
       },
       "description": {
-        "pt": "A escada de serviço desce por cinza escura até a borda quente da Cratera de Khar.",
-        "en": "A escada de serviço desce por cinza escura até a borda quente da Cratera de Khar."
+        "pt": "Você caminha pela principal via de Observatório de Dhor. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Observatório de Dhor. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "Pela estrada de Observatório de Dhor passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Observatório de Dhor passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101200004",
@@ -187,9 +202,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Observatório de Dhor passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Observatório de Dhor"
       },
       "description": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "O vestígio de Observatório de Dhor não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Observatório de Dhor não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "A escavação desta parte de Observatório de Dhor revelou, ao terceiro palmo, o que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Observatório de Dhor revelou, ao terceiro palmo, o que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101200003",
@@ -218,9 +233,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Observatório de Dhor revelou, ao terceiro palmo, o que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Observatório de Dhor"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Observatório de Dhor à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Observatório de Dhor à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Observatório de Dhor não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Observatório de Dhor não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
-        "en": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
+        "pt": "A travessa de Observatório de Dhor liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
+        "en": "A travessa de Observatório de Dhor liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
       },
       "exits": {
         "west": "R010101200007",
@@ -249,9 +264,9 @@
           "terrain": "high-stone"
         },
         "Lore": {
-          "hint": "Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Observatório de Dhor liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Dhor calculou a queda de uma estrela e apagou o resultado; desde então, os astrônomos discutem se ele salvou a região ou apenas adiou a pergunta."
         }
       }
     }

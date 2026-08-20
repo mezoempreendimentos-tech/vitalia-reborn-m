@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/15",
+    "name": {
+      "pt": "Ruínas de Orsen",
+      "en": "Ruínas de Orsen"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "As Ruínas de Orsen são o que sobrou de uma cidade que não soube parar de crescer. Os aquedutos ainda conduzem água, o mosaico ainda mostra os peixes, e a cidade vizinha ainda trata o lugar como se o dono pudesse voltar."
+  },
   "zone_path": "01/01/01/15",
   "zone_name": {
     "pt": "Ruínas de Orsen",
     "en": "Ruínas de Orsen"
+  },
+  "zone_lore": {
+    "pt": "As Ruínas de Orsen são o que sobrou de uma cidade que não soube parar de crescer. Os aquedutos ainda conduzem água, o mosaico ainda mostra os peixes, e a cidade vizinha ainda trata o lugar como se o dono pudesse voltar.",
+    "en": "The Ruínas de Orsen are what remains of a city that did not know when to stop growing. The aqueducts still carry water, the mosaic still shows the fish, and the neighboring city still treats the place as if the owner could return."
   },
   "rooms": {
     "R010101150001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Ruínas de Orsen"
       },
       "description": {
-        "pt": "Arcos quebrados atravessam a encosta como costelas; a água ainda escolhe alguns deles para continuar seu caminho.",
-        "en": "Arcos quebrados atravessam a encosta como costelas; a água ainda escolhe alguns deles para continuar seu caminho."
+        "pt": "Você chega à entrada de Ruínas de Orsen e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Ruínas de Orsen e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "Cruzar para Ruínas de Orsen é aceitar uma regra antiga: o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Ruínas de Orsen é aceitar uma regra antiga: o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101150002",
@@ -30,9 +45,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Ruínas de Orsen é aceitar uma regra antiga: o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Ruínas de Orsen"
       },
       "description": {
-        "pt": "Um mosaico de peixes azuis permanece inteiro num trecho onde todo o resto caiu, embora ninguém se lembre de um mar tão perto.",
-        "en": "Um mosaico de peixes azuis permanece inteiro num trecho onde todo o resto caiu, embora ninguém se lembre de um mar tão perto."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Ruínas de Orsen tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Ruínas de Orsen tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "A pedra mais antiga de Ruínas de Orsen traz, na base, a anotação mais simples do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Ruínas de Orsen traz, na base, a anotação mais simples do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101150001",
@@ -62,9 +77,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Ruínas de Orsen traz, na base, a anotação mais simples do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Ruínas de Orsen"
       },
       "description": {
-        "pt": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho.",
-        "en": "Tesselas antigas são retiradas da lama uma a uma, para que a imagem enterrada não seja vendida junto com o entulho."
+        "pt": "Você ouve a batida antes de ver a banca. Ruínas de Orsen funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Ruínas de Orsen funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "A labuta diária em Ruínas de Orsen tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove se relaxa.",
+        "en": "A labuta diária em Ruínas de Orsen tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove se relaxa."
       },
       "exits": {
         "south": "R010101150002",
@@ -94,9 +109,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Ruínas de Orsen tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Ruínas de Orsen"
       },
       "description": {
-        "pt": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado.",
-        "en": "A mesa de restauração tem pincéis, argila de encaixe e um caderno que registra cada pedaço deslocado."
+        "pt": "A tradição de Ruínas de Orsen cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Ruínas de Orsen cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "O ofício de Ruínas de Orsen foi fundado em volta do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Ruínas de Orsen foi fundado em volta do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101150002",
@@ -125,9 +140,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Ruínas de Orsen foi fundado em volta do que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Ruínas de Orsen"
       },
       "description": {
-        "pt": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica.",
-        "en": "Um escavador de túmulos quebra lajes depressa demais e chama o estrondo de autorização histórica."
+        "pt": "Esta é a borda de Ruínas de Orsen — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Ruínas de Orsen — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "Beco, encosta, baixio — a margem de Ruínas de Orsen é onde a cidade esquece de planejar. É por isso que, aqui, o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Ruínas de Orsen é onde a cidade esquece de planejar. É por isso que, aqui, o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101150003"
@@ -155,9 +170,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Ruínas de Orsen é onde a cidade esquece de planejar. É por isso que, aqui, o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Ruínas de Orsen"
       },
       "description": {
-        "pt": "Raízes grossas tomam a estrada onde a mata de Viga Negra começa a engolir o aqueduto.",
-        "en": "Raízes grossas tomam a estrada onde a mata de Viga Negra começa a engolir o aqueduto."
+        "pt": "Você caminha pela principal via de Ruínas de Orsen. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Ruínas de Orsen. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "Pela estrada de Ruínas de Orsen passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Ruínas de Orsen passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101150004",
@@ -187,9 +202,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Ruínas de Orsen passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Ruínas de Orsen"
       },
       "description": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "O vestígio de Ruínas de Orsen não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Ruínas de Orsen não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "A escavação desta parte de Ruínas de Orsen revelou, ao terceiro palmo, o que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Ruínas de Orsen revelou, ao terceiro palmo, o que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101150003",
@@ -218,9 +233,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Ruínas de Orsen revelou, ao terceiro palmo, o que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Ruínas de Orsen"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Ruínas de Orsen à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Ruínas de Orsen à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Ruínas de Orsen não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Ruínas de Orsen não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
-        "en": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
+        "pt": "A travessa de Ruínas de Orsen liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
+        "en": "A travessa de Ruínas de Orsen liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
       },
       "exits": {
         "west": "R010101150007",
@@ -249,9 +264,9 @@
           "terrain": "aqueduct"
         },
         "Lore": {
-          "hint": "O mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Ruínas de Orsen liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que o mosaico mostra sete peixes nadando contra a corrente; só seis têm olho aberto quando chove."
         }
       }
     }

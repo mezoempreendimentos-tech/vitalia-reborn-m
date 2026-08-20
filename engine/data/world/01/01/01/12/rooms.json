@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/12",
+    "name": {
+      "pt": "Passo de Rask",
+      "en": "Passo de Rask"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "O Passo de Rask é o único caminho entre o vale e o que está além do vale. A trilha sobe sem curvas e desce sem aviso; quem passa devagar aprende, quem passa rápido não conta."
+  },
   "zone_path": "01/01/01/12",
   "zone_name": {
     "pt": "Passo de Rask",
     "en": "Passo de Rask"
+  },
+  "zone_lore": {
+    "pt": "O Passo de Rask é o único caminho entre o vale e o que está além do vale. A trilha sobe sem curvas e desce sem aviso; quem passa devagar aprende, quem passa rápido não conta.",
+    "en": "The Passo de Rask is the only path between the valley and what lies beyond the valley. The trail climbs without curves and descends without warning; whoever passes slowly learns, whoever passes quickly does not tell."
   },
   "rooms": {
     "R010101120001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Passo de Rask"
       },
       "description": {
-        "pt": "O caminho de mula recorta a encosta em curvas pequenas; olhar para baixo é ver o vale inteiro fingindo ser quieto.",
-        "en": "O caminho de mula recorta a encosta em curvas pequenas; olhar para baixo é ver o vale inteiro fingindo ser quieto."
+        "pt": "Você chega à entrada de Passo de Rask e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Passo de Rask e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "Cruzar para Passo de Rask é aceitar uma regra antiga: Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Passo de Rask é aceitar uma regra antiga: Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101120002",
@@ -30,9 +45,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Passo de Rask é aceitar uma regra antiga: Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Passo de Rask"
       },
       "description": {
-        "pt": "Montes de pedra empilhada marcam os trechos onde a neve costuma esconder o chão antes de esconder os viajantes.",
-        "en": "Montes de pedra empilhada marcam os trechos onde a neve costuma esconder o chão antes de esconder os viajantes."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Passo de Rask tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Passo de Rask tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "A pedra mais antiga de Passo de Rask traz, na base, a anotação mais simples do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Passo de Rask traz, na base, a anotação mais simples do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101120001",
@@ -62,9 +77,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Passo de Rask traz, na base, a anotação mais simples do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Passo de Rask"
       },
       "description": {
-        "pt": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo.",
-        "en": "Nódulos de cobre afloram em fendas protegidas do vento, arrancados só quando a rocha concede um veio limpo."
+        "pt": "Você ouve a batida antes de ver a banca. Passo de Rask funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Passo de Rask funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "A labuta diária em Passo de Rask tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca se relaxa.",
+        "en": "A labuta diária em Passo de Rask tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca se relaxa."
       },
       "exits": {
         "south": "R010101120002",
@@ -94,9 +109,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Passo de Rask tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Passo de Rask"
       },
       "description": {
-        "pt": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios.",
-        "en": "Uma bigorna de passagem serve a ferraduras e lâminas; o fole é tocado por corda para poupar os dedos frios."
+        "pt": "A tradição de Passo de Rask cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Passo de Rask cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "O ofício de Passo de Rask foi fundado em volta do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Passo de Rask foi fundado em volta do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101120002",
@@ -125,9 +140,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Passo de Rask foi fundado em volta do que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Passo de Rask"
       },
       "description": {
-        "pt": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais.",
-        "en": "Um corvo de carga desce sobre provisões mal amarradas e aprende rápido a voltar por mais."
+        "pt": "Esta é a borda de Passo de Rask — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Passo de Rask — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "Beco, encosta, baixio — a margem de Passo de Rask é onde a cidade esquece de planejar. É por isso que, aqui, Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Passo de Rask é onde a cidade esquece de planejar. É por isso que, aqui, Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101120003"
@@ -155,9 +170,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Passo de Rask é onde a cidade esquece de planejar. É por isso que, aqui, Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Passo de Rask"
       },
       "description": {
-        "pt": "A trilha perde luz ao entrar nas bocas de mina que sustentam a Veia Rubra.",
-        "en": "A trilha perde luz ao entrar nas bocas de mina que sustentam a Veia Rubra."
+        "pt": "Você caminha pela principal via de Passo de Rask. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Passo de Rask. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "Pela estrada de Passo de Rask passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Passo de Rask passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101120004",
@@ -187,9 +202,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Passo de Rask passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Passo de Rask"
       },
       "description": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "O vestígio de Passo de Rask não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Passo de Rask não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "A escavação desta parte de Passo de Rask revelou, ao terceiro palmo, o que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Passo de Rask revelou, ao terceiro palmo, o que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101120003",
@@ -218,9 +233,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Passo de Rask revelou, ao terceiro palmo, o que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Passo de Rask"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Passo de Rask à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Passo de Rask à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Passo de Rask não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Passo de Rask não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
-        "en": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
+        "pt": "A travessa de Passo de Rask liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
+        "en": "A travessa de Passo de Rask liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
       },
       "exits": {
         "west": "R010101120007",
@@ -249,9 +264,9 @@
           "terrain": "scree"
         },
         "Lore": {
-          "hint": "Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Passo de Rask liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que Rask era um guia que nunca aceitou pagamento adiantado; a última marca de pedra foi empilhada por ele de dentro da nevasca."
         }
       }
     }

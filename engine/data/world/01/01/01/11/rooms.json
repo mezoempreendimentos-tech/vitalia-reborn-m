@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/11",
+    "name": {
+      "pt": "Campos de Avelã",
+      "en": "Campos de Avelã"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "Os Campos de Avelã são abertos a perder de vista, e por isso também perigosos. Colhe-se no ritmo do vento; conversa-se no ritmo da foice. A grama alta esconde as pedras antigas, e a cidade confia mais nos animais do que nos mapas."
+  },
   "zone_path": "01/01/01/11",
   "zone_name": {
     "pt": "Campos de Avelã",
     "en": "Campos de Avelã"
+  },
+  "zone_lore": {
+    "pt": "Os Campos de Avelã são abertos a perder de vista, e por isso também perigosos. Colhe-se no ritmo do vento; conversa-se no ritmo da foice. A grama alta esconde as pedras antigas, e a cidade confia mais nos animais do que nos mapas.",
+    "en": "The Campos de Avelã are open to the point of losing sight, and therefore also dangerous. Harvesting follows the rhythm of the wind; conversation follows the rhythm of the sickle. The tall grass hides the old stones, and the city trusts the animals more than the maps."
   },
   "rooms": {
     "R010101110001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Campos de Avelã"
       },
       "description": {
-        "pt": "A pradaria se abre em curvas baixas, pontuada por moitas de avelã e colmeias que parecem pequenas torres de palha.",
-        "en": "A pradaria se abre em curvas baixas, pontuada por moitas de avelã e colmeias que parecem pequenas torres de palha."
+        "pt": "Você chega à entrada de Campos de Avelã e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Campos de Avelã e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "Cruzar para Campos de Avelã é aceitar uma regra antiga: as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Campos de Avelã é aceitar uma regra antiga: as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101110002",
@@ -30,9 +45,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Campos de Avelã é aceitar uma regra antiga: as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Campos de Avelã"
       },
       "description": {
-        "pt": "Uma pedra de divisa traz três nomes de famílias e um quarto nome riscado com tanta força que a letra virou cicatriz.",
-        "en": "Uma pedra de divisa traz três nomes de famílias e um quarto nome riscado com tanta força que a letra virou cicatriz."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Campos de Avelã tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Campos de Avelã tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "A pedra mais antiga de Campos de Avelã traz, na base, a anotação mais simples do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Campos de Avelã traz, na base, a anotação mais simples do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101110001",
@@ -62,9 +77,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Campos de Avelã traz, na base, a anotação mais simples do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Campos de Avelã"
       },
       "description": {
-        "pt": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores.",
-        "en": "Favos pesados são retirados sem destruir o ninho, porque as abelhas de Avelã têm memória longa para maus apicultores."
+        "pt": "Você ouve a batida antes de ver a banca. Campos de Avelã funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Campos de Avelã funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "A labuta diária em Campos de Avelã tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome se relaxa.",
+        "en": "A labuta diária em Campos de Avelã tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome se relaxa."
       },
       "exits": {
         "south": "R010101110002",
@@ -94,9 +109,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Campos de Avelã tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Campos de Avelã"
       },
       "description": {
-        "pt": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos.",
-        "en": "A mesa de extração tem peneiras, cera limpa e um pote de vidro reservado aos enxames novos."
+        "pt": "A tradição de Campos de Avelã cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Campos de Avelã cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "O ofício de Campos de Avelã foi fundado em volta do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Campos de Avelã foi fundado em volta do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101110002",
@@ -125,9 +140,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Campos de Avelã foi fundado em volta do que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Campos de Avelã"
       },
       "description": {
-        "pt": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo.",
-        "en": "Um ladrão de colmeia usa fumaça demais e provoca as abelhas contra todo mundo."
+        "pt": "Esta é a borda de Campos de Avelã — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Campos de Avelã — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "Beco, encosta, baixio — a margem de Campos de Avelã é onde a cidade esquece de planejar. É por isso que, aqui, as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Campos de Avelã é onde a cidade esquece de planejar. É por isso que, aqui, as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101110003"
@@ -155,9 +170,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Campos de Avelã é onde a cidade esquece de planejar. É por isso que, aqui, as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Campos de Avelã"
       },
       "description": {
-        "pt": "A trilha ganha altura, o capim dá lugar a pedra e o Passo de Rask aparece como uma dobra cinzenta ao longe.",
-        "en": "A trilha ganha altura, o capim dá lugar a pedra e o Passo de Rask aparece como uma dobra cinzenta ao longe."
+        "pt": "Você caminha pela principal via de Campos de Avelã. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Campos de Avelã. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "Pela estrada de Campos de Avelã passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Campos de Avelã passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101110004",
@@ -187,9 +202,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Campos de Avelã passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Campos de Avelã"
       },
       "description": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "O vestígio de Campos de Avelã não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Campos de Avelã não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "A escavação desta parte de Campos de Avelã revelou, ao terceiro palmo, o que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Campos de Avelã revelou, ao terceiro palmo, o que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101110003",
@@ -218,9 +233,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Campos de Avelã revelou, ao terceiro palmo, o que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Campos de Avelã"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Campos de Avelã à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Campos de Avelã à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Campos de Avelã não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Campos de Avelã não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
-        "en": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
+        "pt": "A travessa de Campos de Avelã liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
+        "en": "A travessa de Campos de Avelã liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
       },
       "exits": {
         "west": "R010101110007",
@@ -249,9 +264,9 @@
           "terrain": "grassland"
         },
         "Lore": {
-          "hint": "As avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Campos de Avelã liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que as avelãs mais doces crescem junto à pedra riscada, e ninguém diz em voz alta de quem era o quarto nome."
         }
       }
     }

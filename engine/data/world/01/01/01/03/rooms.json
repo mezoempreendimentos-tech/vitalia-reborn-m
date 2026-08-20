@@ -1,8 +1,23 @@
 {
+  "_meta": {
+    "zone": "01/01/01/03",
+    "name": {
+      "pt": "Bairro dos Caldeireiros",
+      "en": "Bairro dos Caldeireiros"
+    },
+    "translator": "Mavis pente fino - persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King - high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "Bairro dos Caldeireiros não é uma rua: é um ouvido. A batida constante dos martelos é, no fim da tarde, a única coisa que não engana. Quem chega pelo Portão do Dique ouve o bairro antes de vê-lo, e aprende, em minutos, a confiar mais no som do que na luz."
+  },
   "zone_path": "01/01/01/03",
   "zone_name": {
     "pt": "Bairro dos Caldeireiros",
     "en": "Bairro dos Caldeireiros"
+  },
+  "zone_lore": {
+    "pt": "Bairro dos Caldeireiros não é uma rua: é um ouvido. A batida constante dos martelos é, no fim da tarde, a única coisa que não engana. Quem chega pelo Portão do Dique ouve o bairro antes de vê-lo, e aprende, em minutos, a confiar mais no som do que na luz.",
+    "en": "Bairro dos Caldeireiros is not a street: it is an ear. The constant beat of the hammers is, by late afternoon, the only thing that does not lie. Whoever arrives through the Portão do Dique hears the district before seeing it, and learns, in minutes, to trust the sound more than the light."
   },
   "rooms": {
     "R010101030001": {
@@ -12,12 +27,12 @@
         "en": "Acesso a Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "A rua é estreita para os carros de carvão e larga demais para os vapores que escapam das chaminés tortas.",
-        "en": "A rua é estreita para os carros de carvão e larga demais para os vapores que escapam das chaminés tortas."
+        "pt": "Você chega à entrada de Bairro dos Caldeireiros e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem.",
+        "en": "Você chega à entrada de Bairro dos Caldeireiros e o ar muda antes da paisagem: o cheiro, a luz, a altura do som. É a primeira pista de que aqui as coisas se decidem antes de se dizerem."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "Cruzar para Bairro dos Caldeireiros é aceitar uma regra antiga: os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar.",
+        "en": "Cruzar para Bairro dos Caldeireiros é aceitar uma regra antiga: os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
       },
       "exits": {
         "east": "R010101030002",
@@ -30,9 +45,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Cruzar para Bairro dos Caldeireiros é aceitar uma regra antiga: os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. O portão não fecha; apenas registra, na sola do calçado, quem decide entrar."
         }
       }
     },
@@ -43,12 +58,12 @@
         "en": "Memória de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "Cada porta tem uma marca de martelo; nenhuma é igual, porque ali o ofício vale mais que o sobrenome.",
-        "en": "Cada porta tem uma marca de martelo; nenhuma é igual, porque ali o ofício vale mais que o sobrenome."
+        "pt": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Bairro dos Caldeireiros tem o peso de um nome que ninguém quer repetir em voz alta.",
+        "en": "Você pisa onde antes pisaram mãos que a cidade ainda lembra. O chão de Bairro dos Caldeireiros tem o peso de um nome que ninguém quer repetir em voz alta."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "A pedra mais antiga de Bairro dos Caldeireiros traz, na base, a anotação mais simples do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Ninguém a decifrou ainda, e ninguém pretende.",
+        "en": "A pedra mais antiga de Bairro dos Caldeireiros traz, na base, a anotação mais simples do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Ninguém a decifrou ainda, e ninguém pretende."
       },
       "exits": {
         "west": "R010101030001",
@@ -62,9 +77,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A pedra mais antiga de Bairro dos Caldeireiros traz, na base, a anotação mais simples do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Ninguém a decifrou ainda, e ninguém pretende."
         }
       }
     },
@@ -75,12 +90,12 @@
         "en": "Trabalho de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "Uma caixa de aparas de cobre espera ser classificada antes que o metal seja devolvido ao fogo.",
-        "en": "Uma caixa de aparas de cobre espera ser classificada antes que o metal seja devolvido ao fogo."
+        "pt": "Você ouve a batida antes de ver a banca. Bairro dos Caldeireiros funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem.",
+        "en": "Você ouve a batida antes de ver a banca. Bairro dos Caldeireiros funciona no ritmo do martelo, da plaina ou da agulha, e o silêncio entre batidas é, ele mesmo, uma ordem."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "A labuta diária em Bairro dos Caldeireiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe se relaxa.",
+        "en": "A labuta diária em Bairro dos Caldeireiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe se relaxa."
       },
       "exits": {
         "south": "R010101030002",
@@ -94,9 +109,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A labuta diária em Bairro dos Caldeireiros tem ritmo próprio: começa antes do sol, termina depois do sol, e o intervalo é o único momento em que a regra os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe se relaxa."
         }
       }
     },
@@ -107,12 +122,12 @@
         "en": "Ofício de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "A forja comunitária tem foles de couro remendado e um torno que range como se lembrasse todos os aprendizes que feriu.",
-        "en": "A forja comunitária tem foles de couro remendado e um torno que range como se lembrasse todos os aprendizes que feriu."
+        "pt": "A tradição de Bairro dos Caldeireiros cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma.",
+        "en": "A tradição de Bairro dos Caldeireiros cabe em uma frase: quem entra como mestre sai como aprendiz. O orgulho, aqui, é trabalho — não diploma."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "O ofício de Bairro dos Caldeireiros foi fundado em volta do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda.",
+        "en": "O ofício de Bairro dos Caldeireiros foi fundado em volta do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
       },
       "exits": {
         "west": "R010101030002",
@@ -125,9 +140,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "O ofício de Bairro dos Caldeireiros foi fundado em volta do que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. Os mestres mais velhos não admitem aprendizes que não saibam, de cor, o que a tradição manda."
         }
       }
     },
@@ -138,12 +153,12 @@
         "en": "Margem de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "No beco das escórias, um saqueador de metal procura peças fáceis e testemunhas distraídas.",
-        "en": "No beco das escórias, um saqueador de metal procura peças fáceis e testemunhas distraídas."
+        "pt": "Esta é a borda de Bairro dos Caldeireiros — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também.",
+        "en": "Esta é a borda de Bairro dos Caldeireiros — onde a cidade afrouxa, e o que sobra é honesto. O cheiro muda, a luz muda, e a regra também."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "Beco, encosta, baixio — a margem de Bairro dos Caldeireiros é onde a cidade esquece de planejar. É por isso que, aqui, os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe com mais frequência do que em qualquer outro ponto.",
+        "en": "Beco, encosta, baixio — a margem de Bairro dos Caldeireiros é onde a cidade esquece de planejar. É por isso que, aqui, os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe com mais frequência do que em qualquer outro ponto."
       },
       "exits": {
         "west": "R010101030003"
@@ -155,9 +170,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Beco, encosta, baixio — a margem de Bairro dos Caldeireiros é onde a cidade esquece de planejar. É por isso que, aqui, os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe com mais frequência do que em qualquer outro ponto."
         }
       }
     },
@@ -168,12 +183,12 @@
         "en": "Estrada de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "O cheiro de carvão cede lugar ao de especiarias: a feira começa depois da última chaminé.",
-        "en": "O cheiro de carvão cede lugar ao de especiarias: a feira começa depois da última chaminé."
+        "pt": "Você caminha pela principal via de Bairro dos Caldeireiros. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais.",
+        "en": "Você caminha pela principal via de Bairro dos Caldeireiros. Os veículos passam em fila, e os pedestres cedem, sem raiva, ao peso de quem trabalha mais."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "Pela estrada de Bairro dos Caldeireiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve.",
+        "en": "Pela estrada de Bairro dos Caldeireiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
       },
       "exits": {
         "south": "R010101030004",
@@ -187,9 +202,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "Pela estrada de Bairro dos Caldeireiros passam caravanas, mensageiros e gente que foge. A estrada não distingue; ela só registra, e às vezes, de noite, devolve."
         }
       }
     },
@@ -200,12 +215,12 @@
         "en": "Vestígio de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "O vestígio de Bairro dos Caldeireiros não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece.",
+        "en": "O vestígio de Bairro dos Caldeireiros não é bonito nem instrutivo — é insistente. Ele te obriga a olhar mais devagar, e a cidade inteira agradece."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "A escavação desta parte de Bairro dos Caldeireiros revelou, ao terceiro palmo, o que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. A Câmara mandou tapar, e a cidade entendeu.",
+        "en": "A escavação desta parte de Bairro dos Caldeireiros revelou, ao terceiro palmo, o que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. A Câmara mandou tapar, e a cidade entendeu."
       },
       "exits": {
         "south": "R010101030003",
@@ -218,9 +233,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A escavação desta parte de Bairro dos Caldeireiros revelou, ao terceiro palmo, o que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe. A Câmara mandou tapar, e a cidade entendeu."
         }
       }
     },
@@ -231,12 +246,12 @@
         "en": "Travessa de Bairro dos Caldeireiros"
       },
       "description": {
-        "pt": "Uma passagem menor liga o trabalho de Bairro dos Caldeireiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção.",
-        "en": "Uma passagem menor liga o trabalho de Bairro dos Caldeireiros à estrada principal. As marcas nas pedras e na madeira não são indicação de atalho: são registro de quem aprendeu, a custo, onde a região cobra atenção."
+        "pt": "A travessa de Bairro dos Caldeireiros não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou.",
+        "en": "A travessa de Bairro dos Caldeireiros não tem saída marcada; tem, no máximo, uma direção. Quem entra escolhe, em três passos, se quer descobrir o que a cidade ainda não contou."
       },
       "lore": {
-        "pt": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
-        "en": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
+        "pt": "A travessa de Bairro dos Caldeireiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
+        "en": "A travessa de Bairro dos Caldeireiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
       },
       "exits": {
         "west": "R010101030007",
@@ -249,9 +264,9 @@
           "terrain": "workshop"
         },
         "Lore": {
-          "hint": "Os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe.",
           "region": "Marca de Sarn",
-          "continent": "Thariel"
+          "continent": "Thariel",
+          "hint": "A travessa de Bairro dos Caldeireiros liga o que a cidade separou de propósito. Quem passa por aqui aprende, em dois passos, que os caldeireiros afirmam que o cobre de Sarn canta uma nota mais grave nas noites em que o rio sobe."
         }
       }
     }
