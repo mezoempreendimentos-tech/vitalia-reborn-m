@@ -1086,64 +1086,6 @@ class PlayerSession:
         from engines.hecate.mana import init_mana
         init_mana(self._tag_store, self.entity_id, max_mp=100, base_regen=2)
         heritage_mod.init_identity(self._tag_store, self.entity_id)
-        # Dá uma faca e uma receita de torta de presente (debug/test)
-        if self._object_loader is not None:
-            inv_mod.Inventory.add_item(
-                self._tag_store, self.entity_id, "O010101010001", 1,
-                is_stackable=False, target_container=None,
-                object_loader=self._object_loader,
-            )
-            inv_mod.Inventory.add_item(
-                self._tag_store, self.entity_id, "O010101010006", 1,
-                is_stackable=False, target_container=None,
-                object_loader=self._object_loader,
-            )
-
-        # MODO DEV: kit completo de craft (opt-in via YGGDRASIL_DEV=1)
-        if os.environ.get("YGGDRASIL_DEV") == "1" and self._object_loader is not None:
-            self._grant_dev_kit()
-
-    def _grant_dev_kit(self) -> None:
-        """Concede o kit completo de craft pra teste manual interativo.
-
-        Ativado por env var YGGDRASIL_DEV=1. NÃO usar em produção.
-        Da: skill cook 50, panela, materials comuns e élficos, recipes conhecidas,
-        e aumenta o body_slots pra 30 pra ter espaço pros testes.
-        """
-        log.warning("YGGDRASIL_DEV=1 ativo: concedendo kit completo a %s", self.entity_id)
-        # Aumenta body_slots pra 30 (default 10 não cabe o kit + torta criada)
-        inv_data = inv_mod.Inventory._inv(self._tag_store, self.entity_id)
-        if inv_data is not None:
-            inv_data["body_slots"] = 30
-            inv_mod.Inventory._save(self._tag_store, self.entity_id, inv_data)
-        # Sobe skill cook e gather (pra teste completo)
-        skills_mod.add_xp(self._tag_store, self.entity_id, "cook", 10000)
-        skills_mod.add_xp(self._tag_store, self.entity_id, "gather", 10000)
-        # Inventário dev: panela, materials comuns, materials élficos, pergaminhos
-        dev_items = [
-            ("O010101010003", 1),   # panela
-            ("A010101010010", 5),   # farinha
-            ("A010101010008", 3),   # tangerina
-            ("A010101010009", 3),   # morango
-            ("A010101010014", 3),   # farinha élfica (q2)
-            ("A010101010012", 3),   # tangerina élfica (q3)
-            ("A010101010013", 3),   # morango élfico (q3)
-            ("O010101010006", 1),   # pergaminho torta comum (já tem 1, soma)
-        ]
-        for vnum, qty in dev_items:
-            is_stackable = vnum.startswith("A")  # materials stackable
-            inv_mod.Inventory.add_item(
-                self._tag_store, self.entity_id, vnum, qty,
-                is_stackable=is_stackable, target_container=None,
-                object_loader=self._object_loader,
-            )
-        # Aprende recipes direto (pula o study)
-        for recipe_vnum in ("E010101010001", "E010101010002"):
-            try:
-                skills_mod.learn_recipe(self._tag_store, self.entity_id, recipe_vnum)
-            except Exception as e:
-                log.debug("learn_recipe falhou pra %s: %s", recipe_vnum, e)
-
     def t(self, key: str, **kwargs: Any) -> str:
         """Busca template i18n, aplica substituição de placeholders e cores.
 

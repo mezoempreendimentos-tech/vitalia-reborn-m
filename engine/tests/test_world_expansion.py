@@ -863,6 +863,74 @@ class WorldExpansionTests(unittest.TestCase):
         asyncio.run(cast())
         self.assertLess(int(tags.get(hostile, "component.Health.hp")), 30)
         self.assertEqual(30, int(tags.get(caster, "component.Health.hp")))
+        self.assertEqual(hostile, component.get(tags, caster, "Combat").get("target_id"))
+        self.assertEqual(caster, component.get(tags, hostile, "Combat").get("target_id"))
+
+    def test_morte_de_espectro_materializa_cadaver_com_loot_de_esfolamento(self) -> None:
+        from yggdrasil.mob_spawn import spawn_mob
+
+        tags, bus = TagStore(), EventBus()
+        data_root = ENGINE_ROOT / "data"
+        specter = spawn_mob(
+            tags,
+            MobLoader(data_root).get("M010101010001") or {},
+            room="R010101010003",
+            tick=7,
+        )
+        self.assertIsNotNone(specter)
+        self.assertTrue(any(
+            item["vnum"] == "A010101010007"
+            for item in inv_mod.Inventory.get_items(tags, str(specter))
+        ))
+        izanami = Izanami({}, bus, tags)
+
+        async def die() -> None:
+            await izanami._on_death({
+                "type": "death",
+                "target": str(specter),
+                "tick": 8,
+                "payload": {"entity": str(specter), "killer": "PTEST_MAGE"},
+            })
+
+        asyncio.run(die())
+        corpse_id = get_corpse_for(tags, str(specter))
+        self.assertIsNotNone(corpse_id)
+        corpse = corpse_metadata(tags, str(corpse_id))
+        self.assertEqual("R010101010003", corpse["room"])
+        self.assertEqual("R010101010003", position_mod.get_position(tags, str(corpse_id)))
+        possessions = json.loads(corpse["possessions"])
+        carried = json.loads(possessions["inventory"]["items"])
+        self.assertTrue(any(item["vnum"] == "A010101010007" for item in carried))
+        self.assertTrue((MobLoader(data_root).get("M010101010001") or {})["gather_on_corpse"]["enabled"])
+
+    def test_esfolar_espectro_premia_o_loot_declarado_no_cadaver(self) -> None:
+        from engines.angra.gather import try_skin
+        from yggdrasil.character import init_character
+        from yggdrasil.skills import init_skills
+
+        tags, player = TagStore(), "PTEST_SKINNER"
+        data_root = ENGINE_ROOT / "data"
+        object_loader = ObjectLoader(data_root)
+        init_character(tags, player)
+        init_skills(tags, player)
+        skills = component.get(tags, player, "Skills")
+        self.assertIsNotNone(skills)
+        skills.tags["skin"] = 1
+        component.attach(tags, player, skills)
+        inv_mod.Inventory.init(tags, player)
+        self.assertTrue(inv_mod.Inventory.add_item(
+            tags, player, "O010101010001", is_stackable=False, object_loader=object_loader,
+        ))
+
+        result = try_skin(
+            tags, player, "M010101010001",
+            mob_loader=MobLoader(data_root), material_loader=MaterialLoader(data_root),
+            object_loader=object_loader, skill_check_fn=lambda _level: ("success", 100),
+            xp_per_success=2, xp_per_critical=4, xp_per_narrow=1, current_tick=5,
+        )
+
+        self.assertTrue(result["ok"])
+        self.assertEqual([{"vnum": "A010101010007", "qty": 1}], result["yields"])
 
     def test_hecate_resolve_blueprint_para_entidade_runtime_viva(self) -> None:
         tags, bus = TagStore(), EventBus()
@@ -1397,6 +1465,32 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertTrue(any(item["vnum"] == "O010101010009" for item in caravan_items))
         self.assertEqual(1, len(broadcasts))
         self.assertEqual("R01010101", broadcasts[0]["payload"]["zone"])
+
+    def test_limbo_deixa_apenas_poco_e_itens_de_teste_soltos_na_sala_inicial(self) -> None:
+        from yggdrasil.server import _seed_ground_items
+
+        data_root = ENGINE_ROOT / "data"
+        limbo_zone = json.loads((data_root / "world/01/01/01/01/zone.json").read_text(encoding="utf-8"))
+        initial_room = "R010101010001"
+        nodes_here = {
+            entry["vnum"] for entry in limbo_zone["spawn"]
+            if entry["type"] == "node" and initial_room in entry["rooms"]
+        }
+        objects_here = {
+            entry["vnum"] for entry in limbo_zone["spawn"]
+            if entry["type"] == "object" and initial_room in entry["rooms"]
+        }
+        self.assertIn("N010101010001", nodes_here)
+        self.assertNotIn("N010101010003", nodes_here)
+        self.assertEqual({"O010101010001", "O010101010006"}, objects_here)
+
+        tags = TagStore()
+        manifest = ZoneManifest.load_all(data_root)
+        seeded = _seed_ground_items(manifest, ObjectLoader(data_root), tags)
+        inventory = inv_mod.Inventory._inv(tags, f"GROUND::{initial_room}") or {}
+        self.assertEqual(2, seeded)
+        self.assertEqual({"O010101010001", "O010101010006"}, {item["vnum"] for item in inventory["items"]})
+        self.assertEqual(0, _seed_ground_items(manifest, ObjectLoader(data_root), tags))
 
 
 if __name__ == "__main__":

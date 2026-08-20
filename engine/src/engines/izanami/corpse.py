@@ -77,6 +77,11 @@ def create_corpse(
             },
         ),
     )
+    # O componente Corpse é a fonte canônica para saque; Position torna o
+    # corpo também uma entidade física comum para consumidores de sala, mapas
+    # e futuras interações, evitando que ele exista apenas como metadado.
+    from yggdrasil import position as position_mod
+    position_mod.set_position(tag_store, corpse_id, room, tick=tick)
     return corpse_id
 
 

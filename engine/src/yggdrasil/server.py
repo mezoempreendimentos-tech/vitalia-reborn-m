@@ -70,6 +70,35 @@ def _spawn_all_mobs(manifest, mob_loader, tag_store, tick=0):
     return total
 
 
+def _seed_ground_items(manifest, object_loader, tag_store) -> int:
+    """Materializa objetos declarados no chão uma só vez por mundo iniciado."""
+    from yggdrasil.inventory import Inventory
+
+    total = 0
+    for spawn in manifest.all_spawns():
+        if spawn.type != "object":
+            continue
+        for room_vnum in spawn.rooms:
+            ground_id = f"GROUND::{room_vnum}"
+            if Inventory._inv(tag_store, ground_id) is None:
+                Inventory.init(tag_store, ground_id, body_slots=1000, body_weight=100000.0)
+            inventory = Inventory._inv(tag_store, ground_id) or {}
+            current = sum(
+                int(item.get("qty", 0) or 0)
+                for item in inventory.get("items", [])
+                if str(item.get("vnum", "")) == spawn.vnum
+            )
+            missing = max(0, int(spawn.qty) - current)
+            if missing <= 0:
+                continue
+            if Inventory.add_item(
+                tag_store, ground_id, spawn.vnum, missing,
+                is_stackable=False, object_loader=object_loader,
+            ):
+                total += missing
+    return total
+
+
 def _describe_target(session, room_vnum, query):
     """Re-export de commands._helpers.describe_target para compat com tests/."""
     try:
@@ -159,6 +188,8 @@ async def run(tick_interval: float | None = None) -> None:
     # Spawn inicial: percorre TODAS as rooms com mob no manifesto.
     total_spawned = _spawn_all_mobs(manifest, mob_loader, tag_store, tick=0)
     log.info("Spawn inicial: %d mob(s) instanciado(s)", total_spawned)
+    total_ground_items = _seed_ground_items(manifest, object_loader, tag_store)
+    log.info("Spawn inicial: %d objeto(s) solto(s)", total_ground_items)
 
     # Oficinas declarativas: cada blueprint artesão aponta serviços de sua fala;
     # o motor urbano só recebe receitas e cadência já registradas nos catálogos.

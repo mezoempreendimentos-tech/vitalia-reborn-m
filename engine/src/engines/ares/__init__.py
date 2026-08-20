@@ -165,8 +165,8 @@ class Ares:
             }
 
         Comportamento por effect_kind:
-            - "damage": rola dice, aplica no target via set_hp, emite damage event.
-              Se target morre, emite death. NÃO entra em combate sozinho.
+            - "damage": inicia combate bilateral, rola dice, aplica no target via
+              set_hp e emite damage event. Se target morre, emite death.
             - "debuff": anexa SpellEffect no target (DoT vive lá, Hécate on_tick tick-down).
             - "buff": anexa SpellEffect no caster (placeholder p/ v0.3+ reflection).
             - "heal" (slice 5+ opcional): soma HP ao caster.
@@ -201,6 +201,7 @@ class Ares:
 
         if effect_kind == "damage":
             for resolved_target in filter(None, target_ids):
+                await self._begin_hostile_spell_combat(caster_id, resolved_target, tick)
                 await self._apply_spell_damage(
                     caster_id, resolved_target, effect, spell_key, tick, save,
                 )
@@ -237,6 +238,38 @@ class Ares:
             self._apply_spell_heal(caster_id, effect, tick)
         else:
             log.debug("spell_cast effect_kind desconhecido: %r", effect_kind)
+
+    async def _begin_hostile_spell_combat(
+        self, caster_id: str, target_id: str, tick: int,
+    ) -> None:
+        """Entra na dança de Ares antes de resolver dano mágico hostil.
+
+        O dano inicial do feitiço ainda acontece no mesmo evento. O componente
+        Combat bilateral garante que, se ambos sobreviverem, o alvo tenha uma
+        ação no próximo pulso em vez de permanecer passivo indefinidamente.
+        """
+        from .pulse import enter_combat
+
+        if caster_id == target_id:
+            return
+        if not component.has(self._tag_store, caster_id, "Health"):
+            return
+        if not component.has(self._tag_store, target_id, "Health"):
+            return
+        target_health = component.get(self._tag_store, target_id, "Health")
+        if target_health is None or int(target_health.get("hp", 0)) <= 0:
+            return
+        if not enter_combat(self._tag_store, caster_id, target_id, tick):
+            return
+        await self._bus.emit({
+            "type": "combat_start",
+            "source": self.name,
+            "target": target_id,
+            "tick": tick,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "priority": "normal",
+            "payload": {"attacker": caster_id, "defender": target_id, "via": "spell"},
+        })
 
     async def _apply_spell_damage(
         self,
@@ -319,6 +352,11 @@ class Ares:
                     },
                 })
         if new_hp <= 0:
+            # Mortes diretas por magia não passam pelo combat_pulse. Encerrar
+            # ambos os componentes aqui impede um alvo morto de retaliar no
+            # próximo tick enquanto Izanami materializa o cadáver.
+            from .pulse import leave_combat
+            leave_combat(self._tag_store, caster_id)
             await self._bus.emit({
                 "type": "death",
                 "source": self.name,

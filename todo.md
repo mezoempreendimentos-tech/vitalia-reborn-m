@@ -230,3 +230,8 @@
 - [x] Criar uma caravana de contrabando de cidades externas, com chegada materializada e broadcast a todos na zona.
 - [x] Cobrir por motor stamina, mobs, itens, alvos ordinais, travessias, rota do Limbo e caravana com regressões, smoke, tipos, build, checkpoint e sincronização.
 - [x] Fixar cidadãos de serviço nos postos por padrão e garantir que a entrada em sala não clone NPCs únicos.
+- [x] Fazer agressão mágica iniciar combate bilateral para que mobs hostis reajam e ataquem o conjurador.
+- [x] Corrigir a criação e apresentação de cadáveres após morte, preservando o saque no chão da sala.
+- [x] Retirar o kit automático de desenvolvimento e deixar apenas pergaminho e faca soltos na primeira sala do Limbo, sem forno.
+- [x] Declarar loot de esfolamento para o espectro, integrado à habilidade de skin e ao cadáver correspondente.
+- [x] Cobrir as correções com regressões, smoke multiplayer, tipos, build, checkpoint e sincronização.

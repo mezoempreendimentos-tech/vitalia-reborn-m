@@ -29,6 +29,17 @@
 | `1.6.0-artisan-logistics-orders` | 2026-08-19 | `a registrar` | Reposição rastreável por compra e caravana, produção contínua e encomendas persistentes de ofício. |
 | `1.7.0-combat-corpse-dev-observability` | 2026-08-19 | `a registrar` | Dano mágico em entidades runtime, cadáveres saqueáveis, Limbo de desenvolvimento e qualidade visível de Angra. |
 | `1.8.0-movement-items-limbo-trade` | 2026-08-19 | `a registrar` | Stamina, travessias declarativas, itens físicos, seleção ordinal, rota econômica do Limbo e caravana zonal. |
+| `1.8.1-reciprocal-combat-corpse-limbo` | 2026-08-19 | `a registrar` | Magia hostil inicia combate bilateral, mobs deixam cadáveres consistentes e o Limbo passa a expor itens de teste no chão. |
+
+## `1.8.1-reciprocal-combat-corpse-limbo` — reação recíproca, corpos visíveis e Limbo limpo
+
+**Conjurar contra uma criatura hostil passa a iniciar uma luta de verdade.** Ao receber dano mágico, Ares vincula atacante e defensor ao estado de combate bilateral. O pulso de combate passa, portanto, a dar ao alvo hostil uma oportunidade regular de retaliar, em vez de permitir dano mágico seguro sem resposta.
+
+**Mobs mortos deixam cadáveres físicos na sala.** Izanami classifica entidades com componente `Mob` como criaturas, mesmo quando carregam componentes de personagem por outros sistemas. O cadáver conserva o inventário runtime, recebe posição na sala da morte e pode ser encontrado por `olhar` e saqueado pelos comandos já existentes. O inventário inicial de criaturas não artesãs deixou de ser reinicializado durante o spawn, preservando também o loot declarado.
+
+**O Limbo deixa de entregar um kit automático.** Em desenvolvimento, a personagem continua surgindo no Limbo, mas pergaminho e faca agora são objetos soltos e idempotentes na primeira sala. A sala inicial mantém somente o poço; o forno pertence ao ambiente do padeiro. O espectro de sombra carrega material de sombra no cadáver e declara uma ação `skin`: com uma faca e a perícia correspondente, `esfolar espectro` transfere o yield configurado ao inventário do jogador.
+
+**Validação.** A suíte do núcleo aprovou **55 regressões Python**, incluindo combate mágico bilateral, cadáveres de mob, itens soltos do Limbo e esfolamento funcional. O smoke multiplayer aprovou com duas identidades concorrentes. A aplicação web aprovou **18 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `1.8.0-movement-items-limbo-trade` — deslocamento contido, objetos físicos e comércio do Limbo
 
