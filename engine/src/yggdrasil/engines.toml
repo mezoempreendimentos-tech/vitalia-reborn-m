@@ -139,7 +139,17 @@ daily_cap_global = 200
 enabled = true
 critical = false
 on_failure = "log"
-listen_to = ["death", "spell_cast"]
+listen_to = [
+  "death",
+  "spell_cast",
+  "gather_success",
+  "item_used",
+  "citadel_project_completed",
+]
+
+[engines.kali.config]
+max_mutations = 16
+stacking = "replace"
 
 [engines.citadel]
 enabled = true
