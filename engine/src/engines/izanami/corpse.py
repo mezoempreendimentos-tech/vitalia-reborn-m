@@ -96,12 +96,16 @@ def get_corpse_for(tag_store: TagStore, entity_id: str) -> str | None:
 
 def get_corpse_in_room(tag_store: TagStore, room: str) -> list[str]:
     """Retorna IDs de todos os cadáveres ativos em uma sala."""
+    from yggdrasil import position as position_mod
     out: list[str] = []
     for entity_id in tag_store.entities():
         corpse = component.get(tag_store, entity_id, "Corpse")
         if corpse is None:
             continue
-        if corpse.get("room") == room:
+        # Position é a representação espacial canônica. Mantemos o campo
+        # Corpse.room como compatibilidade e fallback para cadáveres legados.
+        corpse_room = position_mod.get_position(tag_store, entity_id) or corpse.get("room")
+        if corpse_room == room:
             out.append(entity_id)
     return out
 

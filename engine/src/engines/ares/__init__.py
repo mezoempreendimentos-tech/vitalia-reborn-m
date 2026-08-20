@@ -357,6 +357,7 @@ class Ares:
             # próximo tick enquanto Izanami materializa o cadáver.
             from .pulse import leave_combat
             leave_combat(self._tag_store, caster_id)
+            from yggdrasil import position as position_mod
             await self._bus.emit({
                 "type": "death",
                 "source": self.name,
@@ -364,7 +365,7 @@ class Ares:
                 "tick": tick,
                 "timestamp": now_iso,
                 "priority": "high",
-                "payload": {"entity": target_id, "killer": caster_id, "via": "spell"},
+                "payload": {"entity": target_id, "killer": caster_id, "via": "spell", "death_room": position_mod.get_position(self._tag_store, target_id) or ""},
             })
 
     def _attach_spell_effect(

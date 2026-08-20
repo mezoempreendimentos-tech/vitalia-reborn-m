@@ -107,7 +107,9 @@ class Izanami:
         extract_soul(self._tag_store, entity_id, tick)
 
         from yggdrasil import position as position_mod
-        death_room = position_mod.get_position(self._tag_store, entity_id)
+        death_room = str(payload.get("death_room") or payload.get("room") or "")
+        if not death_room:
+            death_room = position_mod.get_position(self._tag_store, entity_id)
         if not death_room and killer_id:
             death_room = position_mod.get_position(self._tag_store, killer_id)
         death_room = death_room or "R010101010001"

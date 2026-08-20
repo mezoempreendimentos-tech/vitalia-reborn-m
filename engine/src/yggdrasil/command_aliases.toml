@@ -24,7 +24,11 @@ flee = ["fugir", "foge", "correr", "corre", "escapar", "escapa", "run", "retreat
 # surrender/render — se rende (encerra combate sem dano adicional)
 surrender = ["render", "rende", "rendição", "rendicao", "surrender", "desistir", "desiste"]
 # gather/coletar — extrai material de node
-gather = ["coletar", "coleta", "colhe", "colher", "pegar", "pega", "recolher", "recolhe", "gather"]
+gather = ["coletar", "coleta", "colhe", "colher", "recolher", "recolhe", "gather"]
+# get/pegar — transfere item físico do chão para o inventário
+get = ["pegar", "pega", "agarrar", "apanhar", "get", "take"]
+# drop/largar — transfere item do inventário para o chão
+drop = ["largar", "soltar", "drop", "abandonar", "abandona"]
 # skin/esfolar — extrai material de mob morto
 skin = ["esfolar", "esfola", "descascar", "descascas", "despele", "despela", "skin", "skinning"]
 # craft/forjar/cozinhar — entra em modo forja (stateful)

@@ -107,6 +107,28 @@ def _describe_target(session, room_vnum: str, query: str):
                 "kind": bp.get("kind", ""),
                 "resource": bp.get("resource", ""),
             }
+    # Cadáveres são entidades físicas na sala. Aceita "cadáver", o nome da
+    # criatura morta e o identificador C<R...>-<sequência> exibido por olhar.
+    from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+    ordinal, needle = parse_ordinal(query)
+    needle = needle.casefold()
+    corpse_matches: list[dict[str, Any]] = []
+    for corpse_id in get_corpse_in_room(session._tag_store, room_vnum):
+        corpse = corpse_metadata(session._tag_store, corpse_id) or {}
+        fallen = str(corpse.get("of", "criatura"))
+        mob = component_mod.get(session._tag_store, fallen, "Mob")
+        fallen_vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
+        fallen_name = session._mob_display_name(fallen_vnum)
+        aliases = [corpse_id, "cadáver", "cadaver", f"cadáver de {fallen_name}", f"cadaver de {fallen_name}", fallen_name]
+        if any(needle == value.casefold() or needle in value.casefold() for value in aliases if value):
+            corpse_matches.append({
+                "type": "corpse", "vnum": corpse_id,
+                "name": {"pt": fallen_name, "en": fallen_name},
+                "description": {"pt": f"Os restos de {fallen_name} repousam aqui."},
+                "corpse": corpse,
+            })
+    if len(corpse_matches) >= ordinal:
+        return corpse_matches[ordinal - 1]
     # Inventário: mob/node não acharam, tenta no inv do player
     found = _find_inventory_item(session, query)
     if found is not None:
@@ -238,6 +260,15 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                 await session.write_line(f"Qualidade: {quality.get('label', quality.get('key', 'Comum'))} · bônus ×{quality.get('multiplier', 1)}")
                 if quality.get("creator_name"):
                     await session.write_line(f"Criador: {quality['creator_name']}")
+        elif target["type"] == "corpse":
+            corpse_id = target.get("vnum", "")
+            corpse = target.get("corpse", {})
+            await session.write_line(f"Cadáver de {tname} [{corpse_id}]")
+            await session.write_line(tdesc or "Restos mortais aguardam ser vasculhados.")
+            if corpse.get("looted"):
+                await session.write_line("O cadáver já foi completamente saqueado.")
+            else:
+                await session.write_line(f"Use 'saquear {corpse_id}' para vasculhá-lo.")
         else:
             await session.write_line(session.t("examine.node_header", name=tname))
             await session.write_line(session.t("examine.node_body", description=tdesc))
@@ -249,6 +280,10 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         if tflavor:
             await session.write_line(session.t("examine.flavor", flavor=tflavor))
 
-    registry.register("look", cmd_look, aliases=["look"], domain="info")
-    registry.register("examine", cmd_examine, aliases=["examine"], domain="info")
+    registry.register("look", cmd_look, aliases=["look", "olhar", "olha", "l"], domain="info")
+    registry.register(
+        "examine", cmd_examine,
+        aliases=["examine", "examinar", "exam", "exa", "observar", "observa", "inspecionar", "inspeciona", "ver", "x", "check", "ck"],
+        domain="info",
+    )
 
