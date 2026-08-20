@@ -63,7 +63,7 @@
   },
   "artisan_workshop_state": {
     "M010101020014:apothecary_counter:O010101020010": {
-      "last_production_cycle": 443
+      "last_production_cycle": 448
     },
     "M010101020030:forge_counter:O010101020009": {
       "last_production_cycle": 441
@@ -500,13 +500,13 @@
   },
   "city_id": "omphalia",
   "civic_routines": {
-    "cycle": 443,
+    "cycle": 480,
     "guild": "Maela Ferralta: distribuição de encomendas e aprendizes.",
     "last_response": "",
     "market": "Orsino das Balanças: revisão de escassez e rotas de carga.",
-    "patrol": "Capitão Varo: Doca das Amarras → Portão do Eixo"
+    "patrol": "Capitão Varo: Portão do Eixo → Muralha Norte"
   },
-  "cycle": 443,
+  "cycle": 480,
   "defense": {
     "garrison": 48,
     "horde_units": 12,
@@ -535,36 +535,36 @@
       "service": "forja_comunal"
     }
   },
-  "last_processed_at": 1787179224,
-  "last_world_tick": 35826,
+  "last_processed_at": 1787187056,
+  "last_world_tick": 38436,
   "leaders": {
     "guard": {
       "institution": "guarda",
       "legitimacy": 42,
       "name": "Capitão Varo",
       "npc_vnum": "M010101020006",
-      "term_until": 480
+      "term_until": 576
     },
     "guild": {
       "institution": "guildas",
       "legitimacy": 55,
       "name": "Maela Ferralta",
       "npc_vnum": "M010101020005",
-      "term_until": 480
+      "term_until": 576
     },
     "market": {
       "institution": "mercado",
       "legitimacy": 100,
       "name": "Orsino das Balanças",
       "npc_vnum": "M010101020004",
-      "term_until": 480
+      "term_until": 576
     },
     "mayor": {
       "institution": "prefeitura",
       "legitimacy": 45,
       "name": "Livia Marro",
       "npc_vnum": "M010101020003",
-      "term_until": 480
+      "term_until": 576
     }
   },
   "market": {
@@ -574,10 +574,10 @@
       "grain": 2.6,
       "leather": 1.77,
       "metal": 2.6,
-      "reagent": 1.4,
-      "wood": 2.01
+      "reagent": 1.46,
+      "wood": 2.03
     },
-    "scarcity": 2.07
+    "scarcity": 2.08
   },
   "name": "Valedouro",
   "policy": {
@@ -646,484 +646,484 @@
   },
   "recent_events": [
     {
-      "at": 1787178697,
-      "cycle": 432,
+      "at": 1787186622,
+      "cycle": 468,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
+    },
+    {
+      "at": 1787186622,
+      "cycle": 468,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787186622,
+      "cycle": 468,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787186622,
+      "cycle": 468,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787186622,
+      "cycle": 468,
       "kind": "civic_routine",
       "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178733,
-      "cycle": 433,
+      "at": 1787186659,
+      "cycle": 469,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178769,
-      "cycle": 434,
+      "at": 1787186695,
+      "cycle": 470,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178805,
-      "cycle": 435,
+      "at": 1787186731,
+      "cycle": 471,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178841,
-      "cycle": 436,
+      "at": 1787186767,
+      "cycle": 472,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178877,
-      "cycle": 437,
+      "at": 1787186803,
+      "cycle": 473,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178914,
-      "cycle": 438,
+      "at": 1787186839,
+      "cycle": 474,
       "kind": "civic_routine",
       "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178950,
-      "cycle": 439,
+      "at": 1787186875,
+      "cycle": 475,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787178986,
-      "cycle": 440,
+      "at": 1787186912,
+      "cycle": 476,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787179022,
-      "cycle": 441,
+      "at": 1787186948,
+      "cycle": 477,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_restock",
-      "text": "Botica da Nascente concluiu uma peça para o balcão com materiais dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de metal dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de reagent dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de wood dos armazéns."
-    },
-    {
-      "at": 1787179148,
-      "cycle": 441,
-      "kind": "artisan_restock",
-      "text": "Forja de Beren concluiu uma peça para o balcão com materiais dos armazéns."
-    },
-    {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787179169,
-      "cycle": 442,
+      "at": 1787186984,
+      "cycle": 478,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "shortage",
       "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "procurement_delayed",
       "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "procurement_delayed",
       "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "procurement_delayed",
       "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
+      "at": 1787187020,
+      "cycle": 479,
       "kind": "procurement_delayed",
       "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "shortage",
+      "text": "Os celeiros não cobriram a ração cívica; o humor da cidade caiu."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar food."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
-      "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "procurement_delayed",
+      "text": "A rota de Campos de Vey aguardou fundos para comprar grain."
     },
     {
-      "at": 1787179205,
-      "cycle": 443,
-      "kind": "artisan_restock",
-      "text": "Botica da Nascente concluiu uma peça para o balcão com materiais dos armazéns."
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "procurement_delayed",
+      "text": "A rota de Bosque de Tior aguardou fundos para comprar wood."
+    },
+    {
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "procurement_delayed",
+      "text": "A rota de Colinas de Sarn aguardou fundos para comprar metal."
+    },
+    {
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "procurement_delayed",
+      "text": "A rota de Feira das Sete Amarras aguardou fundos para comprar reagent."
+    },
+    {
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "election",
+      "text": "O Fórum das Lanternas confirmou Livia Marro na prefeitura; legitimidade atual: 45."
+    },
+    {
+      "at": 1787187056,
+      "cycle": 480,
+      "kind": "civic_routine",
+      "text": "Patrulhas trocaram turno, mercadores recalcularam preços e as guildas publicaram as encomendas do dia."
     }
   ],
   "relations": {
@@ -1204,16 +1204,18 @@
       "target": 190
     },
     "reagent": {
-      "amount": 75,
+      "amount": 71,
       "origins": {
-        "Feira das Sete Amarras": 136
+        "Feira das Sete Amarras": 136,
+        "M010101020014": 2
       },
       "target": 100
     },
     "wood": {
-      "amount": 81,
+      "amount": 79,
       "origins": {
-        "Bosque de Tior": 313
+        "Bosque de Tior": 313,
+        "M010101020014": 1
       },
       "target": 220
     }

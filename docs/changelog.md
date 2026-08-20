@@ -32,6 +32,15 @@
 | `1.8.1-reciprocal-combat-corpse-limbo` | 2026-08-19 | `a registrar` | Magia hostil inicia combate bilateral, mobs deixam cadáveres consistentes e o Limbo passa a expor itens de teste no chão. |
 | `1.8.2-limbo-runtime-reconciliation` | 2026-08-20 | `a registrar` | Migração de devkit persistido, respawn de mobs mortos e reinício operacional validado no Limbo. |
 | `1.8.3-ground-items-corpse-examination` | 2026-08-20 | `a registrar` | Coleta e largada físicas, exame de cadáver por nome ou ID e posição de morte preservada. |
+| `1.8.4-natural-corpse-loot` | 2026-08-20 | `a registrar` | Saque de cadáveres por palavras-chave naturais, sem expor identificadores internos. |
+
+## `1.8.4-natural-corpse-loot` — saque natural de cadáveres
+
+**O identificador interno deixa de ser parte da interface do jogador.** `olhar` passa a orientar o saque com o nome da criatura: `saquear espectro de sombra`. O comando também aceita `saquear cadáver` ou `saquear cadaver`, além das palavras-chave declaradas no blueprint do mob morto. Quando houver ocorrências repetidas, o seletor ordinal permanece disponível, como em `saquear 2.espectro`.
+
+**Inspeção e saque compartilham a mesma gramática.** `exa cadáver` e `exa espectro` apresentam a instrução natural que pode ser usada no próprio `saquear`; o cabeçalho não expõe mais o VNUM runtime `CR...`. A identificação técnica continua exclusivamente interna à entidade de cadáver, preservando a unicidade necessária para inventário e persistência.
+
+**Validação.** A cobertura do núcleo confirmou resolução por `cadáver` e `espectro`, ausência do identificador técnico no feedback e compatibilidade com o seletor ordinal. A suíte aprovou **58 regressões Python**, o smoke multiplayer, os **18 testes Vitest**, a checagem TypeScript e o build de produção.
 
 ## `1.8.3-ground-items-corpse-examination` — objetos manipuláveis e mortos examináveis
 

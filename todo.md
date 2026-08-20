@@ -243,3 +243,4 @@
 - [x] Corrigir a posição e a listagem de cadáveres para que apareçam exclusivamente na sala em que a criatura morreu.
 - [x] Cobrir o ciclo real de pegar, largar, matar, examinar e saquear com regressões, smoke, checkpoint e sincronização.
 - [x] Retirar o snapshot temporal transitório do checkpoint de comandos antes da publicação incremental.
+- [x] Resolver `saquear` por cadáver/cadaver e pelas palavras-chave do mob morto, sem expor o identificador técnico ao jogador.
