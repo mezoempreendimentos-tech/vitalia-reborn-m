@@ -45,7 +45,7 @@ from commands.progression import register as register_progression
 from commands.registry import CommandRegistry
 from commands.world import register as register_world
 from commands._helpers import parse_ordinal, spawn_mobs_in_room
-from session.player import PlayerSession
+from session.player import PlayerSession, _strip_legacy_devkit
 from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, component, heritage, inventory as inv_mod, movement as movement_mod, skills
 from yggdrasil import position as position_mod
@@ -1491,6 +1491,45 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual(2, seeded)
         self.assertEqual({"O010101010001", "O010101010006"}, {item["vnum"] for item in inventory["items"]})
         self.assertEqual(0, _seed_ground_items(manifest, ObjectLoader(data_root), tags))
+
+    def test_perfil_dev_legado_perde_apenas_o_kit_automatico_uma_vez(self) -> None:
+        tags, player = TagStore(), "PTEST_LEGACY_DEVKIT"
+        inv_mod.Inventory.init(tags, player)
+        for vnum in ("O010101010001", "O010101010006", "O010101010003", "A010101010010"):
+            self.assertTrue(inv_mod.Inventory.add_item(tags, player, vnum, is_stackable=False))
+        attach(tags, player, Component(name="Skills", tags={
+            "cook": 100, "gather": 100, "xp_cook": 8650, "xp_gather": 8650,
+            "recipes_known": '["E010101010001"]',
+        }))
+
+        self.assertTrue(_strip_legacy_devkit(tags, player))
+        self.assertEqual([], inv_mod.Inventory.get_items(tags, player))
+        skill_component = component.get(tags, player, "Skills")
+        self.assertEqual(0, skill_component.get("cook"))
+        self.assertEqual(0, skill_component.get("gather"))
+        self.assertEqual("[]", skill_component.get("recipes_known"))
+        self.assertFalse(_strip_legacy_devkit(tags, player))
+
+    def test_mob_unico_morto_reaparece_sem_criar_duplicata(self) -> None:
+        tags = TagStore()
+        data_root = ENGINE_ROOT / "data"
+        mob_loader = MobLoader(data_root, ZoneManifest.load_all(data_root))
+        room, vnum = "R010101010003", "M010101010001"
+        first = spawn_mobs_in_room(mob_loader, tags, room)
+        self.assertEqual([vnum], first)
+        health = component.get(tags, vnum, "Health")
+        mob = component.get(tags, vnum, "Mob")
+        self.assertIsNotNone(health)
+        self.assertIsNotNone(mob)
+        health.tags["hp"] = 0
+        mob.tags["is_alive"] = False
+        attach(tags, vnum, health)
+        attach(tags, vnum, mob)
+
+        respawned = spawn_mobs_in_room(mob_loader, tags, room, tick=60)
+        self.assertEqual([vnum], respawned)
+        self.assertTrue(component.get(tags, vnum, "Mob").get("is_alive"))
+        self.assertEqual(1, len([entity for entity in tags.entities() if entity == vnum]))
 
 
 if __name__ == "__main__":
