@@ -113,7 +113,10 @@ def compute_dynamic_effects(
     for key, value in final.items():
         if value == 0:
             continue
-        rounded = round(value, 4)
+        # ``round`` pode devolver ``int`` quando o resultado não tem parte
+        # fracionária; ``int`` não expõe ``is_integer``, então convertemos
+        # explicitamente para ``float`` antes de testar.
+        rounded = float(round(value, 4))
         normalized[key] = int(rounded) if rounded.is_integer() else rounded
     return normalized
 

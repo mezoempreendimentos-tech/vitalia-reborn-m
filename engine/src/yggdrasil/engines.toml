@@ -122,7 +122,18 @@ decision_interval_ticks = 4
 enabled = true
 critical = false
 on_failure = "log"
-listen_to = ["quest_completed"]
+listen_to = [
+  "quest_completed",
+  "attack",
+  "death",
+  "room_entered",
+  "gather_success",
+  "citadel_project_completed",
+]
+
+[engines.tyr.config]
+daily_cap_per_faction = 50
+daily_cap_global = 200
 
 [engines.kali]
 enabled = true
