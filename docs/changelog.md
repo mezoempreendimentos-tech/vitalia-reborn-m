@@ -38,6 +38,8 @@
 
 **A população volta depois de uma morte.** A reconciliação idempotente de sala libera a identidade do mob recém-despawnado antes de avaliar o manifesto novamente. Assim, criaturas mortas podem reaparecer no intervalo declarado sem criar duplicatas, preservando a população viva do Limbo em processos reiniciados e novas sessões.
 
+**Estado de sessão fica fora da release.** Perfis individuais sob `engine/live/players/` e almas vivas transitórias deixam de integrar o versionamento. Isso conserva a personagem que está em execução no notebook, mas impede que uma sessão local seja embutida em checkpoints ou publicações posteriores.
+
 **Validação operacional.** Uma sessão isolada do mesmo perfil persistido confirmou inventário vazio, faca e pergaminho no chão do Vazio e uma coletora viva na sala seguinte. O bootstrap registrou 140 mobs e dois objetos soltos. A entrega também aprovou **57 regressões Python**, smoke multiplayer, **18 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `1.8.1-reciprocal-combat-corpse-limbo` — reação recíproca, corpos visíveis e Limbo limpo

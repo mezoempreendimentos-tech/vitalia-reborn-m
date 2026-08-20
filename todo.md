@@ -236,3 +236,4 @@
 - [x] Declarar loot de esfolamento para o espectro, integrado à habilidade de skin e ao cadáver correspondente.
 - [x] Cobrir as correções com regressões, smoke multiplayer, tipos, build, checkpoint e sincronização.
 - [x] Diagnosticar e corrigir a sessão do Limbo que ainda entrega devkit e não materializa mobs vivos após a atualização.
+- [x] Retirar o perfil vivo de teste do versionamento e impedir que estados de sessão sejam incluídos em checkpoints futuros.

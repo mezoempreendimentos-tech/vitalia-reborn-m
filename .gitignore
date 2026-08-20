@@ -46,6 +46,10 @@ pids
 *.pid.lock
 *.bak
 
+# Estado vivo individual do Yggdrasil; perfis são gerados e atualizados em execução.
+engine/live/players/
+engine/live/izanami/souls/
+
 # Coverage directory used by tools like istanbul
 coverage/
 *.lcov
