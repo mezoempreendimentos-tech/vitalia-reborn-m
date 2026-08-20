@@ -91,6 +91,16 @@ class Hermes:
         self.courier_delivery_ticks: int = int(
             config.get("courier_delivery_ticks", 5)
         )
+        # Anti-spam: janela deslizante por (sender, channel)
+        self.rate_limit_window_ticks: int = max(
+            0, int(config.get("rate_limit_window_ticks", 0))
+        )
+        self.rate_limit_max_messages: int = max(
+            0, int(config.get("rate_limit_max_messages", 0))
+        )
+        self._rate_history: dict[tuple[str, str], list[int]] = {}
+        # Ignore list por entidade
+        self._ignore_list: dict[str, set[str]] = {}
 
         # Canais carregados do config (ou defaults)
         self._channels: dict[str, Channel] = {}
@@ -210,13 +220,22 @@ class Hermes:
             log.warning("player_message incompleto: %r", event)
             return
 
-        # Trunca mensagem
-        text = text[: self.max_message_len]
-
         sender = self._sessions.get(sender_id)
         if sender is None:
             log.warning("player_message de sessão não registrada: %s", sender_id)
             return
+
+        # Anti-spam: rate limit por (sender, channel) com janela deslizante
+        tick = int(event.get("tick", 0))
+        allowed, reason = self._rate_limit_check(sender_id, channel, tick)
+        if not allowed:
+            await sender.write_line(sender.t("comms.rate_limited", channel=channel))
+            await self._emit_blocked(event, sender_id, channel, reason)
+            log.info("hermes: %s rate-limited em %s (tick=%d)", sender_id, channel, tick)
+            return
+
+        # Trunca mensagem
+        text = text[: self.max_message_len]
 
         if channel == "say":
             await self._route_say(sender, sender_name, text, event)
@@ -437,6 +456,48 @@ class Hermes:
         log.debug("ask: %s em %s (%d ouvintes)", sender.entity_id, room, len(listeners))
 
     # ─────── Helpers ───────
+
+    # Rate limiting: janela deslizante por (sender, channel). Cada entrada
+    # guarda os ticks em que mensagens foram enviadas; ao receber novo tick,
+    # removemos os que caíram fora da janela e bloqueamos se a contagem
+    # ultrapassar o limite. A escolha de janela deslizante (em vez de
+    # buckets fixos) preserva a suavidade do "anti-spam" sem permitir
+    # rajadas concentradas.
+    def _rate_limit_check(
+        self, sender_id: str, channel: str, tick: int
+    ) -> tuple[bool, str]:
+        window = max(0, int(self.rate_limit_window_ticks))
+        max_msgs = max(0, int(self.rate_limit_max_messages))
+        if window <= 0 or max_msgs <= 0:
+            return True, "ok"
+        key = (str(sender_id), str(channel))
+        history = self._rate_history.setdefault(key, [])
+        # Descarta entradas fora da janela
+        cutoff = tick - window
+        self._rate_history[key] = [t for t in history if t >= cutoff]
+        if len(self._rate_history[key]) >= max_msgs:
+            return False, "rate_limited"
+        self._rate_history[key].append(tick)
+        return True, "ok"
+
+    def add_ignore(self, entity_id: str, other_id: str) -> None:
+        """Adiciona ``other_id`` à lista de ignorados de ``entity_id``."""
+        bucket = self._ignore_list.setdefault(str(entity_id), set())
+        bucket.add(str(other_id))
+
+    def remove_ignore(self, entity_id: str, other_id: str) -> None:
+        bucket = self._ignore_list.get(str(entity_id))
+        if bucket is not None:
+            bucket.discard(str(other_id))
+
+    def is_ignored(self, entity_id: str, other_id: str) -> bool:
+        bucket = self._ignore_list.get(str(entity_id))
+        if not bucket:
+            return False
+        return str(other_id) in bucket
+
+    def list_ignored(self, entity_id: str) -> list[str]:
+        return sorted(self._ignore_list.get(str(entity_id), set()))
 
     @staticmethod
     def garble(text: str, comprehension: int) -> str:
