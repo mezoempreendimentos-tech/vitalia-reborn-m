@@ -29,6 +29,9 @@
       "xp_reward": 50,
       "gold_drop": 5,
       "loot": [],
+      "corpse_loot": [
+        {"vnum": "A010101010007", "qty": 1, "stackable": true}
+      ],
       "respawn_ticks": 60,
       "is_hostile": true,
       "gather_on_corpse": {

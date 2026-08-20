@@ -137,7 +137,7 @@ def spawn_mob(
     # jogadores: inventário, nível e perícias. O blueprint apenas declara suas
     # capacidades; a produção continua no pipeline canônico de Angra.
     artisan = blueprint.get("artisan", {})
-    if isinstance(artisan, dict):
+    if isinstance(artisan, dict) and artisan:
         from yggdrasil.character import init_character
         from yggdrasil.inventory import Inventory
         from yggdrasil.skills import init_skills

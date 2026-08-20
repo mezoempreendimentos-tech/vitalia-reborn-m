@@ -111,7 +111,12 @@ class Izanami:
         if not death_room and killer_id:
             death_room = position_mod.get_position(self._tag_store, killer_id)
         death_room = death_room or "R010101010001"
-        is_player = component.get(self._tag_store, entity_id, "Character") is not None
+        # Artesãos e outras criaturas podem usar Character para níveis e
+        # perícias. A presença inequívoca de Mob prevalece: somente entidades
+        # sem Mob são jogadores, portanto apenas elas têm o corpo levado ao
+        # templo e a alma transportada à zona espiritual.
+        mob_comp = component.get(self._tag_store, entity_id, "Mob")
+        is_player = mob_comp is None and component.get(self._tag_store, entity_id, "Character") is not None
         corpse_room = self.resurrection_room if is_player else death_room
         # Todo ser com inventário pode deixar um corpo saqueável. Jogadores
         # mantêm a restauração pela ressurreição; mobs transferem o saque
@@ -126,7 +131,6 @@ class Izanami:
         await self._emit("corpse_created", corpse_id, tick, {"corpse": corpse_id, "of": entity_id, "killer": killer_id, "room": corpse_room, "death_room": death_room})
 
         enter_ghost_state(self._tag_store, entity_id, tick=tick, duration=self.ghost_duration_ticks)
-        mob_comp = component.get(self._tag_store, entity_id, "Mob")
         if mob_comp is not None:
             component.attach(self._tag_store, entity_id, Component(name="Mob", tags={**mob_comp.tags, "is_alive": False}))
         if is_player:
