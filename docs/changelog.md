@@ -34,6 +34,7 @@
 | `1.8.3-ground-items-corpse-examination` | 2026-08-20 | `a registrar` | Coleta e largada físicas, exame de cadáver por nome ou ID e posição de morte preservada. |
 | `1.8.4-natural-corpse-loot` | 2026-08-20 | `a registrar` | Saque de cadáveres por palavras-chave naturais, sem expor identificadores internos. |
 | `1.8.5-corpse-cycle-evolving-weather` | 2026-08-20 | `a registrar` | Saque integral, inspeção de conteúdo, decomposição contextual e clima de transição gradual. |
+| `1.8.6-engines-reactive-and-isolated` | 2026-08-20 | `a registrar` | Týr reativo por evento com cap anti-farm; Kali orgânico com snapshot, stacking e telemetria; Moiras de ciclo completo (expira, falha, reentrada, pré-requisitos); Midas de mercado (cotação periódica, transfer com taxa, ofertas P2P, reação a Citadel); Izanami v0.2 com ritos de ressurgimento, morte permanente e recuperação de cadáver; Hermes com anti-spam por janela deslizante e ignore list. Suites dedicadas para Týr, Kali, Moiras, Midas, Interactions, Izanami, Hermes, Ares e Hécate (250+ testes, antes 60). Bug fix em `craft.py:117` (`round().is_integer()` em int). |
 
 ## `1.8.5-corpse-cycle-evolving-weather` — corpos finitos e tempo progressivo
 
@@ -292,3 +293,21 @@
 ## Navegação e manutenção
 
 Para arquitetura do núcleo, consulte [Documentação do núcleo](../engine/docs/README.md); para a topologia web, consulte [Experiência web](architecture/web-experience.md). Ao criar um novo marco, adicione primeiro uma linha à tabela cronológica e depois uma seção com **mudanças arquiteturais**, **impacto de gameplay/operação** e **validação**. Não use números de testes ou versões de pacote sem confirmar no commit da release.
+
+## 1.8.6-engines-reactive-and-isolated — autonomia dos motores
+
+**Motores deixam de ser stubs.** O pente fino autonomo de 2026-08-19/20 transformou cinco motores declarativos em sistemas completos, cada um com suíte de testes dedicada.
+
+- **Týr reativo:** reputação vira consequência de ações. `REPUTATION_RULES` mapeia 6 tipos de evento (`attack`, `death`, `room_entered`, `gather_success`, `citadel_project_completed`, `quest_completed`) em deltas por facção. Caps diários (50 por facção, 200 global) impedem farm; penalidades não consomem cap positivo. Emite `reputation_changed`.
+- **Kali orgânico:** mutações co-existem via snapshot JSON no componente `Mutation`. Catálogo `MUTATION_SOURCES` declara 5 fontes: `spell_cast`, `gather_success` em bioma contaminado, `item_used` (cursed/blessed), `death` (resíduo espiritual), `citadel_project_completed` (bênção). Stacking configurável (replace/stack/refresh). Cap de 16 simultâneas. Telemetria `mutation_applied` / `mutation_expired`.
+- **Moiras de ciclo completo:** cada quest agora tem `expires_after_ticks`, `fail_on` (evento que invalida), `prerequisites`, `repeatable` e `cooldown_ticks`. `on_tick` expira quests e emite `quest_expired`; `on_event` detecta `fail_on` e marca como falha.
+- **Midas de mercado:** `on_tick` recalcula cotação a cada `quote_interval_ticks` (drift determinístico via `quote_seed`, faixa 0.5–2.0); transferências com `tax_rate` configurável; ofertas P2P com TTL. Reage a `citadel_horde_mobilized` e `resource_delivered`.
+- **Izanami v0.2:** catálogo declarativo `RESURRECTION_RITUALS` (4 ritos canônicos: templo, mágico, item fênix, auto). `resurrect_by_ritual` valida pré-requisitos e cooldown, cobra custo em Midas via `set_midas`, e respeita `hp_ratio` próprio. `mark_permanent_death` sela a alma; nenhum rito pode ressuscitar alvo permanente. `recover_corpse` para retorno sem magia.
+- **Hermes confiabilidade social:** rate limit anti-spam por `(sender, channel)` com janela deslizante (`rate_limit_window_ticks`, `rate_limit_max_messages`). Ignore list por entidade. Emite `message_blocked` estruturado quando rate limit bloqueia. i18n: nova chave `comms.rate_limited` (PT-BR).
+- **Bug fix:** `craft.py:117` chamava `rounded.is_integer()` em `int` (Python não expõe `is_integer` em int). Solução: `float(round(value, 4))` antes do teste, preservando a serialização como `int` quando o valor é exato.
+- **Suites dedicadas:** `test_tyr`, `test_kali`, `test_moiras`, `test_midas`, `test_interactions`, `test_izanami`, `test_hermes`, `test_ares`, `test_hecate` quebram o monolito `test_world_expansion.py`. Conftest padroniza `sys.path` e isola `LIVE_ROOT` por sessão de teste.
+- **Validação:** 310 regressões Python (era 60); smoke multiplayer aprovado. +4.184 linhas, -178 linhas, 19 arquivos modificados em 8 commits (`097dabab` a `75fc2628`).
+
+A matriz de cobertura em `engine/docs/quality/engine-coverage.md` reflete cada motor; os contratos detalhados vivem em `engine/docs/quality/motor-audit-2026-08-18.md` e `engine/docs/quality/world-ecology-afterlife-2026-08-18.md`.
+
+A documentação de adaptação do MUD Vitalia Reborn permanece em `engine/docs/research/vitalia-adaptation.md` e `vitalia-reference.md`: as ideias foram remodeladas para os contratos de eventos, componentes, VNUMs, persistência e comandos em português do Aethernus, sem reutilizar código, dados, texto ou identidade do Vitalia.
