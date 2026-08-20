@@ -4,6 +4,10 @@
     "pt": "Valedouro",
     "en": "Valedouro"
   },
+  "zone_lore": {
+    "pt": "Valedouro não é uma cidade brilhante — é uma cidade útil. A fuligem que sai dos fornos e das padarias sobe devagar pela manhã e desce devagar à noite, e quem chega depois do meio-dia aprende a distinguir uma loja honesta de uma engomada pelo cheiro do pão.",
+    "en": "Valedouro is not a bright city — it is a useful one. The soot that comes from the forges and the bakeries rises slowly in the morning and settles slowly at night, and whoever arrives after midday learns to tell an honest shop from a starched one by the smell of bread."
+  },
   "rooms": {
     "R010101020001": {
       "vnum": "R010101020001",
@@ -12,12 +16,12 @@
         "en": "Portão do Dique"
       },
       "description": {
-        "pt": "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Valedouro como casa.",
-        "en": "Torres de pedra guardam a chegada, mas escribas oferecem água antes de pedirem nomes. É o primeiro abrigo de quem escolhe Valedouro como casa."
+        "pt": "Duas torres de pedra se inclinam para dentro como se o céu pesasse mais aqui. Escribas com balanças servem água do poço da entrada antes de pedirem nome ou ofício. É a primeira lição de Valedouro: ninguém chega sujo a esta cidade por mais de uma hora.",
+        "en": "Duas torres de pedra se inclinam para dentro como se o céu pesasse mais aqui. Escribas com balanças servem água do poço da entrada antes de pedirem nome ou ofício. É a primeira lição de Valedouro: ninguém chega sujo a esta cidade por mais de uma hora."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O portão foi erguido com pedras do próprio dique. Cada bloco é um nome de família que aceitou guardar a entrada; cada fresta, uma promessa que continua sendo cumprida. Quando o dique transborda, é daqui que começam as recusas.",
+        "en": "O portão foi erguido com pedras do próprio dique. Cada bloco é um nome de família que aceitou guardar a entrada; cada fresta, uma promessa que continua sendo cumprida. Quando o dique transborda, é daqui que começam as recusas."
       },
       "exits": {
         "east": "R010101020002"
@@ -29,9 +33,11 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
+        },
+        "Spawn": {
+          "is_safe": true
         }
       }
     },
@@ -42,12 +48,12 @@
         "en": "Praça das Convergências"
       },
       "description": {
-        "pt": "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas do vale parecem convergir. Avisos de contratos, funerais e preços disputam as colunas.",
-        "en": "Mercadores, crianças, veteranos e mensageiros repartem a praça onde as estradas do vale parecem convergir. Avisos de contratos, funerais e preços disputam as colunas."
+        "pt": "Quatro caminhos se encontram no calçamento gasto. Aqui se vendem funerais, contratos, sementes e boatos. Um velho de manto cinza lê avisos em voz alta para quem não sabe ler; uma criança de pés descalços vende água. Ninguém que entra aqui sai com a mesma urgência com que entrou.",
+        "en": "Quatro caminhos se encontram no calçamento gasto. Aqui se vendem funerais, contratos, sementes e boatos. Um velho de manto cinza lê avisos em voz alta para quem não sabe ler; uma criança de pés descalços vende água. Ninguém que entra aqui sai com a mesma urgência com que entrou."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A praça não foi planejada — ela cresceu ao redor do cruzamento, e por isso guarda em cada lajota uma decisão antiga. Em dias de feira, até os guardas param para escutar. Em dias de luto, a praça inteira fica em silêncio, e é o único momento em que Valedouro parece pequena.",
+        "en": "A praça não foi planejada — ela cresceu ao redor do cruzamento, e por isso guarda em cada lajota uma decisão antiga. Em dias de feira, até os guardas param para escutar. Em dias de luto, a praça inteira fica em silêncio, e é o único momento em que Valedouro parece pequena."
       },
       "exits": {
         "west": "R010101020001",
@@ -62,7 +68,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -75,12 +80,12 @@
         "en": "Câmara do Dique"
       },
       "description": {
-        "pt": "Lanternas de vidro iluminam os bancos onde a prefeitura de Valedouro responde por celeiros, patrulhas e obras diante das guildas.",
-        "en": "Lanternas de vidro iluminam os bancos onde a prefeitura de Valedouro responde por celeiros, patrulhas e obras diante das guildas."
+        "pt": "Bancos de madeira escura cercam uma mesa baixa. Lanternas de vidro grosso contam as horas mesmo quando a luz do dia não chega. Aqui se decidem rações, patrulhas e obras — em voz baixa, porque cada decisão acorda um inimigo diferente.",
+        "en": "Bancos de madeira escura cercam uma mesa baixa. Lanternas de vidro grosso contam as horas mesmo quando a luz do dia não chega. Aqui se decidem rações, patrulhas e obras — em voz baixa, porque cada decisão acorda um inimigo diferente."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A Câmara foi saqueada uma vez, na estação em que o cardeal-banqueiro vendeu os celeiros para pagar dívida própria. Os bancos foram refeitos com as mesmas tábuas podres do anterior, e por isso a cidade nunca mais confia em cadeiras novas. Prefere sentar no que já foi traído.",
+        "en": "A Câmara foi saqueada uma vez, na estação em que o cardeal-banqueiro vendeu os celeiros para pagar dívida própria. Os bancos foram refeitos com as mesmas tábuas podres do anterior, e por isso a cidade nunca mais confia em cadeiras novas. Prefere sentar no que já foi traído."
       },
       "exits": {
         "south": "R010101020002",
@@ -94,7 +99,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -107,12 +111,12 @@
         "en": "Mercado das Sete Medidas"
       },
       "description": {
-        "pt": "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura.",
-        "en": "Balanças aferidas em público recebem cargas do rio. Cada mercador sabe o preço de uma estrada segura."
+        "pt": "Sete balanças, sete guildas, sete maneiras de pesar a mesma saca. O comprador que chega cedo pega a balança da Padaria; o que chega tarde, a dos Ferreiros. A praça não mente, mas exige que se saiba onde pisar.",
+        "en": "Sete balanças, sete guildas, sete maneiras de pesar a mesma saca. O comprador que chega cedo pega a balança da Padaria; o que chega tarde, a dos Ferreiros. A praça não mente, mas exige que se saiba onde pisar."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Dizem que as sete balanças nunca estiveram certas ao mesmo tempo. Quando uma afere, outra desajusta. É o jeito de Valedouro de lembrar que confiança é trabalho, não favor.",
+        "en": "Dizem que as sete balanças nunca estiveram certas ao mesmo tempo. Quando uma afere, outra desajusta. É o jeito de Valedouro de lembrar que confiança é trabalho, não favor."
       },
       "exits": {
         "west": "R010101020002",
@@ -127,7 +131,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -140,12 +143,12 @@
         "en": "Rua dos Ofícios"
       },
       "description": {
-        "pt": "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária.",
-        "en": "Couro, madeira e metal chegam em carros estreitos. Ferramentas abertas à rua fazem da produção uma conversa diária."
+        "pt": "Couro, madeira e metal dividem a calçada em três pistas improvisadas. As oficinas não fecham — mudam de turno. Em qualquer hora há um mestre explicando a um aprendiz por que uma peça foi refeita três vezes.",
+        "en": "Couro, madeira e metal dividem a calçada em três pistas improvisadas. As oficinas não fecham — mudam de turno. Em qualquer hora há um mestre explicando a um aprendiz por que uma peça foi refeita três vezes."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A rua cheira a ferro quente e cola de origem animal. Quem passa aprende a andar contra o vento, ou aprende a engolir poeira. Os aprendizes costumam trocar entre oficinas até encontrar onde o mestre não grita.",
+        "en": "A rua cheira a ferro quente e cola de origem animal. Quem passa aprende a andar contra o vento, ou aprende a engolir poeira. Os aprendizes costumam trocar entre oficinas até encontrar onde o mestre não grita."
       },
       "exits": {
         "west": "R010101020004",
@@ -160,7 +163,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -173,12 +175,12 @@
         "en": "Estrada Norte de Valedouro"
       },
       "description": {
-        "pt": "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas.",
-        "en": "A estrada deixa a cidade entre torres de vigia; traz grãos, boatos e ameaças das demais zonas."
+        "pt": "Duas torres de vigia ladeiam a saída. A estrada divide-se em três logo adiante: a rota dos grãos, a rota dos couros e a rota que ninguém admite em voz alta. Caravanas pagam pedágio de silêncio e promessas.",
+        "en": "Duas torres de vigia ladeiam a saída. A estrada divide-se em três logo adiante: a rota dos grãos, a rota dos couros e a rota que ninguém admite em voz alta. Caravanas pagam pedágio de silêncio e promessas."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Quem toma a rota do meio nem sempre volta. Os que voltam, voltam com histórias que a Câmara prefere arquivar antes de ouvir. A estrada foi traçada para encurtar o caminho, e por isso mesmo perdeu o rumo.",
+        "en": "Quem toma a rota do meio nem sempre volta. Os que voltam, voltam com histórias que a Câmara prefere arquivar antes de ouvir. A estrada foi traçada para encurtar o caminho, e por isso mesmo perdeu o rumo."
       },
       "exits": {
         "south": "R010101020005",
@@ -192,7 +194,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -205,12 +206,12 @@
         "en": "Armazéns do Rio"
       },
       "description": {
-        "pt": "Selos de cera registram origem, peso e destino. Valedouro não finge produzir tudo o que consome.",
-        "en": "Selos de cera registram origem, peso e destino. Valedouro não finge produzir tudo o que consome."
+        "pt": "Caixas lacradas em cera trazem o brasão de cada zona fornecedora. Barcos atracam em duplas, por ordem de chegada, e a descarga começa antes que a amarra seque. O cheiro de madeira molhada mistura-se com o de papel velho, e o guarda-régistro anota cada volume como se medisse batimentos.",
+        "en": "Caixas lacradas em cera trazem o brasão de cada zona fornecedora. Barcos atracam em duplas, por ordem de chegada, e a descarga começa antes que a amarra seque. O cheiro de madeira molhada mistura-se com o de papel velho, e o guarda-régistro anota cada volume como se medisse batimentos."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os armazéns pegaram fogo duas vezes. A primeira, por descuido; a segunda, de propósito. Hoje cada lote tem o nome de quem o recebeu e de quem o abriu, em duas tintas diferentes, porque a cidade não confia em uma só mão para contar o que entrou e o que saiu.",
+        "en": "Os armazéns pegaram fogo duas vezes. A primeira, por descuido; a segunda, de propósito. Hoje cada lote tem o nome de quem o recebeu e de quem o abriu, em duas tintas diferentes, porque a cidade não confia em uma só mão para contar o que entrou e o que saiu."
       },
       "exits": {
         "east": "R010101020003",
@@ -225,7 +226,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -238,12 +238,12 @@
         "en": "Celeiros Comuns"
       },
       "description": {
-        "pt": "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões.",
-        "en": "Sacarias ordenadas aguardam o próximo cálculo de ração. Aqui se decide se famílias e patrulhas terão provisões."
+        "pt": "Sacarias empilhadas em paredes de ripas separam trigo de cevada, e cevada de aveia. O ar aqui é seco por obra e por hábito, e qualquer um com um sopro carrega o cheiro de uma colheita inteira. Famílias inteiras sabem quantas rações sobram só pelo vento da semana.",
+        "en": "Sacarias empilhadas em paredes de ripas separam trigo de cevada, e cevada de aveia. O ar aqui é seco por obra e por hábito, e qualquer um com um sopro carrega o cheiro de uma colheita inteira. Famílias inteiras sabem quantas rações sobram só pelo vento da semana."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os celeiros não cobram pela estocagem, mas cobram pela forma. Uma saca mal atada é recusada com uma gentileza que se conta em dias. Valedouro prefere perder uma saca a perder uma regra.",
+        "en": "Os celeiros não cobram pela estocagem, mas cobram pela forma. Uma saca mal atada é recusada com uma gentileza que se conta em dias. Valedouro prefere perder uma saca a perder uma regra."
       },
       "exits": {
         "south": "R010101020007",
@@ -257,7 +257,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -270,12 +269,12 @@
         "en": "Casa das Guildas"
       },
       "description": {
-        "pt": "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina.",
-        "en": "Mestres de ofício debatem encomendas sob estandartes gastos; trabalho organizado vale tanto quanto uma lâmina."
+        "pt": "Estandartes gastos descem do teto até o chão. Cada mesa pertence a uma guild, e cada guild tem voz na Câmara. Discute-se em voz alta porque segredo, em Valedouro, é um luxo de cidade rica.",
+        "en": "Estandartes gastos descem do teto até o chão. Cada mesa pertence a uma guild, e cada guild tem voz na Câmara. Discute-se em voz alta porque segredo, em Valedouro, é um luxo de cidade rica."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "As guildas mais antigas não ocupam as mesas do centro — ocupam-nas quem chegou por último, para que a luz da janela alcance a todos por igual. A Casa existe porque nenhuma guild sozinha sustentaria a cidade, e a cidade sabe disso.",
+        "en": "As guildas mais antigas não ocupam as mesas do centro — ocupam-nas quem chegou por último, para que a luz da janela alcance a todos por igual. A Casa existe porque nenhuma guild sozinha sustentaria a cidade, e a cidade sabe disso."
       },
       "exits": {
         "west": "R010101020003",
@@ -290,7 +289,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -303,12 +301,12 @@
         "en": "Casa dos Juramentos"
       },
       "description": {
-        "pt": "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva.",
-        "en": "Guardas, mercadores e expedicionários selam promessas diante de testemunhas. Nenhum juramento é pequeno numa cidade viva."
+        "pt": "Mesas redondas, cadeiras desiguais, um livro encadernado em couro sem cor. Juramentos aqui não saem em voz alta por vaidade — saem porque quem ouve é testemunha, e testemunha em Valedouro não esquece.",
+        "en": "Mesas redondas, cadeiras desiguais, um livro encadernado em couro sem cor. Juramentos aqui não saem em voz alta por vaidade — saem porque quem ouve é testemunha, e testemunha em Valedouro não esquece."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Há um juramento que a cidade ainda não sabe quem fez: o de abrir a Porta sem Fecho no fundo do dique. O livro guarda a data em branco. Týr também não sabe, e isso o incomoda mais do que confessa.",
+        "en": "Há um juramento que a cidade ainda não sabe quem fez: o de abrir a Porta sem Fecho no fundo do dique. O livro guarda a data em branco. Týr também não sabe, e isso o incomoda mais do que confessa."
       },
       "exits": {
         "north": "R010101020009",
@@ -322,7 +320,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -335,12 +332,12 @@
         "en": "Caserna da Muralha"
       },
       "description": {
-        "pt": "Escudos se empilham por coorte, não por vaidade. A guarda treina para as ruas e para a horda.",
-        "en": "Escudos se empilham por coorte, não por vaidade. A guarda treina para as ruas e para a horda."
+        "pt": "Armas alinhadas por peso, escudos por coorte, não por nome. Soldados dormem em turnos de duas horas; ninguém confia o bastante para dormir quatro. A muralha é defendida não por muralheiros, mas por pessoas que escolheram não dormir em outro lugar.",
+        "en": "Armas alinhadas por peso, escudos por coorte, não por nome. Soldados dormem em turnos de duas horas; ninguém confia o bastante para dormir quatro. A muralha é defendida não por muralheiros, mas por pessoas que escolheram não dormir em outro lugar."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A caserna foi queimada uma vez. Os soldados que reconstruíram usaram as cinzas para rebocar a parede nova. Não há explicação oficial para isso, e ninguém pergunta.",
+        "en": "A caserna foi queimada uma vez. Os soldados que reconstruíram usaram as cinzas para rebocar a parede nova. Não há explicação oficial para isso, e ninguém pergunta."
       },
       "exits": {
         "west": "R010101020010",
@@ -354,7 +351,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -367,12 +363,12 @@
         "en": "Muralha Norte"
       },
       "description": {
-        "pt": "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo.",
-        "en": "Vigias contam caravanas, clima e tropas antes que elas escolham o portão. Guerra costuma anunciar-se cedo."
+        "pt": "O vento aqui sopra sempre do mesmo lado. Vigias contam caravanas, distinguem bandeiras, e calculam o tempo entre um clarim e o seguinte. A guerra, quando chega, costuma avisar com três noites de silêncio — porque a horda também aprende a esperar.",
+        "en": "O vento aqui sopra sempre do mesmo lado. Vigias contam caravanas, distinguem bandeiras, e calculam o tempo entre um clarim e o seguinte. A guerra, quando chega, costuma avisar com três noites de silêncio — porque a horda também aprende a esperar."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A muralha foi pensada para segurar exércitos, mas o que ela mais segura é a dúvida. Quem planeja atacar Valedouro não sabe se o muro é alto demais ou se o moral é alto demais. A cidade conta com essa dúvida.",
+        "en": "A muralha foi pensada para segurar exércitos, mas o que ela mais segura é a dúvida. Quem planeja atacar Valedouro não sabe se o muro é alto demais ou se o moral é alto demais. A cidade conta com essa dúvida."
       },
       "exits": {
         "west": "R010101020006",
@@ -387,7 +383,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -400,12 +395,12 @@
         "en": "Pátio dos Carroceiros"
       },
       "description": {
-        "pt": "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda.",
-        "en": "Eixos rangem e carroceiros trocam rotas por favores. Comércio é logística antes de ser moeda."
+        "pt": "Eixos rangem em três tons diferentes — madeira, ferro e couro gasto. Carroceiros trocam rotas por favores, por gorjetas e, às vezes, por vinho. Toda carga que entra em Valedouro passou por aqui pelo menos uma vez.",
+        "en": "Eixos rangem em três tons diferentes — madeira, ferro e couro gasto. Carroceiros trocam rotas por favores, por gorjetas e, às vezes, por vinho. Toda carga que entra em Valedouro passou por aqui pelo menos uma vez."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os carroceiros mais velhos não aceitam suborno em moeda. Aceitam em história. Se você tem uma história boa, eles lhe dão o melhor lugar na fila de descarga. Se não tem, espera três horas e ouve as deles.",
+        "en": "Os carroceiros mais velhos não aceitam suborno em moeda. Aceitam em história. Se você tem uma história boa, eles lhe dão o melhor lugar na fila de descarga. Se não tem, espera três horas e ouve as deles."
       },
       "exits": {
         "north": "R010101020002",
@@ -418,7 +413,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -431,12 +425,12 @@
         "en": "Estalagem do Retorno"
       },
       "description": {
-        "pt": "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno.",
-        "en": "Mapas manchados e mesas longas esperam os que voltam de zonas distantes; toda viagem precisa de um retorno."
+        "pt": "Quartos que não se parecem entre si, lençóis lavados a cada lua nova, e uma lareira grande demais para o salão. Viajantes que voltam de zonas distantes entram aqui para dormir três dias seguidos — e ninguém os acorda.",
+        "en": "Quartos que não se parecem entre si, lençóis lavados a cada lua nova, e uma lareira grande demais para o salão. Viajantes que voltam de zonas distantes entram aqui para dormir três dias seguidos — e ninguém os acorda."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A estalagem tem uma regra não escrita: nunca se cobra a estadia de quem ainda não contou onde esteve. Cobrar antes da história é admitir que a cidade não quer saber.",
+        "en": "A estalagem tem uma regra não escrita: nunca se cobra a estadia de quem ainda não contou onde esteve. Cobrar antes da história é admitir que a cidade não quer saber."
       },
       "exits": {
         "north": "R010101020004",
@@ -450,7 +444,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -463,12 +456,12 @@
         "en": "Pouso dos Recém-chegados"
       },
       "description": {
-        "pt": "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Valedouro.",
-        "en": "Camas simples, sopa quente e instruções claras dão aos aventureiros o primeiro teto sob as cores de Valedouro."
+        "pt": "Três camas, uma panela de sopa no fogo, e um mapa da cidade gasto de tanto ser consultado. O pouso é o primeiro teto de Valedouro — e a primeira lição: cidade viva tem hora de comer, e não se discute.",
+        "en": "Três camas, uma panela de sopa no fogo, e um mapa da cidade gasto de tanto ser consultado. O pouso é o primeiro teto de Valedouro — e a primeira lição: cidade viva tem hora de comer, e não se discute."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Quem chega ferido encontra aqui o que a cidade tem de mais paciente. Quem chega inteiro encontra o que a cidade tem de mais curioso. Os funcionários não cobram: pedem histórias.",
+        "en": "Quem chega ferido encontra aqui o que a cidade tem de mais paciente. Quem chega inteiro encontra o que a cidade tem de mais curioso. Os funcionários não cobram: pedem histórias."
       },
       "exits": {
         "west": "R010101020014",
@@ -483,7 +476,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -496,12 +488,12 @@
         "en": "Santuário das Três Chamas"
       },
       "description": {
-        "pt": "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito.",
-        "en": "Uma brasa arde pelos mortos, outra pelos viajantes e outra pelos que ainda buscam um propósito."
+        "pt": "Três braseiros de ferro forjado ardem sem motivo que a cidade consiga explicar. O primeiro é aceso pelos que morreram; o segundo, pelos que voltam; o terceiro, pelos que ainda não sabem o que vão fazer. As chamas nunca são alimentadas, e nunca se apagam.",
+        "en": "Três braseiros de ferro forjado ardem sem motivo que a cidade consiga explicar. O primeiro é aceso pelos que morreram; o segundo, pelos que voltam; o terceiro, pelos que ainda não sabem o que vão fazer. As chamas nunca são alimentadas, e nunca se apagam."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Izanami, segundo a tradição mais antiga, pediu que três coisas nunca fossem esquecidas em Valedouro: o nome do morto, o passo do viajante, e a dúvida do que chega. Os braseiros são a primeira parte do trato.",
+        "en": "Izanami, segundo a tradição mais antiga, pediu que três coisas nunca fossem esquecidas em Valedouro: o nome do morto, o passo do viajante, e a dúvida do que chega. Os braseiros são a primeira parte do trato."
       },
       "exits": {
         "north": "R010101020010",
@@ -515,9 +507,12 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
+        },
+        "Spawn": {
+          "is_safe": true,
+          "is_resurrect": true
         }
       }
     },
@@ -528,12 +523,12 @@
         "en": "Bairro das Famílias"
       },
       "description": {
-        "pt": "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar.",
-        "en": "Varais e janelas iluminadas lembram que os números do censo são pessoas. Patrulhas passam devagar."
+        "pt": "Varais cheios contam quem tem mais filhos. Janelas acesas contam quem perdeu alguém. As patrulhas passam devagar, porque reconhecem cada rosto e sabem qual deles está triste. Cidade que conhece seus vizinhos não precisa de muitas grades.",
+        "en": "Varais cheios contam quem tem mais filhos. Janelas acesas contam quem perdeu alguém. As patrulhas passam devagar, porque reconhecem cada rosto e sabem qual deles está triste. Cidade que conhece seus vizinhos não precisa de muitas grades."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O censo é público. Cada família registra o nome de quem chega e de quem parte, e o que sobra no fim do ano é lido em voz alta na praça. Não é para celebrar: é para que ninguém desapareça sem que o bairro perceba.",
+        "en": "O censo é público. Cada família registra o nome de quem chega e de quem parte, e o que sobra no fim do ano é lido em voz alta na praça. Não é para celebrar: é para que ninguém desapareça sem que o bairro perceba."
       },
       "exits": {
         "west": "R010101020008",
@@ -547,7 +542,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -560,12 +554,12 @@
         "en": "Jardins de Água Baixa"
       },
       "description": {
-        "pt": "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo.",
-        "en": "Canais alimentam hortas e pomares. O jardim não sustenta a cidade sozinho, mas ensina cuidado contínuo."
+        "pt": "Canais rasos se dividem em três leivos antes de chegar aos pomares. A água aqui é lenta, e isso é proposital: lenta, ela ensina onde precisa de lama. O jardim não sustenta a cidade, mas sustenta a paciência dela.",
+        "en": "Canais rasos se dividem em três leivos antes de chegar aos pomares. A água aqui é lenta, e isso é proposital: lenta, ela ensina onde precisa de lama. O jardim não sustenta a cidade, mas sustenta a paciência dela."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os jardins foram cavados no primeiro outono em que Valedouro parou de fugir. Cada canteiro tem o nome de uma família que perdeu alguém naquele ano, e plantar ali é uma forma de continuar.",
+        "en": "Os jardins foram cavados no primeiro outono em que Valedouro parou de fugir. Cada canteiro tem o nome de uma família que perdeu alguém naquele ano, e plantar ali é uma forma de continuar."
       },
       "exits": {
         "west": "R010101020016",
@@ -579,7 +573,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -592,12 +585,12 @@
         "en": "Doca das Amarras"
       },
       "description": {
-        "pt": "Barcos fluviais descarregam caixas marcadas por zona. Alianças têm cheiro de peixe, alcatrão e madeira.",
-        "en": "Barcos fluviais descarregam caixas marcadas por zona. Alianças têm cheiro de peixe, alcatrão e madeira."
+        "pt": "Barcos de rio atracam em fila por hora de chegada. O cais não tem prazo, mas tem paciência. Pescadores e carregadores dividem a beira: o que se perde na rede, se troca na caixa.",
+        "en": "Barcos de rio atracam em fila por hora de chegada. O cais não tem prazo, mas tem paciência. Pescadores e carregadores dividem a beira: o que se perde na rede, se troca na caixa."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A doca mais antiga já foi incendiada duas vezes. A terceira foi reconstruída com pedra trazida de fora — o que a cidade não pode produzir, ela importa; o que pode, ela faz. O cais é o segundo exemplo.",
+        "en": "A doca mais antiga já foi incendiada duas vezes. A terceira foi reconstruída com pedra trazida de fora — o que a cidade não pode produzir, ela importa; o que pode, ela faz. O cais é o segundo exemplo."
       },
       "exits": {
         "north": "R010101020007",
@@ -610,7 +603,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -623,12 +615,12 @@
         "en": "Passagem dos Embaixadores"
       },
       "description": {
-        "pt": "Portas laterais levam às estradas regionais. Hospitalidade aqui sempre caminha ao lado de guarda visível.",
-        "en": "Portas laterais levam às estradas regionais. Hospitalidade aqui sempre caminha ao lado de guarda visível."
+        "pt": "Portas largas e vidraças grossas deixam entrar luz sem deixar entrar escuta. A hospitalidade de Valedouro, aqui, é o ato de parecer aberta e fechar só o que importa.",
+        "en": "Portas largas e vidraças grossas deixam entrar luz sem deixar entrar escuta. A hospitalidade de Valedouro, aqui, é o ato de parecer aberta e fechar só o que importa."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os embaixadores das zonas vizinhas esperam, em média, dois dias antes de serem recebidos. A demora não é descortesia: é a cidade inteira calculando o que vai custar abrir a porta.",
+        "en": "Os embaixadores das zonas vizinhas esperam, em média, dois dias antes de serem recebidos. A demora não é descortesia: é a cidade inteira calculando o que vai custar abrir a porta."
       },
       "exits": {
         "west": "R010101020019",
@@ -641,7 +633,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -654,12 +645,12 @@
         "en": "Segunda Forja Comunal"
       },
       "description": {
-        "pt": "O terreno aguarda metal, madeira e reagentes. Hoje é um projeto; amanhã pode ser a resposta a uma cidade em crescimento.",
-        "en": "O terreno aguarda metal, madeira e reagentes. Hoje é um projeto; amanhã pode ser a resposta a uma cidade em crescimento."
+        "pt": "O espaço está vazio por enquanto. Andaimes esperam pela pedra, bigornas pelo ferro, mestres pelo pagamento. Quando a segunda forja acender, a cidade inteira ouvirá — e os inimigos, do outro lado do dique, também.",
+        "en": "O espaço está vazio por enquanto. Andaimes esperam pela pedra, bigornas pelo ferro, mestres pelo pagamento. Quando a segunda forja acender, a cidade inteira ouvirá — e os inimigos, do outro lado do dique, também."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A primeira forja foi construída em segredo. A segunda será construída em praça pública. A diferença é o que Valedouro aprendeu sobre vizinhos: a forja vizinha é mais útil que a forja escondida.",
+        "en": "A primeira forja foi construída em segredo. A segunda será construída em praça pública. A diferença é o que Valedouro aprendeu sobre vizinhos: a forja vizinha é mais útil que a forja escondida."
       },
       "exits": {
         "west": "R010101020009"
@@ -671,7 +662,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -685,12 +675,12 @@
         "en": "Anexo dos Celeiros"
       },
       "description": {
-        "pt": "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes.",
-        "en": "A fundação espera vigas e ferragens. Esta obra reduz o medo que transforma vizinhos em concorrentes."
+        "pt": "Vigas novas secam ao sol pálido do outono. O anexo existe por medo de um inverno: a cidade comeu pouco uma vez, e o cálculo nunca mais foi deixado em paz.",
+        "en": "Vigas novas secam ao sol pálido do outono. O anexo existe por medo de um inverno: a cidade comeu pouco uma vez, e o cálculo nunca mais foi deixado em paz."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Quando a primeira neve chegar, a Câmara quer ter o que racionar. Por isso o anexo. A obra não é bonita, mas é o tipo de obra que se orgulha em ficar vazia.",
+        "en": "Quando a primeira neve chegar, a Câmara quer ter o que racionar. Por isso o anexo. A obra não é bonita, mas é o tipo de obra que se orgulha em ficar vazia."
       },
       "exits": {
         "south": "R010101020008"
@@ -702,7 +692,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -716,12 +705,12 @@
         "en": "Torre da Vigília Norte"
       },
       "description": {
-        "pt": "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho.",
-        "en": "Andaimes aguardam a decisão coletiva de reforçar a defesa; a torre existe primeiro como trabalho."
+        "pt": "Andaimes de madeira secam ao vento, esperando pelo ferro e pela decisão da Câmara. A torre existe antes de ser útil — e essa é a primeira parte da coragem: começar a obra sabendo que talvez nunca acabe.",
+        "en": "Andaimes de madeira secam ao vento, esperando pelo ferro e pela decisão da Câmara. A torre existe antes de ser útil — e essa é a primeira parte da coragem: começar a obra sabendo que talvez nunca acabe."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os engenheiros da torre são três irmãos. O mais velho desenhou; o do meio cortou a pedra; o mais novo fez as contas. Os três juraram que a primeira bandeira hasteada seria a do juramento, não a da vitória.",
+        "en": "Os engenheiros da torre são três irmãos. O mais velho desenhou; o do meio cortou a pedra; o mais novo fez as contas. Os três juraram que a primeira bandeira hasteada seria a do juramento, não a da vitória."
       },
       "exits": {
         "west": "R010101020011"
@@ -733,7 +722,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -747,12 +735,12 @@
         "en": "Arquivo das Rotas"
       },
       "description": {
-        "pt": "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira.",
-        "en": "Mapas, registros de carga e relatórios de patrulha contam por onde a região respira."
+        "pt": "Mapas, registros de carga e relatórios de patrulha dividem uma mesa de carvalho. Cada rota tem dono, data e preço. Os escribas juram pelos deuses da cidade — e pelos da rota vizinha também, porque o que sai daqui nunca deveria voltar em silêncio.",
+        "en": "Mapas, registros de carga e relatórios de patrulha dividem uma mesa de carvalho. Cada rota tem dono, data e preço. Os escribas juram pelos deuses da cidade — e pelos da rota vizinha também, porque o que sai daqui nunca deveria voltar em silêncio."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O Arquivo é a única parte da cidade onde Valedouro não mente. Mapas errados custam caravanas inteiras. Por isso cada correção leva o nome de quem a fez — não por vaidade, por responsabilidade.",
+        "en": "O Arquivo é a única parte da cidade onde Valedouro não mente. Mapas errados custam caravanas inteiras. Por isso cada correção leva o nome de quem a fez — não por vaidade, por responsabilidade."
       },
       "exits": {
         "west": "R010101020020"
@@ -764,7 +752,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -778,12 +765,12 @@
         "en": "Rua do Cobre"
       },
       "description": {
-        "pt": "Lojas estreitas exibem dobradiças, fivelas e ferramentas de segunda vida. Toda peça aqui carrega a marca de um reparo anterior.",
-        "en": "Lojas estreitas exibem dobradiças, fivelas e ferramentas de segunda vida. Toda peça aqui carrega a marca de um reparo anterior."
+        "pt": "Dobradiças, fivelas e ferramentas de segunda vida ocupam bancadas estreitas. O metal aqui já viu outras mãos — é raro encontrar uma peça sem ao menos um reparo. O cobre é a moeda da cidade, mas também a promessa de que algo consertado ainda vale.",
+        "en": "Dobradiças, fivelas e ferramentas de segunda vida ocupam bancadas estreitas. O metal aqui já viu outras mãos — é raro encontrar uma peça sem ao menos um reparo. O cobre é a moeda da cidade, mas também a promessa de que algo consertado ainda vale."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A rua tem esse nome desde a primeira vez que a cidade cunhou moeda. Os ferreiros mais velhos não aceitam encomenda de peça nova se a peça antiga ainda puder ser refeita. Cliente que insiste aprende a esperar.",
+        "en": "A rua tem esse nome desde a primeira vez que a cidade cunhou moeda. Os ferreiros mais velhos não aceitam encomenda de peça nova se a peça antiga ainda puder ser refeita. Cliente que insiste aprende a esperar."
       },
       "exits": {
         "south": "R010101020004",
@@ -796,7 +783,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -809,12 +795,12 @@
         "en": "Beco das Penas"
       },
       "description": {
-        "pt": "Penas de escriba, sinetes quebrados e bilhetes sem remetente trocam de mão quando a multidão olha para os toldos.",
-        "en": "Penas de escriba, sinetes quebrados e bilhetes sem remetente trocam de mão quando a multidão olha para os toldos."
+        "pt": "Penas gastas, sinetes quebrados e bilhetes sem remetente trocam de mão. O beco é estreito de propósito: a cidade prefere que mensageiros sem carta se vejam, e se vejam sendo vistos.",
+        "en": "Penas gastas, sinetes quebrados e bilhetes sem remetente trocam de mão. O beco é estreito de propósito: a cidade prefere que mensageiros sem carta se vejam, e se vejam sendo vistos."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Aqui, em três passos, se decidem alianças que a Câmara não assinaria. A Rua do Cobre tem o metal; o Beco das Penas tem a promessa. A cidade precisa dos dois.",
+        "en": "Aqui, em três passos, se decidem alianças que a Câmara não assinaria. A Rua do Cobre tem o metal; o Beco das Penas tem a promessa. A cidade precisa dos dois."
       },
       "exits": {
         "west": "R010101020025",
@@ -827,7 +813,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -840,12 +825,12 @@
         "en": "Padaria das Comportas"
       },
       "description": {
-        "pt": "Carna retira pães escuros de um forno de barro. O cheiro de cevada e casca tostada atrai quem tem cobres e quem tem fome.",
-        "en": "Carna retira pães escuros de um forno de barro. O cheiro de cevada e casca tostada atrai quem tem cobres e quem tem fome."
+        "pt": "Carna retira pães escuros de um forno de barro que ela acendeu antes do amanhecer. O cheiro de cevada e casca tostada atravessa a Rua e alcança o Pátio. Quem tem fome come; quem tem cobre, paga; quem não tem nenhum dos dois, espera o fim da fornada.",
+        "en": "Carna retira pães escuros de um forno de barro que ela acendeu antes do amanhecer. O cheiro de cevada e casca tostada atravessa a Rua e alcança o Pátio. Quem tem fome come; quem tem cobre, paga; quem não tem nenhum dos dois, espera o fim da fornada."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A Padaria das Comportas é o único comércio da cidade que não fecha durante cerco. Houve um ano em que a Padaria foi a última porta aberta. Os pães daquele ano ainda estão registrados na memória da Câmara como ração de emergência.",
+        "en": "A Padaria das Comportas é o único comércio da cidade que não fecha durante cerco. Houve um ano em que a Padaria foi a última porta aberta. Os pães daquele ano ainda estão registrados na memória da Câmara como ração de emergência."
       },
       "exits": {
         "north": "R010101020026",
@@ -858,7 +843,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -871,12 +855,12 @@
         "en": "Pátio dos Fornos"
       },
       "description": {
-        "pt": "Carrinhos de lenha passam entre fornos comunitários; a fila se organiza por necessidade, não por sobrenome.",
-        "en": "Carrinhos de lenha passam entre fornos comunitários; a fila se organiza por necessidade, não por sobrenome."
+        "pt": "Cinco fornos de barro, lado a lado, dividem uma chaminé alta. A fumaça só desce quando o vento aceita. As filas se organizam por fome, não por nome — e o forno do meio sempre esfria antes do último.",
+        "en": "Cinco fornos de barro, lado a lado, dividem uma chaminé alta. A fumaça só desce quando o vento aceita. As filas se organizam por fome, não por nome — e o forno do meio sempre esfria antes do último."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os fornos são comunitários: cada família usa um por uma hora da manhã, e a ordem dos turnos é negociada todo mês. A Padaria das Comportas é o único que não negocia — porque fome de manhã é a única fome que a cidade decidiu não organizar.",
+        "en": "Os fornos são comunitários: cada família usa um por uma hora da manhã, e a ordem dos turnos é negociada todo mês. A Padaria das Comportas é o único que não negocia — porque fome de manhã é a única fome que a cidade decidiu não organizar."
       },
       "exits": {
         "west": "R010101020027",
@@ -889,7 +873,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -902,12 +885,12 @@
         "en": "Taberna do Junco Seco"
       },
       "description": {
-        "pt": "Canecas marcadas por expedições esquecidas se acumulam sob vigas baixas. Notícias chegam aqui antes de alcançarem a Câmara.",
-        "en": "Canecas marcadas por expedições esquecidas se acumulam sob vigas baixas. Notícias chegam aqui antes de alcançarem a Câmara."
+        "pt": "Vigas baixas, mesas curtas, canecas marcadas com brasões de expedições que não voltam. A taberna é o único lugar da cidade onde se pode mentir em voz alta — porque ninguém ali está prestando atenção o bastante para se ofender.",
+        "en": "Vigas baixas, mesas curtas, canecas marcadas com brasões de expedições que não voltam. A taberna é o único lugar da cidade onde se pode mentir em voz alta — porque ninguém ali está prestando atenção o bastante para se ofender."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Há uma mesa no canto que ninguém usa por acordo tácito. A dona da taberna, Meri, senta lá toda noite para ouvir o que o dia trouxe. O que ela ouve morre com a noite; o que ela esquece morre mais cedo.",
+        "en": "Há uma mesa no canto que ninguém usa por acordo tácito. A dona da taberna, Meri, senta lá toda noite para ouvir o que o dia trouxe. O que ela ouve morre com a noite; o que ela esquece morre mais cedo."
       },
       "exits": {
         "north": "R010101020028"
@@ -919,7 +902,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -932,12 +914,12 @@
         "en": "Botica da Nascente"
       },
       "description": {
-        "pt": "Frascos âmbar e raízes secas ocupam prateleiras altas. Ilyon anota cada mistura como se toda cura cobrasse testemunha.",
-        "en": "Frascos âmbar e raízes secas ocupam prateleiras altas. Ilyon anota cada mistura como se toda cura cobrasse testemunha."
+        "pt": "Frascos âmbar, raízes secas e pós de três cores diferentes ocupam prateleiras altas. Ilyon anota cada mistura em cadernos que não saem do balcão. A botica não é comércio — é lembrança de que nem tudo que se cura volta inteiro.",
+        "en": "Frascos âmbar, raízes secas e pós de três cores diferentes ocupam prateleiras altas. Ilyon anota cada mistura em cadernos que não saem do balcão. A botica não é comércio — é lembrança de que nem tudo que se cura volta inteiro."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Ilyon é a única herdeira de uma linhagem de curandeiros que a cidade quase perdeu na estação do Verme. O fato de ela ainda anotar misturas à mão, e não confiar em lista nenhuma, é a forma de Valedouro pedir desculpas pela memória que quase não sobreviveu.",
+        "en": "Ilyon é a única herdeira de uma linhagem de curandeiros que a cidade quase perdeu na estação do Verme. O fato de ela ainda anotar misturas à mão, e não confiar em lista nenhuma, é a forma de Valedouro pedir desculpas pela memória que quase não sobreviveu."
       },
       "exits": {
         "west": "R010101020015",
@@ -950,7 +932,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -963,12 +944,12 @@
         "en": "Rua dos Tingidores"
       },
       "description": {
-        "pt": "Tecidos pendem de varais sobre canaletas coloridas; o bairro sabe qual tinta denuncia uma caravana antes que ela anuncie a origem.",
-        "en": "Tecidos pendem de varais sobre canaletas coloridas; o bairro sabe qual tinta denuncia uma caravana antes que ela anuncie a origem."
+        "pt": "Tecidos pendem de varais sobre canaletas coloridas. O bairro inteiro cheira a indigo, açafrão e sangue-de-boi. Cada cor tem dono; cada dono tem uma dívida com alguém que ninguém quer nomear.",
+        "en": "Tecidos pendem de varais sobre canaletas coloridas. O bairro inteiro cheira a indigo, açafrão e sangue-de-boi. Cada cor tem dono; cada dono tem uma dívida com alguém que ninguém quer nomear."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os tingidores não tingem de branco — branco é a cor dos funerais, e a cidade os faz com tecidos novos. A cor que sai daqui é a cor da cidade ainda em movimento, e por isso tingir de branco dentro de Valedouro é considerado ofensa.",
+        "en": "Os tingidores não tingem de branco — branco é a cor dos funerais, e a cidade os faz com tecidos novos. A cor que sai daqui é a cor da cidade ainda em movimento, e por isso tingir de branco dentro de Valedouro é considerado ofensa."
       },
       "exits": {
         "west": "R010101020030",
@@ -981,7 +962,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -994,12 +974,12 @@
         "en": "Casa dos Mapas"
       },
       "description": {
-        "pt": "Cartógrafos atualizam estradas com tinta, pregos e relatos de quem voltou. Mapas incompletos ficam presos à parede dos avisos.",
-        "en": "Cartógrafos atualizam estradas com tinta, pregos e relatos de quem voltou. Mapas incompletos ficam presos à parede dos avisos."
+        "pt": "Mapas inacabados se acumulam na parede dos avisos. Cartógrafos atualizam rotas com tinta, com pregos e, às vezes, com a unha. Quem volta de uma zona nova entra aqui antes de voltar para a casa, porque o primeiro dever de quem chega é contar onde esteve.",
+        "en": "Mapas inacabados se acumulam na parede dos avisos. Cartógrafos atualizam rotas com tinta, com pregos e, às vezes, com a unha. Quem volta de uma zona nova entra aqui antes de voltar para a casa, porque o primeiro dever de quem chega é contar onde esteve."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A Casa dos Mapas não vende mapas. Empresta, com prazo, e o cartógrafo anota o que o viajante prometeu acrescentar. Se o viajante morre antes de voltar, a cidade inteira sabe o que estava faltando no mapa.",
+        "en": "A Casa dos Mapas não vende mapas. Empresta, com prazo, e o cartógrafo anota o que o viajante prometeu acrescentar. Se o viajante morre antes de voltar, a cidade inteira sabe o que estava faltando no mapa."
       },
       "exits": {
         "north": "R010101020031",
@@ -1012,7 +992,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1025,12 +1004,12 @@
         "en": "Estação dos Mensageiros"
       },
       "description": {
-        "pt": "Cavalos descansam atrás de divisórias de madeira, enquanto mensageiros aprendem que uma carta nunca viaja sem escolher um lado.",
-        "en": "Cavalos descansam atrás de divisórias de madeira, enquanto mensageiros aprendem que uma carta nunca viaja sem escolher um lado."
+        "pt": "Cavalos descansam atrás de divisórias de madeira, separados por rota. Mensageiros aprendem ali a primeira regra da cidade: uma carta só parte se a cidade inteira souber que partiu. Sem isso, ninguém confia no que chega.",
+        "en": "Cavalos descansam atrás de divisórias de madeira, separados por rota. Mensageiros aprendem ali a primeira regra da cidade: uma carta só parte se a cidade inteira souber que partiu. Sem isso, ninguém confia no que chega."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os cavalos mais velhos da Estação conhecem as rotas pelo cheiro. Quando a cidade precisou avisar a guarnição da Muralha Norte, o cavalo mais velho escolheu a trilha sem precisar do mensageiro. A Câmara nunca comentou.",
+        "en": "Os cavalos mais velhos da Estação conhecem as rotas pelo cheiro. Quando a cidade precisou avisar a guarnição da Muralha Norte, o cavalo mais velho escolheu a trilha sem precisar do mensageiro. A Câmara nunca comentou."
       },
       "exits": {
         "west": "R010101020032",
@@ -1043,7 +1022,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1056,12 +1034,12 @@
         "en": "Pórtico da Baixada"
       },
       "description": {
-        "pt": "O arco baixo conduz aos campos e bairros de margem. Um dique antigo sustenta a rua e uma multidão de apostas.",
-        "en": "O arco baixo conduz aos campos e bairros de margem. Um dique antigo sustenta a rua e uma multidão de apostas."
+        "pt": "O arco baixo conduz ao campo e ao que ficou da cidade depois que ela cresceu. O dique antigo sustenta a rua e a multidão de apostas: corridas de carroça no dia de feira, brigas decididas a murro quando não se chega a acordo antes do meio-dia.",
+        "en": "O arco baixo conduz ao campo e ao que ficou da cidade depois que ela cresceu. O dique antigo sustenta a rua e a multidão de apostas: corridas de carroça no dia de feira, brigas decididas a murro quando não se chega a acordo antes do meio-dia."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O Pórtico foi construído antes de Valedouro. Quando a cidade se expandiu para o lado de cá, decidiu preservar o arco em vez de derrubá-lo — o que é raro, em cidades que preferem demolir o que não compreenderam.",
+        "en": "O Pórtico foi construído antes de Valedouro. Quando a cidade se expandiu para o lado de cá, decidiu preservar o arco em vez de derrubá-lo — o que é raro, em cidades que preferem demolir o que não compreenderam."
       },
       "exits": {
         "south": "R010101020033",
@@ -1074,7 +1052,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1087,12 +1064,12 @@
         "en": "Beco das Pontas"
       },
       "description": {
-        "pt": "A rua dobra depressa entre paredes próximas. Pedras de cantos diferentes trazem as mesmas marcas de cinzel, como se compartilhassem uma frase.",
-        "en": "A rua dobra depressa entre paredes próximas. Pedras de cantos diferentes trazem as mesmas marcas de cinzel, como se compartilhassem uma frase."
+        "pt": "A rua dobra depressa entre paredes próximas, e a luz da manhã não chega aqui antes do meio-dia. Pedras de cantos diferentes trazem as mesmas marcas de cinzel — como se compartilhassem uma frase que ninguém mais consegue ler.",
+        "en": "A rua dobra depressa entre paredes próximas, e a luz da manhã não chega aqui antes do meio-dia. Pedras de cantos diferentes trazem as mesmas marcas de cinzel — como se compartilhassem uma frase que ninguém mais consegue ler."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "As marcas são do tempo em que o dique foi construído. Os pedreiros marcaram cada bloco com a primeira letra do nome do mestre, e depois esqueceram de parar. Beco das Pontas, Beco das Pedras, Beco das Penas — todos os becos daqui contam a mesma história em ordens diferentes.",
+        "en": "As marcas são do tempo em que o dique foi construído. Os pedreiros marcaram cada bloco com a primeira letra do nome do mestre, e depois esqueceram de parar. Beco das Pontas, Beco das Pedras, Beco das Penas — todos os becos daqui contam a mesma história em ordens diferentes."
       },
       "exits": {
         "up": "R010101020007",
@@ -1107,7 +1084,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1120,12 +1096,12 @@
         "en": "Capela dos Passos Perdidos"
       },
       "description": {
-        "pt": "Viajantes deixam botas gastas e fitas de luto diante de uma imagem sem rosto. O silêncio aqui não parece vazio.",
-        "en": "Viajantes deixam botas gastas e fitas de luto diante de uma imagem sem rosto. O silêncio aqui não parece vazio."
+        "pt": "Viajantes deixam botas gastas e fitas de luto diante de uma imagem sem rosto, esculpida em pedra escura. O silêncio aqui não parece vazio — parece alguém lembrando, devagar, como se a memória do viajante pesasse mais que a pedra.",
+        "en": "Viajantes deixam botas gastas e fitas de luto diante de uma imagem sem rosto, esculpida em pedra escura. O silêncio aqui não parece vazio — parece alguém lembrando, devagar, como se a memória do viajante pesasse mais que a pedra."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A imagem sem rosto é, segundo os mais velhos, a única coisa que o artesão não assinou. Os outros altares da cidade têm nome; este, não. A cidade nunca explicou, e quem pergunta recebe sempre a mesma resposta: ‘Volte quando souber onde esteve’.",
+        "en": "A imagem sem rosto é, segundo os mais velhos, a única coisa que o artesão não assinou. Os outros altares da cidade têm nome; este, não. A cidade nunca explicou, e quem pergunta recebe sempre a mesma resposta: ‘Volte quando souber onde esteve’."
       },
       "exits": {
         "south": "R010101020035"
@@ -1137,7 +1113,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1150,12 +1125,12 @@
         "en": "Banhos de Vapor"
       },
       "description": {
-        "pt": "Água quente corre sob lajes rachadas, e as conversas têm a cautela de quem sabe que vapor atravessa frestas.",
-        "en": "Água quente corre sob lajes rachadas, e as conversas têm a cautela de quem sabe que vapor atravessa frestas."
+        "pt": "Água quente corre sob lajes rachadas. O vapor sobe devagar e carrega conversas inteiras até o teto. As paredes não são grossas, mas a cidade aprendeu a tratar cada palavra dita aqui como se fosse dita em praça.",
+        "en": "Água quente corre sob lajes rachadas. O vapor sobe devagar e carrega conversas inteiras até o teto. As paredes não são grossas, mas a cidade aprendeu a tratar cada palavra dita aqui como se fosse dita em praça."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os banhos são o único lugar da cidade onde patrulhas e guardas tomam água junto. Quando o moral cai, a Câmara reabre os banhos antes de convocar reunião. Quando o moral sobe, fecha os banhos antes da festa. A cidade não admite isso em voz alta.",
+        "en": "Os banhos são o único lugar da cidade onde patrulhas e guardas tomam água junto. Quando o moral cai, a Câmara reabre os banhos antes de convocar reunião. Quando o moral sobe, fecha os banhos antes da festa. A cidade não admite isso em voz alta."
       },
       "exits": {
         "north": "R010101020035",
@@ -1168,7 +1143,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1181,12 +1155,12 @@
         "en": "Mercado das Ervas"
       },
       "description": {
-        "pt": "Cestos de folhas, fungos e sementes disputam sombra. Uma boa cura é vendida junto com três histórias duvidosas.",
-        "en": "Cestos de folhas, fungos e sementes disputam sombra. Uma boa cura é vendida junto com três histórias duvidosas."
+        "pt": "Cestos de folhas, fungos e raízes disputam sombra sob um toldo de lona reparada. Uma boa cura é vendida junto com três histórias duvidosas — o que é o preço justo de uma cidade que precisa de cura mais do que de certeza.",
+        "en": "Cestos de folhas, fungos e raízes disputam sombra sob um toldo de lona reparada. Uma boa cura é vendida junto com três histórias duvidosas — o que é o preço justo de uma cidade que precisa de cura mais do que de certeza."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O mercado funciona melhor depois da chuva. As folhas voltam a cheirar; os fungos, a parecer. Antes da chuva, a cidade inteira desconfia do que está sendo vendido, e Ilyon da Botica, com paciência, confere pote por pote.",
+        "en": "O mercado funciona melhor depois da chuva. As folhas voltam a cheirar; os fungos, a parecer. Antes da chuva, a cidade inteira desconfia do que está sendo vendido, e Ilyon da Botica, com paciência, confere pote por pote."
       },
       "exits": {
         "west": "R010101020037",
@@ -1199,7 +1173,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1212,12 +1185,12 @@
         "en": "Posto da Vigília Baixa"
       },
       "description": {
-        "pt": "Uma guarita voltada para o dique observa trabalhadores, barcaças e o ponto em que a água costuma mentir.",
-        "en": "Uma guarita voltada para o dique observa trabalhadores, barcaças e o ponto em que a água costuma mentir."
+        "pt": "Uma guarita voltada para o dique observa barcaças, carroceiros e o ponto exato em que a água costuma mentir. Os guardas aqui conhecem o cheiro de cada rio acima da cidade — três deles, e nenhum confiável o bastante para dormir.",
+        "en": "Uma guarita voltada para o dique observa barcaças, carroceiros e o ponto exato em que a água costuma mentir. Os guardas aqui conhecem o cheiro de cada rio acima da cidade — três deles, e nenhum confiável o bastante para dormir."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O Posto da Vigília Baixa já foi movido três vezes. A cidade ainda não decidiu onde o rio realmente começa a ser seu, e por isso o guarda mais velho ainda tem chave de quatro guaritas — uma para cada vez que mudou de ideia.",
+        "en": "O Posto da Vigília Baixa já foi movido três vezes. A cidade ainda não decidiu onde o rio realmente começa a ser seu, e por isso o guarda mais velho ainda tem chave de quatro guaritas — uma para cada vez que mudou de ideia."
       },
       "exits": {
         "south": "R010101020040",
@@ -1230,7 +1203,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1243,12 +1215,12 @@
         "en": "Pátio dos Ferreiros"
       },
       "description": {
-        "pt": "Bigornas coletivas recebem martelos em turnos. A oficina pública não é bonita, mas nada nela é desperdiçado.",
-        "en": "Bigornas coletivas recebem martelos em turnos. A oficina pública não é bonita, mas nada nela é desperdiçado."
+        "pt": "Bigornas coletivas recebem martelos em turnos. A oficina pública não é bonita, mas nada nela é desperdiçado: a limalha volta à forja, a água da têmpera é reaproveitada, e o aprendiz que quebra uma peça é quem a refaz, do começo.",
+        "en": "Bigornas coletivas recebem martelos em turnos. A oficina pública não é bonita, mas nada nela é desperdiçado: a limalha volta à forja, a água da têmpera é reaproveitada, e o aprendiz que quebra uma peça é quem a refaz, do começo."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os ferreiros não aceitam ordens. Recebem pedidos. A diferença é pequena, mas é a diferença entre uma cidade que manda nos ofícios e uma cidade que depende deles. Valedouro depende.",
+        "en": "Os ferreiros não aceitam ordens. Recebem pedidos. A diferença é pequena, mas é a diferença entre uma cidade que manda nos ofícios e uma cidade que depende deles. Valedouro depende."
       },
       "exits": {
         "west": "R010101020038",
@@ -1261,7 +1233,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1274,12 +1245,12 @@
         "en": "Escada da Vala Antiga"
       },
       "description": {
-        "pt": "Degraus úmidos descem abaixo do nível da rua. A cidade construiu uma grade aqui; alguém a abre com frequência demais.",
-        "en": "Degraus úmidos descem abaixo do nível da rua. A cidade construiu uma grade aqui; alguém a abre com frequência demais."
+        "pt": "Degraus úmidos descem abaixo do nível da rua. O ar aqui é o mais frio da cidade, e por isso também o mais honesto: cada respiração que se solta fica visível por um segundo antes de subir.",
+        "en": "Degraus úmidos descem abaixo do nível da rua. O ar aqui é o mais frio da cidade, e por isso também o mais honesto: cada respiração que se solta fica visível por um segundo antes de subir."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A escada não aparece em nenhum mapa oficial. A Câmara sabe que existe; a Câmara não fala dela. A cidade inteira conhece, e por isso mesmo ninguém a esconde — esconder o que todo mundo sabe é a forma mais rápida de chamar atenção.",
+        "en": "A escada não aparece em nenhum mapa oficial. A Câmara sabe que existe; a Câmara não fala dela. A cidade inteira conhece, e por isso mesmo ninguém a esconde — esconder o que todo mundo sabe é a forma mais rápida de chamar atenção."
       },
       "exits": {
         "west": "R010101020018",
@@ -1292,7 +1263,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1305,12 +1275,12 @@
         "en": "Galeria da Vala"
       },
       "description": {
-        "pt": "Água escura passa por um canal de pedra anterior a qualquer mapa de Valedouro. O eco devolve palavras pela metade.",
-        "en": "Água escura passa por um canal de pedra anterior a qualquer mapa de Valedouro. O eco devolve palavras pela metade."
+        "pt": "Água escura passa por um canal de pedra anterior a qualquer mapa de Valedouro. O eco devolve palavras pela metade, e a luz, quando aparece, mostra inscrições que ninguém mais lembra como ler.",
+        "en": "Água escura passa por um canal de pedra anterior a qualquer mapa de Valedouro. O eco devolve palavras pela metade, e a luz, quando aparece, mostra inscrições que ninguém mais lembra como ler."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A galeria foi selada duas vezes e reaberta três. A Câmara não tem registros da primeira abertura. A terceira foi feita pelos escribas da Casa dos Mapas, e é a única que a cidade reconhece como 'oficial'.",
+        "en": "A galeria foi selada duas vezes e reaberta três. A Câmara não tem registros da primeira abertura. A terceira foi feita pelos escribas da Casa dos Mapas, e é a única que a cidade reconhece como 'oficial'."
       },
       "exits": {
         "west": "R010101020041",
@@ -1324,7 +1294,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1337,12 +1306,12 @@
         "en": "Câmara das Comportas Mortas"
       },
       "description": {
-        "pt": "Rodízios de bronze prendem portas seladas. Nas juntas, a água deixou depósitos que brilham quando a luz vacila.",
-        "en": "Rodízios de bronze prendem portas seladas. Nas juntas, a água deixou depósitos que brilham quando a luz vacila."
+        "pt": "Rodízios de bronze prendem portas seladas. Nas juntas, a água deixou depósitos que brilham quando a luz vacila. Os rodízios não oxidaram, o que é o tipo de detalhe que a cidade escolheu não investigar.",
+        "en": "Rodízios de bronze prendem portas seladas. Nas juntas, a água deixou depósitos que brilham quando a luz vacila. Os rodízios não oxidaram, o que é o tipo de detalhe que a cidade escolheu não investigar."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "As comportas controlam o que sai do rio. A Câmara do Dique, lá em cima, decide quanto entra; a Câmara das Comportas Mortas, aqui embaixo, decide quanto não sai. Ninguém, na história recente, desceu até aqui sem motivo.",
+        "en": "As comportas controlam o que sai do rio. A Câmara do Dique, lá em cima, decide quanto entra; a Câmara das Comportas Mortas, aqui embaixo, decide quanto não sai. Ninguém, na história recente, desceu até aqui sem motivo."
       },
       "exits": {
         "south": "R010101020042",
@@ -1355,7 +1324,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1368,12 +1336,12 @@
         "en": "Corredor dos Nomes Riscados"
       },
       "description": {
-        "pt": "Placas de pedra exibem nomes apagados com tanta violência que ainda parecem gritar. Uma porta sem maçaneta aguarda ao fundo.",
-        "en": "Placas de pedra exibem nomes apagados com tanta violência que ainda parecem gritar. Uma porta sem maçaneta aguarda ao fundo."
+        "pt": "Placas de pedra exibem nomes apagados com tanta violência que ainda parecem gritar. Há marcas de giz recentes sobre as marcas antigas, como se alguém estivesse tentando reescrever uma lista que ninguém tem coragem de ler em voz alta.",
+        "en": "Placas de pedra exibem nomes apagados com tanta violência que ainda parecem gritar. Há marcas de giz recentes sobre as marcas antigas, como se alguém estivesse tentando reescrever uma lista que ninguém tem coragem de ler em voz alta."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "Os nomes riscados pertencem, em sua maioria, a cidades que existiram antes de Valedouro. A Câmara não apagou as placas: foi a cidade, com o tempo, que não soube mais o que fazer com elas. A Porta sem Fecho fica ao fundo.",
+        "en": "Os nomes riscados pertencem, em sua maioria, a cidades que existiram antes de Valedouro. A Câmara não apagou as placas: foi a cidade, com o tempo, que não soube mais o que fazer com elas. A Porta sem Fecho fica ao fundo."
       },
       "exits": {
         "west": "R010101020043"
@@ -1385,7 +1353,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1398,12 +1365,12 @@
         "en": "Porta sem Fecho"
       },
       "description": {
-        "pt": "A porta é uma única laje lisa. Não possui dobradiça, chave ou trinco; apenas uma depressão onde cabe uma mão aberta.",
-        "en": "A porta é uma única laje lisa. Não possui dobradiça, chave ou trinco; apenas uma depressão onde cabe uma mão aberta."
+        "pt": "A porta é uma única laje lisa, maior que o necessário. Não possui dobradiça, chave ou trinco; apenas uma depressão onde cabe uma mão aberta. A pedra é mais quente aqui do que na parede ao lado, e ninguém sabe por quê.",
+        "en": "A porta é uma única laje lisa, maior que o necessário. Não possui dobradiça, chave ou trinco; apenas uma depressão onde cabe uma mão aberta. A pedra é mais quente aqui do que na parede ao lado, e ninguém sabe por quê."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A Porta responde a uma frase que não está escrita em nenhum livro. A tradição oral guarda três versões da frase, e só uma delas funciona. A Câmara proibiu os guias de ensinar a frase errada, sem nunca ensinar a certa.",
+        "en": "A Porta responde a uma frase que não está escrita em nenhum livro. A tradição oral guarda três versões da frase, e só uma delas funciona. A Câmara proibiu os guias de ensinar a frase errada, sem nunca ensinar a certa."
       },
       "exits": {
         "west": "R010101020035",
@@ -1416,7 +1383,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1424,7 +1390,7 @@
       "access": {
         "kind": "passphrase",
         "passphrase": "o vale devolve",
-        "hint": "As pedras do Beco das Pontas repetem: ‘o vale...’"
+        "hint": "As pedras do Beco das Pontas repetem: 'o vale...'"
       }
     },
     "R010101020046": {
@@ -1434,12 +1400,12 @@
         "en": "Câmara da Água Guardada"
       },
       "description": {
-        "pt": "Noite adentro, a água sob a cidade revela um reservatório impossível. Símbolos de rotas esquecidas flutuam no teto úmido.",
-        "en": "Noite adentro, a água sob a cidade revela um reservatório impossível. Símbolos de rotas esquecidas flutuam no teto úmido."
+        "pt": "Noite adentro, a água sob a cidade revela um reservatório impossível: as paredes descem mais fundo do que deveria ser possível, e o teto guarda símbolos de rotas que os cartógrafos ainda não terminaram de copiar.",
+        "en": "Noite adentro, a água sob a cidade revela um reservatório impossível: as paredes descem mais fundo do que deveria ser possível, e o teto guarda símbolos de rotas que os cartógrafos ainda não terminaram de copiar."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A Câmara é o lugar mais antigo de Valedouro, e também o mais protegido. Os guardas juramentados a Dawnwardens descem aqui, à noite, para ouvir a água. Dizem que a água repete os nomes que a cidade esqueceu de lembrar.",
+        "en": "A Câmara é o lugar mais antigo de Valedouro, e também o mais protegido. Os guardas juramentados a Dawnwardens descem aqui, à noite, para ouvir a água. Dizem que a água repete os nomes que a cidade esqueceu de lembrar."
       },
       "exits": {
         "south": "R010101020045",
@@ -1452,7 +1418,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1473,12 +1438,12 @@
         "en": "Mirante do Dique"
       },
       "description": {
-        "pt": "Uma escada externa alcança o alto do dique. No crepúsculo, a luz mostra quais campos receberam água demais e quais receberam promessas de menos.",
-        "en": "Uma escada externa alcança o alto do dique. No crepúsculo, a luz mostra quais campos receberam água demais e quais receberam promessas de menos."
+        "pt": "Uma escada externa alcança o alto do dique. No crepúsculo, a luz revela quais campos receberam água demais e quais receberam promessas de menos. O mirante é a única torre da cidade que olha para dentro.",
+        "en": "Uma escada externa alcança o alto do dique. No crepúsculo, a luz revela quais campos receberam água demais e quais receberam promessas de menos. O mirante é a única torre da cidade que olha para dentro."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "A escada só aparece no crepúsculo porque, segundo o pedreiro que a desenhou, 'é quando a cidade para de fingir que o dique é grande o bastante'.",
+        "en": "A escada só aparece no crepúsculo porque, segundo o pedreiro que a desenhou, 'é quando a cidade para de fingir que o dique é grande o bastante'."
       },
       "exits": {
         "south": "R010101020012",
@@ -1491,7 +1456,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
@@ -1510,12 +1474,12 @@
         "en": "Jardim da Lua Baixa"
       },
       "description": {
-        "pt": "Flores pálidas abrem entre pedras do dique apenas quando a luz é pouca. Quem colhe sem permissão costuma se perder na descida.",
-        "en": "Flores pálidas abrem entre pedras do dique apenas quando a luz é pouca. Quem colhe sem permissão costuma se perder na descida."
+        "pt": "Flores pálidas abrem entre pedras do dique apenas quando a luz é pouca. O jardim não tem cerca, mas ninguém entra por descuido: a pedra ensina o caminho, e quem se desvia aprende a lição no escuro.",
+        "en": "Flores pálidas abrem entre pedras do dique apenas quando a luz é pouca. O jardim não tem cerca, mas ninguém entra por descuido: a pedra ensina o caminho, e quem se desvia aprende a lição no escuro."
       },
       "lore": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+        "pt": "O Jardim foi plantado na estação em que a cidade decidiu que Valedouro não era só um porto, mas um vale. As flores só abrem sob a primeira luz, e a cidade inteira sabe — sem nunca ter dito — que estão ali para lembrar.",
+        "en": "O Jardim foi plantado na estação em que a cidade decidiu que Valedouro não era só um porto, mas um vale. As flores só abrem sob a primeira luz, e a cidade inteira sabe — sem nunca ter dito — que estão ali para lembrar."
       },
       "exits": {
         "south": "R010101020047"
@@ -1527,7 +1491,6 @@
           "terrain": "cobblestone"
         },
         "Lore": {
-          "hint": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
           "region": "Marca de Sarn",
           "continent": "Thariel"
         }
