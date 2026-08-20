@@ -7,13 +7,14 @@ from typing import TYPE_CHECKING, Any
 from commands._base import stub
 from yggdrasil import component as component_mod
 from yggdrasil.inventory import Inventory
+from commands._helpers import parse_ordinal
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
 
 
 _ITEMS_ALIASES: dict[str, list[str]] = {
-    "get": ["pegar", "agarrar", "tomar", "apanhar", "get", "take", "coletar", "coleta"],
+    "get": ["pegar", "pega", "agarrar", "apanhar", "get", "take"],
     "drop": ["largar", "soltar", "drop", "abandonar", "abandona"],
     "put": ["colocar", "guardar", "put", "meter"],
     "give": ["dar", "entregar", "give", "oferecer", "oferece"],
@@ -138,6 +139,54 @@ def register(registry: Any, host: "EngineHost | None") -> None:
             Inventory.init(session._tag_store, entity_id, body_slots=10_000, body_weight=1_000_000.0)
         return entity_id
 
+    def find_ground_item(session: Any, query: str) -> dict[str, Any] | None:
+        """Resolve um item físico da sala, aceitando VNUM, nome, alias e `2.item`."""
+        ground = Inventory._inv(session._tag_store, ground_id(session)) or {}
+        ordinal, needle = parse_ordinal(query)
+        needle = needle.casefold()
+        matches: list[dict[str, Any]] = []
+        for entry in ground.get("items", []):
+            if not isinstance(entry, dict):
+                continue
+            vnum = str(entry.get("vnum", ""))
+            blueprint = session._object_loader.get(vnum) if session._object_loader else None
+            if blueprint is None and session._material_loader is not None:
+                blueprint = session._material_loader.get(vnum)
+            if blueprint is None:
+                continue
+            name = blueprint.get("name", {})
+            names = [str(name.get("pt", "")), str(name.get("en", ""))] if isinstance(name, dict) else [str(name)]
+            aliases = [str(alias) for alias in blueprint.get("aliases", [])]
+            searchable = [vnum, *names, *aliases]
+            if any(needle == value.casefold() or needle in value.casefold() for value in searchable if value):
+                matches.append({"entry": dict(entry), "vnum": vnum, "blueprint": blueprint})
+        return matches[ordinal - 1] if len(matches) >= ordinal else None
+
+    async def cmd_get(session: Any, args: list[str]) -> None:
+        if not args:
+            await session.write_line("Uso: pegar <item> — use 2.item quando houver nomes repetidos.")
+            return
+        source = ensure_ground(session)
+        found = find_ground_item(session, " ".join(args))
+        if found is None:
+            await session.write_line("Você não vê esse item no chão.")
+            return
+        entry = dict(found["entry"])
+        vnum = str(found["vnum"])
+        stackable = bool(entry.get("is_stackable", True))
+        fits, _ = Inventory.can_fit(session._tag_store, session.entity_id, vnum, 1, is_stackable=stackable, object_loader=session._object_loader)
+        if not fits:
+            await session.write_line("Seu inventário não tem espaço para esse item.")
+            return
+        removed = Inventory.remove_entry(session._tag_store, source, entry, qty=1)
+        if removed != 1 or not Inventory.add_item(session._tag_store, session.entity_id, vnum, 1, is_stackable=stackable, object_loader=session._object_loader):
+            if removed:
+                Inventory.add_item(session._tag_store, source, vnum, removed, is_stackable=stackable, object_loader=session._object_loader)
+            await session.write_line("Não foi possível pegar esse item agora.")
+            return
+        name = session.pick(found["blueprint"].get("name", {}), session.lang) or vnum
+        await session.write_line(f"Você pega {name}.")
+
     async def cmd_drop(session: Any, args: list[str]) -> None:
         if not args:
             await session.write_line("Uso: largar <item> — use 2.item quando houver nomes repetidos.")
@@ -193,10 +242,11 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         await session.write_line(f"Você destrói {name}. Não há como recuperá-lo.")
 
     registry.register("loot", cmd_loot, aliases=["saquear", "pilhar", "vasculhar", "loot"], domain=DOMAIN)
+    registry.register("get", cmd_get, aliases=_ITEMS_ALIASES["get"], domain=DOMAIN)
     registry.register("drop", cmd_drop, aliases=_ITEMS_ALIASES["drop"], domain=DOMAIN)
     registry.register("junk", cmd_junk, aliases=_ITEMS_ALIASES["junk"], domain=DOMAIN)
     for cmd_name in _ITEM_TO_MOTOR:
-        if cmd_name in {"drop", "junk"}:
+        if cmd_name in {"get", "drop", "junk"}:
             continue
         registry.register(
             cmd_name,

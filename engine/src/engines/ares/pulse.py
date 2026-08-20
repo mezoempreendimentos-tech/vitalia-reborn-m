@@ -218,6 +218,7 @@ def combat_pulse(
     for entity_id in dead:
         # Acha o killer (último attacker no pending_damage pra esse target)
         killer = pending_damage[entity_id]["attacker"]
+        from yggdrasil import position as position_mod
         emitted.append({
             "type": "death",
             "source": "ares",
@@ -228,6 +229,7 @@ def combat_pulse(
             "payload": {
                 "entity": entity_id,
                 "killer": killer,
+                "death_room": position_mod.get_position(tag_store, entity_id) or "",
             },
         })
         # Fim de combate do morto e do killer

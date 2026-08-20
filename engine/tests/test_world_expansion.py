@@ -42,6 +42,8 @@ from engines.izanami.spheres import add_sphere, get_sphere_bonuses, list_spheres
 from engines.tyr import Engine as TyrEngine
 from commands.movement import register as register_movement
 from commands.progression import register as register_progression
+from commands.items import register as register_items
+from commands.look import register as register_look
 from commands.registry import CommandRegistry
 from commands.world import register as register_world
 from commands._helpers import parse_ordinal, spawn_mobs_in_room
@@ -931,6 +933,52 @@ class WorldExpansionTests(unittest.TestCase):
 
         self.assertTrue(result["ok"])
         self.assertEqual([{"vnum": "A010101010007", "qty": 1}], result["yields"])
+
+    def test_pegar_largar_e_examinar_cadaver_respeitam_sala_e_aliases(self) -> None:
+        from engines.izanami.corpse import create_corpse, get_corpse_in_room
+
+        tags, data_root = TagStore(), ENGINE_ROOT / "data"
+        room, elsewhere = "R010101010001", "R010101010003"
+        objects, mobs = ObjectLoader(data_root), MobLoader(data_root)
+        session = PlayerSession.__new__(PlayerSession)
+        session._tag_store = tags
+        session.entity_id = "PTEST_GROUND"
+        session.current_room = room
+        session.lang = "pt"
+        session._object_loader = objects
+        session._material_loader = MaterialLoader(data_root)
+        session._mob_loader = mobs
+        session._node_loader = None
+        session.pick = lambda value, _lang: value.get("pt") or value.get("en") if isinstance(value, dict) else str(value)
+        session.t = lambda key, **kwargs: key.format(**kwargs) if kwargs else key
+        session._mob_display_name = lambda vnum: session.pick((mobs.get(vnum) or {}).get("name", {}), "pt") or vnum
+        lines: list[str] = []
+
+        async def capture(text: str) -> None:
+            lines.append(text)
+
+        session.write_line = capture
+        inv_mod.Inventory.init(tags, session.entity_id)
+        inv_mod.Inventory.init(tags, f"GROUND::{room}", body_slots=10_000, body_weight=1_000_000.0)
+        self.assertTrue(inv_mod.Inventory.add_item(tags, f"GROUND::{room}", "O010101010001", is_stackable=False, object_loader=objects))
+        attach(tags, "MTEST_SPECTER", Component(name="Mob", tags={"vnum": "M010101010001"}))
+        corpse_id = create_corpse(tags, of="MTEST_SPECTER", killed_by=session.entity_id, room=room, tick=5)
+
+        registry = CommandRegistry()
+        register_items(registry, host=None)
+        register_look(registry, host=None)
+        asyncio.run(registry.dispatch(session, "pegar faca"))
+        self.assertTrue(any(item["vnum"] == "O010101010001" for item in inv_mod.Inventory.get_items(tags, session.entity_id)))
+        asyncio.run(registry.dispatch(session, "largar faca"))
+        self.assertTrue(any(item["vnum"] == "O010101010001" for item in inv_mod.Inventory.get_items(tags, f"GROUND::{room}")))
+        asyncio.run(registry.dispatch(session, "exa cadaver"))
+        asyncio.run(registry.dispatch(session, "exa espectro"))
+        asyncio.run(registry.dispatch(session, f"exa {corpse_id}"))
+        self.assertGreaterEqual(sum("Cadáver de" in line for line in lines), 3)
+
+        position_mod.set_position(tags, corpse_id, elsewhere, tick=6)
+        self.assertNotIn(corpse_id, get_corpse_in_room(tags, room))
+        self.assertIn(corpse_id, get_corpse_in_room(tags, elsewhere))
 
     def test_hecate_resolve_blueprint_para_entidade_runtime_viva(self) -> None:
         tags, bus = TagStore(), EventBus()

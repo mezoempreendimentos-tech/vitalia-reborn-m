@@ -31,6 +31,17 @@
 | `1.8.0-movement-items-limbo-trade` | 2026-08-19 | `a registrar` | Stamina, travessias declarativas, itens físicos, seleção ordinal, rota econômica do Limbo e caravana zonal. |
 | `1.8.1-reciprocal-combat-corpse-limbo` | 2026-08-19 | `a registrar` | Magia hostil inicia combate bilateral, mobs deixam cadáveres consistentes e o Limbo passa a expor itens de teste no chão. |
 | `1.8.2-limbo-runtime-reconciliation` | 2026-08-20 | `a registrar` | Migração de devkit persistido, respawn de mobs mortos e reinício operacional validado no Limbo. |
+| `1.8.3-ground-items-corpse-examination` | 2026-08-20 | `a registrar` | Coleta e largada físicas, exame de cadáver por nome ou ID e posição de morte preservada. |
+
+## `1.8.3-ground-items-corpse-examination` — objetos manipuláveis e mortos examináveis
+
+**O chão passa a ser uma origem de itens jogável.** `pegar` e `get` transferem uma ocorrência física do contêiner da sala ao inventário, respeitando capacidade, aliases e o seletor `2.item`. `largar` e `drop` fazem a transferência inversa. O alias de coleta foi reservado para os recursos de nós; assim, `pegar` não volta a acionar a extração de materiais por engano.
+
+**Cadáveres são alvos de observação.** `examinar`, `exa` e os demais aliases agora reconhecem `cadáver`, `cadaver`, o nome da criatura morta — por exemplo, `exa espectro` — e o identificador apresentado em `olhar`. A resposta informa a identidade, o estado de saque e o comando exato de `saquear` aplicável ao corpo.
+
+**A sala da morte é carregada até o pós-vida.** Ares inclui a posição da vítima no evento de morte; Izanami a prioriza ao materializar o cadáver. A busca espacial usa a posição física atual como fonte canônica, com compatibilidade para corpos legados. Desse modo, um corpo não é exibido na sala anterior ou em um metadado divergente.
+
+**Validação.** A suíte aprovou **58 regressões Python**, incluindo o ciclo de pegar, largar e examinar cadáveres por apelido e identificador, além da posição canônica. O smoke multiplayer, os **18 testes Vitest**, a checagem TypeScript e o build de produção também foram aprovados.
 
 ## `1.8.2-limbo-runtime-reconciliation` — sessão persistida reconciliada e população restaurada
 
