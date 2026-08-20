@@ -16,13 +16,13 @@
 | Midas | Carteira de cobre e economia local. | `quest_completed`; estado persistido. |
 | Moiras | Quests, aceite e progresso por eventos. | `room_entered`, `death`, `gather_success`. |
 | Athena | Intenções de NPC, patrulha e caçadores de recompensa. | `attack`, `room_entered`. |
-| Týr | Reputação, juramentos e facções. | `quest_completed`; reputação persistida. |
+| Týr | Reputação, juramentos e facções. Reputação agora é **reativa**: mapeamento declarativo `attack`/`death`/`room_entered`/`gather_success`/`citadel_project_completed`/`quest_completed` em deltas por facção, com cap diário (50 por facção, 200 global) e telemetria `reputation_changed`. | `attack`, `death`, `room_entered`, `gather_success`, `quest_completed`, `citadel_project_completed`; reputação persistida. |
 | Kali | Mutações temporárias e expiração. | `death`, `spell_cast`. |
 | Citadel | Logística, obras, Alphas, mercado, relações regionais e hordas agregadas de Omphália. | `resource_delivered`, `citadel_project_completed`, `citadel_leader_changed`, `citadel_horde_mobilized`. |
 
 ## Cobertura vigente
 
-`engine/tests/test_world_expansion.py` contém 40 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação, estado cívico, microclima por sala, pressão sazonal, separação corpo–alma, rito declarativo de ressurreição, respawn espiritual, esferas persistentes e seus consumidores canônicos. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
+`engine/tests/test_world_expansion.py` contém 40 testes de regressão que validam zonas, VNUMs, conexões, progressão, combate, fabricação, estado cívico, microclima por sala, pressão sazonal, separação corpo–alma, rito declarativo de ressurreição, respawn espiritual, esferas persistentes e seus consumidores canônicos. `engine/tests/test_tyr.py` adiciona 20 cenários focados em Týr: API, reativo por evento, anti-farm (cap por facção e global) e configuração. `tests/conftest.py` padroniza o path e isola o estado vivo da suíte. `scripts/smoke_multiplayer.py` abre duas identidades web concorrentes, percorre a topologia urbana, fabrica na Rua dos Ofícios e confirma status OSC, corrupção e reconexão.
 
 O estado vivo é compartilhado por motores e sessões através de `src/shared/live_state.py`; esse helper é a única API de persistência JSON atômica do núcleo. A camada web amplia contratos, placar e grupos cooperativos, mas não substitui a autoridade Python para combate, provas de caçada ou estado da personagem.
 
