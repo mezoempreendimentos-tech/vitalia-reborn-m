@@ -24,6 +24,52 @@ from .spheres import SPHERE_TYPES, add_sphere, get_sphere_bonuses, init_soul_sph
 
 log = logging.getLogger("yggdrasil.engines.izanami")
 
+# Catálogo canônico de rituais de ressurgimento. Cada ritual declara:
+#   name:         identificador único
+#   title:        rótulo legível
+#   method:       "magic" | "item" | "shrine" | "auto" — meio de invocação
+#   cost_copper:  custo em cobre (opcional)
+#   hp_ratio:     fração de HP restaurada (default = motor.resurrection_hp_ratio)
+#   prerequisites: lista de eventos que precisam ter ocorrido antes
+#   cooldown_ticks: ticks mínimos entre usos pelo mesmo caster
+RESURRECTION_RITUALS: dict[str, dict[str, Any]] = {
+    "temple_three_flames": {
+        "title": "Santuário das Três Chamas",
+        "method": "shrine",
+        "cost_copper": 0,
+        "hp_ratio": 0.5,
+        "prerequisites": [],
+        "cooldown_ticks": 0,
+    },
+    "ritual_of_return": {
+        "title": "Ritual do Retorno",
+        "method": "magic",
+        "cost_copper": 200,
+        "hp_ratio": 0.75,
+        "prerequisites": [],
+        "cooldown_ticks": 30,
+    },
+    "phoenix_ash": {
+        "title": "Cinzas da Fênix",
+        "method": "item",
+        "cost_copper": 0,
+        "hp_ratio": 1.0,
+        "prerequisites": ["item_phoenix_ash_used"],
+        "cooldown_ticks": 0,
+    },
+    "auto_return": {
+        "title": "Retorno Automático",
+        "method": "auto",
+        "cost_copper": 0,
+        "hp_ratio": 0.25,
+        "prerequisites": [],
+        "cooldown_ticks": 0,
+    },
+}
+
+# Estado de rito em curso: {caster: {ritual_name: last_used_tick}}
+DEFAULT_RITUAL_COOLDOWN: int = 0
+
 
 class Izanami:
     """Implementa morte, alma, recompensas espirituais e retorno ao corpo."""
@@ -47,9 +93,19 @@ class Izanami:
         self._bus = bus
         self._tag_store = tag_store
         self._jordh: Any = None
+        self._midas: Any = None
         self._mob_loader = mob_loader
         self._zone_manifest = zone_manifest
         self._room_loader = room_loader
+        # Estado de rito: cooldowns por caster e pré-requisitos vistos.
+        self._ritual_cooldowns: dict[str, dict[str, int]] = {}
+        self._prerequisites_seen: set[str] = set()
+        # Catálogo ampliável via config
+        custom_rituals = config.get("rituals")
+        if isinstance(custom_rituals, dict):
+            for name, spec in custom_rituals.items():
+                if isinstance(spec, dict):
+                    self.register_ritual(str(name), spec)
 
     async def on_start(self) -> None:
         # Eventos declarados em engines.toml são encaminhados pelo EngineHost
@@ -298,3 +354,152 @@ class Izanami:
 
     async def _emit(self, event_type: str, target: str, tick: int, payload: dict[str, Any], priority: str = "normal") -> None:
         await self._bus.emit({"type": event_type, "source": self.name, "target": target, "tick": tick, "timestamp": datetime.now(timezone.utc).isoformat(), "priority": priority, "payload": payload})
+
+    # ------------------------------------------------------------------
+    # v0.2+ — ritos de ressurgimento, morte permanente, recuperação
+    # ------------------------------------------------------------------
+
+    def rituals(self) -> dict[str, dict[str, Any]]:
+        """Devolve cópia rasa do catálogo de rituais."""
+        return {name: dict(spec) for name, spec in RESURRECTION_RITUALS.items()}
+
+    def register_ritual(self, name: str, spec: dict[str, Any]) -> None:
+        """Permite ampliar o catálogo sem fork (config ou plugin)."""
+        RESURRECTION_RITUALS[str(name)] = dict(spec)
+
+    def can_resurrect_by_ritual(
+        self, target: str, ritual_name: str, caster: str = "", tick: int = 0
+    ) -> tuple[bool, str]:
+        """Verifica se um rito pode ser executado (sem executar)."""
+        spec = RESURRECTION_RITUALS.get(ritual_name)
+        if spec is None:
+            return False, "Ritual desconhecido."
+        if not has_soul(self._tag_store, target):
+            return False, "Alma não vinculada."
+        if not is_extracted(self._tag_store, target):
+            return False, "Alma não foi extraída — nada a ressuscitar."
+        if self.has_permanent_death(target):
+            return False, "A alma está selada — morte permanente."
+        # Cooldown por caster
+        cooldown = max(0, int(spec.get("cooldown_ticks", 0)))
+        if caster and cooldown > 0:
+            last = self._ritual_cooldowns.get(caster, {}).get(ritual_name, 0)
+            if last and (tick - last) < cooldown:
+                return False, "Ritual em recarga."
+        # Pré-requisitos: lista de tipos de evento que devem ter ocorrido
+        # pelo menos uma vez no tick ≤ atual. Implementação simples
+        # verifica memória local de eventos recentes.
+        for required in spec.get("prerequisites", []) or []:
+            if required not in self._prerequisites_seen:
+                return False, f"Falta pré-requisito: {required}."
+        return True, "ok"
+
+    async def resurrect_by_ritual(
+        self, target: str, ritual_name: str, caster: str = "", tick: int = 0
+    ) -> tuple[bool, str]:
+        """Executa o rito declarado e, se válido, restaura a alma."""
+        ok, reason = self.can_resurrect_by_ritual(target, ritual_name, caster, tick)
+        if not ok:
+            return False, reason
+        spec = RESURRECTION_RITUALS[ritual_name]
+        # Custo em cobre (delega a Midas se estiver registrado)
+        cost = int(spec.get("cost_copper", 0))
+        if cost > 0 and caster:
+            midas = getattr(self, "_midas", None)
+            if midas is not None and not midas.debit(caster, cost):
+                return False, "Custo do ritual não coberto."
+        # Telemetria de início
+        await self._emit("resurrection_ritual_started", target, tick, {
+            "ritual": ritual_name,
+            "title": str(spec.get("title", ritual_name)),
+            "caster": caster,
+            "method": str(spec.get("method", "magic")),
+            "cost_copper": cost,
+        }, priority="normal")
+        # Aplica HP ratio próprio do ritual
+        hp_ratio = float(spec.get("hp_ratio", self.resurrection_hp_ratio))
+        # Sobrescreve temporariamente o ratio default do motor
+        original_ratio = self.resurrection_hp_ratio
+        self.resurrection_hp_ratio = hp_ratio
+        try:
+            success = await self.resurrect_player(
+                target, tick=tick, method=str(spec.get("method", "magic")), caster=caster,
+            )
+        finally:
+            self.resurrection_hp_ratio = original_ratio
+        if not success:
+            return False, "Ressurreição não pôde ser concluída."
+        # Marca cooldown
+        if caster:
+            self._ritual_cooldowns.setdefault(caster, {})[ritual_name] = tick
+        # Telemetria de conclusão
+        await self._emit("resurrection_ritual_completed", target, tick, {
+            "ritual": ritual_name,
+            "title": str(spec.get("title", ritual_name)),
+            "caster": caster,
+            "method": str(spec.get("method", "magic")),
+            "cost_copper": cost,
+        }, priority="normal")
+        return True, "Ressurreição concluída."
+
+    def mark_permanent_death(self, target: str, reason: str = "soul_sealed") -> None:
+        """Sela a alma da entidade: nenhuma ressurreição é possível."""
+        soul = component.get(self._tag_store, target, "Soul")
+        if soul is None:
+            bind_soul(self._tag_store, target)
+            soul = component.get(self._tag_store, target, "Soul")
+        component.attach(
+            self._tag_store,
+            target,
+            Component(name="Soul", tags={
+                **dict(soul.tags),
+                "permanent_death": True,
+                "permanent_death_reason": str(reason),
+            }),
+        )
+
+    def has_permanent_death(self, target: str) -> bool:
+        soul = component.get(self._tag_store, target, "Soul")
+        if soul is None:
+            return False
+        return bool(soul.get("permanent_death", False))
+
+    def corpse_for(self, target: str) -> dict[str, Any] | None:
+        """Devolve o snapshot do cadáver de ``target`` (ou None)."""
+        corpse_id = get_corpse_for(self._tag_store, target)
+        if not corpse_id:
+            return None
+        corp = component.get(self._tag_store, corpse_id, "Corpse")
+        if corp is None:
+            return None
+        return dict(corp.tags)
+
+    async def recover_corpse(
+        self, target: str, by: str = "", tick: int = 0
+    ) -> tuple[bool, str]:
+        """Jogador recupera o próprio corpo (sem precisar de magia).
+
+        Retorna (sucesso, mensagem). O corpo permanece na sala;
+        itens/inventário voltam ao jogador.
+        """
+        if not is_ghost(self._tag_store, target):
+            return False, "Você já está vivo."
+        # Auto-retorno equivale ao ritual "auto_return" sem cooldown.
+        ok = await self.resurrect_player(
+            target, tick=tick, method="corpse_recovery", caster=by,
+        )
+        if ok:
+            return True, "Corpo recuperado — você retorna ao templo."
+        return False, "Falha ao recuperar o corpo."
+
+    def set_midas(self, midas: Any) -> None:
+        """Injeta dependência de Midas para cobrar custo de rituais."""
+        self._midas = midas
+
+    def note_prerequisite(self, event_type: str) -> None:
+        """Marca um tipo de evento como ocorrido (alimenta can_resurrect)."""
+        self._prerequisites_seen.add(str(event_type))
+
+    def clear_prerequisites(self) -> None:
+        """Limpa a memória de pré-requisitos (entre sessões)."""
+        self._prerequisites_seen.clear()
