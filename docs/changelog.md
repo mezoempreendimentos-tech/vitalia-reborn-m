@@ -30,6 +30,15 @@
 | `1.7.0-combat-corpse-dev-observability` | 2026-08-19 | `a registrar` | Dano mágico em entidades runtime, cadáveres saqueáveis, Limbo de desenvolvimento e qualidade visível de Angra. |
 | `1.8.0-movement-items-limbo-trade` | 2026-08-19 | `a registrar` | Stamina, travessias declarativas, itens físicos, seleção ordinal, rota econômica do Limbo e caravana zonal. |
 | `1.8.1-reciprocal-combat-corpse-limbo` | 2026-08-19 | `a registrar` | Magia hostil inicia combate bilateral, mobs deixam cadáveres consistentes e o Limbo passa a expor itens de teste no chão. |
+| `1.8.2-limbo-runtime-reconciliation` | 2026-08-20 | `a registrar` | Migração de devkit persistido, respawn de mobs mortos e reinício operacional validado no Limbo. |
+
+## `1.8.2-limbo-runtime-reconciliation` — sessão persistida reconciliada e população restaurada
+
+**O incidente era de estado persistido, não de geração do Limbo.** A identidade web reutilizava o arquivo vivo da personagem, que ainda continha o devkit concedido por versões anteriores. O bootstrap de sessão agora detecta esse legado uma única vez, remove somente os itens marcados como kit de desenvolvimento e grava a migração; objetos conquistados normalmente não são atingidos. O aviso de entrada também foi corrigido: ele informa apenas que faca e pergaminho estão no chão, sem anunciar um kit automático inexistente.
+
+**A população volta depois de uma morte.** A reconciliação idempotente de sala libera a identidade do mob recém-despawnado antes de avaliar o manifesto novamente. Assim, criaturas mortas podem reaparecer no intervalo declarado sem criar duplicatas, preservando a população viva do Limbo em processos reiniciados e novas sessões.
+
+**Validação operacional.** Uma sessão isolada do mesmo perfil persistido confirmou inventário vazio, faca e pergaminho no chão do Vazio e uma coletora viva na sala seguinte. O bootstrap registrou 140 mobs e dois objetos soltos. A entrega também aprovou **57 regressões Python**, smoke multiplayer, **18 testes Vitest**, checagem TypeScript e build de produção.
 
 ## `1.8.1-reciprocal-combat-corpse-limbo` — reação recíproca, corpos visíveis e Limbo limpo
 

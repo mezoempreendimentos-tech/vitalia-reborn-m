@@ -5,7 +5,7 @@ import logging
 from typing import Any
 
 from yggdrasil import component as component_mod
-from yggdrasil.mob_spawn import is_mob_alive, mob_instances_in_room, spawn_mob
+from yggdrasil.mob_spawn import despawn_mob, is_mob_alive, mob_instances_in_room, spawn_mob
 
 log = logging.getLogger("yggdrasil.commands.helpers")
 
@@ -218,11 +218,15 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
         existing = set(mob_instances_in_room(tag_store, room_vnum, vnum))
         for index in range(1, quantity + 1):
             # NPC único é uma única entidade no mundo, não uma cópia por
-            # entrada de sala. Se ele já existe (vivo, morto ou em outra
-            # posição), o manifesto não pode criar uma versão sufixada.
+            # entrada de sala. Uma entidade viva, inclusive deslocada, não
+            # pode ganhar uma versão sufixada. Um morto, por outro lado,
+            # precisa liberar a identidade canônica para o respawn.
             if quantity == 1:
                 if component_mod.has(tag_store, vnum, "Health"):
-                    continue
+                    if is_mob_alive(tag_store, vnum):
+                        continue
+                    despawn_mob(tag_store, vnum)
+                    existing.discard(vnum)
                 entity_id = vnum
             else:
                 entity_id = f"{vnum}@{room_vnum[-4:]}-{index}"

@@ -235,3 +235,4 @@
 - [x] Retirar o kit automático de desenvolvimento e deixar apenas pergaminho e faca soltos na primeira sala do Limbo, sem forno.
 - [x] Declarar loot de esfolamento para o espectro, integrado à habilidade de skin e ao cadáver correspondente.
 - [x] Cobrir as correções com regressões, smoke multiplayer, tipos, build, checkpoint e sincronização.
+- [x] Diagnosticar e corrigir a sessão do Limbo que ainda entrega devkit e não materializa mobs vivos após a atualização.

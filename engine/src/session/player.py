@@ -41,6 +41,49 @@ PLAYER_DAMAGE_DICE = "1d6+1"
 PLAYER_DAMAGE_TYPE = "blunt"
 PLAYER_WEAPON_SPEED = 3
 
+# Perfis criados antes da remoção do devkit recebiam materiais, receitas e
+# ferramentas automaticamente. A assinatura é propositalmente diferente do
+# par pergaminho/faca agora disponível no chão do Limbo, para não remover itens
+# que a personagem tenha recolhido no fluxo atual.
+LEGACY_DEVKIT_MARKER = "development.legacy_devkit_migrated"
+LEGACY_DEVKIT_SIGNATURE = frozenset({
+    "O010101010003",
+    "A010101010008",
+    "A010101010009",
+    "A010101010010",
+    "A010101010012",
+    "A010101010013",
+    "A010101010014",
+})
+LEGACY_DEVKIT_ITEMS = LEGACY_DEVKIT_SIGNATURE | {"O010101010001", "O010101010006"}
+
+
+def _strip_legacy_devkit(tag_store: TagStore, entity_id: str) -> bool:
+    """Remove uma única vez o kit automático antigo de perfis de desenvolvimento.
+
+    O teste pela assinatura evita apagar um pergaminho ou uma faca que tenha
+    sido recolhido legitimamente da sala inicial após a migração.
+    """
+    if tag_store.get(entity_id, LEGACY_DEVKIT_MARKER) == "1":
+        return False
+    entries = inv_mod.Inventory.get_items(tag_store, entity_id)
+    if not any(str(entry.get("vnum", "")) in LEGACY_DEVKIT_SIGNATURE for entry in entries):
+        return False
+    for entry in list(entries):
+        if str(entry.get("vnum", "")) in LEGACY_DEVKIT_ITEMS:
+            inv_mod.Inventory.remove_entry(
+                tag_store, entity_id, entry, qty=max(1, int(entry.get("qty", 1))),
+            )
+    skill_component = component_mod.get(tag_store, entity_id, "Skills")
+    if skill_component is not None:
+        for skill_name in ("cook", "gather"):
+            skill_component.tags[skill_name] = 0
+            skill_component.tags[f"xp_{skill_name}"] = 0
+        skill_component.tags["recipes_known"] = "[]"
+        component_mod.attach(tag_store, entity_id, skill_component)
+    tag_store.set(entity_id, LEGACY_DEVKIT_MARKER, "1")
+    return True
+
 # i18n strings (subset — full set in TRANSLATIONS dict)
 TRANSLATIONS: dict[str, dict[str, str]] = {
     "en": {
@@ -1140,11 +1183,17 @@ class PlayerSession:
                 "characterKey": character_key,
                 "displayName": display_name or character_key,
             }
+            migrated_devkit = False
+            if os.environ.get("YGGDRASIL_DEV") == "1":
+                migrated_devkit = _strip_legacy_devkit(self._tag_store, self.entity_id)
             heritage_mod.init_identity(self._tag_store, self.entity_id)
             if requested_heritage:
                 heritage_mod.choose_heritage(self._tag_store, self.entity_id, requested_heritage)
             if requested_vocation:
                 heritage_mod.choose_vocation(self._tag_store, self.entity_id, requested_vocation)
+            if migrated_devkit:
+                self._save_web_state()
+                log.info("Perfil DEV legado migrado sem devkit automático: %s", self.entity_id)
 
     def _reconcile_room(self, requested_room: object) -> str:
         """Retorna uma sala carregada; estados antigos nunca deixam a sessão sem lugar."""
@@ -1386,8 +1435,7 @@ class PlayerSession:
         await self.write_line(self.t("banner.welcome"))
         if os.environ.get("YGGDRASIL_DEV") == "1":
             await self.write_line(
-                "[MODO DEV ATIVO] kit completo: skill cook 50, materials comuns + élficos, "
-                "panela, recipes fruit_tart + elven_fruit_tart.\r\n"
+                "[MODO DEV ATIVO] A faca e o pergaminho de teste estão soltos no chão do Limbo.\r\n"
             )
         await self.show_prompt()
 
