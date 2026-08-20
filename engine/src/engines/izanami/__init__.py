@@ -61,8 +61,8 @@ class Izanami:
         log.info("Izanami parando")
 
     async def on_tick(self, tick_number: int) -> None:
-        for corpse_id in decay_expired_corpses(self._tag_store, tick_number):
-            await self._emit("corpse_decayed", corpse_id, tick_number, {"corpse": corpse_id}, priority="low")
+        for decayed in decay_expired_corpses(self._tag_store, tick_number, with_metadata=True):
+            await self._emit("corpse_decayed", str(decayed["corpse"]), tick_number, decayed, priority="low")
         # O retorno automático é a regra do ciclo atual; a flag legada apenas
         # preserva compatibilidade de configuração para mundos antigos.
         for entity_id in get_expired_ghosts(self._tag_store, tick_number):

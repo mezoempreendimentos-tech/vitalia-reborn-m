@@ -244,3 +244,8 @@
 - [x] Cobrir o ciclo real de pegar, largar, matar, examinar e saquear com regressões, smoke, checkpoint e sincronização.
 - [x] Retirar o snapshot temporal transitório do checkpoint de comandos antes da publicação incremental.
 - [x] Resolver `saquear` por cadáver/cadaver e pelas palavras-chave do mob morto, sem expor o identificador técnico ao jogador.
+- [x] Implementar `saquear tudo` para transferir todos os itens elegíveis do cadáver ao inventário respeitando capacidade.
+- [x] Exibir em `examinar` o conteúdo e o estado de saque do cadáver sem expor identificadores internos.
+- [x] Criar decomposição automática de cadáveres com prazo declarativo, limpeza de componentes e feedback contextual.
+- [x] Transformar o clima em uma cadeia evolutiva de transições graduais, mantendo mudanças abruptas apenas para eventos mágicos declarados.
+- [x] Cobrir cadáveres e clima evolutivo com regressões, smoke, tipos, build, checkpoint e sincronização.

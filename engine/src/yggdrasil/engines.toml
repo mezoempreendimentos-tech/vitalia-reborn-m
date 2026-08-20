@@ -10,7 +10,7 @@
 enabled = true
 critical = false
 on_failure = "log"
-listen_to = []
+listen_to = ["weather_force", "spell_cast"]
 
 [engines.ares]
 enabled = true
@@ -25,6 +25,7 @@ on_failure = "log"
 listen_to = ["death", "spell_cast"]
 
 [engines.izanami.config]
+corpse_decay_ticks = 30
 ghost_duration_ticks = 15
 soul_zone_room = "R010101000001"
 resurrection_room = "R010101020016"

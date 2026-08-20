@@ -33,6 +33,17 @@
 | `1.8.2-limbo-runtime-reconciliation` | 2026-08-20 | `a registrar` | Migração de devkit persistido, respawn de mobs mortos e reinício operacional validado no Limbo. |
 | `1.8.3-ground-items-corpse-examination` | 2026-08-20 | `a registrar` | Coleta e largada físicas, exame de cadáver por nome ou ID e posição de morte preservada. |
 | `1.8.4-natural-corpse-loot` | 2026-08-20 | `a registrar` | Saque de cadáveres por palavras-chave naturais, sem expor identificadores internos. |
+| `1.8.5-corpse-cycle-evolving-weather` | 2026-08-20 | `a registrar` | Saque integral, inspeção de conteúdo, decomposição contextual e clima de transição gradual. |
+
+## `1.8.5-corpse-cycle-evolving-weather` — corpos finitos e tempo progressivo
+
+**Saque e inspeção deixam claro o que existe no corpo.** `saquear tudo` transfere todos os itens elegíveis do cadáver escolhido, respeitando a capacidade disponível e preservando o que não couber. A forma também pode selecionar corpos repetidos, como em `saquear tudo 2.espectro`. Ao usar `examinar`, a personagem vê somente os nomes e as quantidades restantes; não há VNUM, ID runtime ou outro identificador técnico na resposta.
+
+**Cadáveres retornam ao ciclo do mundo.** Izanami agora declara explicitamente a duração padrão de `30` ticks no manifesto. Ao vencer esse prazo, o corpo e os componentes associados são limpos, enquanto o evento `corpse_decayed` preserva apenas o contexto narrativo necessário. Jogadores presentes na mesma sala recebem a mensagem de decomposição, sem notificações remotas ou vazamento de estado interno.
+
+**Tláloc passa a recordar o próprio tempo.** O motor persiste o estado por sala e percorre uma cadeia de adjacência climática: `clear → heat_haze → rain → fog → wind → storm → blizzard`, com ramificações para geada, neve e floração. A previsão sazonal pode mudar, mas uma sala dá somente um passo natural a cada seis ticks; céu limpo não salta diretamente para tempestade. A exceção exige um evento climático explicitamente mágico, que pode forçar o estado declarado de uma ou mais salas.
+
+**Validação.** A suíte do núcleo aprovou **60 regressões Python**, incluindo evolução gradual, ruptura mágica declarada, decomposição com metadados de sala e o fluxo integral de examinar e saquear. O smoke multiplayer confirmou duas identidades web no mesmo mundo assíncrono. A camada web aprovou **18 testes Vitest**, a checagem TypeScript e o build de produção.
 
 ## `1.8.4-natural-corpse-loot` — saque natural de cadáveres
 

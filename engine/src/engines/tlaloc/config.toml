@@ -1,12 +1,19 @@
 # Configuração do motor Tlaloc (clima).
 # Carregado pelo Yggdrasil na inicialização.
 
-# A cada N ticks, o motor atualiza o weather da sala.
-# 1 = atualiza todo tick. 3 = atualiza a cada 3 ticks.
+# A cada N ticks, o motor avalia clima e persiste o estado de cada sala.
 interval_ticks = 1
+
+# Uma mudança natural dá somente um passo na cadeia evolutiva por intervalo.
+# Assim céu limpo não se converte diretamente em tempestade.
+transition_interval_ticks = 6
+
+# A previsão-alvo muda nesta cadência. A transição continua gradual mesmo
+# quando a estação ou o microclima passam a desejar outro estado.
+forecast_ticks = 24
 
 # VNUM da sala alvo. Default: a sala de teste do Limbo.
 room_vnum = "R010101010001"
 
-# Valores possíveis de weather. O motor cicla por eles.
+# Valores possíveis de weather quando não houver calendário sazonal disponível.
 weather_choices = ["clear", "rain", "fog", "storm"]

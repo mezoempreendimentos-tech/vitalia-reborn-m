@@ -111,20 +111,33 @@ def get_corpse_in_room(tag_store: TagStore, room: str) -> list[str]:
 
 
 def decay_expired_corpses(
-    tag_store: TagStore, tick: int
-) -> list[str]:
-    """Decai cadáveres cujo decay_at <= tick. Retorna os IDs removidos."""
-    removed: list[str] = []
+    tag_store: TagStore, tick: int, *, with_metadata: bool = False,
+) -> list[str] | list[dict[str, str]]:
+    """Decai cadáveres cujo ``decay_at`` venceu.
+
+    Por padrão retorna somente os IDs, preservando o contrato já usado por
+    consumidores antigos. O modo com metadados permite que Izanami informe a
+    sala e a identidade narrativa do cadáver depois da limpeza dos componentes.
+    """
+    removed: list[str] | list[dict[str, str]] = []
     for entity_id in tag_store.entities():
         corpse = component.get(tag_store, entity_id, "Corpse")
         if corpse is None:
             continue
         if int(corpse.get("decay_at", 0)) <= tick:
+            record = {
+                "corpse": entity_id,
+                "room": str(corpse.get("room", "")),
+                "of": str(corpse.get("of", "")),
+            }
             component.detach(tag_store, entity_id, "Corpse")
             # Limpa qualquer outra tag residual do corpse
             for k in list(tag_store.get_keys(entity_id)):
                 tag_store.delete(entity_id, k)
-            removed.append(entity_id)
+            if with_metadata:
+                removed.append(record)
+            else:
+                removed.append(entity_id)
     return removed
 
 

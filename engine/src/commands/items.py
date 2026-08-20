@@ -91,7 +91,13 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         if not candidates:
             await session.write_line("Não há cadáveres aqui para saquear.")
             return
-        ordinal, query = parse_ordinal(" ".join(args))
+        raw_query = " ".join(args).strip()
+        loot_everything = raw_query.casefold() == "tudo" or raw_query.casefold().startswith("tudo ")
+        if loot_everything:
+            # Aceita `saquear tudo` e, quando houver vários corpos,
+            # `saquear tudo 2.espectro` sem expor identificadores técnicos.
+            raw_query = raw_query[4:].strip()
+        ordinal, query = parse_ordinal(raw_query)
         if query:
             candidates = [
                 pair for pair in candidates
@@ -149,7 +155,8 @@ def register(registry: Any, host: "EngineHost | None") -> None:
             corpse_comp.tags["looted"] = not remaining_normal and not remaining_crafted
             component_mod.attach(session._tag_store, corpse_id, corpse_comp)
         if taken:
-            await session.write_line(f"Você saqueia {taken} item(ns) do cadáver de {_display_corpse(session, corpse)}.")
+            verb = "saqueia tudo de" if loot_everything else "saqueia"
+            await session.write_line(f"Você {verb} {taken} item(ns) do cadáver de {_display_corpse(session, corpse)}.")
         else:
             await session.write_line("O cadáver não tem nada que caiba em seu inventário.")
 

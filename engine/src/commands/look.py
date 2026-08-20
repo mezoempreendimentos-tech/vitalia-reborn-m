@@ -1,6 +1,7 @@
 """Comandos de look / examine."""
 from __future__ import annotations
 
+import json
 from typing import TYPE_CHECKING, Any
 
 from yggdrasil import component as component_mod
@@ -79,6 +80,55 @@ def _find_inventory_item(session, query: str) -> dict | None:
                             "name_dict": name_dict, "desc_dict": desc_dict,
                             "quality": ((crafted or {}).get("metadata") or {}).get("quality", {})})
     return matches[ordinal - 1] if len(matches) >= ordinal else None
+
+
+def _corpse_contents(session: Any, corpse: dict[str, Any]) -> list[str]:
+    """Converte os pertences remanescentes de um cadáver em nomes legíveis."""
+    try:
+        possessions = json.loads(str(corpse.get("possessions", "") or "{}"))
+    except (TypeError, json.JSONDecodeError):
+        possessions = {}
+    if not isinstance(possessions, dict):
+        return []
+
+    def entries(group: str) -> list[dict[str, Any]]:
+        tags = possessions.get(group, {})
+        if not isinstance(tags, dict):
+            return []
+        try:
+            decoded = json.loads(str(tags.get("items", "") or "[]"))
+        except (TypeError, json.JSONDecodeError):
+            return []
+        return [item for item in decoded if isinstance(item, dict)] if isinstance(decoded, list) else []
+
+    def item_name(item: dict[str, Any], *, crafted: bool) -> str:
+        raw_name = item.get("name") if crafted else None
+        if isinstance(raw_name, dict):
+            name = session.pick(raw_name, session.lang)
+        else:
+            name = str(raw_name or "")
+        if name:
+            return name
+        vnum = str(item.get("vnum", ""))
+        blueprint = session._object_loader.get(vnum) if getattr(session, "_object_loader", None) else None
+        if blueprint is None and getattr(session, "_material_loader", None) is not None:
+            blueprint = session._material_loader.get(vnum)
+        if blueprint is not None:
+            return session.pick(blueprint.get("name", {}), session.lang) or "objeto sem nome"
+        return "objeto desconhecido"
+
+    content: list[str] = []
+    for item in entries("inventory"):
+        if item.get("crafted_id"):
+            continue
+        quantity = max(1, int(item.get("qty", 1) or 1))
+        label = item_name(item, crafted=False)
+        content.append(f"{label} ×{quantity}" if quantity > 1 else label)
+    for item in entries("crafted"):
+        quantity = max(1, int(item.get("qty", 1) or 1))
+        label = item_name(item, crafted=True)
+        content.append(f"{label} ×{quantity}" if quantity > 1 else label)
+    return content
 
 
 def _describe_target(session, room_vnum: str, query: str):
@@ -276,7 +326,14 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             if corpse.get("looted"):
                 await session.write_line("O cadáver já foi completamente saqueado.")
             else:
-                await session.write_line(f"Use 'saquear {loot_query}' para vasculhá-lo.")
+                contents = _corpse_contents(session, corpse)
+                if contents:
+                    await session.write_line("Conteúdo restante:")
+                    for item in contents:
+                        await session.write_line(f"  - {item}")
+                    await session.write_line(f"Use 'saquear tudo {loot_query}' para recolher o que couber.")
+                else:
+                    await session.write_line("O cadáver não contém itens restantes.")
         else:
             await session.write_line(session.t("examine.node_header", name=tname))
             await session.write_line(session.t("examine.node_body", description=tdesc))

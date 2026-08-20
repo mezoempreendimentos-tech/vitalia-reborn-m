@@ -551,6 +551,31 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual(jordh.describe(1)["season"], ecology.season[0])
         self.assertGreater(ecology.season[1], 0.0)
 
+    def test_tlaloc_avanca_uma_etapa_por_vez_e_magia_pode_forcar_clima(self) -> None:
+        tags, bus = TagStore(), EventBus()
+        room = "R010101020001"
+        tlaloc = Tlaloc(
+            {"transition_interval_ticks": 1, "forecast_ticks": 1},
+            bus, tags, room_loader=None,
+        )
+        tlaloc.room_vnum = room
+        tlaloc._room_sectors = {room: "heart"}
+        tags.set("WORLD", "jordh.calendar", json.dumps({"season": "ashfall", "influences": {}}))
+
+        asyncio.run(tlaloc.on_tick(1))
+        self.assertEqual("heat_haze", tlaloc.weather_for_room(room))
+        asyncio.run(tlaloc.on_tick(2))
+        # A previsão já pede tempestade, mas a cadeia exige passar pela chuva.
+        self.assertEqual("rain", tlaloc.weather_for_room(room))
+        self.assertNotEqual("storm", tlaloc.weather_for_room(room))
+        self.assertEqual("rain", json.loads(tags.get("WORLD", "tlaloc.weather_state", "{}"))[room])
+
+        asyncio.run(tlaloc.on_event({
+            "type": "weather_force", "tick": 3,
+            "payload": {"magical": True, "weather_force": "storm", "room": room},
+        }))
+        self.assertEqual("storm", tlaloc.weather_for_room(room))
+
     def test_interactions_aplica_clima_local_e_pressao_sazonal_por_node(self) -> None:
         interactions = Interactions({}, EventBus(), TagStore())
         interactions._state = {
@@ -604,6 +629,30 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual(90, component.get(tags, player, "Mana").get("max_mp"))
         self.assertEqual(22, component.get(tags, player, "Mana").get("mp"))
         self.assertIn("O010101020001", component.get(tags, player, "Inventory").get("items"))
+
+    def test_izanami_decompoe_corpo_no_prazo_e_publica_contexto_da_sala(self) -> None:
+        from engines.izanami.corpse import create_corpse
+
+        tags, bus = TagStore(), EventBus()
+        events: list[dict] = []
+
+        async def capture(event: dict) -> None:
+            events.append(event)
+
+        bus.subscribe("corpse_decayed", capture)
+        corpse_id = create_corpse(
+            tags, of="MTEST_DECAY", killed_by="PTEST", room="R010101010003",
+            tick=5, decay_in=2,
+        )
+        izanami = Izanami({"corpse_decay_ticks": 2}, bus, tags)
+        asyncio.run(izanami.on_tick(6))
+        self.assertIsNotNone(component.get(tags, corpse_id, "Corpse"))
+        asyncio.run(izanami.on_tick(7))
+
+        self.assertIsNone(component.get(tags, corpse_id, "Corpse"))
+        self.assertEqual("R010101010003", events[0]["payload"]["room"])
+        self.assertEqual("MTEST_DECAY", events[0]["payload"]["of"])
+        self.assertEqual(corpse_id, events[0]["payload"]["corpse"])
 
     def test_esferas_modificam_os_consumidores_canônicos_sem_duplicar_estados(self) -> None:
         tags = TagStore()
@@ -962,7 +1011,14 @@ class WorldExpansionTests(unittest.TestCase):
         inv_mod.Inventory.init(tags, f"GROUND::{room}", body_slots=10_000, body_weight=1_000_000.0)
         self.assertTrue(inv_mod.Inventory.add_item(tags, f"GROUND::{room}", "O010101010001", is_stackable=False, object_loader=objects))
         attach(tags, "MTEST_SPECTER", Component(name="Mob", tags={"vnum": "M010101010001"}))
-        corpse_id = create_corpse(tags, of="MTEST_SPECTER", killed_by=session.entity_id, room=room, tick=5)
+        possessions = json.dumps({
+            "inventory": {"items": json.dumps([{"vnum": "O010101010001", "qty": 1, "container": None}])},
+            "crafted": {"items": "[]"},
+        })
+        corpse_id = create_corpse(
+            tags, of="MTEST_SPECTER", killed_by=session.entity_id, room=room,
+            tick=5, possessions=possessions,
+        )
 
         registry = CommandRegistry()
         register_items(registry, host=None)
@@ -973,11 +1029,14 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertTrue(any(item["vnum"] == "O010101010001" for item in inv_mod.Inventory.get_items(tags, f"GROUND::{room}")))
         asyncio.run(registry.dispatch(session, "exa cadaver"))
         asyncio.run(registry.dispatch(session, "exa espectro"))
-        asyncio.run(registry.dispatch(session, "saquear cadáver"))
-        asyncio.run(registry.dispatch(session, "saquear espectro"))
+        asyncio.run(registry.dispatch(session, "saquear tudo espectro"))
+        asyncio.run(registry.dispatch(session, "exa espectro"))
         self.assertGreaterEqual(sum("Cadáver de" in line for line in lines), 2)
-        self.assertIn("Use 'saquear cadaver' para vasculhá-lo.", lines)
-        self.assertIn("Use 'saquear espectro' para vasculhá-lo.", lines)
+        self.assertIn("Conteúdo restante:", lines)
+        self.assertTrue(any("faca" in line.casefold() for line in lines))
+        self.assertTrue(any("saqueia tudo" in line for line in lines))
+        self.assertIn("O cadáver já foi completamente saqueado.", lines)
+        self.assertEqual(1, sum(item["vnum"] == "O010101010001" for item in inv_mod.Inventory.get_items(tags, session.entity_id)))
         self.assertFalse(any(corpse_id in line for line in lines))
 
         position_mod.set_position(tags, corpse_id, elsewhere, tick=6)

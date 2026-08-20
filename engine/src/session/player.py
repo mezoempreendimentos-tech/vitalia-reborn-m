@@ -1081,6 +1081,7 @@ class PlayerSession:
             self._bus.subscribe("damage", self._on_damage)
             self._bus.subscribe("death", self._on_death_event)
             self._bus.subscribe("corpse_created", self._on_corpse_created)
+            self._bus.subscribe("corpse_decayed", self._on_corpse_decayed)
             self._bus.subscribe("spell_cast", self._on_spell_cast)
             self._bus.subscribe("spell_failed", self._on_spell_failed)
             self._bus.subscribe("study_result", self._on_study_result)
@@ -1626,6 +1627,17 @@ class PlayerSession:
             name = self._mob_display_name(of)
             await self.write_line(self.t("attack.corpse_drop", name=name))
 
+    async def _on_corpse_decayed(self, event: dict) -> None:
+        """Mostra a decomposição apenas a quem presencia o fim do cadáver."""
+        if not self.alive or self.craft_state is not None:
+            return
+        payload = event.get("payload", {})
+        if str(payload.get("room", "")) != self.current_room:
+            return
+        fallen = str(payload.get("of", ""))
+        name = self._mob_display_name(fallen) if fallen and self._is_mob(fallen) else "um aventureiro"
+        await self.write_line(f"O cadáver de {name} se decompõe e retorna à terra.")
+
     async def _on_ghost_entered(self, event: dict) -> None:
         payload = event.get("payload", {})
         if payload.get("entity") != self.entity_id:
@@ -1704,6 +1716,7 @@ class PlayerSession:
                 self._bus.unsubscribe("damage", self._on_damage)
                 self._bus.unsubscribe("death", self._on_death_event)
                 self._bus.unsubscribe("corpse_created", self._on_corpse_created)
+                self._bus.unsubscribe("corpse_decayed", self._on_corpse_decayed)
                 self._bus.unsubscribe("spell_cast", self._on_spell_cast)
                 self._bus.unsubscribe("spell_failed", self._on_spell_failed)
                 self._bus.unsubscribe("study_result", self._on_study_result)
