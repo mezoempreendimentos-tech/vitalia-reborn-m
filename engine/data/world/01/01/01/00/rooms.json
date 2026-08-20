@@ -1,15 +1,186 @@
 {
-  "zone_path": "01/01/01/00",
-  "zone_name": {"en": "The Soulward", "pt": "A Zona das Almas"},
+  "_meta": {
+    "zone": "01/01/01/00",
+    "name": {"pt": "Limiar das Almas", "en": "Soul Threshold"},
+    "translator": "Mavis pente fino — persona 'O Cronista de Aetherion'",
+    "revised_on": "2026-08-20",
+    "tone": "Tolkien + Stephen King — high fantasy com peso grounded, second-person, sensorial",
+    "lore_axis": "Espaço liminar onde a alma cruza entre carne e cinza. Izanami acolhe; o esquecimento é a única oferenda."
+  },
   "rooms": {
-    "R010101000001": {"vnum": "R010101000001", "name": {"en": "Soul Portal", "pt": "Portal das Almas"}, "description": {"en": "A silver threshold separates the weight of flesh from the lightness of memory.", "pt": "Um limiar de prata separa o peso da carne da leveza da memória. [lore: Izanami acolhe aqui quem ainda tem um corpo esperando.]"}, "exits": {"north": "R010101000002", "east": "R010101000005"}, "components": {"Environment": {"light": "silver", "weather": "none", "terrain": "spirit"}, "Spawn": {"is_safe": true}}},
-    "R010101000002": {"vnum": "R010101000002", "name": {"en": "Hall of Echoes", "pt": "Salão dos Ecos"}, "description": {"en": "Unfinished names drift between black columns.", "pt": "Nomes inacabados flutuam entre colunas negras. [lore: alguns ecos esquecem o caminho de volta.]"}, "exits": {"south": "R010101000001", "north": "R010101000003"}, "components": {"Environment": {"light": "dim", "weather": "none", "terrain": "spirit"}}},
-    "R010101000003": {"vnum": "R010101000003", "name": {"en": "Ash Memory", "pt": "Memória de Cinza"}, "description": {"en": "Ash rises rather than falls over a field without wind.", "pt": "Cinza sobe, em vez de cair, sobre um campo sem vento. [lore: a dor também deixa sementes.]"}, "exits": {"south": "R010101000002", "east": "R010101000004"}, "components": {"Environment": {"light": "dim", "weather": "none", "terrain": "ash"}}},
-    "R010101000004": {"vnum": "R010101000004", "name": {"en": "River of Names", "pt": "Rio dos Nomes"}, "description": {"en": "A slow river carries names that cannot be spoken twice.", "pt": "Um rio lento leva nomes que não podem ser ditos duas vezes. [lore: ouvir o próprio nome é um risco.]"}, "exits": {"west": "R010101000003", "north": "R010101000006"}, "components": {"Environment": {"light": "blue", "weather": "none", "terrain": "spirit"}}},
-    "R010101000005": {"vnum": "R010101000005", "name": {"en": "Garden of Unlived Days", "pt": "Jardim dos Dias Não Vividos"}, "description": {"en": "Pale flowers open for choices never made.", "pt": "Flores pálidas se abrem para escolhas nunca feitas. [lore: cada pétala recorda uma vida possível.]"}, "exits": {"west": "R010101000001", "north": "R010101000006"}, "components": {"Environment": {"light": "green", "weather": "none", "terrain": "spirit"}}},
-    "R010101000006": {"vnum": "R010101000006", "name": {"en": "Vault of Quiet Stars", "pt": "Abóbada das Estrelas Quietas"}, "description": {"en": "Dead stars wait in jars for a worthy last wish.", "pt": "Estrelas mortas aguardam em frascos por um último desejo digno. [lore: o brilho delas não é luz, mas promessa.]"}, "exits": {"south": "R010101000005", "west": "R010101000004", "north": "R010101000007"}, "components": {"Environment": {"light": "starlit", "weather": "none", "terrain": "spirit"}}},
-    "R010101000007": {"vnum": "R010101000007", "name": {"en": "Trial of the Hollow", "pt": "Prova do Oco"}, "description": {"en": "Here a soul must face the outline it leaves in the world.", "pt": "Aqui uma alma encara o contorno que deixa no mundo. [lore: os vazios também aprendem a caçar.]"}, "exits": {"south": "R010101000006", "east": "R010101000008"}, "components": {"Environment": {"light": "void", "weather": "none", "terrain": "spirit"}}},
-    "R010101000008": {"vnum": "R010101000008", "name": {"en": "Shore of Returning", "pt": "Margem do Retorno"}, "description": {"en": "A far shore gleams where the living world almost answers.", "pt": "Uma margem distante brilha onde o mundo vivo quase responde. [lore: a saudade pode ser uma bússola.]"}, "exits": {"west": "R010101000007", "north": "R010101000009"}, "components": {"Environment": {"light": "dawn", "weather": "none", "terrain": "spirit"}}},
-    "R010101000009": {"vnum": "R010101000009", "name": {"en": "Threshold of Return", "pt": "Limiar do Retorno"}, "description": {"en": "Three distant flames answer the pulse of a body waiting in Valedouro.", "pt": "Três chamas distantes respondem ao pulso de um corpo que espera em Valedouro. [lore: o Santuário das Três Chamas conhece o caminho.]"}, "exits": {"south": "R010101000008"}, "components": {"Environment": {"light": "gold", "weather": "none", "terrain": "spirit"}, "Spawn": {"is_safe": true}}}
+    "R010101000001": {
+      "vnum": "R010101000001",
+      "name": {
+        "en": "Soul Portal",
+        "pt": "Portal das Almas"
+      },
+      "description": {
+        "en": "A silver threshold rises from black water like a sickle moon. The air here does not move, and yet your hair stands on end, as though something patient had just exhaled. Step across and the body you left behind stops being yours. Step back and you will remember it as someone else's dream.",
+        "pt": "Um limiar de prata emerge da água negra como uma lua em foice. O ar aqui não se move, e ainda assim seus cabelos se arrepiam, como se algo paciente tivesse acabado de soltar um suspiro. Pise adiante e o corpo que você deixou de ser para de ser seu. Volte, e você se lembrará dele como o sonho de outra pessoa."
+      },
+      "exits": {
+        "north": "R010101000002",
+        "east": "R010101000005"
+      },
+      "components": {
+        "Environment": {"light": "silver", "weather": "none", "terrain": "spirit"},
+        "Spawn": {"is_safe": true}
+      },
+      "lore_key": "izanami.ward"
+    },
+    "R010101000002": {
+      "vnum": "R010101000002",
+      "name": {
+        "en": "Hall of Echoes",
+        "pt": "Salão dos Ecos"
+      },
+      "description": {
+        "en": "Black columns hold up a ceiling that is not a ceiling. Names drift between them — not spoken, not written, just remembered by the stone until the stone forgets. Some echoes find their way back; most become the silence you hear between heartbeats.",
+        "pt": "Colunas negras sustentam um teto que não é um teto. Nomes derivam entre elas — não ditos, não escritos, apenas lembrados pela pedra até a pedra esquecer. Alguns ecos encontram o caminho de volta; a maioria vira o silêncio que você escuta entre batidas do coração."
+      },
+      "exits": {
+        "south": "R010101000001",
+        "north": "R010101000003"
+      },
+      "components": {
+        "Environment": {"light": "dim", "weather": "none", "terrain": "spirit"}
+      },
+      "lore_key": "izanami.names"
+    },
+    "R010101000003": {
+      "vnum": "R010101000003",
+      "name": {
+        "en": "Ash Memory",
+        "pt": "Memória de Cinza"
+      },
+      "description": {
+        "en": "Ash rises, not falls, over a field without wind. Each flake is a regret somebody refused to bury. The ground here is soft, the way earth is soft above a grave, and the warmth beneath your feet is the kind of warmth that does not invite you to stay.",
+        "pt": "Cinza sobe, em vez de cair, sobre um campo sem vento. Cada floco é um arrependimento que alguém se recusou a enterrar. O chão aqui é macio, do jeito que a terra é macia sobre uma cova, e o calor sob seus pés é o tipo de calor que não convida você a ficar."
+      },
+      "exits": {
+        "south": "R010101000002",
+        "east": "R010101000004"
+      },
+      "components": {
+        "Environment": {"light": "dim", "weather": "none", "terrain": "ash"}
+      },
+      "lore_key": "izanami.regret"
+    },
+    "R010101000004": {
+      "vnum": "R010101000004",
+      "name": {
+        "en": "Weaver's Rest",
+        "pt": "Descanso da Tecelã"
+      },
+      "description": {
+        "en": "Three looms stand in a triangle, their threads so fine they cut the air into ribbons. None of them are moving. Whoever wove here last has not yet finished, and the unfinished cloth keeps weaving itself into the dark. Moiras do not sleep; they only pause.",
+        "pt": "Três teares se dispõem em triângulo, seus fios tão finos que cortam o ar em fitas. Nenhum deles se move. Quem teceu aqui por último ainda não terminou, e o tecido inacabado continua se tecendo no escuro. Moiras não dormem; apenas pausam."
+      },
+      "exits": {
+        "west": "R010101000003",
+        "north": "R010101000005"
+      },
+      "components": {
+        "Environment": {"light": "silver", "weather": "none", "terrain": "loom"}
+      },
+      "lore_key": "moiras.pause"
+    },
+    "R010101000005": {
+      "vnum": "R010101000005",
+      "name": {
+        "en": "Threshold of Flesh",
+        "pt": "Limiar da Carne"
+      },
+      "description": {
+        "en": "The black water ends here, and the floor becomes a long stone tongue licking at the world of the living. You can feel your body waiting for you across this line — heavy, warm, a little afraid. The soul is the easy part; the hard part is choosing to be it again.",
+        "pt": "A água negra termina aqui, e o chão se torna uma longa língua de pedra lambendo o mundo dos vivos. Você sente seu corpo esperando por você além desta linha — pesado, quente, um pouco assustado. A alma é a parte fácil; a parte difícil é escolher ser ela de novo."
+      },
+      "exits": {
+        "west": "R010101000001",
+        "south": "R010101000004"
+      },
+      "components": {
+        "Environment": {"light": "warm", "weather": "none", "terrain": "stone"},
+        "Spawn": {"is_safe": true}
+      },
+      "lore_key": "izanami.choose"
+    },
+    "R010101000006": {
+      "vnum": "R010101000006",
+      "name": {
+        "en": "Vault of Unfinished Oaths",
+        "pt": "Câmara dos Juramentos Inacabados"
+      },
+      "description": {
+        "en": "Stone coffins line the wall, each one sealed by a word somebody could not keep. Some of the seals have cracked, and from the cracks come small, stubborn lights that do not go out. Tyr remembers every oath; he just has not yet decided what to do with most of them.",
+        "pt": "Caixões de pedra forram a parede, cada um selado por uma palavra que alguém não conseguiu cumprir. Alguns selos racharam, e das rachaduras saem luzes pequenas e teimosas que não se apagam. Týr lembra de cada juramento; ele apenas ainda não decidiu o que fazer com a maioria deles."
+      },
+      "exits": {
+        "south": "R010101000005",
+        "east": "R010101000007"
+      },
+      "components": {
+        "Environment": {"light": "ember", "weather": "none", "terrain": "vault"}
+      },
+      "lore_key": "tyr.oaths"
+    },
+    "R010101000007": {
+      "vnum": "R010101000007",
+      "name": {
+        "en": "Knotted Garden",
+        "pt": "Jardim Atado"
+      },
+      "description": {
+        "en": "Plants grow here that should not grow anywhere. Their roots have learned to listen; their leaves, to answer back. Nothing is in bloom, but everything is in conversation. Walk softly. Moiras are listening too, and they do not like to be interrupted.",
+        "pt": "Plantas crescem aqui que não deveriam crescer em parte alguma. Suas raízes aprenderam a escutar; suas folhas, a responder. Nada está em flor, mas tudo está em conversa. Ande com cuidado. Moiras também escutam, e não gostam de ser interrompidas."
+      },
+      "exits": {
+        "west": "R010101000006",
+        "north": "R010101000008"
+      },
+      "components": {
+        "Environment": {"light": "soft", "weather": "none", "terrain": "garden"}
+      },
+      "lore_key": "moiras.garden"
+    },
+    "R010101000008": {
+      "vnum": "R010101000008",
+      "name": {
+        "en": "Hall of the Three Flames",
+        "pt": "Salão das Três Chamas"
+      },
+      "description": {
+        "en": "Three braziers burn in a row, each a different color of fire: one white as bone, one red as grief, one gold as a name your mother used to call you. They have been burning since before you were born. They will be burning long after. Izanami keeps them lit, because the cold here is older than memory.",
+        "pt": "Três braseiros ardem em fila, cada um de uma cor de fogo: um branco como osso, um vermelho como luto, um dourado como o nome com que sua mãe te chamava. Ardem desde antes de você nascer. Continuarão ardendo muito depois. Izanami os mantém acesos, porque o frio aqui é mais antigo que a memória."
+      },
+      "exits": {
+        "south": "R010101000007",
+        "east": "R010101000009"
+      },
+      "components": {
+        "Environment": {"light": "fire", "weather": "none", "terrain": "shrine"},
+        "Spawn": {"is_safe": true, "is_resurrect": true}
+      },
+      "lore_key": "izanami.three_flames"
+    },
+    "R010101000009": {
+      "vnum": "R010101000009",
+      "name": {
+        "en": "Return Gate",
+        "pt": "Portão do Retorno"
+      },
+      "description": {
+        "en": "The last door is warm. Not hot — warm, the way your own hand is warm when you cup it against your mouth in winter. On the other side, weight, breath, and the slow business of being alive. Cross when you are ready. The body will wait. It has always waited for you.",
+        "pt": "A última porta é morna. Não quente — morna, do jeito que sua própria mão é morna quando você a aquece junto à boca no inverno. Do outro lado, peso, respiração, e a lenta ocupação de estar vivo. Atravesse quando estiver pronto. O corpo vai esperar. Ele sempre esperou por você."
+      },
+      "exits": {
+        "west": "R010101000008"
+      },
+      "components": {
+        "Environment": {"light": "warm", "weather": "none", "terrain": "gate"},
+        "Spawn": {"is_safe": true, "is_resurrect": true}
+      },
+      "lore_key": "izanami.return"
+    }
   }
 }
