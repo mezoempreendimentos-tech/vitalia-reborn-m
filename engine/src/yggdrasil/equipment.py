@@ -341,7 +341,11 @@ def get_equipped_summary(
     object_loader: Any | None = None,
     lang: str = "pt",
 ) -> list[dict[str, str]]:
-    """Retorna lista formatada [{slot, slot_label, name}] para exibição."""
+    """Retorna lista formatada [{slot, slot_label, name}] para exibição.
+
+    `name` é o `short` do blueprint (descrição breve, 1-3 palavras),
+    com fallback pro `name` se não tiver `short` definido.
+    """
     equipped = get_equipped(tag_store, entity_id)
     out: list[dict[str, str]] = []
     for slot in SLOTS:
@@ -351,7 +355,9 @@ def get_equipped_summary(
             vnum = str(entry.get("vnum", ""))
             blueprint = object_loader.get(vnum)
             if blueprint is not None:
-                nm = blueprint.get("name", {})
+                # Prefer `short` (inline display) → fallback to `name`
+                short = blueprint.get("short")
+                nm = short if short is not None else blueprint.get("name", {})
                 if isinstance(nm, dict):
                     name = str(nm.get(lang) or nm.get("pt") or nm.get("en") or vnum)
                 else:

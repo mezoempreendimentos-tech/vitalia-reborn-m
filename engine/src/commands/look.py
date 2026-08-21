@@ -114,7 +114,8 @@ def _corpse_contents(session: Any, corpse: dict[str, Any]) -> list[str]:
         if blueprint is None and getattr(session, "_material_loader", None) is not None:
             blueprint = session._material_loader.get(vnum)
         if blueprint is not None:
-            return session.pick(blueprint.get("name", {}), session.lang) or "objeto sem nome"
+            # Prefer `short` (inline display) → fallback to `name`
+            return session.pick(blueprint.get("short", blueprint.get("name", {})), session.lang) or "objeto sem nome"
         return "objeto desconhecido"
 
     content: list[str] = []
@@ -134,6 +135,31 @@ def _corpse_contents(session: Any, corpse: dict[str, Any]) -> list[str]:
 def _describe_target(session, room_vnum: str, query: str):
     if not query:
         return None
+    # Personagem: outro player na mesma sala (resolve ANTES de mob pra
+    # permitir examinar o personagem por nome/alias).
+    if getattr(session, "_session_registry", None) is not None:
+        from yggdrasil import position as position_mod
+        ordinal, needle = parse_ordinal(query)
+        q = needle.casefold()
+        others = [
+            s for s in session._session_registry.in_room(room_vnum)
+            if s.entity_id != session.entity_id
+            and position_mod.get_position(session._tag_store, s.entity_id) == room_vnum
+        ]
+        for other in others:
+            other_name = (getattr(other, "_character_name", None) or other.entity_id or "").casefold()
+            if q == other_name or q in other_name:
+                health = component_mod.get(session._tag_store, other.entity_id, "Health")
+                return {
+                    "type": "player",
+                    "vnum": other.entity_id,
+                    "name": {"pt": getattr(other, "_character_name", other.entity_id),
+                             "en": getattr(other, "_character_name", other.entity_id)},
+                    "description": {},  # personagens não têm descrição estática
+                    "flavor": {},
+                    "hp": int(health.get("hp", 0)) if health else 0,
+                    "max_hp": int(health.get("max_hp", 0)) if health else 0,
+                }
     if session._mob_loader is not None:
         bp = find_mob_in_room(session, room_vnum, query)
         if bp is not None:
@@ -255,7 +281,7 @@ async def _look_room(session):
             blueprint = (session._object_loader.get(vnum) if session._object_loader else None)
             if blueprint is None and session._material_loader is not None:
                 blueprint = session._material_loader.get(vnum)
-            label = session.pick((blueprint or {}).get("name", {}), session.lang) or vnum
+            label = session.pick((blueprint or {}).get("short", (blueprint or {}).get("name", {})), session.lang) or vnum
             await session.write_line(f"No chão: {int(item.get('qty', 1))}× {label}.")
     # 6. Cadáveres (entidade física de Izanami)
     from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
@@ -270,6 +296,17 @@ async def _look_room(session):
         corpse_counts[key] = corpse_counts.get(key, 0) + 1
         selector = name if corpse_counts[key] == 1 else f"{corpse_counts[key]}.{name}"
         await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {selector}' para vasculhá-lo.")
+    # 6b. Outros personagens na sala (só listing — usar `look <nome>` ou
+    # `examine <nome>` pra ver detalhes e equipamento)
+    if getattr(session, "_session_registry", None) is not None:
+        from yggdrasil import position as position_mod
+        for other in session._session_registry.in_room(session.current_room):
+            if other.entity_id == session.entity_id:
+                continue
+            if position_mod.get_position(session._tag_store, other.entity_id) != session.current_room:
+                continue
+            other_name = getattr(other, "_character_name", None) or other.entity_id
+            await session.write_line(f"  • {other_name} está aqui.")
     # 7. Mobs (sempre por último — é o que decide o combate)
     if session._mob_loader is not None:
         for mob_bp in live_mobs_in_room(session, session.current_room):
@@ -281,15 +318,11 @@ async def _look_room(session):
             await session.write_line(
                 session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
             )
-    # 8. Skin do próprio jogador (rodapé)
-    from yggdrasil.equipment import format_equipped_line
-    eq_line = format_equipped_line(
-        session._tag_store, session.entity_id,
-        object_loader=session._object_loader, lang=session.lang,
-    )
-    if eq_line:
-        await session.write_line(eq_line)
-    # Env / clima (rodapé neutro)
+    # 8. Env / clima (rodapé neutro)
+    # NOTA: o equipamento do próprio jogador NÃO aparece no `look` da
+    # sala — pra ver o que está vestido, use o comando `equipment` (alias
+    # `eq`/`slots`/`skin`). Ao olhar PRA outro personagem (examine ou
+    # look com alvo), o equipamento dele é mostrado junto.
     env = component_mod.get(session._tag_store, session.current_room, "Environment")
     if env and "weather" in env.tags:
         await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
@@ -316,7 +349,9 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             await session.write_line(session.t("examine.not_found", query=query))
             return
         tname = session.pick(target.get("name", {}), session.lang)
-        tdesc = session.pick(target.get("description", {}), session.lang)
+        # `long` é a descrição completa (examine). Fallback pra `description`
+        # (legado) caso o item ainda não tenha sido migrado.
+        tdesc = session.pick(target.get("long", target.get("description", {})), session.lang)
         tflavor = session.pick(target.get("flavor", {}), session.lang)
         if target["type"] == "mob":
             await session.write_line(session.t("examine.mob_header", name=tname))
@@ -326,6 +361,20 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             )
             if target.get("is_hostile"):
                 await session.write_line(session.t("examine.mob_hostile"))
+        elif target["type"] == "player":
+            # Outro personagem — nome, HP, e o que ele tem vestido.
+            await session.write_line(f"Você vê {tname}.")
+            hp = target.get("hp", 0)
+            max_hp = target.get("max_hp", 0)
+            if max_hp:
+                await session.write_line(f"  HP: {hp}/{max_hp}")
+            from yggdrasil.equipment import format_equipment_block
+            block = format_equipment_block(
+                session._tag_store, target["vnum"],
+                object_loader=session._object_loader, lang=session.lang,
+            )
+            for line in block.split("\n"):
+                await session.write_line(line)
         elif target["type"] == "item":
             # Item do inventário
             crafted_tag = " (crafted)" if target.get("is_crafted") else ""

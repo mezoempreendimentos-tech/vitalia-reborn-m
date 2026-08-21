@@ -267,7 +267,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "espada curta",
+        "en": "short sword"
+      },
+      "long": {
+        "pt": "Lâmina de ferro com cabo de couro. Pesada o bastante pra ser sentida, leve o bastante pra uma mão só.",
+        "en": "A short iron blade with a leather-wrapped hilt. Heavy enough to feel, light enough to wield in one hand."
+      }
     },
     "O010101020091": {
       "vnum": "O010101020091",
@@ -298,7 +306,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "gibão de couro",
+        "en": "studded leather jacket"
+      },
+      "long": {
+        "pt": "Couro curtido, com tachas de bronze. Cobre o tronco até a cintura, sem restringir os braços.",
+        "en": "Cured leather with bronze studs. Covers the torso to the waist, no arm movement penalty."
+      }
     },
     "O010101020092": {
       "vnum": "O010101020092",
@@ -318,7 +334,9 @@
       "equippable": {
         "slot": "finger_l",
         "kind": "ring",
-        "alt_slots": ["finger_r"],
+        "alt_slots": [
+          "finger_r"
+        ],
         "effects": {
           "reputation.caldeireiros": 1
         }
@@ -331,7 +349,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "anel de cobre",
+        "en": "copper ring"
+      },
+      "long": {
+        "pt": "Anel simples de cobre, com o brasão da guilda dos caldeireiros. Não tem valor monetário, mas abre portas.",
+        "en": "A simple copper ring engraved with the calderers guild crest. No monetary value, but it opens doors."
+      }
     },
     "O010101020093": {
       "vnum": "O010101020093",
@@ -351,7 +377,9 @@
       "equippable": {
         "slot": "off_hand",
         "kind": "shield",
-        "alt_slots": ["back"],
+        "alt_slots": [
+          "back"
+        ],
         "ac": 1,
         "effects": {}
       },
@@ -364,7 +392,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "escudo de carvalho",
+        "en": "oak shield"
+      },
+      "long": {
+        "pt": "Disco de carvalho com aro de ferro e couro cru na pega. Pesa o suficiente pra se sentir, leve o suficiente pra um braço segurar uma hora inteira.",
+        "en": "An oak disc with an iron rim and rawhide grip. Heavy enough to feel, light enough to hold for an hour."
+      }
     },
     "O010101020094": {
       "vnum": "O010101020094",
@@ -395,7 +431,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "capuz de lã",
+        "en": "wool hood"
+      },
+      "long": {
+        "pt": "Capuz de lã grossa, com forro de linho. Esconde o rosto até o queixo — bom pra quem não quer ser reconhecido.",
+        "en": "A thick wool hood with linen lining. Hides the face down to the chin — good for those who don't want to be recognized."
+      }
     },
     "O010101020095": {
       "vnum": "O010101020095",
@@ -415,7 +459,9 @@
       "equippable": {
         "slot": "ear_l",
         "kind": "trinket",
-        "alt_slots": ["ear_r"],
+        "alt_slots": [
+          "ear_r"
+        ],
         "effects": {
           "reputation.caldeireiros": 1
         }
@@ -428,7 +474,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "brinco de prata",
+        "en": "silver earring"
+      },
+      "long": {
+        "pt": "Argola de prata com uma pequena pérola no fecho. Foi dada em promessa — quem a usa lembra.",
+        "en": "A silver hoop with a small pearl clasp. Given as a promise — those who wear it remember."
+      }
     },
     "O010101020096": {
       "vnum": "O010101020096",
@@ -448,7 +502,9 @@
       "equippable": {
         "slot": "wrist_l",
         "kind": "trinket",
-        "alt_slots": ["wrist_r"],
+        "alt_slots": [
+          "wrist_r"
+        ],
         "effects": {}
       },
       "aliases": [
@@ -459,7 +515,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "pulseira de couro",
+        "en": "leather wristband"
+      },
+      "long": {
+        "pt": "Três fios de couro trançados, com um nó cego que só se desfaz com a unha. Cheira a casa.",
+        "en": "Three braided leather cords with a hidden knot that only the thumbnail can untie. Smells like home."
+      }
     },
     "O010101020097": {
       "vnum": "O010101020097",
@@ -479,7 +543,9 @@
       "equippable": {
         "slot": "off_hand",
         "kind": "tool",
-        "alt_slots": ["light"],
+        "alt_slots": [
+          "light"
+        ],
         "light_source": true,
         "effects": {}
       },
@@ -491,7 +557,15 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
-      ]
+      ],
+      "short": {
+        "pt": "tocha de piche",
+        "en": "pitch torch"
+      },
+      "long": {
+        "pt": "Estopa enrolada num bastão, embebida em piche. Ilumina o suficiente pra ver três passos à frente — se o vento deixar.",
+        "en": "Oakum wrapped around a stick, soaked in pitch. Lights up enough to see three paces ahead — if the wind allows."
+      }
     },
     "O010101020098": {
       "vnum": "O010101020098",
@@ -511,7 +585,9 @@
       "equippable": {
         "slot": "light",
         "kind": "light",
-        "alt_slots": ["off_hand"],
+        "alt_slots": [
+          "off_hand"
+        ],
         "light_source": true,
         "effects": {
           "aura.sanctified": 1
@@ -527,7 +603,15 @@
         "sarn.zone.02",
         "test-equipment",
         "magic"
-      ]
+      ],
+      "short": {
+        "pt": "lanterna ígnea",
+        "en": "fiery lantern"
+      },
+      "long": {
+        "pt": "Uma redoma de cristal fechada, dentro da qual uma chama branca flutua sem queimar o vidro. Brilha sozinha, sem precisar de mão.",
+        "en": "A sealed crystal dome, inside which a white flame floats without burning the glass. Shines on its own, without needing a hand."
+      }
     }
   }
 }
