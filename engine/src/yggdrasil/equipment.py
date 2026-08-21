@@ -1,6 +1,6 @@
 """Equipment — gerencia o que o player tem vestido/empunhado/segurado (skin).
 
-Modelo:
+Modelo (v0.3 — equipment ↔ inventory):
 - 22 slots canônicos, agrupados em 4 categorias:
   * 10 ARMOR: head, face, shoulder, back, body, arms, hands, waist, legs, feet
   *  9 ACCESSORY: nose, ear_l, ear_r, neck_1, neck_2, wrist_l, wrist_r,
@@ -14,10 +14,15 @@ Modelo:
     neck_1   ↔ neck_2     (colares / amuletos)
     wrist_l  ↔ wrist_r    (pulseiras)
 
-- Quando o item é "equipado", o vnum + (crafted_id opcional) é guardado num
-  dict `slots` no componente Equipment. O item NÃO sai do inventário —
-  ele ganha um vínculo reversível com o slot. Unequip é só remover o
-  vínculo, sem mexer no inventário.
+- AO EQUIPAR: o item SAI do inventário (libera 1 slot). O vnum +
+  (crafted_id opcional) é guardado num dict `slots` no componente
+  Equipment. unequip devolve o item AO INVENTÁRIO (ou ao chão se
+  inventário cheio).
+  - Se o slot já está ocupado, o item anterior volta ao inventário
+    antes do novo ser equipado.
+  - Se o inventário está cheio e há substituição, o item antigo vai
+    AO CHÃO da sala atual (não é perdido).
+  - Se o inventário está cheio no unequip, o item vai AO CHÃO.
 
 - Blueprint opcional pode ter `equippable` (dict) com:
     {
@@ -579,3 +584,206 @@ def format_equipped_line(
     if not parts:
         return ""
     return "Equipamento: " + " · ".join(parts)
+
+
+# ─── Inventory-aware wrappers (v0.3) ────────────────────────────────────
+#
+# Estas funções combinam slot-manipulation + inventário:
+# - equip_from_inventory: remove do inventário, põe no slot
+# - unequip_to_inventory: tira do slot, devolve ao inventário
+#
+# Se o inventário está cheio no unequip/substituição, o item vai pro chão
+# da sala atual (se uma `ground_id` for passada). Sem `ground_id`, retorna
+# erro.
+
+
+def equip_from_inventory(
+    tag_store: Any,
+    entity_id: str,
+    vnum: str,
+    blueprint: dict[str, Any],
+    entry: dict[str, Any],
+    object_loader: Any | None = None,
+    target_slot: str | None = None,
+    ground_id: str | None = None,
+) -> tuple[bool, str, str | None]:
+    """Equipa um item vindo do inventário.
+
+    1. Resolve o slot via blueprint/target
+    2. Remove 1 unidade do inventário
+    3. Se o slot já estava ocupado, devolve o item anterior ao
+       inventário (ou ao chão se cheio)
+    4. Seta o novo item no slot
+
+    Retorna (ok, msg, slot_usado).
+    """
+    from yggdrasil.inventory import Inventory
+
+    _ensure_component(tag_store, entity_id)
+    comp = component_mod.get(tag_store, entity_id, "Equipment")
+    if comp is None:
+        return False, "Sistema de equipamento indisponível.", None
+    equipped = _slots_to_dict(comp.tags.get("slots", "{}"))
+
+    # 1) Resolver slot
+    slot = _resolve_target_slot(blueprint, target_slot)
+    if not slot:
+        slot = get_equippable_slot(blueprint)
+    if not slot:
+        # Rollback: devolve a unidade ao inventário (na verdade não saiu ainda)
+        return False, "Este item não pode ser equipado.", None
+
+    # Auto-fall para dual slots
+    if not target_slot:
+        partner = get_dual_partner(slot)
+        if partner and slot in equipped and partner not in equipped:
+            slot = partner
+
+    # 2) Remover do inventário
+    is_stackable = bool(entry.get("is_stackable", True))
+    removed = Inventory.remove_entry(tag_store, entity_id, entry, qty=1)
+    if removed != 1:
+        return False, "Você não possui esse item (ou ele mudou).", None
+
+    # 3) Lidar com o item anterior no slot (se houver)
+    previous = equipped.get(slot)
+    previous_added_back: bool = True
+    previous_msg: str = ""
+    if previous:
+        prev_vnum = str(previous.get("vnum", ""))
+        prev_crafted = previous.get("crafted_id") or None
+        # Tentar adicionar de volta ao inventário
+        if prev_vnum:
+            prev_blueprint = object_loader.get(prev_vnum) if object_loader else None
+            prev_stackable = bool((prev_blueprint or {}).get("is_stackable", True))
+            fits, _ = Inventory.can_fit(
+                tag_store, entity_id, prev_vnum, 1,
+                is_stackable=prev_stackable, object_loader=object_loader,
+            )
+            if fits:
+                Inventory.add_item(
+                    tag_store, entity_id, prev_vnum, 1,
+                    is_stackable=prev_stackable, object_loader=object_loader,
+                    crafted_id=prev_crafted,
+                )
+                previous_msg = f" (item anterior '{prev_vnum}' voltou ao inventário)"
+            elif ground_id:
+                # Inventário cheio → chão
+                Inventory.add_item(
+                    tag_store, ground_id, prev_vnum, 1,
+                    is_stackable=prev_stackable, object_loader=object_loader,
+                    crafted_id=prev_crafted,
+                )
+                previous_msg = f" (item anterior '{prev_vnum}' foi pro chão, inventário cheio)"
+            else:
+                # Sem chão também → rollback
+                Inventory.add_item(
+                    tag_store, entity_id, vnum, 1,
+                    is_stackable=is_stackable, object_loader=object_loader,
+                    crafted_id=entry.get("crafted_id") or None,
+                )
+                return False, f"Inventário cheio e sem chão disponível; item anterior não pôde ser guardado.", None
+        else:
+            previous_added_back = False
+
+    # 4) Setar o novo item no slot
+    crafted_id = entry.get("crafted_id") or None
+    equipped[slot] = {"vnum": vnum, "crafted_id": crafted_id}
+    comp.tags["slots"] = _dict_to_slots(equipped)
+    component_mod.attach(tag_store, entity_id, comp)
+
+    label = SLOT_LABELS_PT.get(slot, slot)
+    msg = f"Você equipa em {label}{previous_msg}." if previous_msg else f"Você equipa em {label}."
+    return True, msg, slot
+
+
+def unequip_to_inventory(
+    tag_store: Any,
+    entity_id: str,
+    target_slot: str | None = None,
+    object_loader: Any | None = None,
+    ground_id: str | None = None,
+) -> tuple[bool, str, str | None, str | None]:
+    """Tira o item do slot e devolve ao inventário (ou ao chão se cheio).
+
+    Retorna (ok, msg, slot_usado, vnum_que_saiu).
+    """
+    from yggdrasil.inventory import Inventory
+
+    _ensure_component(tag_store, entity_id)
+    comp = component_mod.get(tag_store, entity_id, "Equipment")
+    if comp is None:
+        return False, "Sistema de equipamento indisponível.", None, None
+    equipped = _slots_to_dict(comp.tags.get("slots", "{}"))
+
+    if target_slot:
+        slot = _resolve_target_slot({}, target_slot)
+    else:
+        slot = next((s for s in SLOTS if s in equipped), None)
+
+    if not slot or slot not in equipped:
+        return False, "Você não tem nada equipado nesse slot.", None, None
+
+    entry = equipped.pop(slot)
+    vnum = str(entry.get("vnum", ""))
+    crafted_id = entry.get("crafted_id") or None
+
+    # Tentar adicionar ao inventário
+    if vnum:
+        bp = object_loader.get(vnum) if object_loader else None
+        stackable = bool((bp or {}).get("is_stackable", True))
+        fits, _ = Inventory.can_fit(
+            tag_store, entity_id, vnum, 1,
+            is_stackable=stackable, object_loader=object_loader,
+        )
+        if fits:
+            Inventory.add_item(
+                tag_store, entity_id, vnum, 1,
+                is_stackable=stackable, object_loader=object_loader,
+                crafted_id=crafted_id,
+            )
+            where = "inventário"
+        elif ground_id:
+            Inventory.add_item(
+                tag_store, ground_id, vnum, 1,
+                is_stackable=stackable, object_loader=object_loader,
+                crafted_id=crafted_id,
+            )
+            where = "chão (inventário cheio)"
+        else:
+            # Sem chão — rollback: volta pro slot
+            equipped[slot] = entry
+            comp.tags["slots"] = _dict_to_slots(equipped)
+            component_mod.attach(tag_store, entity_id, comp)
+            return False, f"Inventário cheio e sem chão disponível; item não pôde sair do slot.", slot, vnum
+    else:
+        where = "(item sem vnum)"
+
+    comp.tags["slots"] = _dict_to_slots(equipped)
+    component_mod.attach(tag_store, entity_id, comp)
+    label = SLOT_LABELS_PT.get(slot, slot)
+    return True, f"Você desequipa {label} (item foi pro {where}).", slot, vnum
+
+
+def format_equipment_block(
+    tag_store: Any,
+    entity_id: str,
+    object_loader: Any | None = None,
+    lang: str = "pt",
+) -> str:
+    """Retorna um bloco multi-linha formatado com o equipamento atual.
+
+    Usado pelo comando `equipment` / `eq` / `slots` / `skin`.
+    """
+    rows = get_equipped_summary(tag_store, entity_id, object_loader, lang)
+    lines: list[str] = ["=== Equipamento ==="]
+    filled = 0
+    for row in rows:
+        name = row["name"]
+        if name:
+            lines.append(f"  {row['slot_label']:20s} : {name}")
+            filled += 1
+    if filled == 0:
+        lines.append("  (nada equipado)")
+    lines.append(f"  ({filled} slot(s) ocupado(s))")
+    return "\n".join(lines)

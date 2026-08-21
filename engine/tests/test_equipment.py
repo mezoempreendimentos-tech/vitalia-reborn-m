@@ -1,17 +1,18 @@
 """Equipment — skin system tests.
 
-Cobre (v0.2 — 22 slots):
+Cobre (v0.3 — 22 slots + inventory-aware):
 - Inicialização idempotente
 - Equip/unequip em slots canônicos (todos os 22)
 - Auto-detecção de slot pelo blueprint (kind)
-- Substituição de item no mesmo slot
+- Substituição de item no mesmo slot (vai pro inventário ou chão)
 - Dual-slot auto-fall (finger/ear/neck/wrist)
 - Light slot dedicado (não consome off_hand)
 - Alvos PT-BR (novos aliases: nariz, orelha, pulso, pescoço 1/2, dedo, etc.)
 - is_equippable + get_equippable_slot + get_dual_partner
-- format_equipped_line / get_equipped_summary
+- format_equipped_line / get_equipped_summary / format_equipment_block
 - Round-trip com crafted_id
-- Remoção preserva inventário (item não some, só perde o vínculo)
+- INVENTORY-AWARE: equip REMOVE do inventário, unequip DEVOLVE
+- Quando inventário cheio, item vai pro chão (ground_id)
 - 1H vs 2H NÃO é hardcoded (Ares decide via STR vs weight)
 """
 from __future__ import annotations
@@ -27,7 +28,8 @@ from yggdrasil.equipment import (  # noqa: E402
     SLOTS, SLOT_LABELS_PT, SLOT_ALIASES, KIND_DEFAULT_SLOT,
     SLOT_PROPERTIES,
     equip, equip_with_blueprint, unequip, get_equipped,
-    get_equipped_summary, format_equipped_line,
+    get_equipped_summary, format_equipped_line, format_equipment_block,
+    equip_from_inventory, unequip_to_inventory,
     get_equippable_slot, get_equippable_alternatives, get_dual_partner,
     is_equippable, is_equipped,
 )
@@ -551,3 +553,228 @@ def test_all_slot_labels_translated():
 def test_light_slot_does_not_consume_hand():
     """Propriedade `consumes_hand` do slot light é False."""
     assert SLOT_PROPERTIES["light"].get("consumes_hand") is False
+
+
+# ─── Inventory-aware (v0.3) ─────────────────────────────────────────────
+
+
+def _make_inventory(store, eid, items):
+    """Helper: cria inventário do player e adiciona items.
+
+    items: list[dict] com {vnum, is_stackable, qty}
+    """
+    from yggdrasil.inventory import Inventory
+    Inventory.init(store, eid, body_slots=20, body_weight=200.0)
+    for it in items:
+        Inventory.add_item(
+            store, eid,
+            vnum=it["vnum"],
+            qty=it.get("qty", 1),
+            is_stackable=it.get("is_stackable", True),
+            object_loader=it.get("loader"),
+        )
+
+
+def _inv_qty(store, eid, vnum):
+    """Quantidade de um vnum específico no inventário."""
+    from yggdrasil.inventory import Inventory
+    inv = Inventory._inv(store, eid) or {}
+    for entry in inv.get("items", []):
+        if entry.get("vnum") == vnum:
+            return int(entry.get("qty", 0))
+    return 0
+
+
+def test_equip_from_inventory_removes_item():
+    """Equipar SAI o item do inventário (libera slot)."""
+    store = make_store()
+    eid = "P0000000001"
+    _make_inventory(store, eid, [
+        {"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    ])
+    assert _inv_qty(store, eid, "W0000000001") == 1
+    ok, msg, slot = equip_from_inventory(
+        store, eid, "W0000000001",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    )
+    assert ok and slot == "main_hand"
+    # Item saiu do inventário
+    assert _inv_qty(store, eid, "W0000000001") == 0
+    # Slot está preenchido
+    equipped = get_equipped(store, eid)
+    assert "main_hand" in equipped
+
+
+def test_unequip_to_inventory_returns_item():
+    """Desequipar DEVOLVE o item ao inventário."""
+    store = make_store()
+    eid = "P0000000001"
+    _make_inventory(store, eid, [
+        {"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    ])
+    # Equipa primeiro
+    equip_from_inventory(
+        store, eid, "W0000000001",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    )
+    assert _inv_qty(store, eid, "W0000000001") == 0
+    # Desequipa
+    ok, msg, used_slot, prev_vnum = unequip_to_inventory(
+        store, eid, target_slot="main_hand",
+    )
+    assert ok and used_slot == "main_hand" and prev_vnum == "W0000000001"
+    # Item voltou ao inventário
+    assert _inv_qty(store, eid, "W0000000001") == 1
+    # Slot vazio
+    assert "main_hand" not in get_equipped(store, eid)
+
+
+def test_equip_replaces_previous_goes_back_to_inventory():
+    """Equipar num slot ocupado → item anterior volta ao inventário."""
+    store = make_store()
+    eid = "P0000000001"
+    _make_inventory(store, eid, [
+        {"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+        {"vnum": "W0000000002", "is_stackable": False, "qty": 1},
+    ])
+    # Equipa primeira arma
+    equip_from_inventory(
+        store, eid, "W0000000001",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    )
+    # Equipa segunda arma (mesmo slot, main_hand)
+    ok, msg, slot = equip_from_inventory(
+        store, eid, "W0000000002",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000002", "is_stackable": False, "qty": 1},
+    )
+    assert ok and slot == "main_hand"
+    # W1 voltou ao inventário, W2 está equipado
+    assert _inv_qty(store, eid, "W0000000001") == 1
+    assert _inv_qty(store, eid, "W0000000002") == 0
+    equipped = get_equipped(store, eid)
+    assert equipped["main_hand"]["vnum"] == "W0000000002"
+
+
+def test_unequip_to_ground_when_inventory_full():
+    """Se inventário cheio no unequip, item vai pro chão (se ground_id dado)."""
+    from yggdrasil.inventory import Inventory
+    store = make_store()
+    eid = "P0000000001"
+    ground = "GROUND::R_TEST"
+    # Inicializa o ground
+    Inventory.init(store, ground, body_slots=100, body_weight=10000.0)
+    # Player com 2 slots
+    Inventory.init(store, eid, body_slots=2, body_weight=200.0)
+    # Adiciona W1 (a arma) + X1, X2 (enche o inventário)
+    Inventory.add_item(store, eid, "W0000000001", 1, is_stackable=False, object_loader=None)
+    Inventory.add_item(store, eid, "X0000000001", 1, is_stackable=True, object_loader=None)
+    Inventory.add_item(store, eid, "X0000000002", 1, is_stackable=True, object_loader=None)
+    # Equipa W1 (sai do inventário, libera 1 slot)
+    ok, _, _ = equip_from_inventory(
+        store, eid, "W0000000001",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000001", "is_stackable": False, "qty": 1},
+    )
+    assert ok
+    # Re-enche inventário com X3, X4
+    Inventory.add_item(store, eid, "X0000000003", 1, is_stackable=True, object_loader=None)
+    Inventory.add_item(store, eid, "X0000000004", 1, is_stackable=True, object_loader=None)
+    # Inventário: X1, X2, X3, X4 (4 items, slots cheios de novo)
+    # Desequipa W1 — não cabe → vai pro chão
+    ok, msg, _, prev_vnum = unequip_to_inventory(
+        store, eid, target_slot="main_hand", ground_id=ground,
+    )
+    assert ok
+    assert "chão" in msg
+    # Slot vazio
+    assert "main_hand" not in get_equipped(store, eid)
+    # Item está no chão
+    inv_ground = Inventory._inv(store, ground) or {}
+    vnums_ground = [e.get("vnum") for e in inv_ground.get("items", [])]
+    assert "W0000000001" in vnums_ground
+
+
+def test_equip_crafted_id_preserved():
+    """Crafted_id é preservado quando item entra/sai do inventário."""
+    store = make_store()
+    eid = "P0000000001"
+    # Cria item crafted manualmente (não usa Inventory.add_crafted_item completo)
+    from yggdrasil.inventory import Inventory
+    Inventory.init(store, eid, body_slots=20, body_weight=200.0)
+    Inventory.add_crafted_item(
+        store, eid, "CRAFT-001", "W0000000099", "Espada única", "",
+        effects={}, qty=1, metadata={},
+    )
+    Inventory.add_item(store, eid, "W0000000099", 1, is_stackable=False, object_loader=None, crafted_id="CRAFT-001")
+
+    ok, _, _ = equip_from_inventory(
+        store, eid, "W0000000099",
+        blueprint={"kind": "weapon"},
+        entry={"vnum": "W0000000099", "is_stackable": False, "qty": 1, "crafted_id": "CRAFT-001"},
+    )
+    assert ok
+    equipped = get_equipped(store, eid)
+    assert equipped["main_hand"]["crafted_id"] == "CRAFT-001"
+
+    ok2, _, _, prev = unequip_to_inventory(store, eid, target_slot="main_hand")
+    assert ok2 and prev == "W0000000099"
+
+
+def test_dual_slot_equip_frees_correctly():
+    """Anel equipado em finger_l → finger_l preenchido, dedo sai do inventário."""
+    store = make_store()
+    eid = "P0000000001"
+    _make_inventory(store, eid, [
+        {"vnum": "R0000000001", "is_stackable": False, "qty": 1},
+        {"vnum": "R0000000002", "is_stackable": False, "qty": 1},
+    ])
+    # 1º anel → finger_l
+    equip_from_inventory(
+        store, eid, "R0000000001",
+        blueprint={"kind": "ring"},
+        entry={"vnum": "R0000000001", "is_stackable": False, "qty": 1},
+    )
+    # 2º anel → finger_r (auto-fall)
+    ok, _, slot = equip_from_inventory(
+        store, eid, "R0000000002",
+        blueprint={"kind": "ring"},
+        entry={"vnum": "R0000000002", "is_stackable": False, "qty": 1},
+    )
+    assert ok and slot == "finger_r"
+    equipped = get_equipped(store, eid)
+    assert "finger_l" in equipped and "finger_r" in equipped
+    # Ambos saíram do inventário
+    assert _inv_qty(store, eid, "R0000000001") == 0
+    assert _inv_qty(store, eid, "R0000000002") == 0
+
+
+def test_format_equipment_block():
+    """format_equipment_block produz output multi-linha."""
+    store = make_store()
+    eid = "P0000000001"
+
+    class FakeLoader:
+        def get(self, vnum):
+            return {
+                "W0000000001": {"name": {"pt": "Espada curta"}},
+            }.get(vnum)
+
+    equip_with_blueprint(store, eid, "W0000000001", {"kind": "weapon"})
+    block = format_equipment_block(store, eid, object_loader=FakeLoader())
+    assert "=== Equipamento ===" in block
+    assert "Mão principal" in block
+    assert "Espada curta" in block
+    assert "1 slot(s) ocupado(s)" in block
+
+
+def test_format_equipment_block_empty():
+    """Com inventário vazio, mostra '(nada equipado)'."""
+    store = make_store()
+    eid = "P0000000001"
+    block = format_equipment_block(store, eid)
+    assert "(nada equipado)" in block
+    assert "0 slot(s) ocupado(s)" in block
