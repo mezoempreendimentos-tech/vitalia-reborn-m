@@ -1,24 +1,43 @@
 """Equipment — gerencia o que o player tem vestido/empunhado/segurado (skin).
 
 Modelo:
-- 12 slots canônicos. Um item pode ser:
-  * Stackable (qty > 1, is_stackable=True) → entra/sai do inventário inteiro
-  * Único (crafted_id presente) → equipamento sempre individual
+- 22 slots canônicos, agrupados em 4 categorias:
+  * 10 ARMOR: head, face, shoulder, back, body, arms, hands, waist, legs, feet
+  *  9 ACCESSORY: nose, ear_l, ear_r, neck_1, neck_2, wrist_l, wrist_r,
+                   finger_l, finger_r
+  *  1 LIGHT: light (slot dedicado — não consome off_hand)
+  *  2 HAND: main_hand, off_hand (armas, ferramentas, escudos, tochas...)
+
+- Dual slots (auto-fall quando o lado default está cheio):
+    finger_l ↔ finger_r   (aneis)
+    ear_l    ↔ ear_r      (brincos)
+    neck_1   ↔ neck_2     (colares / amuletos)
+    wrist_l  ↔ wrist_r    (pulseiras)
 
 - Quando o item é "equipado", o vnum + (crafted_id opcional) é guardado num
   dict `slots` no componente Equipment. O item NÃO sai do inventário —
-  ele ganha um vínculo reversível com o slot. Isso simplifica: unequip
-  é só remover o vínculo, sem mexer no inventário.
+  ele ganha um vínculo reversível com o slot. Unequip é só remover o
+  vínculo, sem mexer no inventário.
 
 - Blueprint opcional pode ter `equippable` (dict) com:
     {
-      "slot": "main_hand" | "body" | ...,     # obrigatório
-      "kind": "weapon" | "armor" | "shield" | "ring" | "trinket",  # opcional
+      "slot": "main_hand" | "body" | "light" | ...,  # obrigatório
+      "kind": "weapon" | "armor" | "shield" | "ring" | "trinket" | "light",
       "ac": 1,                                # armor class (opcional)
       "damage": "1d6",                        # string de dado (opcional)
       "speed": 1,                             # initiative bonus (opcional)
-      "effects": { ... }                       # buffs/debuffs aplicados ao player
+      "weight": 4,                            # peso p/ cálculo de 1H/2H
+                                                # (Ares decide no combate,
+                                                #  baseado em STR vs peso —
+                                                #  equipamento não hardcoda)
+      "light_source": true,                   # emite luz (tocha, lanterna)
+      "effects": { ... }                       # buffs/debuffs no player
     }
+
+IMPORTANTE: 1H vs 2H NÃO é decidido aqui. O motor de combate (Ares) compara
+a STR do jogador com o `weight` da arma para decidir quantas mãos são
+necessárias. Equipamento aceita qualquer arma em main_hand e qualquer
+item não-conflitante em off_hand (off_hand é só mais um slot).
 
 Persistência (v0.1): in-memory no PlayerSession via TagStore.
 """
@@ -33,29 +52,43 @@ from yggdrasil.component import Component
 
 log = logging.getLogger("yggdrasil.equipment")
 
-# 12 slots canônicos do Aethernus
+# 22 slots canônicos do Aethernus, agrupados por categoria.
+# A ORDEM importa: get_equipped_summary() e o look exibem nessa ordem,
+# então agrupei por região anatômica (cabeça → pés).
 SLOTS: tuple[str, ...] = (
-    "head",         # elmo, capuz
-    "face",         # máscara, óculos
-    "neck",         # amuletos, colares
-    "shoulder",     # ombreiras, mantos curtos
-    "back",         # capa, mochila-armadura
-    "body",         # peitoral, armadura de couro
-    "arms",         # braçadeiras, luvas longas
+    # ARMOR (10) — cada peça cobre uma região do corpo
+    "head",         # elmo, capuz, chapéu
+    "face",         # máscara, óculos, viseira
+    "shoulder",     # ombreiras, pauldrons
+    "back",         # capa, manto, pavise
+    "body",         # peitoral, gibão, túnica
+    "arms",         # braçadeiras, vambraces
     "hands",        # luvas, manoplas
-    "waist",        # cinturão, faixas
+    "waist",        # cinturão, faixa, cinto
     "legs",         # perneiras, calças reforçadas
     "feet",         # botas, sapatos
-    "ring_l",       # anel esquerdo
-    "ring_r",       # anel direito
-    "main_hand",    # arma principal / 2-handed (se two_handed=True)
-    "off_hand",     # arma secundária / escudo / tocha
+    # ACCESSORY (9) — adornos com slots anatômicos específicos
+    "nose",         # piercing nasal (raro)
+    "ear_l",        # brinco esquerdo
+    "ear_r",        # brinco direito
+    "neck_1",       # colar / amuleto / pingente (1º pescoço)
+    "neck_2",       # 2º colar (sobre o 1º)
+    "wrist_l",      # pulseira / bracelete esquerdo
+    "wrist_r",      # pulseira / bracelete direito
+    "finger_l",     # anel mão esquerda
+    "finger_r",     # anel mão direita
+    # LIGHT (1) — slot dedicado para fontes de luz intrínsecas
+    # (lanterna mágica, amuleto radiante). NÃO consome off_hand.
+    "light",
+    # HAND (2) — empunhar (main_hand) e segurar/escudo (off_hand)
+    "main_hand",    # arma principal
+    "off_hand",     # arma secundária, escudo, tocha, ferramenta
 )
 
 SLOT_LABELS_PT: dict[str, str] = {
+    # ARMOR
     "head": "Cabeça",
     "face": "Rosto",
-    "neck": "Pescoço",
     "shoulder": "Ombros",
     "back": "Costas",
     "body": "Tronco",
@@ -64,59 +97,168 @@ SLOT_LABELS_PT: dict[str, str] = {
     "waist": "Cintura",
     "legs": "Pernas",
     "feet": "Pés",
-    "ring_l": "Anel (esq.)",
-    "ring_r": "Anel (dir.)",
+    # ACCESSORY
+    "nose": "Nariz",
+    "ear_l": "Orelha (esq.)",
+    "ear_r": "Orelha (dir.)",
+    "neck_1": "Pescoço 1",
+    "neck_2": "Pescoço 2",
+    "wrist_l": "Pulso (esq.)",
+    "wrist_r": "Pulso (dir.)",
+    "finger_l": "Dedo (esq.)",
+    "finger_r": "Dedo (dir.)",
+    # LIGHT
+    "light": "Luz",
+    # HAND
     "main_hand": "Mão principal",
     "off_hand": "Mão secundária",
 }
 
-# Defaults por tipo de item (sem `equippable` no blueprint)
+# Defaults por kind (sem `equippable` no blueprint).
+# Para itens com `equippable.slot` explícito, isso é ignorado.
 KIND_DEFAULT_SLOT: dict[str, str] = {
+    # HANDS
     "weapon": "main_hand",
     "shield": "off_hand",
-    "armor": "body",
-    "helm": "head",
-    "helmet": "head",
-    "gloves": "hands",
-    "boots": "feet",
-    "ring": "ring_l",
-    "amulet": "neck",
-    "cloak": "back",
-    "light": "off_hand",
     "tool": "main_hand",
+    "torch": "off_hand",       # tocha comum: ocupa off_hand
+    "lantern": "off_hand",     # lanterna de bolso: ocupa off_hand
+    # ARMOR
+    "armor": "body",
+    "helm": "head", "helmet": "head", "hat": "head", "hood": "head", "cap": "head",
+    "gloves": "hands", "gauntlets": "hands", "mittens": "hands",
+    "boots": "feet", "shoes": "feet", "sandals": "feet",
+    "cloak": "back", "cape": "back", "pavise": "back", "quiver": "back",
+    "mask": "face", "visor": "face", "goggles": "face",
+    "belt": "waist", "sash": "waist", "girdle": "waist",
+    "bracer": "arms", "bracers": "arms", "vambrace": "arms", "vambraces": "arms",
+    "leg_armor": "legs", "greaves": "legs", "leggings": "legs",
+    "pauldron": "shoulder", "pauldrons": "shoulder", "mantle": "shoulder",
+    # ACCESSORY
+    "ring": "finger_l",            # anel → dedo esquerdo, auto-fall p/ direito
+    "earring": "ear_l",            # brinco → orelha esquerda, auto-fall p/ direita
+    "nose_ring": "nose",           # piercing nasal
+    "nosering": "nose",
+    "necklace": "neck_1",          # colar → pescoço 1, auto-fall p/ pescoço 2
+    "amulet": "neck_1",            # amuleto
+    "collar": "neck_1",
+    "pendant": "neck_1",
+    "torc": "neck_1",
+    "bracelet": "wrist_l",         # pulseira → pulso esq, auto-fall p/ dir
+    "cuff": "wrist_l",
+    "watch": "wrist_l",
+    # LIGHT — fonte de luz intrínseca, usa slot dedicado (não consome off_hand)
+    "light": "light",
+    "light_source": "light",
+    "holy_lantern": "light",
+    "radiant_amulet": "neck_1",    # amuleto radiante: vai no pescoço
+                                   # mas a luz vem do efeito, não do slot
 }
 
 # Aliases PT-BR → slot canônico
 SLOT_ALIASES: dict[str, str] = {
+    # ─── ARMOR ─────────────────────────────────────────────────────────
     # head
-    "cabeça": "head", "cabeca": "head", "elmo": "head", "capuz": "head",
+    "cabeça": "head", "cabeca": "head",
+    "elmo": "head", "capacete": "head", "capuz": "head",
+    "chapéu": "head", "chapeu": "head", "gorro": "head",
     # face
-    "rosto": "face", "máscara": "face", "mascara": "face",
-    # neck
-    "pescoço": "neck", "pescoco": "neck", "amuleto": "neck", "colar": "neck",
+    "rosto": "face", "face": "face",
+    "máscara": "face", "mascara": "face", "visira": "face", "óculos": "face", "oculos": "face",
     # shoulder
-    "ombros": "shoulder", "ombreiras": "shoulder",
+    "ombros": "shoulder", "ombro": "shoulder",
+    "ombreiras": "shoulder", "pauldrons": "shoulder", "manto curto": "shoulder",
     # back
     "costas": "back", "capa": "back", "manto": "back",
+    "clâmide": "back", "clamide": "back", "pavise": "back", "aljava": "back",
     # body
-    "tronco": "body", "peito": "body", "peitoral": "body", "armadura": "body", "corpo": "body",
+    "tronco": "body", "peito": "body", "peitoral": "body",
+    "armadura": "body", "corpo": "body",
+    "túnica": "body", "tunica": "body", "gibão": "body", "gibao": "body",
+    "couraca": "body", "couraça": "body",
     # arms
-    "braços": "arms", "bracos": "arms", "braçadeiras": "arms", "bracadeiras": "arms",
+    "braços": "arms", "bracos": "arms", "braço": "arms", "braco": "arms",
+    "braçadeiras": "arms", "bracadeiras": "arms", "vambraces": "arms",
     # hands
-    "mãos": "hands", "maos": "hands", "luvas": "hands", "manoplas": "hands",
+    "mãos": "hands", "maos": "hands", "mao": "hands",
+    "luvas": "hands", "luva": "hands", "manoplas": "hands", "manopla": "hands",
     # waist
-    "cintura": "waist", "cinturão": "waist", "cinturao": "waist", "faixa": "waist",
+    "cintura": "waist", "cinturão": "waist", "cinturao": "waist",
+    "faixa": "waist", "cinto": "waist", "tali": "waist",
     # legs
-    "pernas": "legs", "perneiras": "legs", "calças": "legs", "calcas": "legs",
+    "pernas": "pernas", "perna": "perna",  # "pernas" cai fora, ver abaixo
+    "perneiras": "legs", "calças": "legs", "calcas": "legs", "calça": "legs", "calca": "legs",
+    "grevas": "legs", "leggings": "legs",
     # feet
-    "pés": "feet", "pes": "feet", "botas": "feet", "sapatos": "feet",
-    # rings
-    "anel": "ring_l", "anéis": "ring_l", "aneis": "ring_l",
-    # main_hand
+    "pés": "feet", "pes": "feet", "pé": "feet", "pe": "feet",
+    "botas": "feet", "bota": "feet", "sapatos": "feet", "sapato": "feet", "sandália": "feet", "sandalia": "feet",
+    # ─── ACCESSORY ─────────────────────────────────────────────────────
+    # nose
+    "nariz": "nose", "piercing": "nose", "piercing nasal": "nose",
+    # ear (l/r via segundo alias)
+    "orelha": "ear_l", "orelha esquerda": "ear_l", "orelha esq": "ear_l",
+    "orelha direita": "ear_r", "orelha dir": "ear_r",
+    "brinco": "ear_l", "brincos": "ear_l", "brinco esquerdo": "ear_l", "brinco direito": "ear_r",
+    # neck (1/2)
+    "pescoço": "neck_1", "pescoco": "neck_1", "garganta": "neck_1",
+    "pescoço 1": "neck_1", "pescoco 1": "neck_1", "primeiro pescoço": "neck_1",
+    "pescoço 2": "neck_2", "pescoco 2": "neck_2", "segundo pescoço": "neck_2",
+    "colar": "neck_1", "amuleto": "neck_1", "pingente": "neck_1",
+    "torc": "neck_1", "gargantilha": "neck_1",
+    # wrist (l/r)
+    "pulso": "wrist_l", "pulso esquerdo": "wrist_l", "pulso esq": "wrist_l",
+    "pulso direito": "wrist_r", "pulso dir": "wrist_r",
+    "pulseira": "wrist_l", "bracelete": "wrist_l", "tornozeleira": "wrist_l",
+    # finger (l/r)
+    "dedo": "finger_l", "dedo esquerdo": "finger_l", "dedo esq": "finger_l",
+    "dedo direito": "finger_r", "dedo dir": "finger_r",
+    "anel": "finger_l", "anéis": "finger_l", "aneis": "finger_l", "anel esquerdo": "finger_l", "anel direito": "finger_r",
+    # ─── LIGHT ─────────────────────────────────────────────────────────
+    "luz": "light", "iluminação": "light", "iluminacao": "light",
+    "lanterna": "light", "lamparina": "light", "candeeiro": "light",
+    "fonte de luz": "light",
+    # ─── HANDS ─────────────────────────────────────────────────────────
     "mão": "main_hand", "mao": "main_hand", "principal": "main_hand",
-    "arma": "main_hand", "espada": "main_hand", "machado": "main_hand", "lança": "main_hand", "lanca": "main_hand",
-    # off_hand
-    "secundária": "off_hand", "secundaria": "off_hand", "escudo": "off_hand",
+    "arma": "main_hand", "espada": "main_hand", "machado": "main_hand",
+    "lança": "main_hand", "lanca": "main_hand", "adaga": "main_hand",
+    "punhal": "main_hand", "clava": "main_hand", "maça": "main_hand", "maca": "main_hand",
+    "arco": "main_hand", "besta": "main_hand", "cajado": "main_hand", "cajado arcano": "main_hand",
+    "mão secundária": "off_hand", "mao secundaria": "off_hand",
+    "secundária": "off_hand", "secundaria": "off_hand", "off": "off_hand",
+    "escudo": "off_hand", "tocha": "off_hand",
+    "segun": "off_hand", "hold": "off_hand", "segurar": "off_hand",
+    "broquel": "off_hand", "adarga": "off_hand",
+}
+
+# Propriedades dos slots. Usado pelo auto-fall, pelas validações de
+# dual-slot e para detectar qual categoria o slot pertence.
+SLOT_PROPERTIES: dict[str, dict[str, Any]] = {
+    # ARMOR
+    "head": {"category": "armor"},
+    "face": {"category": "armor"},
+    "shoulder": {"category": "armor"},
+    "back": {"category": "armor"},
+    "body": {"category": "armor"},
+    "arms": {"category": "armor"},
+    "hands": {"category": "armor"},
+    "waist": {"category": "armor"},
+    "legs": {"category": "armor"},
+    "feet": {"category": "armor"},
+    # ACCESSORY — dual partners
+    "nose": {"category": "accessory"},
+    "ear_l": {"category": "accessory", "dual_partner": "ear_r"},
+    "ear_r": {"category": "accessory", "dual_partner": "ear_l"},
+    "neck_1": {"category": "accessory", "dual_partner": "neck_2"},
+    "neck_2": {"category": "accessory", "dual_partner": "neck_1"},
+    "wrist_l": {"category": "accessory", "dual_partner": "wrist_r"},
+    "wrist_r": {"category": "accessory", "dual_partner": "wrist_l"},
+    "finger_l": {"category": "accessory", "dual_partner": "finger_r"},
+    "finger_r": {"category": "accessory", "dual_partner": "finger_l"},
+    # LIGHT — dedicado, não consome off_hand
+    "light": {"category": "light", "consumes_hand": False},
+    # HANDS
+    "main_hand": {"category": "hand"},
+    "off_hand": {"category": "hand"},
 }
 
 
@@ -233,23 +375,63 @@ def get_equippable_slot(blueprint: dict[str, Any]) -> str | None:
 
 
 def get_equippable_alternatives(blueprint: dict[str, Any]) -> list[str]:
-    """Slots alternativos nos quais o item pode entrar (ex: ring pode ser L ou R)."""
+    """Slots alternativos nos quais o item pode entrar.
+
+    - Anéis/aneis: finger_l + finger_r
+    - Brincos: ear_l + ear_r
+    - Colares/amuletos: neck_1 + neck_2
+    - Pulseiras: wrist_l + wrist_r
+    - Armas: off_hand (dual-wield, ou shield na outra mão)
+    - Escudos: back (pavise na costas)
+    - Tochas: light (slot dedicado p/ tochas mágicas)
+
+    NOTA: 1H vs 2H NÃO é decidido aqui. O motor de combate (Ares)
+    compara STR do jogador com o `weight` da arma.
+    """
     if not isinstance(blueprint, dict):
         return []
     eq = blueprint.get("equippable", {})
-    extras = []
+    extras: list[str] = []
     if isinstance(eq, dict):
         for s in eq.get("alt_slots", []):
-            if s in SLOTS:
+            if s in SLOTS and s not in extras:
                 extras.append(s)
     kind = str(blueprint.get("kind") or "").casefold()
-    if kind == "ring" and "ring_r" not in extras:
-        extras.append("ring_r")
+
+    # Dual-slot pairs
+    dual_groups: dict[tuple[str, ...], tuple[str, ...]] = {
+        ("ring", "finger"): ("finger_l", "finger_r"),
+        ("earring", "ear"): ("ear_l", "ear_r"),
+        ("necklace", "amulet", "pendant", "collar", "torc"): ("neck_1", "neck_2"),
+        ("bracelet", "cuff", "watch"): ("wrist_l", "wrist_r"),
+    }
+    for kinds, slots in dual_groups.items():
+        if kind in kinds:
+            for s in slots:
+                if s not in extras:
+                    extras.append(s)
+
+    # Light sources — pode ir em off_hand (tocha) ou no slot light (mágica)
+    if kind in {"torch", "lantern"} and "light" not in extras:
+        extras.append("light")
+    if kind in {"light", "light_source", "holy_lantern"} and "off_hand" not in extras:
+        extras.append("off_hand")
+
+    # Armas: dual-wield (off_hand como alternativa) — exceto se for escudo
     if kind == "weapon" and "off_hand" not in extras:
-        # Armas leves podem ir na off-hand
-        if blueprint.get("two_handed") is not True:
-            extras.append("off_hand")
+        extras.append("off_hand")
+
+    # Escudos: podem ir nas costas (pavise / escudo grande)
+    if kind == "shield" and "back" not in extras:
+        extras.append("back")
+
     return extras
+
+
+def get_dual_partner(slot: str) -> str | None:
+    """Retorna o slot dual-partner (finger_l ↔ finger_r, etc). None se single."""
+    props = SLOT_PROPERTIES.get(slot, {})
+    return props.get("dual_partner")
 
 
 def is_equippable(blueprint: dict[str, Any] | None) -> bool:
@@ -269,8 +451,6 @@ def equip(
     Se `target_slot` for fornecido, tenta esse slot (e aliases). Caso
     contrário, usa o slot padrão do blueprint. Se já houver algo no slot,
     desequipa o item anterior e devolve ao inventário (remove vínculo).
-
-    Retorna (sucesso, mensagem_pra_jogador).
     """
     _ensure_component(tag_store, entity_id)
     comp = component_mod.get(tag_store, entity_id, "Equipment")
@@ -278,22 +458,16 @@ def equip(
         return False, "Sistema de equipamento indisponível."
     equipped = _slots_to_dict(comp.tags.get("slots", "{}"))
 
-    # Resolver slot: alvo explícito > equippavel do blueprint
     if target_slot:
         slot = _resolve_target_slot({"equippable": {"slot": "main_hand"}}, target_slot)
         if slot is None:
             return False, f"Slot '{target_slot}' desconhecido."
     else:
-        # Resolve via blueprint (que deve estar disponível no caller); aqui
-        # usamos um fallback razoável: aceitar qualquer slot que esteja vazio
-        # ou que faça match com a heurística de kind. O caller (cmd_wield/
-        # etc) deve passar target_slot quando quiser precisão.
         slot = None
 
     if slot is None or slot not in SLOTS:
         return False, "Não consegui determinar em qual slot colocar este item."
 
-    # Desequipa o que estiver lá
     previous = equipped.get(slot)
     equipped[slot] = {"vnum": vnum, "crafted_id": crafted_id}
 
@@ -312,7 +486,14 @@ def equip_with_blueprint(
     crafted_id: str | None = None,
     target_slot: str | None = None,
 ) -> tuple[bool, str, str | None]:
-    """Versão que conhece o blueprint. Resolve slot automaticamente e retorna (ok, msg, slot_usado)."""
+    """Versão que conhece o blueprint. Resolve slot automaticamente e retorna (ok, msg, slot_usado).
+
+    Comportamentos:
+    - target_slot explícito tem prioridade absoluta
+    - sem target: usa o slot default do blueprint
+    - para dual slots (finger/ear/neck/wrist), se o lado default está cheio
+      E o player não pediu um lado específico, auto-fall pro parceiro
+    """
     _ensure_component(tag_store, entity_id)
     comp = component_mod.get(tag_store, entity_id, "Equipment")
     if comp is None:
@@ -327,11 +508,11 @@ def equip_with_blueprint(
     if not slot:
         return False, "Este item não pode ser equipado.", None
 
-    # Se o item é anel e o slot_l já está cheio, tenta ring_r automaticamente
-    if slot == "ring_l" and slot in equipped and not target_slot:
-        alt = "ring_r"
-        if alt not in equipped:
-            slot = alt
+    # Auto-fall para dual slots (somente se o player não pediu um lado)
+    if not target_slot:
+        partner = get_dual_partner(slot)
+        if partner and slot in equipped and partner not in equipped:
+            slot = partner
 
     # Desequipa o que estava lá
     previous = equipped.get(slot)

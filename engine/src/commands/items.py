@@ -22,6 +22,8 @@ _ITEMS_ALIASES: dict[str, list[str]] = {
     "wear": ["vestir", "equipar", "wear", "pôr", "por"],
     "wield": ["empunhar", "embainhar", "wield", "brandir", "sacou"],
     "hold": ["segurar", "hold", "carregar"],
+    "shield": ["escudo", "broquel", "adarga", "pavise"],
+    "light": ["luz", "iluminar", "acender", "light"],
     "grab": ["agarrar", "grab", "tomar"],
     "remove": ["tirar", "desequipar", "remove", "despir"],
     "unwield": ["desempunhar", "unwield", "embainhar"],
@@ -44,7 +46,9 @@ _ITEMS_ALIASES: dict[str, list[str]] = {
 
 _ITEM_TO_MOTOR: dict[str, str] = {
     "get": "yggdrasil", "drop": "yggdrasil", "put": "yggdrasil", "give": "yggdrasil",
-    "wear": "yggdrasil", "wield": "yggdrasil", "hold": "yggdrasil", "grab": "yggdrasil",
+    "wear": "yggdrasil", "wield": "yggdrasil", "hold": "yggdrasil", "shield": "yggdrasil",
+    "light": "yggdrasil",
+    "grab": "yggdrasil",
     "remove": "yggdrasil", "unwield": "yggdrasil", "unwear": "yggdrasil", "unequip": "yggdrasil",
     "equip": "yggdrasil",
     "sip": "interactions", "taste": "interactions", "pour": "interactions",
@@ -343,13 +347,24 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         """Lógica compartilhada por wear/wield/hold/equip.
 
         preferred_slot:
-        - "main_hand" para wield
-        - "off_hand" para hold
-        - "body" para wear
-        - None para equip (auto-detecta)
+        - "main_hand" para wield (força o slot — weapons vão na mão principal)
+        - "off_hand"  para hold/shield (força o slot — tocha/escudo na secundária)
+        - "light"     para light/luz (força o slot — fonte de luz intrínseca)
+        - None        para wear/equip (deixa o slot natural do item vencer)
+
+        Por que `wear`/`equip` NÃO forçam: o verbo "vestir" cobre qualquer
+        armadura (cabeça, rosto, tronco, mãos, pés, etc.). Forçar body
+        quebraria o caso `vestir capuz → Cabeça`. Para esses verbos, o
+        slot natural do blueprint vence, a menos que o jogador tenha
+        digitado um slot explícito como primeiro argumento.
         """
         if not args:
-            slot_hint = "arma" if preferred_slot == "main_hand" else "escudo" if preferred_slot == "off_hand" else "item"
+            slot_hint = (
+                "arma" if preferred_slot == "main_hand"
+                else "escudo" if preferred_slot == "off_hand"
+                else "luz" if preferred_slot == "light"
+                else "item"
+            )
             await session.write_line(f"Uso: {slot_hint} <item> [slot opcional].")
             return
         # Suporta sintaxe "wield <slot> <item>" — slot opcional como
@@ -378,11 +393,12 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         if not equipment_mod.is_equippable(blueprint):
             await session.write_line("Este item não pode ser equipado.")
             return
-        # Se preferred_slot foi dado, força esse slot (e ignora o auto)
-        forced = preferred_slot
+        # `wield`/`hold`/`shield`/`light` forçam o slot do verbo.
+        # `wear`/`equip` deixam o slot natural do blueprint vencer.
+        target = target_slot or preferred_slot
         ok, msg, _ = equipment_mod.equip_with_blueprint(
             session._tag_store, session.entity_id, vnum, blueprint,
-            crafted_id=crafted_id, target_slot=target_slot or forced,
+            crafted_id=crafted_id, target_slot=target,
         )
         if not ok:
             await session.write_line(msg)
@@ -391,13 +407,35 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         await session.write_line(f"{label}: {msg}")
 
     async def cmd_wear(session: Any, args: list[str]) -> None:
-        await _do_equip(session, args, preferred_slot="body")
+        # `vestir` NÃO força slot — armadura tem 10 slots anatômicos
+        # (cabeça, tronco, mãos, pés, etc.). O slot natural do blueprint
+        # vence. O jogador pode forçar com `vestir cabeça elmo` (slot
+        # explícito como primeiro arg).
+        await _do_equip(session, args, preferred_slot=None)
 
     async def cmd_wield(session: Any, args: list[str]) -> None:
         await _do_equip(session, args, preferred_slot="main_hand")
 
     async def cmd_hold(session: Any, args: list[str]) -> None:
         await _do_equip(session, args, preferred_slot="off_hand")
+
+    async def cmd_shield(session: Any, args: list[str]) -> None:
+        """Coloca um escudo (ou similar) na mão secundária (off_hand).
+
+        Funciona como `hold`, mas usa a linguagem de escudo — útil pra
+        ficar claro na descrição da sala. Se o item for um escudo grande
+        (pavise) sem slot explícito, o engine pode realocar pra `back`.
+        """
+        await _do_equip(session, args, preferred_slot="off_hand")
+
+    async def cmd_light(session: Any, args: list[str]) -> None:
+        """Coloca uma fonte de luz no slot dedicado `light` (não consome off_hand).
+
+        Diferente de `hold` (que põe tocha/lanterna na mão secundária),
+        `luz` força o slot dedicado. Ideal para itens mágicos que
+        emanam luz sem precisar de mão livre.
+        """
+        await _do_equip(session, args, preferred_slot="light")
 
     async def cmd_equip(session: Any, args: list[str]) -> None:
         await _do_equip(session, args, preferred_slot=None)
@@ -450,7 +488,8 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         await _do_unequip(session, args, preferred_slot="main_hand")
 
     async def cmd_unwear(session: Any, args: list[str]) -> None:
-        await _do_unequip(session, args, preferred_slot="body")
+        # `despir` remove qualquer armadura equipada — sem slot forçado.
+        await _do_unequip(session, args, preferred_slot=None)
 
     async def cmd_unequip(session: Any, args: list[str]) -> None:
         await _do_unequip(session, args, preferred_slot=None)
@@ -463,6 +502,8 @@ def register(registry: Any, host: "EngineHost | None") -> None:
     registry.register("wear", cmd_wear, aliases=_ITEMS_ALIASES["wear"], domain=DOMAIN)
     registry.register("wield", cmd_wield, aliases=_ITEMS_ALIASES["wield"], domain=DOMAIN)
     registry.register("hold", cmd_hold, aliases=_ITEMS_ALIASES["hold"], domain=DOMAIN)
+    registry.register("shield", cmd_shield, aliases=_ITEMS_ALIASES["shield"], domain=DOMAIN)
+    registry.register("light", cmd_light, aliases=_ITEMS_ALIASES["light"], domain=DOMAIN)
     registry.register("equip", cmd_equip, aliases=_ITEMS_ALIASES["equip"], domain=DOMAIN)
     registry.register("remove", cmd_remove, aliases=_ITEMS_ALIASES["remove"], domain=DOMAIN)
     registry.register("unwield", cmd_unwield, aliases=_ITEMS_ALIASES["unwield"], domain=DOMAIN)
@@ -471,7 +512,7 @@ def register(registry: Any, host: "EngineHost | None") -> None:
     for cmd_name in _ITEM_TO_MOTOR:
         if cmd_name in {
             "get", "drop", "junk",
-            "wear", "wield", "hold", "equip",
+            "wear", "wield", "hold", "shield", "light", "equip",
             "remove", "unwield", "unwear", "unequip",
         }:
             continue

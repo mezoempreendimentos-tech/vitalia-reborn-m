@@ -316,8 +316,9 @@
       "value": 5,
       "is_stackable": false,
       "equippable": {
-        "slot": "ring_l",
+        "slot": "finger_l",
         "kind": "ring",
+        "alt_slots": ["finger_r"],
         "effects": {
           "reputation.caldeireiros": 1
         }
@@ -330,6 +331,202 @@
       "tags": [
         "sarn.zone.02",
         "test-equipment"
+      ]
+    },
+    "O010101020093": {
+      "vnum": "O010101020093",
+      "name": {
+        "pt": "escudo redondo de carvalho",
+        "en": "round oak shield"
+      },
+      "description": {
+        "pt": "Disco de carvalho com aro de ferro e couro cru na pega. Pesa o suficiente pra se sentir, leve o suficiente pra um braço segurar uma hora inteira.",
+        "en": "An oak disc with an iron rim and rawhide grip. Heavy enough to feel, light enough to hold for an hour."
+      },
+      "category": "armor",
+      "kind": "shield",
+      "weight": 5,
+      "value": 60,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "off_hand",
+        "kind": "shield",
+        "alt_slots": ["back"],
+        "ac": 1,
+        "effects": {}
+      },
+      "aliases": [
+        "escudo",
+        "broquel",
+        "adarga",
+        "shield"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020094": {
+      "vnum": "O010101020094",
+      "name": {
+        "pt": "capuz de lã cinzenta",
+        "en": "grey wool hood"
+      },
+      "description": {
+        "pt": "Capuz de lã grossa, com forro de linho. Esconde o rosto até o queixo — bom pra quem não quer ser reconhecido.",
+        "en": "A thick wool hood with linen lining. Hides the face down to the chin — good for those who don't want to be recognized."
+      },
+      "category": "armor",
+      "kind": "hood",
+      "weight": 1,
+      "value": 15,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "head",
+        "kind": "armor",
+        "ac": 0,
+        "effects": {}
+      },
+      "aliases": [
+        "capuz",
+        "cabeça",
+        "hood"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020095": {
+      "vnum": "O010101020095",
+      "name": {
+        "pt": "brinco de prata da promessa",
+        "en": "silver promise earring"
+      },
+      "description": {
+        "pt": "Argola de prata com uma pequena pérola no fecho. Foi dada em promessa — quem a usa lembra.",
+        "en": "A silver hoop with a small pearl clasp. Given as a promise — those who wear it remember."
+      },
+      "category": "trinket",
+      "kind": "earring",
+      "weight": 0,
+      "value": 25,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "ear_l",
+        "kind": "trinket",
+        "alt_slots": ["ear_r"],
+        "effects": {
+          "reputation.caldeireiros": 1
+        }
+      },
+      "aliases": [
+        "brinco",
+        "argola",
+        "earring"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020096": {
+      "vnum": "O010101020096",
+      "name": {
+        "pt": "pulseira de couro trançado",
+        "en": "braided leather wristband"
+      },
+      "description": {
+        "pt": "Três fios de couro trançados, com um nó cego que só se desfaz com a unha. Cheira a casa.",
+        "en": "Three braided leather cords with a hidden knot that only the thumbnail can untie. Smells like home."
+      },
+      "category": "trinket",
+      "kind": "bracelet",
+      "weight": 0,
+      "value": 3,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "wrist_l",
+        "kind": "trinket",
+        "alt_slots": ["wrist_r"],
+        "effects": {}
+      },
+      "aliases": [
+        "pulseira",
+        "bracelete",
+        "wristband"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020097": {
+      "vnum": "O010101020097",
+      "name": {
+        "pt": "tocha de piche",
+        "en": "pitch torch"
+      },
+      "description": {
+        "pt": "Estopa enrolada num bastão, embebida em piche. Ilumina o suficiente pra ver três passos à frente — se o vento deixar.",
+        "en": "Oakum wrapped around a stick, soaked in pitch. Lights up enough to see three paces ahead — if the wind allows."
+      },
+      "category": "tool",
+      "kind": "torch",
+      "weight": 2,
+      "value": 2,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "off_hand",
+        "kind": "tool",
+        "alt_slots": ["light"],
+        "light_source": true,
+        "effects": {}
+      },
+      "aliases": [
+        "tocha",
+        "facho",
+        "torch"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020098": {
+      "vnum": "O010101020098",
+      "name": {
+        "pt": "lanterna ígnea de Mercy",
+        "en": "Mercy's fiery lantern"
+      },
+      "description": {
+        "pt": "Uma redoma de cristal fechada, dentro da qual uma chama branca flutua sem queimar o vidro. Brilha sozinha, sem precisar de mão.",
+        "en": "A sealed crystal dome, inside which a white flame floats without burning the glass. Shines on its own, without needing a hand."
+      },
+      "category": "trinket",
+      "kind": "light",
+      "weight": 1,
+      "value": 200,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "light",
+        "kind": "light",
+        "alt_slots": ["off_hand"],
+        "light_source": true,
+        "effects": {
+          "aura.sanctified": 1
+        }
+      },
+      "aliases": [
+        "lanterna",
+        "lanterna ígnea",
+        "cristal",
+        "lantern"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment",
+        "magic"
       ]
     }
   }

@@ -1593,11 +1593,22 @@ class WorldExpansionTests(unittest.TestCase):
         }
         self.assertIn("N010101010001", nodes_here)
         self.assertNotIn("N010101010003", nodes_here)
-        # 5 items no Limbo: 2 originais (faca + pergaminho) + 3 equipáveis
-        # adicionados pelo feature Equipment (espada, gibão, anel)
+        # 11 items no Limbo: 2 originais (faca + pergaminho) + 9 equipáveis
+        # cobrindo todos os 22 slots da nova taxonomia:
+        #   main_hand (espada), body (gibão), finger_l (anel),
+        #   off_hand (escudo, tocha), head (capuz), ear_l (brinco),
+        #   wrist_l (pulseira), light (lanterna ígnea)
         expected_objects = {
             "O010101010001", "O010101010006",  # faca + pergaminho originais
-            "O010101020090", "O010101020091", "O010101020092",  # equipáveis
+            "O010101020090",  # espada curta (main_hand)
+            "O010101020091",  # gibão (body)
+            "O010101020092",  # anel de cobre (finger_l)
+            "O010101020093",  # escudo (off_hand)
+            "O010101020094",  # capuz (head)
+            "O010101020095",  # brinco (ear_l)
+            "O010101020096",  # pulseira (wrist_l)
+            "O010101020097",  # tocha (off_hand)
+            "O010101020098",  # lanterna ígnea (light)
         }
         self.assertEqual(expected_objects, objects_here)
 
@@ -1605,7 +1616,7 @@ class WorldExpansionTests(unittest.TestCase):
         manifest = ZoneManifest.load_all(data_root)
         seeded = _seed_ground_items(manifest, ObjectLoader(data_root), tags)
         inventory = inv_mod.Inventory._inv(tags, f"GROUND::{initial_room}") or {}
-        self.assertEqual(5, seeded)
+        self.assertEqual(11, seeded)
         self.assertEqual(expected_objects, {item["vnum"] for item in inventory["items"]})
         self.assertEqual(0, _seed_ground_items(manifest, ObjectLoader(data_root), tags))
 
