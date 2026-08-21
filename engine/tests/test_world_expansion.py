@@ -1593,14 +1593,20 @@ class WorldExpansionTests(unittest.TestCase):
         }
         self.assertIn("N010101010001", nodes_here)
         self.assertNotIn("N010101010003", nodes_here)
-        self.assertEqual({"O010101010001", "O010101010006"}, objects_here)
+        # 5 items no Limbo: 2 originais (faca + pergaminho) + 3 equipáveis
+        # adicionados pelo feature Equipment (espada, gibão, anel)
+        expected_objects = {
+            "O010101010001", "O010101010006",  # faca + pergaminho originais
+            "O010101020090", "O010101020091", "O010101020092",  # equipáveis
+        }
+        self.assertEqual(expected_objects, objects_here)
 
         tags = TagStore()
         manifest = ZoneManifest.load_all(data_root)
         seeded = _seed_ground_items(manifest, ObjectLoader(data_root), tags)
         inventory = inv_mod.Inventory._inv(tags, f"GROUND::{initial_room}") or {}
-        self.assertEqual(2, seeded)
-        self.assertEqual({"O010101010001", "O010101010006"}, {item["vnum"] for item in inventory["items"]})
+        self.assertEqual(5, seeded)
+        self.assertEqual(expected_objects, {item["vnum"] for item in inventory["items"]})
         self.assertEqual(0, _seed_ground_items(manifest, ObjectLoader(data_root), tags))
 
     def test_perfil_dev_legado_perde_apenas_o_kit_automatico_uma_vez(self) -> None:

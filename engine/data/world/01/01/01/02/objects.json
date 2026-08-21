@@ -127,47 +127,210 @@
     },
     "O010101020006": {
       "vnum": "O010101020006",
-      "name": {"pt": "pão do dique", "en": "dyke bread"},
-      "description": {"pt": "Um pão rústico de casca firme, assado para durar uma jornada inteira.", "en": "A rough loaf with a firm crust, baked to last a full journey."},
+      "name": {
+        "pt": "pão do dique",
+        "en": "dyke bread"
+      },
+      "description": {
+        "pt": "Um pão rústico de casca firme, assado para durar uma jornada inteira.",
+        "en": "A rough loaf with a firm crust, baked to last a full journey."
+      },
       "category": "food",
       "consumable": true,
-      "effects": {"hp_bonus": 1},
+      "effects": {
+        "hp_bonus": 1
+      },
       "weight": 1,
       "value": 3,
       "is_stackable": true,
-      "tags": ["food", "provision", "sarn.zone.02"]
+      "tags": [
+        "food",
+        "provision",
+        "sarn.zone.02"
+      ]
     },
     "O010101020007": {
       "vnum": "O010101020007",
-      "name": {"pt": "atadura de linho", "en": "linen bandage"},
-      "description": {"pt": "Linho limpo e bem enrolado; uma provisão simples para a estrada.", "en": "Clean, tightly rolled linen; a simple road provision."},
+      "name": {
+        "pt": "atadura de linho",
+        "en": "linen bandage"
+      },
+      "description": {
+        "pt": "Linho limpo e bem enrolado; uma provisão simples para a estrada.",
+        "en": "Clean, tightly rolled linen; a simple road provision."
+      },
       "category": "provision",
       "weight": 1,
       "value": 6,
       "is_stackable": true,
-      "tags": ["provision", "medical", "sarn.zone.02"]
+      "tags": [
+        "provision",
+        "medical",
+        "sarn.zone.02"
+      ]
     },
     "O010101020008": {
       "vnum": "O010101020008",
-      "name": {"pt": "lamparina de sebo", "en": "tallow lamp"},
-      "description": {"pt": "Uma pequena lamparina de ferro, protegida por vidro grosso contra o vento do dique.", "en": "A small iron lamp, protected by thick glass against the dyke wind."},
+      "name": {
+        "pt": "lamparina de sebo",
+        "en": "tallow lamp"
+      },
+      "description": {
+        "pt": "Uma pequena lamparina de ferro, protegida por vidro grosso contra o vento do dique.",
+        "en": "A small iron lamp, protected by thick glass against the dyke wind."
+      },
       "category": "utility",
       "weight": 1,
       "value": 12,
       "is_stackable": false,
-      "tags": ["light", "utility", "sarn.zone.02"]
+      "tags": [
+        "light",
+        "utility",
+        "sarn.zone.02"
+      ]
     },
     "O010101020009": {
-      "vnum": "O010101020009", "name": {"pt": "grampos de muralha", "en": "wall staples"},
-      "description": {"pt": "Grampos de ferro rebitados à mão; úteis para reparos, vigias e portas que precisam ficar de pé.", "en": "Hand-riveted iron staples for repairs, watches, and doors that must stay standing."},
-      "category": "utility", "effects": {"armor_bonus": 1}, "weight": 2, "value": 18, "is_stackable": false,
-      "tags": ["utility", "forge", "sarn.zone.02"]
+      "vnum": "O010101020009",
+      "name": {
+        "pt": "grampos de muralha",
+        "en": "wall staples"
+      },
+      "description": {
+        "pt": "Grampos de ferro rebitados à mão; úteis para reparos, vigias e portas que precisam ficar de pé.",
+        "en": "Hand-riveted iron staples for repairs, watches, and doors that must stay standing."
+      },
+      "category": "utility",
+      "effects": {
+        "armor_bonus": 1
+      },
+      "weight": 2,
+      "value": 18,
+      "is_stackable": false,
+      "tags": [
+        "utility",
+        "forge",
+        "sarn.zone.02"
+      ]
     },
     "O010101020010": {
-      "vnum": "O010101020010", "name": {"pt": "bálsamo da nascente", "en": "spring balm"},
-      "description": {"pt": "Um unguento amargo de fuligem lavada e ervas maceradas. Não substitui descanso, mas compra tempo.", "en": "A bitter salve of washed soot and crushed herbs. It cannot replace rest, but it buys time."},
-      "category": "provision", "consumable": true, "effects": {"hp_bonus": 3}, "weight": 1, "value": 15, "is_stackable": true,
-      "tags": ["provision", "medical", "alchemy", "sarn.zone.02"]
+      "vnum": "O010101020010",
+      "name": {
+        "pt": "bálsamo da nascente",
+        "en": "spring balm"
+      },
+      "description": {
+        "pt": "Um unguento amargo de fuligem lavada e ervas maceradas. Não substitui descanso, mas compra tempo.",
+        "en": "A bitter salve of washed soot and crushed herbs. It cannot replace rest, but it buys time."
+      },
+      "category": "provision",
+      "consumable": true,
+      "effects": {
+        "hp_bonus": 3
+      },
+      "weight": 1,
+      "value": 15,
+      "is_stackable": true,
+      "tags": [
+        "provision",
+        "medical",
+        "alchemy",
+        "sarn.zone.02"
+      ]
+    },
+    "O010101020090": {
+      "vnum": "O010101020090",
+      "name": {
+        "pt": "espada curta de ferro",
+        "en": "short iron sword"
+      },
+      "description": {
+        "pt": "Lâmina de ferro com cabo de couro. Pesada o bastante pra ser sentida, leve o bastante pra uma mão só.",
+        "en": "A short iron blade with a leather-wrapped hilt. Heavy enough to feel, light enough to wield in one hand."
+      },
+      "category": "weapon",
+      "kind": "weapon",
+      "weight": 4,
+      "value": 80,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "main_hand",
+        "kind": "weapon",
+        "damage": "1d6",
+        "speed": 0,
+        "effects": {}
+      },
+      "aliases": [
+        "espada",
+        "lâmina",
+        "sword"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020091": {
+      "vnum": "O010101020091",
+      "name": {
+        "pt": "gibão de couro batido",
+        "en": "studded leather jacket"
+      },
+      "description": {
+        "pt": "Couro curtido, com tachas de bronze. Cobre o tronco até a cintura, sem restringir os braços.",
+        "en": "Cured leather with bronze studs. Covers the torso to the waist, no arm movement penalty."
+      },
+      "category": "armor",
+      "kind": "armor",
+      "weight": 6,
+      "value": 120,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "body",
+        "kind": "armor",
+        "ac": 2,
+        "effects": {}
+      },
+      "aliases": [
+        "gibão",
+        "armadura",
+        "couro"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
+    },
+    "O010101020092": {
+      "vnum": "O010101020092",
+      "name": {
+        "pt": "anel de cobre da guilda",
+        "en": "copper guild ring"
+      },
+      "description": {
+        "pt": "Anel simples de cobre, com o brasão da guilda dos caldeireiros. Não tem valor monetário, mas abre portas.",
+        "en": "A simple copper ring engraved with the calderers guild crest. No monetary value, but it opens doors."
+      },
+      "category": "trinket",
+      "kind": "ring",
+      "weight": 0,
+      "value": 5,
+      "is_stackable": false,
+      "equippable": {
+        "slot": "ring_l",
+        "kind": "ring",
+        "effects": {
+          "reputation.caldeireiros": 1
+        }
+      },
+      "aliases": [
+        "anel",
+        "anel de cobre",
+        "ring"
+      ],
+      "tags": [
+        "sarn.zone.02",
+        "test-equipment"
+      ]
     }
   }
 }

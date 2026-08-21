@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 from commands._base import stub
 from yggdrasil import component as component_mod
+from yggdrasil import equipment as equipment_mod
 from yggdrasil.inventory import Inventory
 from commands._helpers import parse_ordinal
 
@@ -23,6 +24,10 @@ _ITEMS_ALIASES: dict[str, list[str]] = {
     "hold": ["segurar", "hold", "carregar"],
     "grab": ["agarrar", "grab", "tomar"],
     "remove": ["tirar", "desequipar", "remove", "despir"],
+    "unwield": ["desempunhar", "unwield", "embainhar"],
+    "unwear": ["desvestir", "unwear", "despir", "tirar"],
+    "unequip": ["desequipar", "unequip", "remover"],
+    "equip": ["equipar", "equip", "skin"],
     "sip": ["sorver", "provar", "sip", "golfar"],
     "taste": ["provar", "degustar", "taste", "lambar"],
     "pour": ["despejar", "verter", "pour", "esvaziar"],
@@ -40,7 +45,9 @@ _ITEMS_ALIASES: dict[str, list[str]] = {
 _ITEM_TO_MOTOR: dict[str, str] = {
     "get": "yggdrasil", "drop": "yggdrasil", "put": "yggdrasil", "give": "yggdrasil",
     "wear": "yggdrasil", "wield": "yggdrasil", "hold": "yggdrasil", "grab": "yggdrasil",
-    "remove": "yggdrasil", "sip": "interactions", "taste": "interactions", "pour": "interactions",
+    "remove": "yggdrasil", "unwield": "yggdrasil", "unwear": "yggdrasil", "unequip": "yggdrasil",
+    "equip": "yggdrasil",
+    "sip": "interactions", "taste": "interactions", "pour": "interactions",
     "fill": "interactions", "quaff": "hecate", "recite": "hecate", "use": "hecate",
     "envenom": "hecate", "taint": "hecate", "junk": "yggdrasil", "donate": "hermes",
     "sacrifice": "yggdrasil",
@@ -194,7 +201,13 @@ def register(registry: Any, host: "EngineHost | None") -> None:
 
     async def cmd_get(session: Any, args: list[str]) -> None:
         if not args:
-            await session.write_line("Uso: pegar <item> — use 2.item quando houver nomes repetidos.")
+            await session.write_line("Uso: pegar <item|tudo> — use 2.item quando houver nomes repetidos.")
+            return
+        # Suporte a "pegar tudo" / "get all": varre o chão e coleta tudo
+        # que é pegável (não-container, não-craft) e cabe no inventário.
+        query = " ".join(args).strip().casefold()
+        if query in {"tudo", "all", "todos", "todas", "*"}:
+            await _get_all(session)
             return
         source = ensure_ground(session)
         found = find_ground_item(session, " ".join(args))
@@ -216,6 +229,51 @@ def register(registry: Any, host: "EngineHost | None") -> None:
             return
         name = session.pick(found["blueprint"].get("name", {}), session.lang) or vnum
         await session.write_line(f"Você pega {name}.")
+
+    async def _get_all(session: Any) -> None:
+        """Coleta todos os itens pegáveis do chão que couberem no inventário."""
+        source = ensure_ground(session)
+        ground = Inventory._inv(session._tag_store, source) or {}
+        items = ground.get("items", [])
+        if not items:
+            await session.write_line("Não há nada pegável no chão.")
+            return
+        picked = 0
+        skipped = 0
+        # Itera sobre uma cópia porque vamos mutar o inventário no loop
+        for entry in list(items):
+            if not isinstance(entry, dict) or entry.get("crafted_id"):
+                # Items crafted precisam de saque explícito; pula.
+                skipped += 1
+                continue
+            vnum = str(entry.get("vnum", ""))
+            if not vnum:
+                continue
+            blueprint = session._object_loader.get(vnum) if session._object_loader else None
+            if blueprint is None and session._material_loader is not None:
+                blueprint = session._material_loader.get(vnum)
+            if blueprint is None:
+                continue
+            stackable = bool(entry.get("is_stackable", True))
+            fits, _ = Inventory.can_fit(session._tag_store, session.entity_id, vnum, 1, is_stackable=stackable, object_loader=session._object_loader)
+            if not fits:
+                skipped += 1
+                continue
+            removed = Inventory.remove_entry(session._tag_store, source, entry, qty=1)
+            if removed != 1:
+                skipped += 1
+                continue
+            if Inventory.add_item(session._tag_store, session.entity_id, vnum, 1, is_stackable=stackable, object_loader=session._object_loader):
+                picked += 1
+            else:
+                # rollback
+                Inventory.add_item(session._tag_store, source, vnum, removed, is_stackable=stackable, object_loader=session._object_loader)
+                skipped += 1
+        if picked == 0:
+            await session.write_line("Nada coube no seu inventário.")
+        else:
+            tail = f" ({skipped} ignorado(s))" if skipped else ""
+            await session.write_line(f"Você recolhe {picked} item(ns) do chão{tail}.")
 
     async def cmd_drop(session: Any, args: list[str]) -> None:
         if not args:
@@ -271,12 +329,151 @@ def register(registry: Any, host: "EngineHost | None") -> None:
         name = session.pick(found.get("name_dict", {}), session.lang) or str(found["vnum"])
         await session.write_line(f"Você destrói {name}. Não há como recuperá-lo.")
 
+    # --- Equipment commands ----------------------------------------------
+    # Helpers compartilhados pelos comandos de equipar/desequipar.
+    async def _resolve_inventory_item_for_equip(session: Any, raw_query: str) -> dict[str, Any] | None:
+        """Resolve um item do inventário do player, aceitando `2.item` (ordinal)."""
+        from commands.look import _find_inventory_item
+        return _find_inventory_item(session, raw_query)
+
+    def _item_label(session: Any, found: dict[str, Any]) -> str:
+        return session.pick(found.get("name_dict", {}), session.lang) or str(found.get("vnum", "?"))
+
+    async def _do_equip(session: Any, args: list[str], preferred_slot: str | None) -> None:
+        """Lógica compartilhada por wear/wield/hold/equip.
+
+        preferred_slot:
+        - "main_hand" para wield
+        - "off_hand" para hold
+        - "body" para wear
+        - None para equip (auto-detecta)
+        """
+        if not args:
+            slot_hint = "arma" if preferred_slot == "main_hand" else "escudo" if preferred_slot == "off_hand" else "item"
+            await session.write_line(f"Uso: {slot_hint} <item> [slot opcional].")
+            return
+        # Suporta sintaxe "wield <slot> <item>" — slot opcional como
+        # primeira palavra. Heurística: se a primeira palavra casa com
+        # um alias de slot e a query tem mais de uma palavra, usa como
+        # target_slot.
+        target_slot: str | None = None
+        query_words = list(args)
+        first = query_words[0].casefold()
+        from yggdrasil.equipment import SLOT_ALIASES as _SA
+        if first in _SA and len(query_words) > 1:
+            target_slot = query_words[0]
+            query_words = query_words[1:]
+        found = await _resolve_inventory_item_for_equip(session, " ".join(query_words))
+        if found is None:
+            await session.write_line("Você não possui esse item.")
+            return
+        vnum = str(found.get("vnum", ""))
+        crafted_id = str(found.get("crafted_id", "") or "") or None
+        blueprint = session._object_loader.get(vnum) if session._object_loader else None
+        if blueprint is None and session._material_loader is not None:
+            blueprint = session._material_loader.get(vnum)
+        if blueprint is None:
+            await session.write_line("Não consegui identificar esse item.")
+            return
+        if not equipment_mod.is_equippable(blueprint):
+            await session.write_line("Este item não pode ser equipado.")
+            return
+        # Se preferred_slot foi dado, força esse slot (e ignora o auto)
+        forced = preferred_slot
+        ok, msg, _ = equipment_mod.equip_with_blueprint(
+            session._tag_store, session.entity_id, vnum, blueprint,
+            crafted_id=crafted_id, target_slot=target_slot or forced,
+        )
+        if not ok:
+            await session.write_line(msg)
+            return
+        label = _item_label(session, found)
+        await session.write_line(f"{label}: {msg}")
+
+    async def cmd_wear(session: Any, args: list[str]) -> None:
+        await _do_equip(session, args, preferred_slot="body")
+
+    async def cmd_wield(session: Any, args: list[str]) -> None:
+        await _do_equip(session, args, preferred_slot="main_hand")
+
+    async def cmd_hold(session: Any, args: list[str]) -> None:
+        await _do_equip(session, args, preferred_slot="off_hand")
+
+    async def cmd_equip(session: Any, args: list[str]) -> None:
+        await _do_equip(session, args, preferred_slot=None)
+
+    async def _do_unequip(session: Any, args: list[str], preferred_slot: str | None) -> None:
+        if not args:
+            ok, msg, _ = equipment_mod.unequip(session._tag_store, session.entity_id, preferred_slot)
+            if not ok:
+                await session.write_line(msg)
+                return
+            await session.write_line(msg)
+            return
+        # Se vier um item do inventário, desequipa o slot onde ele está.
+        from yggdrasil.equipment import get_equipped, SLOT_ALIASES as _SA
+        target_slot: str | None = None
+        # Se o arg casa com alias de slot, desequipa esse slot
+        if len(args) == 1 and args[0].casefold() in _SA:
+            target_slot = args[0]
+        else:
+            equipped = get_equipped(session._tag_store, session.entity_id)
+            for slot, entry in equipped.items():
+                if entry.get("vnum") and any(args[0].casefold() in v.casefold() for v in [entry["vnum"]]):
+                    target_slot = slot
+                    break
+            if target_slot is None:
+                # tenta resolver por nome no inventário
+                found = await _resolve_inventory_item_for_equip(session, " ".join(args))
+                if found is not None:
+                    vnum = str(found.get("vnum", ""))
+                    for slot, entry in equipped.items():
+                        if entry.get("vnum") == vnum:
+                            target_slot = slot
+                            break
+        if target_slot is None:
+            await session.write_line("Você não tem esse item equipado.")
+            return
+        ok, msg, prev_vnum = equipment_mod.unequip(session._tag_store, session.entity_id, target_slot)
+        if not ok:
+            await session.write_line(msg)
+            return
+        await session.write_line(msg)
+
+    async def cmd_remove(session: Any, args: list[str]) -> None:
+        # "remove" é ambíguo: pode ser "remove armadura" ou "remover item do
+        # inventário". Aqui é para desequipar armadura/peça vestida. Para
+        # remover do inventário, o jogador usa `largar` ou `junk`.
+        await _do_unequip(session, args, preferred_slot=None)
+
+    async def cmd_unwield(session: Any, args: list[str]) -> None:
+        await _do_unequip(session, args, preferred_slot="main_hand")
+
+    async def cmd_unwear(session: Any, args: list[str]) -> None:
+        await _do_unequip(session, args, preferred_slot="body")
+
+    async def cmd_unequip(session: Any, args: list[str]) -> None:
+        await _do_unequip(session, args, preferred_slot=None)
+
     registry.register("loot", cmd_loot, aliases=["saquear", "pilhar", "vasculhar", "loot"], domain=DOMAIN)
     registry.register("get", cmd_get, aliases=_ITEMS_ALIASES["get"], domain=DOMAIN)
     registry.register("drop", cmd_drop, aliases=_ITEMS_ALIASES["drop"], domain=DOMAIN)
     registry.register("junk", cmd_junk, aliases=_ITEMS_ALIASES["junk"], domain=DOMAIN)
+    # Equipment — implementações reais
+    registry.register("wear", cmd_wear, aliases=_ITEMS_ALIASES["wear"], domain=DOMAIN)
+    registry.register("wield", cmd_wield, aliases=_ITEMS_ALIASES["wield"], domain=DOMAIN)
+    registry.register("hold", cmd_hold, aliases=_ITEMS_ALIASES["hold"], domain=DOMAIN)
+    registry.register("equip", cmd_equip, aliases=_ITEMS_ALIASES["equip"], domain=DOMAIN)
+    registry.register("remove", cmd_remove, aliases=_ITEMS_ALIASES["remove"], domain=DOMAIN)
+    registry.register("unwield", cmd_unwield, aliases=_ITEMS_ALIASES["unwield"], domain=DOMAIN)
+    registry.register("unwear", cmd_unwear, aliases=_ITEMS_ALIASES["unwear"], domain=DOMAIN)
+    registry.register("unequip", cmd_unequip, aliases=_ITEMS_ALIASES["unequip"], domain=DOMAIN)
     for cmd_name in _ITEM_TO_MOTOR:
-        if cmd_name in {"get", "drop", "junk"}:
+        if cmd_name in {
+            "get", "drop", "junk",
+            "wear", "wield", "hold", "equip",
+            "remove", "unwield", "unwear", "unequip",
+        }:
             continue
         registry.register(
             cmd_name,

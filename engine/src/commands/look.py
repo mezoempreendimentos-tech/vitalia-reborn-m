@@ -203,6 +203,20 @@ def _describe_target(session, room_vnum: str, query: str):
 
 
 async def _look_room(session):
+    """Descreve a sala atual.
+
+    Ordem canônica (binding input do usuário — 2026-08-21):
+    1. Título
+    2. Descrição
+    3. Saídas (exits)
+    4. Nós (nodes de coleta)
+    5. Itens no chão
+    6. Cadáveres
+    7. Mobs
+
+    Clima/hora ficam junto com a descrição (linha neutra) por causa da
+    densidade visual — ver a emissão após o bloco.
+    """
     room_data = session._room_loader.get(session.current_room)
     if room_data is None:
         await session.write_line(session.t("room.not_found"))
@@ -211,52 +225,7 @@ async def _look_room(session):
     desc = session.pick(room_data.get("description", {}), session.lang)
     await session.write_line(session.t("look.header", name=name))
     await session.write_line(session.t("look.body", description=desc))
-    # Mobs
-    if session._mob_loader is not None:
-        for mob_bp in live_mobs_in_room(session, session.current_room):
-            entity_id = str(mob_bp.get("entity_id", ""))
-            mob_name = session.pick(mob_bp.get("name", {}), session.lang)
-            health = component_mod.get(session._tag_store, entity_id, "Health")
-            hp = int(health.get("hp", 0)) if health is not None else 0
-            max_hp = int(health.get("max_hp", 1)) if health is not None else 1
-            await session.write_line(
-                session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
-            )
-    # Cadáveres são entidades físicas de Izanami e podem carregar o inventário
-    # que o mob possuía ao morrer. Exibi-los torna o saque descobrível.
-    from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
-    corpse_counts: dict[str, int] = {}
-    for corpse_id in get_corpse_in_room(session._tag_store, session.current_room):
-        corpse = corpse_metadata(session._tag_store, corpse_id)
-        fallen = str(corpse.get("of", "criatura"))
-        mob = component_mod.get(session._tag_store, fallen, "Mob")
-        vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
-        name = session._mob_display_name(vnum)
-        key = name.casefold()
-        corpse_counts[key] = corpse_counts.get(key, 0) + 1
-        selector = name if corpse_counts[key] == 1 else f"{corpse_counts[key]}.{name}"
-        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {selector}' para vasculhá-lo.")
-    ground_id = f"GROUND::{session.current_room}"
-    ground = inv_mod.Inventory._inv(session._tag_store, ground_id)
-    if isinstance(ground, dict):
-        for item in ground.get("items", []):
-            vnum = str(item.get("vnum", ""))
-            blueprint = (session._object_loader.get(vnum) if session._object_loader else None)
-            if blueprint is None and session._material_loader is not None:
-                blueprint = session._material_loader.get(vnum)
-            label = session.pick((blueprint or {}).get("name", {}), session.lang) or vnum
-            await session.write_line(f"No chão: {int(item.get('qty', 1))}× {label}.")
-    # Nodes
-    if session._node_loader is not None:
-        for n in session._node_loader.get_in_room(session.current_room):
-            nname = session.pick(n.get("name", {}), session.lang)
-            await session.write_line(session.t("look.node_line", name=nname))
-    # Env / exits
-    env = component_mod.get(session._tag_store, session.current_room, "Environment")
-    if env and "weather" in env.tags:
-        await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
-    else:
-        await session.write_line(session.t("look.no_weather"))
+    # 3. Saídas (movido pra cá — antes dos nós, itens, cadáveres, mobs)
     phase = str(session._tag_store.get("WORLD", "kairos.phase", "dawn"))
     unlocked = getattr(session, "_secret_passages", set())
     reputation = load_json("tyr/reputation.json", {}).get(session.entity_id, {})
@@ -272,6 +241,60 @@ async def _look_room(session):
         await session.write_line(f"{session.t('exits.label')} {', '.join(exit_names)}")
     else:
         await session.write_line(session.t("exits.none"))
+    # 4. Nodes
+    if session._node_loader is not None:
+        for n in session._node_loader.get_in_room(session.current_room):
+            nname = session.pick(n.get("name", {}), session.lang)
+            await session.write_line(session.t("look.node_line", name=nname))
+    # 5. Itens no chão
+    ground_id = f"GROUND::{session.current_room}"
+    ground = inv_mod.Inventory._inv(session._tag_store, ground_id)
+    if isinstance(ground, dict):
+        for item in ground.get("items", []):
+            vnum = str(item.get("vnum", ""))
+            blueprint = (session._object_loader.get(vnum) if session._object_loader else None)
+            if blueprint is None and session._material_loader is not None:
+                blueprint = session._material_loader.get(vnum)
+            label = session.pick((blueprint or {}).get("name", {}), session.lang) or vnum
+            await session.write_line(f"No chão: {int(item.get('qty', 1))}× {label}.")
+    # 6. Cadáveres (entidade física de Izanami)
+    from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+    corpse_counts: dict[str, int] = {}
+    for corpse_id in get_corpse_in_room(session._tag_store, session.current_room):
+        corpse = corpse_metadata(session._tag_store, corpse_id)
+        fallen = str(corpse.get("of", "criatura"))
+        mob = component_mod.get(session._tag_store, fallen, "Mob")
+        vnum = str(mob.get("vnum", fallen)) if mob is not None else fallen
+        name = session._mob_display_name(vnum)
+        key = name.casefold()
+        corpse_counts[key] = corpse_counts.get(key, 0) + 1
+        selector = name if corpse_counts[key] == 1 else f"{corpse_counts[key]}.{name}"
+        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {selector}' para vasculhá-lo.")
+    # 7. Mobs (sempre por último — é o que decide o combate)
+    if session._mob_loader is not None:
+        for mob_bp in live_mobs_in_room(session, session.current_room):
+            entity_id = str(mob_bp.get("entity_id", ""))
+            mob_name = session.pick(mob_bp.get("name", {}), session.lang)
+            health = component_mod.get(session._tag_store, entity_id, "Health")
+            hp = int(health.get("hp", 0)) if health is not None else 0
+            max_hp = int(health.get("max_hp", 1)) if health is not None else 1
+            await session.write_line(
+                session.t("look.mob_line", name=mob_name, hp=hp, max_hp=max_hp)
+            )
+    # 8. Skin do próprio jogador (rodapé)
+    from yggdrasil.equipment import format_equipped_line
+    eq_line = format_equipped_line(
+        session._tag_store, session.entity_id,
+        object_loader=session._object_loader, lang=session.lang,
+    )
+    if eq_line:
+        await session.write_line(eq_line)
+    # Env / clima (rodapé neutro)
+    env = component_mod.get(session._tag_store, session.current_room, "Environment")
+    if env and "weather" in env.tags:
+        await session.write_line(session.t("look.weather", weather=env.tags["weather"]))
+    else:
+        await session.write_line(session.t("look.no_weather"))
 
 
 def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> None:
