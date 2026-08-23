@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.05"
-      ]
+      ],
+      "short": {
+        "pt": "barqueira de vareta",
+        "en": "barqueira de vareta"
+      }
     },
     "M010101050002": {
       "vnum": "M010101050002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.05"
-      ]
+      ],
+      "short": {
+        "pt": "saqueador de margem",
+        "en": "saqueador de margem"
+      }
     }
   }
 }

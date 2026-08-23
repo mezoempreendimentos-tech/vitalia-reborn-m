@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.13"
-      ]
+      ],
+      "short": {
+        "pt": "mineira da veia",
+        "en": "mineira da veia"
+      }
     },
     "M010101130002": {
       "vnum": "M010101130002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.13"
-      ]
+      ],
+      "short": {
+        "pt": "rato de mina",
+        "en": "rato de mina"
+      }
     }
   }
 }

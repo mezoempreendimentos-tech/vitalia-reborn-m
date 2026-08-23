@@ -1,5 +1,4 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { BountyPanel } from "@/components/BountyPanel";
 import { CharacterCreation } from "@/components/CharacterCreation";
@@ -118,12 +117,6 @@ const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventari
 
 function cleanTerminalText(value: string) {
   return value.replace(/\r/g, "");
-}
-
-function extractPreviewSession() {
-  const stored = sessionStorage.getItem("manus-cookie") ?? "";
-  const match = stored.match(/(?:^|[;\s])app_session_id=([^;\s]+)/);
-  return match?.[1] ?? "";
 }
 
 function meterPercent(value?: number, total?: number) {
@@ -339,9 +332,7 @@ export default function Game() {
       if (disposed) return;
       setConnection("connecting");
       const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-      const token = extractPreviewSession();
-      const query = token ? `?session=${encodeURIComponent(token)}` : "";
-      const socket = new WebSocket(`${protocol}://${window.location.host}/api/mud${query}`);
+      const socket = new WebSocket(`${protocol}://${window.location.host}/api/mud`);
       wsRef.current = socket;
 
       socket.onopen = () => {
@@ -417,9 +408,6 @@ export default function Game() {
   }, [status?.systems.soul?.isGhost, tab]);
 
   if (loading) return <div className="game-loader">Despertando o limiar…</div>;
-  if (!isAuthenticated) {
-    return <div className="game-loader space-y-5"><Shield className="text-amber-200" /><p>O mundo só se abre para uma identidade vinculada.</p><button className="aether-button" onClick={() => startLogin()}>ENTRAR COM MANUS</button></div>;
-  }
   if (profile.isLoading) return <div className="game-loader">Consultando o seu vínculo com o mundo…</div>;
   if (!profile.data?.creationComplete) return <CharacterCreation onComplete={() => void profile.refetch()} />;
 

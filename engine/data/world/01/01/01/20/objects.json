@@ -25,7 +25,11 @@
       "tags": [
         "crafted",
         "sarn.zone.20"
-      ]
+      ],
+      "short": {
+        "pt": "lente de dhor",
+        "en": "lente de dhor"
+      }
     },
     "O010101200002": {
       "vnum": "O010101200002",
@@ -47,7 +51,11 @@
       "tags": [
         "recipe",
         "sarn.zone.20"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

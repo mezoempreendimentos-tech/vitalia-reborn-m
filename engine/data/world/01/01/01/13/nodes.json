@@ -40,7 +40,11 @@
         "ferro rubro",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de ferro",
+        "en": "fonte de ferro"
+      }
     },
     "N010101130002": {
       "vnum": "N010101130002",
@@ -77,7 +81,11 @@
         "pó de hematita",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de pó",
+        "en": "depósito de pó"
+      }
     },
     "N010101130003": {
       "vnum": "N010101130003",
@@ -112,7 +120,11 @@
         "bancada",
         "mina da veia rubra"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

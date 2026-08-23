@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.12"
-      ]
+      ],
+      "short": {
+        "pt": "muleteiro de rask",
+        "en": "muleteiro de rask"
+      }
     },
     "M010101120002": {
       "vnum": "M010101120002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.12"
-      ]
+      ],
+      "short": {
+        "pt": "corvo de carga",
+        "en": "corvo de carga"
+      }
     }
   }
 }

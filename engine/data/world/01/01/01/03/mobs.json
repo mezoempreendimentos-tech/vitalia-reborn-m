@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.03"
-      ]
+      ],
+      "short": {
+        "pt": "aprendiz de caldeireiro",
+        "en": "aprendiz de caldeireiro"
+      }
     },
     "M010101030002": {
       "vnum": "M010101030002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.03"
-      ]
+      ],
+      "short": {
+        "pt": "saqueador de escória",
+        "en": "saqueador de escória"
+      }
     }
   }
 }

@@ -26,7 +26,11 @@
       "tags": [
         "crafted",
         "sarn.zone.06"
-      ]
+      ],
+      "short": {
+        "pt": "bolo de cevada",
+        "en": "bolo de cevada"
+      }
     },
     "O010101060002": {
       "vnum": "O010101060002",
@@ -48,7 +52,11 @@
       "tags": [
         "recipe",
         "sarn.zone.06"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

@@ -40,7 +40,11 @@
         "resina de viga",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de resina",
+        "en": "fonte de resina"
+      }
     },
     "N010101160002": {
       "vnum": "N010101160002",
@@ -77,7 +81,11 @@
         "casca de viga",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de casca",
+        "en": "depósito de casca"
+      }
     },
     "N010101160003": {
       "vnum": "N010101160003",
@@ -112,7 +120,11 @@
         "bancada",
         "mata de viga negra"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

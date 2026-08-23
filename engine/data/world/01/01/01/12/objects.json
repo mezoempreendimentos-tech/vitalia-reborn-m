@@ -25,7 +25,11 @@
       "tags": [
         "crafted",
         "sarn.zone.12"
-      ]
+      ],
+      "short": {
+        "pt": "fivela de mula",
+        "en": "fivela de mula"
+      }
     },
     "O010101120002": {
       "vnum": "O010101120002",
@@ -47,7 +51,11 @@
       "tags": [
         "recipe",
         "sarn.zone.12"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

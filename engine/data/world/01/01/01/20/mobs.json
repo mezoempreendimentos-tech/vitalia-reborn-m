@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.20"
-      ]
+      ],
+      "short": {
+        "pt": "astrônoma de dhor",
+        "en": "astrônoma de dhor"
+      }
     },
     "M010101200002": {
       "vnum": "M010101200002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.20"
-      ]
+      ],
+      "short": {
+        "pt": "colecionador de órbitas",
+        "en": "colecionador de órbitas"
+      }
     }
   }
 }

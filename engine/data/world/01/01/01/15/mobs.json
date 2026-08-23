@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.15"
-      ]
+      ],
+      "short": {
+        "pt": "restauradora de orsen",
+        "en": "restauradora de orsen"
+      }
     },
     "M010101150002": {
       "vnum": "M010101150002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.15"
-      ]
+      ],
+      "short": {
+        "pt": "escavador de túmulos",
+        "en": "escavador de túmulos"
+      }
     }
   }
 }

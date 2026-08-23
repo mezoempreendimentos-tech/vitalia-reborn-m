@@ -40,7 +40,11 @@
         "cânhamo de penhasco",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de cânhamo",
+        "en": "fonte de cânhamo"
+      }
     },
     "N010101170002": {
       "vnum": "N010101170002",
@@ -77,7 +81,11 @@
         "gancho de ferro gasto",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de gancho",
+        "en": "depósito de gancho"
+      }
     },
     "N010101170003": {
       "vnum": "N010101170003",
@@ -112,7 +120,11 @@
         "bancada",
         "garganta de teral"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

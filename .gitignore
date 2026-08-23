@@ -128,3 +128,8 @@ __pycache__/
 _check_*.py
 _debug_*.py
 _list_*.py
+
+# Backup / quarantined Manus files (rip-out em 2026-08-23)
+__manus__/
+__manus_bak__/
+.manus-logs/

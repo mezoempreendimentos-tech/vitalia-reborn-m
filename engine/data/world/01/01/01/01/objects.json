@@ -316,6 +316,47 @@
         "en": "A small loaf baked from fruit gathered in the Limbo orchard.",
         "pt": "Um pão pequeno assado com frutas colhidas no pomar do Limbo."
       }
+    },
+    "O010101010011": {
+      "vnum": "O010101010011",
+      "name": {
+        "en": "a skinning knife",
+        "pt": "uma faca de esfolar"
+      },
+      "name_plural": {
+        "en": "skinning knives",
+        "pt": "facas de esfolar"
+      },
+      "description": {
+        "en": "A short, curved blade with a bone handle, kept sharp by the kind of patience that comes from years of doing the same thing. The edge is narrower than a kitchen knife and the curve is in the right place for opening a hide without tearing it. It does not judge what you cut. It only knows how.",
+        "pt": "Uma lâmina curta e curva, com cabo de osso, mantida afiada pelo tipo de paciência que vem de anos fazendo a mesma coisa. O fio é mais estreito que o de uma faca de cozinha e a curva fica no lugar certo pra abrir um couro sem rasgá-lo. Não julga o que você corta. Só sabe como."
+      },
+      "category": "tool",
+      "tool": "skin",
+      "weight": 1,
+      "value": 12,
+      "is_stackable": false,
+      "is_equippable": true,
+      "equip_slot": "hand",
+      "effects": {},
+      "aliases": [
+        "faca de esfolar",
+        "faca de pele",
+        "faca curva",
+        "skinner"
+      ],
+      "short": {
+        "pt": "faca de esfolar",
+        "en": "skinning knife"
+      },
+      "long": {
+        "en": "A short, curved blade with a bone handle, kept sharp by the kind of patience that comes from years of doing the same thing. The edge is narrower than a kitchen knife and the curve is in the right place for opening a hide without tearing it. It does not judge what you cut. It only knows how.",
+        "pt": "Uma lâmina curta e curva, com cabo de osso, mantida afiada pelo tipo de paciência que vem de anos fazendo a mesma coisa. O fio é mais estreito que o de uma faca de cozinha e a curva fica no lugar certo pra abrir um couro sem rasgá-lo. Não julga o que você corta. Só sabe como."
+      },
+      "tags": [
+        "sarn.zone.01",
+        "test-skin"
+      ]
     }
   }
 }

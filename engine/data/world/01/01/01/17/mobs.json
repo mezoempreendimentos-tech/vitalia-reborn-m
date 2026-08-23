@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.17"
-      ]
+      ],
+      "short": {
+        "pt": "cordeiro de teral",
+        "en": "cordeiro de teral"
+      }
     },
     "M010101170002": {
       "vnum": "M010101170002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.17"
-      ]
+      ],
+      "short": {
+        "pt": "saqueador de penhasco",
+        "en": "saqueador de penhasco"
+      }
     }
   }
 }

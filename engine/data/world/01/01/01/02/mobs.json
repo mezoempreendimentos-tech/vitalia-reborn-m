@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "guarda de brasa",
+        "en": "guarda de brasa"
+      }
     },
     "M010101020002": {
       "vnum": "M010101020002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "cobrador sem brasão",
+        "en": "cobrador sem brasão"
+      }
     },
     "M010101020003": {
       "vnum": "M010101020003",
@@ -106,7 +114,11 @@
         "alpha",
         "mayor",
         "civic"
-      ]
+      ],
+      "short": {
+        "pt": "livia marro, prefeita",
+        "en": "livia marro, prefeita"
+      }
     },
     "M010101020004": {
       "vnum": "M010101020004",
@@ -153,7 +165,11 @@
         "alpha",
         "market",
         "merchant"
-      ]
+      ],
+      "short": {
+        "pt": "orsino das balanças",
+        "en": "orsino das balanças"
+      }
     },
     "M010101020005": {
       "vnum": "M010101020005",
@@ -199,7 +215,11 @@
         "alpha",
         "guild",
         "artisan"
-      ]
+      ],
+      "short": {
+        "pt": "maela ferralta",
+        "en": "maela ferralta"
+      }
     },
     "M010101020006": {
       "vnum": "M010101020006",
@@ -245,7 +265,11 @@
         "alpha",
         "guard",
         "commander"
-      ]
+      ],
+      "short": {
+        "pt": "capitão varo",
+        "en": "capitão varo"
+      }
     },
     "M010101020007": {
       "vnum": "M010101020007",
@@ -291,7 +315,11 @@
         "zone.02",
         "civilian",
         "logistics"
-      ]
+      ],
+      "short": {
+        "pt": "iria, escriba dos",
+        "en": "iria, escriba dos"
+      }
     },
     "M010101020008": {
       "vnum": "M010101020008",
@@ -336,7 +364,11 @@
         "zone.02",
         "civilian",
         "innkeeper"
-      ]
+      ],
+      "short": {
+        "pt": "tomas do retorno",
+        "en": "tomas do retorno"
+      }
     },
     "M010101020009": {
       "vnum": "M010101020009",
@@ -381,7 +413,11 @@
         "zone.02",
         "civilian",
         "trader"
-      ]
+      ],
+      "short": {
+        "pt": "nessa das amarras",
+        "en": "nessa das amarras"
+      }
     },
     "M010101020010": {
       "vnum": "M010101020010",
@@ -425,7 +461,11 @@
         "zone.02",
         "guard",
         "patrol"
-      ]
+      ],
+      "short": {
+        "pt": "patrulheira sera",
+        "en": "patrulheira sera"
+      }
     },
     "M010101020011": {
       "vnum": "M010101020011",
@@ -469,7 +509,11 @@
         "zone.02",
         "civilian",
         "faith"
-      ]
+      ],
+      "short": {
+        "pt": "irmão cael",
+        "en": "irmão cael"
+      }
     },
     "M010101020012": {
       "vnum": "M010101020012",
@@ -514,7 +558,11 @@
         "zone.02",
         "civilian",
         "caravan"
-      ]
+      ],
+      "short": {
+        "pt": "davo, mestre carroceiro",
+        "en": "davo, mestre carroceiro"
+      }
     },
     "M010101020013": {
       "vnum": "M010101020013",
@@ -561,7 +609,11 @@
         "civilian",
         "baker",
         "food"
-      ]
+      ],
+      "short": {
+        "pt": "carna varela, padeira",
+        "en": "carna varela, padeira"
+      }
     },
     "M010101020014": {
       "vnum": "M010101020014",
@@ -591,7 +643,15 @@
         "healer"
       ],
       "speech": "S010101020007",
-      "artisan": {"level": 6, "skills": {"alchemy": 8}, "services": ["apothecary_counter"]},
+      "artisan": {
+        "level": 6,
+        "skills": {
+          "alchemy": 8
+        },
+        "services": [
+          "apothecary_counter"
+        ]
+      },
       "agenda": {
         "day": [
           "R010101020030",
@@ -610,7 +670,11 @@
         "civilian",
         "alchemist",
         "healer"
-      ]
+      ],
+      "short": {
+        "pt": "ilyon merê, alquimista",
+        "en": "ilyon merê, alquimista"
+      }
     },
     "M010101020015": {
       "vnum": "M010101020015",
@@ -658,7 +722,11 @@
         "civilian",
         "innkeeper",
         "trader"
-      ]
+      ],
+      "short": {
+        "pt": "sálvia do junco,",
+        "en": "sálvia do junco,"
+      }
     },
     "M010101020016": {
       "vnum": "M010101020016",
@@ -706,7 +774,11 @@
         "civilian",
         "scholar",
         "logistics"
-      ]
+      ],
+      "short": {
+        "pt": "lopo, arquivista da",
+        "en": "lopo, arquivista da"
+      }
     },
     "M010101020017": {
       "vnum": "M010101020017",
@@ -751,7 +823,11 @@
         "zone.02",
         "civilian",
         "messenger"
-      ]
+      ],
+      "short": {
+        "pt": "eça risco, mensageira",
+        "en": "eça risco, mensageira"
+      }
     },
     "M010101020018": {
       "vnum": "M010101020018",
@@ -796,115 +872,539 @@
         "zone.02",
         "guard",
         "patrol"
-      ]
+      ],
+      "short": {
+        "pt": "breno da vigília",
+        "en": "breno da vigília"
+      }
     },
     "M010101020019": {
       "vnum": "M010101020019",
-      "name": {"pt": "guarda de Valedouro", "en": "Valedouro guard"},
-      "description": {"pt": "Uma guarda de capa cinzenta observa as passagens sem tratar cada viajante como inimigo.", "en": "A gray-cloaked guard watches the passages without treating every traveler as an enemy."},
-      "aliases": ["guarda", "sentinela", "patrulha"],
-      "level": 3, "health": 48, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "weapon": {"damage_dice": "1d6", "damage_type": "blunt", "speed": 5}, "armor_class": 2,
-      "civic_role": ["guard", "patrol"], "speech": "S010101020001", "tags": ["sarn", "valedouro", "guard", "civilian", "recurring"]
+      "name": {
+        "pt": "guarda de Valedouro",
+        "en": "Valedouro guard"
+      },
+      "description": {
+        "pt": "Uma guarda de capa cinzenta observa as passagens sem tratar cada viajante como inimigo.",
+        "en": "A gray-cloaked guard watches the passages without treating every traveler as an enemy."
+      },
+      "aliases": [
+        "guarda",
+        "sentinela",
+        "patrulha"
+      ],
+      "level": 3,
+      "health": 48,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "weapon": {
+        "damage_dice": "1d6",
+        "damage_type": "blunt",
+        "speed": 5
+      },
+      "armor_class": 2,
+      "civic_role": [
+        "guard",
+        "patrol"
+      ],
+      "speech": "S010101020001",
+      "tags": [
+        "sarn",
+        "valedouro",
+        "guard",
+        "civilian",
+        "recurring"
+      ],
+      "short": {
+        "pt": "guarda de valedouro",
+        "en": "guarda de valedouro"
+      }
     },
     "M010101020020": {
       "vnum": "M010101020020",
-      "name": {"pt": "morador de Valedouro", "en": "Valedouro resident"},
-      "description": {"pt": "Uma pessoa carregando a rotina da cidade entre pão, notícias e pequenas urgências.", "en": "Someone carrying the city's routine between bread, news, and small urgencies."},
-      "aliases": ["morador", "moradora", "cidadão", "cidadã", "pessoa"],
-      "level": 1, "health": 20, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["civilian"], "speech": "S010101020002", "tags": ["sarn", "valedouro", "civilian", "recurring"]
+      "name": {
+        "pt": "morador de Valedouro",
+        "en": "Valedouro resident"
+      },
+      "description": {
+        "pt": "Uma pessoa carregando a rotina da cidade entre pão, notícias e pequenas urgências.",
+        "en": "Someone carrying the city's routine between bread, news, and small urgencies."
+      },
+      "aliases": [
+        "morador",
+        "moradora",
+        "cidadão",
+        "cidadã",
+        "pessoa"
+      ],
+      "level": 1,
+      "health": 20,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "civic_role": [
+        "civilian"
+      ],
+      "speech": "S010101020002",
+      "tags": [
+        "sarn",
+        "valedouro",
+        "civilian",
+        "recurring"
+      ],
+      "short": {
+        "pt": "morador de valedouro",
+        "en": "morador de valedouro"
+      }
     },
     "M010101020021": {
       "vnum": "M010101020021",
-      "name": {"pt": "mercador ambulante", "en": "street merchant"},
-      "description": {"pt": "Um mercador cobre a carroça contra a cinza e oferece conversa antes de negócio.", "en": "A merchant covers a cart against ash and offers conversation before trade."},
-      "aliases": ["mercador", "mercadora", "ambulante", "vendedor"],
-      "level": 1, "health": 22, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["merchant", "civilian"], "speech": "S010101020003", "tags": ["sarn", "valedouro", "merchant", "recurring"]
+      "name": {
+        "pt": "mercador ambulante",
+        "en": "street merchant"
+      },
+      "description": {
+        "pt": "Um mercador cobre a carroça contra a cinza e oferece conversa antes de negócio.",
+        "en": "A merchant covers a cart against ash and offers conversation before trade."
+      },
+      "aliases": [
+        "mercador",
+        "mercadora",
+        "ambulante",
+        "vendedor"
+      ],
+      "level": 1,
+      "health": 22,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "civic_role": [
+        "merchant",
+        "civilian"
+      ],
+      "speech": "S010101020003",
+      "tags": [
+        "sarn",
+        "valedouro",
+        "merchant",
+        "recurring"
+      ],
+      "short": {
+        "pt": "mercador ambulante",
+        "en": "mercador ambulante"
+      }
     },
     "M010101020022": {
       "vnum": "M010101020022",
-      "name": {"pt": "oficial de ofício", "en": "craft guild hand"},
-      "description": {"pt": "Mãos manchadas de fuligem e resina denunciam alguém que aprendeu o ofício antes de aprender a falar dele.", "en": "Soot- and resin-stained hands reveal someone who learned the craft before learning to speak of it."},
-      "aliases": ["oficial", "artesão", "artesã", "aprendiz"],
-      "level": 2, "health": 28, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["artisan", "civilian"], "speech": "S010101020004", "tags": ["sarn", "valedouro", "artisan", "recurring"]
+      "name": {
+        "pt": "oficial de ofício",
+        "en": "craft guild hand"
+      },
+      "description": {
+        "pt": "Mãos manchadas de fuligem e resina denunciam alguém que aprendeu o ofício antes de aprender a falar dele.",
+        "en": "Soot- and resin-stained hands reveal someone who learned the craft before learning to speak of it."
+      },
+      "aliases": [
+        "oficial",
+        "artesão",
+        "artesã",
+        "aprendiz"
+      ],
+      "level": 2,
+      "health": 28,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "civic_role": [
+        "artisan",
+        "civilian"
+      ],
+      "speech": "S010101020004",
+      "tags": [
+        "sarn",
+        "valedouro",
+        "artisan",
+        "recurring"
+      ],
+      "short": {
+        "pt": "oficial de ofício",
+        "en": "oficial de ofício"
+      }
     },
     "M010101020023": {
       "vnum": "M010101020023",
-      "name": {"pt": "peregrino do dique", "en": "dyke pilgrim"},
-      "description": {"pt": "Um visitante deixa uma moeda no templo e procura, em silêncio, por quem não voltou da estrada.", "en": "A visitor leaves a coin at the temple and silently looks for those who did not return from the road."},
-      "aliases": ["peregrino", "viajante", "devoto"],
-      "level": 1, "health": 18, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "civic_role": ["visitor", "civilian"], "speech": "S010101020005", "tags": ["sarn", "valedouro", "visitor", "recurring"]
+      "name": {
+        "pt": "peregrino do dique",
+        "en": "dyke pilgrim"
+      },
+      "description": {
+        "pt": "Um visitante deixa uma moeda no templo e procura, em silêncio, por quem não voltou da estrada.",
+        "en": "A visitor leaves a coin at the temple and silently looks for those who did not return from the road."
+      },
+      "aliases": [
+        "peregrino",
+        "viajante",
+        "devoto"
+      ],
+      "level": 1,
+      "health": 18,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "civic_role": [
+        "visitor",
+        "civilian"
+      ],
+      "speech": "S010101020005",
+      "tags": [
+        "sarn",
+        "valedouro",
+        "visitor",
+        "recurring"
+      ],
+      "short": {
+        "pt": "peregrino do dique",
+        "en": "peregrino do dique"
+      }
     },
     "M010101020024": {
       "vnum": "M010101020024",
-      "name": {"pt": "rato cinzento", "en": "gray rat"},
-      "description": {"pt": "Um rato cinzento fareja grãos e trapos; acuado, morde e desaparece por uma fenda.", "en": "A gray rat noses through grain and rags; cornered, it bites and vanishes through a crack."},
-      "aliases": ["rato", "rato cinzento", "verme"],
-      "level": 1, "health": 10, "xp": 3, "aggressive": true, "is_hostile": true, "is_npc": false,
-      "weapon": {"damage_dice": "1d2", "damage_type": "bite", "speed": 7}, "armor_class": 0,
-      "tags": ["sarn", "vermin", "hostile", "recurring"],
-      "corpse_loot": [{"vnum": "A010101020002", "qty": 1, "stackable": true}]
+      "name": {
+        "pt": "rato cinzento",
+        "en": "gray rat"
+      },
+      "description": {
+        "pt": "Um rato cinzento fareja grãos e trapos; acuado, morde e desaparece por uma fenda.",
+        "en": "A gray rat noses through grain and rags; cornered, it bites and vanishes through a crack."
+      },
+      "aliases": [
+        "rato",
+        "rato cinzento",
+        "verme"
+      ],
+      "level": 1,
+      "health": 10,
+      "xp": 3,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "weapon": {
+        "damage_dice": "1d2",
+        "damage_type": "bite",
+        "speed": 7
+      },
+      "armor_class": 0,
+      "tags": [
+        "sarn",
+        "vermin",
+        "hostile",
+        "recurring"
+      ],
+      "corpse_loot": [
+        {
+          "vnum": "A010101020002",
+          "qty": 1,
+          "stackable": true
+        }
+      ],
+      "short": {
+        "pt": "rato cinzento",
+        "en": "rato cinzento"
+      }
     },
     "M010101020025": {
       "vnum": "M010101020025",
-      "name": {"pt": "cão de rua", "en": "street dog"},
-      "description": {"pt": "Um cão magro conhece cada padaria e acompanha passos gentis por uma quadra ou duas.", "en": "A lean dog knows every bakery and follows kind footsteps for a block or two."},
-      "aliases": ["cão", "cao", "cachorro", "vira-lata"],
-      "level": 1, "health": 16, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": false,
-      "tags": ["sarn", "animal", "civilian", "recurring"]
+      "name": {
+        "pt": "cão de rua",
+        "en": "street dog"
+      },
+      "description": {
+        "pt": "Um cão magro conhece cada padaria e acompanha passos gentis por uma quadra ou duas.",
+        "en": "A lean dog knows every bakery and follows kind footsteps for a block or two."
+      },
+      "aliases": [
+        "cão",
+        "cao",
+        "cachorro",
+        "vira-lata"
+      ],
+      "level": 1,
+      "health": 16,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": false,
+      "tags": [
+        "sarn",
+        "animal",
+        "civilian",
+        "recurring"
+      ],
+      "short": {
+        "pt": "cão de rua",
+        "en": "cão de rua"
+      }
     },
     "M010101020026": {
       "vnum": "M010101020026",
-      "name": {"pt": "rato de esgoto", "en": "sewer rat"},
-      "description": {"pt": "Maior que um gato jovem, o rato de esgoto não hesita em defender o ninho úmido.", "en": "Larger than a young cat, the sewer rat does not hesitate to defend its wet nest."},
-      "aliases": ["rato", "esgoto", "rato de esgoto"],
-      "level": 2, "health": 18, "xp": 6, "aggressive": true, "is_hostile": true, "is_npc": false,
-      "weapon": {"damage_dice": "1d3", "damage_type": "bite", "speed": 6}, "armor_class": 1,
-      "tags": ["sarn", "sewer", "vermin", "hostile", "recurring"],
-      "corpse_loot": [{"vnum": "A010101020002", "qty": 2, "stackable": true}, {"vnum": "A010101020003", "qty": 1, "stackable": true}]
+      "name": {
+        "pt": "rato de esgoto",
+        "en": "sewer rat"
+      },
+      "description": {
+        "pt": "Maior que um gato jovem, o rato de esgoto não hesita em defender o ninho úmido.",
+        "en": "Larger than a young cat, the sewer rat does not hesitate to defend its wet nest."
+      },
+      "aliases": [
+        "rato",
+        "esgoto",
+        "rato de esgoto"
+      ],
+      "level": 2,
+      "health": 18,
+      "xp": 6,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "weapon": {
+        "damage_dice": "1d3",
+        "damage_type": "bite",
+        "speed": 6
+      },
+      "armor_class": 1,
+      "tags": [
+        "sarn",
+        "sewer",
+        "vermin",
+        "hostile",
+        "recurring"
+      ],
+      "corpse_loot": [
+        {
+          "vnum": "A010101020002",
+          "qty": 2,
+          "stackable": true
+        },
+        {
+          "vnum": "A010101020003",
+          "qty": 1,
+          "stackable": true
+        }
+      ],
+      "short": {
+        "pt": "rato de esgoto",
+        "en": "rato de esgoto"
+      }
     },
     "M010101020027": {
       "vnum": "M010101020027",
-      "name": {"pt": "batedor goblin", "en": "goblin scout"},
-      "description": {"pt": "Um goblin de botas remendadas mede as muralhas, os bolsos e as rotas de fuga com o mesmo olhar.", "en": "A patched-boot goblin measures walls, pockets, and escape routes with the same eye."},
-      "aliases": ["goblin", "batedor", "saqueador"],
-      "level": 2, "health": 28, "xp": 10, "aggressive": true, "is_hostile": true, "is_npc": false,
-      "weapon": {"damage_dice": "1d5", "damage_type": "slash", "speed": 5}, "armor_class": 1,
-      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"],
-      "corpse_loot": [{"vnum": "A010101020001", "qty": 1, "stackable": true}, {"vnum": "A010101020003", "qty": 1, "stackable": true}]
+      "name": {
+        "pt": "batedor goblin",
+        "en": "goblin scout"
+      },
+      "description": {
+        "pt": "Um goblin de botas remendadas mede as muralhas, os bolsos e as rotas de fuga com o mesmo olhar.",
+        "en": "A patched-boot goblin measures walls, pockets, and escape routes with the same eye."
+      },
+      "aliases": [
+        "goblin",
+        "batedor",
+        "saqueador"
+      ],
+      "level": 2,
+      "health": 28,
+      "xp": 10,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "weapon": {
+        "damage_dice": "1d5",
+        "damage_type": "slash",
+        "speed": 5
+      },
+      "armor_class": 1,
+      "tags": [
+        "sarn",
+        "goblin",
+        "hostile",
+        "outskirts",
+        "recurring"
+      ],
+      "corpse_loot": [
+        {
+          "vnum": "A010101020001",
+          "qty": 1,
+          "stackable": true
+        },
+        {
+          "vnum": "A010101020003",
+          "qty": 1,
+          "stackable": true
+        }
+      ],
+      "short": {
+        "pt": "batedor goblin",
+        "en": "batedor goblin"
+      }
     },
     "M010101020028": {
       "vnum": "M010101020028",
-      "name": {"pt": "arqueiro goblin", "en": "goblin archer"},
-      "description": {"pt": "O arqueiro goblin guarda uma distância respeitosa até perceber uma oportunidade.", "en": "The goblin archer keeps a respectful distance until it sees an opening."},
-      "aliases": ["goblin", "arqueiro", "arco"],
-      "level": 3, "health": 34, "xp": 15, "aggressive": true, "is_hostile": true, "is_npc": false,
-      "weapon": {"damage_dice": "1d6", "damage_type": "pierce", "speed": 5}, "armor_class": 1,
-      "tags": ["sarn", "goblin", "hostile", "outskirts", "recurring"],
-      "corpse_loot": [{"vnum": "A010101020001", "qty": 1, "stackable": true}, {"vnum": "A010101020002", "qty": 1, "stackable": true}]
+      "name": {
+        "pt": "arqueiro goblin",
+        "en": "goblin archer"
+      },
+      "description": {
+        "pt": "O arqueiro goblin guarda uma distância respeitosa até perceber uma oportunidade.",
+        "en": "The goblin archer keeps a respectful distance until it sees an opening."
+      },
+      "aliases": [
+        "goblin",
+        "arqueiro",
+        "arco"
+      ],
+      "level": 3,
+      "health": 34,
+      "xp": 15,
+      "aggressive": true,
+      "is_hostile": true,
+      "is_npc": false,
+      "weapon": {
+        "damage_dice": "1d6",
+        "damage_type": "pierce",
+        "speed": 5
+      },
+      "armor_class": 1,
+      "tags": [
+        "sarn",
+        "goblin",
+        "hostile",
+        "outskirts",
+        "recurring"
+      ],
+      "corpse_loot": [
+        {
+          "vnum": "A010101020001",
+          "qty": 1,
+          "stackable": true
+        },
+        {
+          "vnum": "A010101020002",
+          "qty": 1,
+          "stackable": true
+        }
+      ],
+      "short": {
+        "pt": "arqueiro goblin",
+        "en": "arqueiro goblin"
+      }
     },
     "M010101020029": {
       "vnum": "M010101020029",
-      "name": {"pt": "recruta da vigília", "en": "watch recruit"},
-      "description": {"pt": "Uma recruta ajusta a lança e repete as rotas da vigília, ainda orgulhosa do uniforme novo.", "en": "A recruit adjusts a spear and rehearses watch routes, still proud of the new uniform."},
-      "aliases": ["recruta", "vigília", "vigilia", "guarda"],
-      "level": 2, "health": 34, "xp": 0, "aggressive": false, "is_hostile": false, "is_npc": true,
-      "weapon": {"damage_dice": "1d5", "damage_type": "pierce", "speed": 5}, "armor_class": 1,
-      "civic_role": ["guard", "recruit"], "tags": ["sarn", "valedouro", "guard", "recurring"]
+      "name": {
+        "pt": "recruta da vigília",
+        "en": "watch recruit"
+      },
+      "description": {
+        "pt": "Uma recruta ajusta a lança e repete as rotas da vigília, ainda orgulhosa do uniforme novo.",
+        "en": "A recruit adjusts a spear and rehearses watch routes, still proud of the new uniform."
+      },
+      "aliases": [
+        "recruta",
+        "vigília",
+        "vigilia",
+        "guarda"
+      ],
+      "level": 2,
+      "health": 34,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "weapon": {
+        "damage_dice": "1d5",
+        "damage_type": "pierce",
+        "speed": 5
+      },
+      "armor_class": 1,
+      "civic_role": [
+        "guard",
+        "recruit"
+      ],
+      "tags": [
+        "sarn",
+        "valedouro",
+        "guard",
+        "recurring"
+      ],
+      "short": {
+        "pt": "recruta da vigília",
+        "en": "recruta da vigília"
+      }
     },
     "M010101020030": {
-      "vnum": "M010101020030", "name": {"pt": "Beren Dobraferro, ferreiro", "en": "Beren Ironbender, smith"},
-      "description": {"pt": "Beren confere a origem de cada barra antes de aquecê-la. A oficina cheira a óleo, chuva e ferro honesto.", "en": "Beren checks every bar's origin before heating it. The workshop smells of oil, rain, and honest iron."},
-      "aliases": ["beren", "ferreiro", "ferreira", "dobraferro"], "level": 6, "health": 56, "xp": 0,
-      "aggressive": false, "is_hostile": false, "is_npc": true, "home_room": "R010101020005",
-      "civic_role": ["civilian", "artisan", "blacksmith"], "speech": "S010101020006",
-      "artisan": {"level": 6, "skills": {"forge": 8}, "services": ["forge_counter"]},
-      "agenda": {"day": ["R010101020005"], "night": ["R010101020005", "R010101020002"]},
-      "tags": ["sarn", "valedouro", "civilian", "artisan", "blacksmith"]
+      "vnum": "M010101020030",
+      "name": {
+        "pt": "Beren Dobraferro, ferreiro",
+        "en": "Beren Ironbender, smith"
+      },
+      "description": {
+        "pt": "Beren confere a origem de cada barra antes de aquecê-la. A oficina cheira a óleo, chuva e ferro honesto.",
+        "en": "Beren checks every bar's origin before heating it. The workshop smells of oil, rain, and honest iron."
+      },
+      "aliases": [
+        "beren",
+        "ferreiro",
+        "ferreira",
+        "dobraferro"
+      ],
+      "level": 6,
+      "health": 56,
+      "xp": 0,
+      "aggressive": false,
+      "is_hostile": false,
+      "is_npc": true,
+      "home_room": "R010101020005",
+      "civic_role": [
+        "civilian",
+        "artisan",
+        "blacksmith"
+      ],
+      "speech": "S010101020006",
+      "artisan": {
+        "level": 6,
+        "skills": {
+          "forge": 8
+        },
+        "services": [
+          "forge_counter"
+        ]
+      },
+      "agenda": {
+        "day": [
+          "R010101020005"
+        ],
+        "night": [
+          "R010101020005",
+          "R010101020002"
+        ]
+      },
+      "tags": [
+        "sarn",
+        "valedouro",
+        "civilian",
+        "artisan",
+        "blacksmith"
+      ],
+      "short": {
+        "pt": "beren dobraferro, ferreiro",
+        "en": "beren dobraferro, ferreiro"
+      }
     }
   }
 }

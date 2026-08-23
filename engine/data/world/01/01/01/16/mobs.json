@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.16"
-      ]
+      ],
+      "short": {
+        "pt": "coletora de resina",
+        "en": "coletora de resina"
+      }
     },
     "M010101160002": {
       "vnum": "M010101160002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.16"
-      ]
+      ],
+      "short": {
+        "pt": "aranha de resina",
+        "en": "aranha de resina"
+      }
     }
   }
 }

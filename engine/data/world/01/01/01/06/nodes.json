@@ -40,7 +40,11 @@
         "cevada de várzea",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de cevada",
+        "en": "fonte de cevada"
+      }
     },
     "N010101060002": {
       "vnum": "N010101060002",
@@ -77,7 +81,11 @@
         "junco de margem",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de junco",
+        "en": "depósito de junco"
+      }
     },
     "N010101060003": {
       "vnum": "N010101060003",
@@ -112,7 +120,11 @@
         "bancada",
         "várzea de salgueiros"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

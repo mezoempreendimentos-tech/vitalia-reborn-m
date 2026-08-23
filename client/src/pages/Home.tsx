@@ -1,5 +1,4 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { ArrowUpRight, BookOpen, ChevronRight, Globe2, Sparkles } from "lucide-react";
 import { useLocation } from "wouter";
@@ -11,8 +10,8 @@ export default function Home() {
   const onlineCount = presence?.players.length ?? 0;
 
   const enterWorld = () => {
-    if (isAuthenticated) navigate("/jogar");
-    else startLogin();
+    // Aethernus é Manus-free: a tela /jogar cuida do character_key/login.
+    navigate("/jogar");
   };
 
   return (
@@ -39,7 +38,7 @@ export default function Home() {
           <div className="lore-rule"><span><Sparkles size={12} /></span> ESCREVA. O MUNDO RESPONDE.</div>
         </article>
       </section>
-      <footer className="landing-footer"><span>YGGDRASIL / BRIDGE ATIVA</span><span>ANSI · WEBSOCKET · MANUS OAUTH</span></footer>
+      <footer className="landing-footer"><span>YGGDRASIL / BRIDGE ATIVA</span><span>ANSI · WEBSOCKET · CHARACTER KEY</span></footer>
     </main>
   );
 }

@@ -40,7 +40,11 @@
         "madeira de tior",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de madeira",
+        "en": "fonte de madeira"
+      }
     },
     "N010101070002": {
       "vnum": "N010101070002",
@@ -77,7 +81,11 @@
         "seiva de tior",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de seiva",
+        "en": "depósito de seiva"
+      }
     },
     "N010101070003": {
       "vnum": "N010101070003",
@@ -112,7 +120,11 @@
         "bancada",
         "bosque de tior"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

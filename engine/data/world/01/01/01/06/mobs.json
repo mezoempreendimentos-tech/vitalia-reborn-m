@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.06"
-      ]
+      ],
+      "short": {
+        "pt": "lavradora de comporta",
+        "en": "lavradora de comporta"
+      }
     },
     "M010101060002": {
       "vnum": "M010101060002",
@@ -55,7 +59,11 @@
         "sarn",
         "hostile",
         "zone.06"
-      ]
+      ],
+      "short": {
+        "pt": "cão-lama",
+        "en": "cão-lama"
+      }
     }
   }
 }

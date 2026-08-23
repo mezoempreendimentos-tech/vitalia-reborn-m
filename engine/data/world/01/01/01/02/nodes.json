@@ -32,7 +32,11 @@
         "entregas",
         "registro",
         "armazem"
-      ]
+      ],
+      "short": {
+        "pt": "registro de entregas",
+        "en": "registro de entregas"
+      }
     },
     "N010101020002": {
       "vnum": "N010101020002",
@@ -61,7 +65,11 @@
         "obras",
         "projetos",
         "quadro"
-      ]
+      ],
+      "short": {
+        "pt": "quadro de obras",
+        "en": "quadro de obras"
+      }
     },
     "N010101020003": {
       "vnum": "N010101020003",
@@ -98,7 +106,11 @@
         "bancada",
         "portão de brasa"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "forja da guarda",
+        "en": "forja da guarda"
+      }
     },
     "N010101020004": {
       "vnum": "N010101020004",
@@ -124,7 +136,11 @@
         "padaria",
         "forno"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "forno das comportas",
+        "en": "forno das comportas"
+      }
     },
     "N010101020005": {
       "vnum": "N010101020005",
@@ -150,7 +166,11 @@
         "botica",
         "bancada"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "bancada da nascente",
+        "en": "bancada da nascente"
+      }
     },
     "N010101020006": {
       "vnum": "N010101020006",
@@ -172,7 +192,11 @@
         "taberna",
         "quadro"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "quadro de rumores",
+        "en": "quadro de rumores"
+      }
     },
     "N010101020007": {
       "vnum": "N010101020007",
@@ -194,7 +218,11 @@
         "braseiro",
         "chamas"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "braseiro dos retornos",
+        "en": "braseiro dos retornos"
+      }
     }
   }
 }

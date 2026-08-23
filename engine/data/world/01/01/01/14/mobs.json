@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.14"
-      ]
+      ],
+      "short": {
+        "pt": "monja do herbário",
+        "en": "monja do herbário"
+      }
     },
     "M010101140002": {
       "vnum": "M010101140002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.14"
-      ]
+      ],
+      "short": {
+        "pt": "penitente de capuz",
+        "en": "penitente de capuz"
+      }
     }
   }
 }

@@ -26,7 +26,11 @@
       "tags": [
         "crafted",
         "sarn.zone.05"
-      ]
+      ],
+      "short": {
+        "pt": "peixe curado",
+        "en": "peixe curado"
+      }
     },
     "O010101050002": {
       "vnum": "O010101050002",
@@ -48,7 +52,11 @@
       "tags": [
         "recipe",
         "sarn.zone.05"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

@@ -40,7 +40,11 @@
         "sálvia de sino",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de sálvia",
+        "en": "fonte de sálvia"
+      }
     },
     "N010101140002": {
       "vnum": "N010101140002",
@@ -77,7 +81,11 @@
         "pétala de alva",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de pétala",
+        "en": "depósito de pétala"
+      }
     },
     "N010101140003": {
       "vnum": "N010101140003",
@@ -112,7 +120,11 @@
         "bancada",
         "mosteiro de alva funda"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

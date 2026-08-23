@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.04"
-      ]
+      ],
+      "short": {
+        "pt": "tecelã de amarras",
+        "en": "tecelã de amarras"
+      }
     },
     "M010101040002": {
       "vnum": "M010101040002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.04"
-      ]
+      ],
+      "short": {
+        "pt": "passador de fichas",
+        "en": "passador de fichas"
+      }
     }
   }
 }

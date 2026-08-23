@@ -40,7 +40,11 @@
         "tessela de orsen",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de tessela",
+        "en": "fonte de tessela"
+      }
     },
     "N010101150002": {
       "vnum": "N010101150002",
@@ -77,7 +81,11 @@
         "argila de junta",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de argila",
+        "en": "depósito de argila"
+      }
     },
     "N010101150003": {
       "vnum": "N010101150003",
@@ -112,7 +120,11 @@
         "bancada",
         "ruínas de orsen"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

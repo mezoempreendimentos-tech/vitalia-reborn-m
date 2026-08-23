@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.21"
-      ]
+      ],
+      "short": {
+        "pt": "geóloga de khar",
+        "en": "geóloga de khar"
+      }
     },
     "M010101210002": {
       "vnum": "M010101210002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.21"
-      ]
+      ],
+      "short": {
+        "pt": "devoto de cinza",
+        "en": "devoto de cinza"
+      }
     }
   }
 }

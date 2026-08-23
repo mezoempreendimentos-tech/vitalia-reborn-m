@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.08"
-      ]
+      ],
+      "short": {
+        "pt": "pedreira da lua",
+        "en": "pedreira da lua"
+      }
     },
     "M010101080002": {
       "vnum": "M010101080002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.08"
-      ]
+      ],
+      "short": {
+        "pt": "ladrão de dinamite",
+        "en": "ladrão de dinamite"
+      }
     }
   }
 }

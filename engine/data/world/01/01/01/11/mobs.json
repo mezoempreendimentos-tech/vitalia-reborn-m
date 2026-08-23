@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.11"
-      ]
+      ],
+      "short": {
+        "pt": "apicultora de avelã",
+        "en": "apicultora de avelã"
+      }
     },
     "M010101110002": {
       "vnum": "M010101110002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.11"
-      ]
+      ],
+      "short": {
+        "pt": "ladrão de colmeia",
+        "en": "ladrão de colmeia"
+      }
     }
   }
 }

@@ -25,7 +25,11 @@
       "tags": [
         "crafted",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "kit de vigia",
+        "en": "kit de vigia"
+      }
     },
     "O010101020002": {
       "vnum": "O010101020002",
@@ -47,7 +51,11 @@
       "tags": [
         "recipe",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     },
     "O010101020003": {
       "vnum": "O010101020003",
@@ -77,7 +85,11 @@
         "weapon",
         "sarn.zone.02",
         "recipe-capable"
-      ]
+      ],
+      "short": {
+        "pt": "espada longa de",
+        "en": "espada longa de"
+      }
     },
     "O010101020004": {
       "vnum": "O010101020004",
@@ -100,7 +112,11 @@
         "recipe",
         "weapon",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ferraria",
+        "en": "caderno de ferraria"
+      }
     },
     "O010101020005": {
       "vnum": "O010101020005",
@@ -123,7 +139,11 @@
         "elfic",
         "weapon",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de estilo",
+        "en": "caderno de estilo"
+      }
     },
     "O010101020006": {
       "vnum": "O010101020006",
@@ -147,7 +167,11 @@
         "food",
         "provision",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "pão do dique",
+        "en": "pão do dique"
+      }
     },
     "O010101020007": {
       "vnum": "O010101020007",
@@ -167,7 +191,11 @@
         "provision",
         "medical",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "atadura de linho",
+        "en": "atadura de linho"
+      }
     },
     "O010101020008": {
       "vnum": "O010101020008",
@@ -187,7 +215,11 @@
         "light",
         "utility",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "lamparina de sebo",
+        "en": "lamparina de sebo"
+      }
     },
     "O010101020009": {
       "vnum": "O010101020009",
@@ -210,7 +242,11 @@
         "utility",
         "forge",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "grampos de muralha",
+        "en": "grampos de muralha"
+      }
     },
     "O010101020010": {
       "vnum": "O010101020010",
@@ -235,7 +271,11 @@
         "medical",
         "alchemy",
         "sarn.zone.02"
-      ]
+      ],
+      "short": {
+        "pt": "bálsamo da nascente",
+        "en": "bálsamo da nascente"
+      }
     },
     "O010101020090": {
       "vnum": "O010101020090",

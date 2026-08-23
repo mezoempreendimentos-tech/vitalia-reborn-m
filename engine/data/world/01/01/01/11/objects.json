@@ -26,7 +26,11 @@
       "tags": [
         "crafted",
         "sarn.zone.11"
-      ]
+      ],
+      "short": {
+        "pt": "pastilha de mel",
+        "en": "pastilha de mel"
+      }
     },
     "O010101110002": {
       "vnum": "O010101110002",
@@ -48,7 +52,11 @@
       "tags": [
         "recipe",
         "sarn.zone.11"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

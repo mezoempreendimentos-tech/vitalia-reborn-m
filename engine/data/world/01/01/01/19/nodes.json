@@ -40,7 +40,11 @@
         "pérola cinzenta",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de pérola",
+        "en": "fonte de pérola"
+      }
     },
     "N010101190002": {
       "vnum": "N010101190002",
@@ -77,7 +81,11 @@
         "madeira de naufrágio",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de madeira",
+        "en": "depósito de madeira"
+      }
     },
     "N010101190003": {
       "vnum": "N010101190003",
@@ -112,7 +120,11 @@
         "bancada",
         "enseada da vigia"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

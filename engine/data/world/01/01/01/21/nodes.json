@@ -34,7 +34,7 @@
         "cooldown_ticks": 2
       },
       "regen_ticks": 29,
-      "current_resource": 4,
+      "current_resource": 2,
       "current_resource_cap": 12,
       "aliases": [
         "obsidiana de khar",
@@ -45,6 +45,10 @@
         "amount": 12,
         "duration_seconds": 300,
         "source": "obsidiana_de_khar"
+      },
+      "short": {
+        "pt": "fonte de obsidiana",
+        "en": "fonte de obsidiana"
       }
     },
     "N010101210002": {
@@ -82,7 +86,11 @@
         "cinza de khar",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de cinza",
+        "en": "depósito de cinza"
+      }
     },
     "N010101210003": {
       "vnum": "N010101210003",
@@ -117,7 +125,11 @@
         "bancada",
         "cratera de khar"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

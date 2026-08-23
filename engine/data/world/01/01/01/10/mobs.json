@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.10"
-      ]
+      ],
+      "short": {
+        "pt": "curtidor de ponte",
+        "en": "curtidor de ponte"
+      }
     },
     "M010101100002": {
       "vnum": "M010101100002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.10"
-      ]
+      ],
+      "short": {
+        "pt": "pescador de anzol",
+        "en": "pescador de anzol"
+      }
     }
   }
 }

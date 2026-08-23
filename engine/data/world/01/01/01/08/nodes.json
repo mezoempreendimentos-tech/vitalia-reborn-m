@@ -40,7 +40,11 @@
         "calcário de liga",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de calcário",
+        "en": "fonte de calcário"
+      }
     },
     "N010101080002": {
       "vnum": "N010101080002",
@@ -77,7 +81,11 @@
         "pó de mica",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de pó",
+        "en": "depósito de pó"
+      }
     },
     "N010101080003": {
       "vnum": "N010101080003",
@@ -112,7 +120,11 @@
         "bancada",
         "pedreira da lua baixa"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

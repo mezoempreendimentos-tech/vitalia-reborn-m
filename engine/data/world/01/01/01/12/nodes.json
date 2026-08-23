@@ -40,7 +40,11 @@
         "minério de cobre",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de minério",
+        "en": "fonte de minério"
+      }
     },
     "N010101120002": {
       "vnum": "N010101120002",
@@ -77,7 +81,11 @@
         "sal de montanha",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de sal",
+        "en": "depósito de sal"
+      }
     },
     "N010101120003": {
       "vnum": "N010101120003",
@@ -112,7 +120,11 @@
         "bancada",
         "passo de rask"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

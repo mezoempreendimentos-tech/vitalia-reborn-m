@@ -40,7 +40,11 @@
         "pele de enguia",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de pele",
+        "en": "fonte de pele"
+      }
     },
     "N010101100002": {
       "vnum": "N010101100002",
@@ -77,7 +81,11 @@
         "osso de enguia",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de osso",
+        "en": "depósito de osso"
+      }
     },
     "N010101100003": {
       "vnum": "N010101100003",
@@ -112,7 +120,11 @@
         "bancada",
         "ponte de lodo"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

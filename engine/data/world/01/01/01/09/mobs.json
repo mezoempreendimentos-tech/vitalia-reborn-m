@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.09"
-      ]
+      ],
+      "short": {
+        "pt": "barqueiro de estacas",
+        "en": "barqueiro de estacas"
+      }
     },
     "M010101090002": {
       "vnum": "M010101090002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.09"
-      ]
+      ],
+      "short": {
+        "pt": "sanguessuga de lodo",
+        "en": "sanguessuga de lodo"
+      }
     }
   }
 }

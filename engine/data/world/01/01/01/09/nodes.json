@@ -40,7 +40,11 @@
         "junco de neral",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de junco",
+        "en": "fonte de junco"
+      }
     },
     "N010101090002": {
       "vnum": "N010101090002",
@@ -77,7 +81,11 @@
         "turfa de neral",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de turfa",
+        "en": "depósito de turfa"
+      }
     },
     "N010101090003": {
       "vnum": "N010101090003",
@@ -112,7 +120,11 @@
         "bancada",
         "pântano de neral"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

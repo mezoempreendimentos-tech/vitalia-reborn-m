@@ -2,7 +2,7 @@
 
 - [x] Auditar o servidor Python Aethernus, suas mensagens de sessão e os protocolos atuais de telnet.
 - [x] Definir um contrato JSON de WebSocket entre o cliente web, a bridge Node.js e o processo Python.
-- [x] Modelar a persistência de perfis de personagem vinculados ao usuário do Manus OAuth.
+- [x] Modelar a persistência de perfis de personagem (vínculo é character_key direto via WebSocket — sem OAuth hospedado). Aethernus é Manus-free desde 2026-08-23.
 - [x] Implementar a bridge Node.js que inicia, supervisiona e encerra sessões isoladas do processo Python.
 - [x] Implementar o gateway WebSocket autenticado para I/O bidirecional do MUD.
 - [x] Implementar procedimentos tRPC para perfil de personagem, dados iniciais do mundo e jogadores conectados.

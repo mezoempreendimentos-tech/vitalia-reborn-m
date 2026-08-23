@@ -40,7 +40,11 @@
         "sal de véu",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de sal",
+        "en": "fonte de sal"
+      }
     },
     "N010101180002": {
       "vnum": "N010101180002",
@@ -77,7 +81,11 @@
         "alga de névoa",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de alga",
+        "en": "depósito de alga"
+      }
     },
     "N010101180003": {
       "vnum": "N010101180003",
@@ -112,7 +120,11 @@
         "bancada",
         "salinas do véu"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

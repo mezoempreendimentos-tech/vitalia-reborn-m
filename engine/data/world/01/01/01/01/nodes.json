@@ -32,7 +32,11 @@
         "bucket",
         "água",
         "agua"
-      ]
+      ],
+      "short": {
+        "pt": "velho poço de",
+        "en": "velho poço de"
+      }
     },
     "N010101010002": {
       "vnum": "N010101010002",
@@ -61,7 +65,7 @@
         "cooldown_ticks": 1
       },
       "regen_ticks": 1,
-      "current_resource": 20,
+      "current_resource": 17,
       "current_resource_cap": 20,
       "aliases": [
         "árvore",
@@ -71,7 +75,11 @@
         "tangerine",
         "fruto",
         "fruta"
-      ]
+      ],
+      "short": {
+        "pt": "árvore de tangerinas",
+        "en": "árvore de tangerinas"
+      }
     },
     "N010101010003": {
       "vnum": "N010101010003",
@@ -106,7 +114,11 @@
         "cozinha",
         "kitchen"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "forno de pedra",
+        "en": "forno de pedra"
+      }
     },
     "N010101010004": {
       "vnum": "N010101010004",
@@ -144,6 +156,10 @@
         "difficulty": 1,
         "tool_required": null,
         "cooldown_ticks": 1
+      },
+      "short": {
+        "pt": "arbusto de morangos",
+        "en": "arbusto de morangos"
       }
     },
     "N010101010005": {
@@ -173,7 +189,11 @@
         "água",
         "agua",
         "water"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de eco",
+        "en": "fonte de eco"
+      }
     },
     "N010101010006": {
       "vnum": "N010101010006",
@@ -203,7 +223,11 @@
         "chalk_circle",
         "fonte",
         "fonte_arcana"
-      ]
+      ],
+      "short": {
+        "pt": "círculo de giz",
+        "en": "círculo de giz"
+      }
     }
   }
 }

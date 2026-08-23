@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.18"
-      ]
+      ],
+      "short": {
+        "pt": "salineira do véu",
+        "en": "salineira do véu"
+      }
     },
     "M010101180002": {
       "vnum": "M010101180002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.18"
-      ]
+      ],
+      "short": {
+        "pt": "contrabandista de sal",
+        "en": "contrabandista de sal"
+      }
     }
   }
 }

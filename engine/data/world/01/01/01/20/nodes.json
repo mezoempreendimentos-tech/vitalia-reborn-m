@@ -40,7 +40,11 @@
         "vidro-estelar",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de vidro-estelar",
+        "en": "fonte de vidro-estelar"
+      }
     },
     "N010101200002": {
       "vnum": "N010101200002",
@@ -77,7 +81,11 @@
         "pó de meteorito",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de pó",
+        "en": "depósito de pó"
+      }
     },
     "N010101200003": {
       "vnum": "N010101200003",
@@ -112,7 +120,11 @@
         "bancada",
         "observatório de dhor"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

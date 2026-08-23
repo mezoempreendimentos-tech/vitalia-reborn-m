@@ -40,7 +40,11 @@
         "mel de avelã",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de mel",
+        "en": "fonte de mel"
+      }
     },
     "N010101110002": {
       "vnum": "N010101110002",
@@ -77,7 +81,11 @@
         "cera de colmeia",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de cera",
+        "en": "depósito de cera"
+      }
     },
     "N010101110003": {
       "vnum": "N010101110003",
@@ -112,7 +120,11 @@
         "bancada",
         "campos de avelã"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

@@ -30,7 +30,11 @@
         "sarn",
         "civilian",
         "zone.19"
-      ]
+      ],
+      "short": {
+        "pt": "vigia sem telhado",
+        "en": "vigia sem telhado"
+      }
     },
     "M010101190002": {
       "vnum": "M010101190002",
@@ -57,7 +61,11 @@
         "sarn",
         "hostile",
         "zone.19"
-      ]
+      ],
+      "short": {
+        "pt": "saqueador de naufrágio",
+        "en": "saqueador de naufrágio"
+      }
     }
   }
 }

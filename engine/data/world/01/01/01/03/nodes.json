@@ -40,7 +40,11 @@
         "apara de cobre",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de apara",
+        "en": "fonte de apara"
+      }
     },
     "N010101030002": {
       "vnum": "N010101030002",
@@ -77,7 +81,11 @@
         "carvão de fole",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de carvão",
+        "en": "depósito de carvão"
+      }
     },
     "N010101030003": {
       "vnum": "N010101030003",
@@ -112,7 +120,11 @@
         "bancada",
         "bairro dos caldeireiros"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }

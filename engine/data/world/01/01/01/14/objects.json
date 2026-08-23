@@ -25,7 +25,11 @@
       "tags": [
         "crafted",
         "sarn.zone.14"
-      ]
+      ],
+      "short": {
+        "pt": "cataplasma de alva",
+        "en": "cataplasma de alva"
+      }
     },
     "O010101140002": {
       "vnum": "O010101140002",
@@ -47,7 +51,11 @@
       "tags": [
         "recipe",
         "sarn.zone.14"
-      ]
+      ],
+      "short": {
+        "pt": "caderno de ofício",
+        "en": "caderno de ofício"
+      }
     }
   }
 }

@@ -84,6 +84,12 @@ class AethernusBridge {
         };
         this.sessions.set(sessionId, session);
         socket.write(`@AETHERNUS_WEB ${JSON.stringify({ userId: user.id, characterKey: profile.characterKey, displayName: profile.displayName, heritage: profile.heritage, vocation: profile.vocation })}\n`);
+        // Autolook: envia "olhar" automaticamente ao entrar, pra que a sala
+        // atual apareça no terminal sem o jogador precisar digitar. Pequeno
+        // delay (150ms) garante que o engine consumiu o @AETHERNUS_WEB antes.
+        setTimeout(() => {
+          if (!socket.destroyed) socket.write("olhar\n");
+        }, 150);
         settled = true;
         resolve({
           send: command => socket.write(`${command}\n`),

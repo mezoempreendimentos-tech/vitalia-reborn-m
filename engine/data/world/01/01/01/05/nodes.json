@@ -40,7 +40,11 @@
         "peixe de corrente",
         "recurso",
         "fonte"
-      ]
+      ],
+      "short": {
+        "pt": "fonte de peixe",
+        "en": "fonte de peixe"
+      }
     },
     "N010101050002": {
       "vnum": "N010101050002",
@@ -77,7 +81,11 @@
         "sal de barcaça",
         "depósito",
         "material"
-      ]
+      ],
+      "short": {
+        "pt": "depósito de sal",
+        "en": "depósito de sal"
+      }
     },
     "N010101050003": {
       "vnum": "N010101050003",
@@ -112,7 +120,11 @@
         "bancada",
         "cais de vareta"
       ],
-      "current_resource": 100
+      "current_resource": 100,
+      "short": {
+        "pt": "estação de ofício",
+        "en": "estação de ofício"
+      }
     }
   }
 }
