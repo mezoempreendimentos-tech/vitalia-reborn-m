@@ -1,6 +1,6 @@
 # Aethernus — Arquitetura da experiência web
 
-O site executa uma única instância do mundo Python por instância do servidor Node.js. Quando uma conta autenticada abre `/jogar`, o servidor valida sua sessão Manus OAuth, recupera ou cria o seu perfil de personagem e cria uma conexão local com o telnet do núcleo Aethernus. A ponte mantém a saída ANSI intacta para o terminal e remove apenas os frames de status fora de banda que alimentam os painéis da interface.
+O site executa uma única instância do mundo Python por instância do servidor Node.js. Aethernus é **Manus-free** desde 2026-08-23: o login é character_key direto via WebSocket — quando o jogador abre `/jogar`, o cliente abre `ws(s)://host/api/mud`, o servidor valida o upgrade e entrega a sessão para a bridge, que conecta ao telnet do núcleo Aethernus e envia `@AETHERNUS_WEB {characterKey}` no primeiro frame. O engine cria ou restaura o personagem pelo `characterKey`; depois de 150ms a bridge auto-envia `olhar`. A ponte mantém a saída ANSI intacta para o terminal e remove apenas os frames de status fora de banda que alimentam os painéis da interface.
 
 | Camada | Responsabilidade | Limite de confiança |
 | --- | --- | --- |

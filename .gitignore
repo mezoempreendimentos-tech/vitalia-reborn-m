@@ -133,3 +133,8 @@ _list_*.py
 __manus__/
 __manus_bak__/
 .manus-logs/
+
+# Manus rip-out leftovers (renamed 2026-08-23) — must NEVER be re-tracked
+*.removed
+_manus_disabled
+_manus_logs_disabled

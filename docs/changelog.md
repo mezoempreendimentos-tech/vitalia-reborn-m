@@ -286,7 +286,7 @@
 
 ## `0.1.0-web-bridge` — base web jogável
 
-**Mudanças arquiteturais.** A aplicação ganhou autenticação Manus OAuth, perfil de personagem por conta e uma bridge Node.js que supervisiona o processo Python. O navegador passou a usar WebSocket autenticado para o terminal ANSI/MUDCOLOR; frames OSC atualizam status e painéis sem polling do mundo.
+**Mudanças arquiteturais.** A aplicação ganhou perfil de personagem por character_key e uma bridge Node.js que supervisiona o processo Python. O navegador passou a usar WebSocket autenticado para o terminal ANSI/MUDCOLOR; frames OSC atualizam status e painéis sem polling do mundo. (A integração Manus OAuth original foi removida em 2026-08-23 — Aethernus é Manus-free.)
 
 **Experiência de jogo.** A entrega introduziu histórico, autocompletar, painel de inventário, mapa, combate, sistemas e landing page. Correções no núcleo Jordh acompanharam a integração inicial.
 
