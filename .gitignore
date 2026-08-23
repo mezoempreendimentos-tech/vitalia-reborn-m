@@ -116,3 +116,15 @@ temp/
 # Manus version file (auto-generated, not part of source)
 client/public/__manus__/version.json
 .project-config.json
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temp smoke/debug scripts (created during dev, kept out of repo)
+*.tmp
+_check_*.py
+_debug_*.py
+_list_*.py

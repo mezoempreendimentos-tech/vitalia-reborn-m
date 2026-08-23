@@ -407,8 +407,10 @@
     "recipes.line": "  {num}. {name} (id: {id})\r\n",
     "recipes.none": "Você ainda não conhece nenhuma receita. Encontre pergaminhos (study <scroll>).\r\n",
     "room.not_found": "Você não está em lugar nenhum.\r\n",
+    "skin.error.cooldown": "Espere um momento antes de tentar esfolar de novo.\r\n",
     "skin.error.fail": "Você tenta esfolar, mas estraga a peça.\r\n",
     "skin.error.level_too_low": "Você precisa do nível {level} para esfolar isso.\r\n",
+    "skin.error.no_mob": "Esse corpo não está mais aqui.\r\n",
     "skin.error.no_skin": "Não há nada para esfolar.\r\n",
     "skin.error.no_tool": "Você precisa de uma ferramenta: {tool}.\r\n",
     "skin.error.no_yield": "Você não conseguiu nada.\r\n",
@@ -434,5 +436,14 @@
     "study.nothing": "Não há nada para estudar aqui.\r\n",
     "surrender.not_in_combat": "Você não está em combate.\r\n",
     "surrender.you_surrender": "Você ergue as mãos e se rende. A luta termina.\r\n"
-  }
+  },
+  "look.corpse_jaz": "  {c_corpse}O cadáver de {name} jaz aqui.{c_reset} Use 'saquear {selector}' para vasculhá-lo.\r\n",
+  "look.ground_line": "  {c_item_ground}No chão:{c_reset} {qty}× {name}.\r\n",
+  "look.ground.f.sg": "  {c_item_ground}Uma {name} jaz esquecida aqui.{c_reset}\r\n",
+  "look.ground.f.pl": "  {c_item_ground}{qty}× {name} jazem esquecidas aqui.{c_reset}\r\n",
+  "look.ground.m.sg": "  {c_item_ground}Um {name} jaz esquecido aqui.{c_reset}\r\n",
+  "look.ground.m.pl": "  {c_item_ground}{qty}× {name} jazem esquecidos aqui.{c_reset}\r\n",
+  "look.ground.lore.f.sg": "  {c_item_ground}Uma {name} {verb}.{c_reset}\r\n",
+  "look.ground.lore.m.sg": "  {c_item_ground}Um {name} {verb}.{c_reset}\r\n",
+  "look.ground.flavor": "  {c_item_ground}{flavor}{c_reset}\r\n"
 }

@@ -165,9 +165,12 @@ def _describe_target(session, room_vnum: str, query: str):
         if bp is not None:
             entity_id = str(bp.get("entity_id", ""))
             health = component_mod.get(session._tag_store, entity_id, "Health")
+            # `name` no target = SHORT (inline listing) — fallback pra `name` legado.
+            # `description` no target = LONG (examine) — fallback pra `description` legado.
             return {
                 "type": "mob", "vnum": entity_id,
-                "name": bp.get("name", {}), "description": bp.get("description", {}),
+                "name": bp.get("short", bp.get("name", {})),
+                "description": bp.get("long", bp.get("description", {})),
                 "flavor": bp.get("flavor", {}),
                 "hp": int(health.get("hp", 0)) if health else 0,
                 "max_hp": int(health.get("max_hp", 0)) if health else 0,
@@ -178,7 +181,8 @@ def _describe_target(session, room_vnum: str, query: str):
         if bp is not None:
             return {
                 "type": "node", "vnum": bp.get("vnum", ""),
-                "name": bp.get("name", {}), "description": bp.get("description", {}),
+                "name": bp.get("short", bp.get("name", {})),
+                "description": bp.get("long", bp.get("description", {})),
                 "flavor": bp.get("flavor", {}),
                 "kind": bp.get("kind", ""),
                 "resource": bp.get("resource", ""),
@@ -228,6 +232,75 @@ def _describe_target(session, room_vnum: str, query: str):
     return None
 
 
+def _format_ground_lore(session, item: dict, blueprint: dict | None, vnum: str) -> str:
+    """Gera linha narrativa por item no chão (substitui o formato lista antigo).
+
+    Preferência:
+      1. `blueprint.flavor` (PT) — lore escrita à mão.
+      2. `look.ground.lore.{f|m}.sg` — template procedural com verbo.
+      3. `look.ground.{f|m}.{sg|pl}` — fallback simples ("jaz esquecida aqui").
+
+    A escolha entre f/m é feita por heurística na primeira palavra do
+    `short` (termina em -a → feminino; -o/-e → masculino; sem pista → "um").
+    Pluralização: qty > 1 ou `is_stackable` + qty > 1.
+    """
+    qty = int(item.get("qty", 1) or 1)
+    # Nome display: short (1-3 palavras) → name → vnum
+    if blueprint is not None:
+        name = session.pick(blueprint.get("short") or blueprint.get("name", {}), session.lang) or vnum
+        # Tenta pegar flavor em PT (sempre; user pediu "lore")
+        flavor = blueprint.get("flavor")
+        if isinstance(flavor, dict):
+            flavor_text = session.pick(flavor, session.lang)
+        else:
+            flavor_text = ""
+    else:
+        name = vnum
+        flavor_text = ""
+
+    # Se blueprint tem flavor próprio, usa ele (e adiciona a cor verde)
+    if flavor_text:
+        return session.t("look.ground.flavor", flavor=flavor_text)
+
+    # Gênero: heurística simples na primeira palavra
+    first_word = name.split(" ")[0].lower() if name else ""
+    # Terminações comuns em PT: -a (faca, espada, tocha, adaga, capa, moca)
+    #                       -o (escudo, anel, martelo, pao, capuz, grimorio, colar)
+    #                       -e (pode ser ambos)
+    if first_word.endswith("a") or first_word.endswith("ã") or first_word.endswith("eira") \
+            or first_word in {"adaga", "capa", "mão", "faca", "tocha", "lanterna", "espada",
+                              "lâmina", "lança", "machadinha", "frigideira", "panela", "frigideira"}:
+        gender = "f"
+    else:
+        gender = "m"
+
+    plural = qty > 1
+    if plural:
+        return session.t(f"look.ground.{gender}.pl", qty=qty, name=name)
+    # Singular com verbo procedural (escolhe verbo pela categoria + gênero)
+    if blueprint is not None:
+        cat = str(blueprint.get("category", "")).lower()
+        # verb_map[f|m]: cada categoria tem o verbo concordando com o gênero.
+        # Verbos adverbiais (brilha discretamente, ilumina o chão) são iguais
+        # pros dois gêneros.
+        verb_map = {
+            "food":      {"f": "descansa por aqui",          "m": "descansa por aqui"},
+            "tool":      {"f": "foi largada por aqui",       "m": "foi largado por aqui"},
+            "weapon":    {"f": "está encostada na parede",   "m": "está encostado na parede"},
+            "armor":     {"f": "jaz dobrada no chão",        "m": "jaz dobrado no chão"},
+            "trinket":   {"f": "brilha discretamente aqui",  "m": "brilha discretamente aqui"},
+            "light":     {"f": "ilumina o chão ao redor",    "m": "ilumina o chão ao redor"},
+            "recipe":    {"f": "espera ser lida por alguém", "m": "espera ser lido por alguém"},
+            "provision": {"f": "descansa por aqui",          "m": "descansa por aqui"},
+            "flavor":    {"f": "jaz por aqui",               "m": "jaz por aqui"},
+            "utility":   {"f": "jaz por aqui",               "m": "jaz por aqui"},
+        }
+        verb = verb_map.get(cat, {}).get(gender, "jaz por aqui")
+    else:
+        verb = "jaz por aqui"
+    return session.t(f"look.ground.lore.{gender}.sg", name=name, verb=verb)
+
+
 async def _look_room(session):
     """Descreve a sala atual.
 
@@ -272,7 +345,7 @@ async def _look_room(session):
         for n in session._node_loader.get_in_room(session.current_room):
             nname = session.pick(n.get("name", {}), session.lang)
             await session.write_line(session.t("look.node_line", name=nname))
-    # 5. Itens no chão
+    # 5. Itens no chão — linha narrativa procedural por item (não lista)
     ground_id = f"GROUND::{session.current_room}"
     ground = inv_mod.Inventory._inv(session._tag_store, ground_id)
     if isinstance(ground, dict):
@@ -281,8 +354,7 @@ async def _look_room(session):
             blueprint = (session._object_loader.get(vnum) if session._object_loader else None)
             if blueprint is None and session._material_loader is not None:
                 blueprint = session._material_loader.get(vnum)
-            label = session.pick((blueprint or {}).get("short", (blueprint or {}).get("name", {})), session.lang) or vnum
-            await session.write_line(f"No chão: {int(item.get('qty', 1))}× {label}.")
+            await session.write_line(_format_ground_lore(session, item, blueprint, vnum))
     # 6. Cadáveres (entidade física de Izanami)
     from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
     corpse_counts: dict[str, int] = {}
@@ -295,7 +367,8 @@ async def _look_room(session):
         key = name.casefold()
         corpse_counts[key] = corpse_counts.get(key, 0) + 1
         selector = name if corpse_counts[key] == 1 else f"{corpse_counts[key]}.{name}"
-        await session.write_line(f"O cadáver de {name} jaz aqui. Use 'saquear {selector}' para vasculhá-lo.")
+        # Cadáver em bold bright red — destaque visual.
+        await session.write_line(session.t("look.corpse_jaz", name=name, selector=selector))
     # 6b. Outros personagens na sala (só listing — usar `look <nome>` ou
     # `examine <nome>` pra ver detalhes e equipamento)
     if getattr(session, "_session_registry", None) is not None:
@@ -311,7 +384,9 @@ async def _look_room(session):
     if session._mob_loader is not None:
         for mob_bp in live_mobs_in_room(session, session.current_room):
             entity_id = str(mob_bp.get("entity_id", ""))
-            mob_name = session.pick(mob_bp.get("name", {}), session.lang)
+            # SHORT pra listagem inline na sala (caí em `name` se o mob
+            # ainda não migrou pro padrão short/long).
+            mob_name = session.pick(mob_bp.get("short", mob_bp.get("name", {})), session.lang)
             health = component_mod.get(session._tag_store, entity_id, "Health")
             hp = int(health.get("hp", 0)) if health is not None else 0
             max_hp = int(health.get("max_hp", 1)) if health is not None else 1

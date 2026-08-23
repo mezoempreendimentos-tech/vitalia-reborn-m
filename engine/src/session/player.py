@@ -428,7 +428,16 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "language.unknown_lang": "[EN-TBD] Você não tem '{lang}' na sua lista de línguas.\r\n",
         "language.usage": "Uso: language | language falar <lang> | language aprender <lang>\r\n",
         "look.body": "{description}\r\n",
+        "look.corpse_jaz": "  {c_corpse}The corpse of {name} lies here.{c_reset} Use 'loot {selector}' to search it.\r\n",
         "look.corpse_line": "[EN-TBD]   - o cadáver de {c_item_corpse}{name}{c_reset}\r\n",
+        "look.ground.f.pl": "  {c_item_ground}{qty}\u00d7 {name} lie forgotten here.{c_reset}\r\n",
+        "look.ground.f.sg": "  {c_item_ground}A {name} lies forgotten here.{c_reset}\r\n",
+        "look.ground.flavor": "  {c_item_ground}{flavor}{c_reset}\r\n",
+        "look.ground.lore.f.sg": "  {c_item_ground}A {name} {verb}.{c_reset}\r\n",
+        "look.ground.lore.m.sg": "  {c_item_ground}A {name} {verb}.{c_reset}\r\n",
+        "look.ground.m.pl": "  {c_item_ground}{qty}\u00d7 {name} lie forgotten here.{c_reset}\r\n",
+        "look.ground.m.sg": "  {c_item_ground}A {name} lies forgotten here.{c_reset}\r\n",
+        "look.ground_line": "  {c_item_ground}On the ground:{c_reset} {qty}\u00d7 {name}.\r\n",
         "look.header": "=== {c_header}{name}{c_reset} ===\r\n",
         "look.mob_line": "{c_mob}A {name} is here. (HP: {hp}/{max_hp}){c_reset}\r\n",
         "look.no_weather": "[EN-TBD] O ar está parado.\r\n",
@@ -863,6 +872,15 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "look.mob_line": "  - {c_mob}{name}{c_reset} (HP: {hp}/{max_hp})\r\n",
         "look.no_weather": "O ar está parado.\r\n",
         "look.node_line": "  - {c_node}{name}{c_reset}\r\n",
+        "look.corpse_jaz": "  {c_corpse}O cadáver de {name} jaz aqui.{c_reset} Use 'saquear {selector}' para vasculhá-lo.\r\n",
+        "look.ground.f.pl": "  {c_item_ground}{qty}× {name} jazem esquecidas aqui.{c_reset}\r\n",
+        "look.ground.f.sg": "  {c_item_ground}Uma {name} jaz esquecida aqui.{c_reset}\r\n",
+        "look.ground.flavor": "  {c_item_ground}{flavor}{c_reset}\r\n",
+        "look.ground.lore.f.sg": "  {c_item_ground}Uma {name} {verb}.{c_reset}\r\n",
+        "look.ground.lore.m.sg": "  {c_item_ground}Um {name} {verb}.{c_reset}\r\n",
+        "look.ground.m.pl": "  {c_item_ground}{qty}× {name} jazem esquecidos aqui.{c_reset}\r\n",
+        "look.ground.m.sg": "  {c_item_ground}Um {name} jaz esquecido aqui.{c_reset}\r\n",
+        "look.ground_line": "  {c_item_ground}No chão:{c_reset} {qty}× {name}.\r\n",
         "look.nodes_header": "Você vê aqui:\r\n",
         "look.weather": "O clima está: {weather}.\r\n",
         "mail.deleted": "Mail {mid} deletado.\r\n",
@@ -1436,7 +1454,7 @@ class PlayerSession:
         await self.write_line(self.t("banner.welcome"))
         if os.environ.get("YGGDRASIL_DEV") == "1":
             await self.write_line(
-                "[MODO DEV ATIVO] A faca e o pergaminho de teste estão soltos no chão do Limbo.\r\n"
+                "[MODO DEV ATIVO] A faca, o pergaminho e a faca de esfolar de teste estão soltos no chão do Limbo.\r\n"
             )
         await self.show_prompt()
 
