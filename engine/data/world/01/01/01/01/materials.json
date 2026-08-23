@@ -36,7 +36,7 @@
       },
       "name_plural": {
         "en": "tins",
-        "pt": "estanhhos"
+        "pt": "estanhos"
       },
       "category": "metal",
       "effects": {
@@ -256,8 +256,8 @@
       "value": 0,
       "is_stackable": true,
       "flavor": {
-        "en": "It does not know what it is for, but it is ready for all of it. Cold at the well, warm in the mouth, gone before you remember drinking. The most honest thing in the Limbo.",
-        "pt": "Não sabe pra que serve, mas tá pronta pra tudo. Fria no poço, morna na boca, acabada antes que você lembre de beber. A coisa mais honesta do Limbo."
+        "en": "It does not know what it is for, but it is ready for all of it. Cold at the well, warm in the mouth, gone before you remember drinking. The most honest thing in Aethernus.",
+        "pt": "Não sabe pra que serve, mas tá pronta pra tudo. Fria no poço, morna na boca, acabada antes que você lembre de beber. A coisa mais honesta de Aethernus."
       }
     },
     "A010101010012": {
@@ -343,7 +343,7 @@
       },
       "name_plural": {
         "en": "phoenix feathers",
-        "pt": "pena de fênixs"
+        "pt": "penas de fênix"
       },
       "description": {
         "en": "A rare catalyst for ignis.t2 spells. Pulses faintly with arcane potential.",
@@ -368,7 +368,7 @@
       },
       "name_plural": {
         "en": "phoenix hearts",
-        "pt": "coração de fênixs"
+        "pt": "corações de fênix"
       },
       "description": {
         "en": "A rare catalyst for ignis.t3 spells. Pulses faintly with arcane potential.",
@@ -393,7 +393,7 @@
       },
       "name_plural": {
         "en": "hawk eyes",
-        "pt": "olho de falcãos"
+        "pt": "olhos de falcão"
       },
       "description": {
         "en": "A rare catalyst for aer.t2 spells. Pulses faintly with arcane potential.",
@@ -418,7 +418,7 @@
       },
       "name_plural": {
         "en": "storm breaths",
-        "pt": "suspiro de tempestades"
+        "pt": "suspiros de tempestade"
       },
       "description": {
         "en": "A rare catalyst for aer.t3 spells. Pulses faintly with arcane potential.",
@@ -443,7 +443,7 @@
       },
       "name_plural": {
         "en": "ancient pebbles",
-        "pt": "seixo antigos"
+        "pt": "seixos antigos"
       },
       "description": {
         "en": "A rare catalyst for terra.t2 spells. Pulses faintly with arcane potential.",
@@ -464,11 +464,11 @@
       "vnum": "A010101020006",
       "name": {
         "en": "a mountain heart",
-        "pt": "uma coração da montanha"
+        "pt": "um coração da montanha"
       },
       "name_plural": {
         "en": "mountain hearts",
-        "pt": "coração da montanhas"
+        "pt": "corações da montanhas"
       },
       "description": {
         "en": "A rare catalyst for terra.t3 spells. Pulses faintly with arcane potential.",
@@ -493,7 +493,7 @@
       },
       "name_plural": {
         "en": "mermaid tears",
-        "pt": "lágrima de sereias"
+        "pt": "lágrimas de sereias"
       },
       "description": {
         "en": "A rare catalyst for aqua.t2 spells. Pulses faintly with arcane potential.",
@@ -514,7 +514,7 @@
       "vnum": "A010101020008",
       "name": {
         "en": "a leviathan blood",
-        "pt": "uma sangue de leviatã"
+        "pt": "um sangue de leviatã"
       },
       "name_plural": {
         "en": "leviathan bloods",
@@ -539,11 +539,11 @@
       "vnum": "A010101020009",
       "name": {
         "en": "a eternal flake",
-        "pt": "uma floco eterno"
+        "pt": "um floco eterno"
       },
       "name_plural": {
         "en": "eternal flakes",
-        "pt": "floco eternos"
+        "pt": "flocos eternos"
       },
       "description": {
         "en": "A rare catalyst for glacies.t2 spells. Pulses faintly with arcane potential.",
@@ -564,11 +564,11 @@
       "vnum": "A010101020010",
       "name": {
         "en": "a Ymir's tooth",
-        "pt": "uma dente de Ymir"
+        "pt": "um dente de Ymir"
       },
       "name_plural": {
         "en": "Ymir's tooths",
-        "pt": "dente de Ymirs"
+        "pt": "dentes de Ymir"
       },
       "description": {
         "en": "A rare catalyst for glacies.t3 spells. Pulses faintly with arcane potential.",
@@ -593,7 +593,7 @@
       },
       "name_plural": {
         "en": "eagle talons",
-        "pt": "garra de águias"
+        "pt": "garras de águias"
       },
       "description": {
         "en": "A rare catalyst for fulmen.t2 spells. Pulses faintly with arcane potential.",
@@ -618,7 +618,7 @@
       },
       "name_plural": {
         "en": "dragon glands",
-        "pt": "glândula de dragãos"
+        "pt": "glândulas de dragões"
       },
       "description": {
         "en": "A rare catalyst for fulmen.t3 spells. Pulses faintly with arcane potential.",
