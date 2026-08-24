@@ -1,7 +1,5 @@
-import { useAuth } from "@/_core/hooks/useAuth";
-import { trpc } from "@/lib/trpc";
 import { BountyPanel } from "@/components/BountyPanel";
-import { CharacterCreation } from "@/components/CharacterCreation";
+import { Login, type AuthenticatedUser, type AuthMode, type HeritageId, type LoginActions, type LoginState, type VocationId } from "@/components/Login";
 import { PartyPanel } from "@/components/PartyPanel";
 import { VocationTree, type VocationTreeNode } from "@/components/VocationTree";
 import { parseAnsiRuns } from "../lib/ansi";
@@ -21,19 +19,18 @@ import {
   Package,
   UsersRound,
   Send,
-  Shield,
   Sparkles,
   ScrollText,
   Swords,
   UserRound,
   Wifi,
   WifiOff,
-  Zap,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 
 type ConnectionState = "connecting" | "connected" | "closed" | "error";
+type GamePhase = "boot" | "auth" | "in_game";
 type TerminalLine = { id: number; text: string; kind: "world" | "command" | "system" };
 type Tab = "status" | "inventory" | "map" | "combat" | "systems" | "soul" | "citadel" | "vocation" | "bounty" | "party";
 type MudInventoryItem = {
@@ -115,6 +112,8 @@ type MudStatus = {
 };
 const MUD_COMMAND_HINTS = ["olhar", "norte", "sul", "leste", "oeste", "inventario", "necessidades", "atacar", "coletar", "examinar", "quests", "aceitar", "facções", "jurar", "mutações", "alma", "esferas", "ressuscitar", "heritage", "vocation", "skills", "train", "contratos", "placar", "carteira", "comprar", "vender", "cidade", "hora", "ajuda", "sair"];
 
+const STORAGE_NAME_KEY = "aethernus:auth:name";
+
 function cleanTerminalText(value: string) {
   return value.replace(/\r/g, "");
 }
@@ -139,7 +138,7 @@ function Meter({ label, value, total, tone }: { label: string; value?: number; t
   );
 }
 
-function StatusPanel({ status }: { status: MudStatus | null }) {
+function StatusPanel({ status, character }: { status: MudStatus | null; character: AuthenticatedUser | null }) {
   return (
     <div className="space-y-6">
       <div className="terminal-label">ESSÊNCIA</div>
@@ -147,7 +146,7 @@ function StatusPanel({ status }: { status: MudStatus | null }) {
         <div className="mb-4 flex items-center gap-3">
           <div className="grid h-9 w-9 place-items-center rounded-lg bg-amber-300/10 text-amber-200"><UserRound size={17} /></div>
           <div className="min-w-0">
-            <p className="truncate font-serif text-lg text-stone-100">{status?.characterName ?? "Conectando"}</p>
+            <p className="truncate font-serif text-lg text-stone-100">{status?.characterName ?? character?.displayName ?? "Conectando"}</p>
             <p className="font-mono text-[10px] tracking-[0.12em] text-slate-500">{status ? `NÍVEL ${status.level}` : "VÍNCULO DO ÉTER"}</p>
           </div>
         </div>
@@ -278,7 +277,7 @@ function CitadelPanel({ status }: { status: MudStatus | null }) {
   }
   return (
     <div className="space-y-5">
-      <div><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> {citadel.name?.toUpperCase() ?? "VALEDOURO"}</p><p className="mt-2 text-xs leading-5 text-slate-500">A cidade do dique: uma cidade que consome, negocia, delibera e guarda seus próprios limites.</p></div>
+      <div><p className="terminal-label flex items-center gap-2"><Landmark size={12} /> {citadel.name?.toUpperCase() ?? "VALEDOURO"}</p><p className="mt-2 text-xs leading-5 text-slate-400">A cidade do dique: uma cidade que consome, negocia, delibera e guarda seus próprios limites.</p></div>
       <div className="grid grid-cols-2 gap-2">
         <div className="stat-cell"><span>CICLO</span><strong>{citadel.cycle}</strong></div>
         <div className="stat-cell"><span>MORAL</span><strong>{citadel.population?.morale ?? "—"}</strong></div>
@@ -287,17 +286,26 @@ function CitadelPanel({ status }: { status: MudStatus | null }) {
       </div>
       <div className="rounded-xl border border-amber-200/[0.12] bg-amber-300/[0.03] p-3.5"><p className="font-serif text-sm text-amber-100">{citadel.mayor?.name ?? "Prefeitura em transição"}</p><p className="mt-1 font-mono text-[10px] tracking-[.1em] text-slate-500">PREFEITURA · LEGITIMIDADE {citadel.mayor?.legitimacy ?? "—"} · ESCASSEZ {citadel.market?.scarcity?.toFixed(2) ?? "—"}</p></div>
       {campaign?.status && campaign.status !== "idle" && <div className="rounded-xl border border-red-300/[0.14] bg-red-400/[0.04] p-3"><p className="font-mono text-[10px] tracking-[.13em] text-red-200">CAMPANHA {campaign.status.toUpperCase()}</p><p className="mt-1 text-xs text-slate-300">Contra {campaign.target ?? "fronteira incerta"} · {campaign.committed_units ?? 0} coortes agregadas.</p></div>}
-      <div className="space-y-2"><p className="terminal-label">OBRAS</p>{projects.length ? projects.map((project, index) => <div key={`${project.name}-${index}`} className="rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-2.5"><div className="flex justify-between gap-3 text-xs"><span className="text-slate-200">{project.name}</span><span className="font-mono text-cyan-200">{project.progress ?? 0}%</span></div><p className="mt-1 font-mono text-[9px] tracking-[.1em] text-slate-500">{project.status?.toUpperCase() ?? "PLANEJADA"}</p></div>) : <p className="text-xs text-slate-500">Nenhuma obra declarada.</p>}</div>
+      <div className="space-y-2"><p className="terminal-label">OBRAS</p>{projects.length ? projects.map((project, index) => <div key={`${project.name}-${index}`} className="flex justify-between gap-3 text-xs"><span className="text-slate-200">{project.name}</span><span className="font-mono text-cyan-200">{project.progress ?? 0}%</span></div>) : <p className="text-xs text-slate-500">Nenhuma obra declarada.</p>}</div>
       <div className="space-y-2"><p className="terminal-label">FRONTEIRAS</p>{relations.map(([name, relation]) => <div key={name} className="flex items-center justify-between border-b border-white/[0.06] py-2 text-xs"><span className="capitalize text-slate-300">{name.replaceAll("_", " ")}</span><span className="font-mono text-slate-500">{relation.stance ?? "watch"} · T{relation.trust ?? 0} · X{relation.tension ?? 0}</span></div>)}</div>
       <p className="font-mono text-[9px] leading-5 tracking-[.08em] text-slate-600">TERMINAL: CIDADE STATUS · CIDADE RECURSOS · CIDADE GOVERNO · CIDADE ROTAS</p>
     </div>
   );
 }
 
+const initialLoginState: LoginState = {
+  mode: "askName",
+  name: "",
+  password: "",
+  heritage: "humano",
+  vocation: "guerreiro",
+  error: null,
+};
+
 export default function Game() {
-  const { user, loading, isAuthenticated, logout } = useAuth();
-  const profile = trpc.character.me.useQuery(undefined, { enabled: isAuthenticated });
   const [, navigate] = useLocation();
+  const [phase, setPhase] = useState<GamePhase>("boot");
+  const [character, setCharacter] = useState<AuthenticatedUser | null>(null);
   const [connection, setConnection] = useState<ConnectionState>("connecting");
   const [terminal, setTerminal] = useState<TerminalLine[]>([]);
   const [status, setStatus] = useState<MudStatus | null>(null);
@@ -306,11 +314,22 @@ export default function Game() {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [tab, setTab] = useState<Tab>("status");
   const [combatLog, setCombatLog] = useState<string[]>([]);
+  const [loginState, setLoginState] = useState<LoginState>(() => {
+    const saved = localStorage.getItem(STORAGE_NAME_KEY) ?? "";
+    return { ...initialLoginState, name: saved, mode: saved ? "checking" : "askName" };
+  });
+  const [bootError, setBootError] = useState<string | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
   const outputRef = useRef<HTMLDivElement | null>(null);
   const lineId = useRef(0);
   const reconnectTimer = useRef<number | null>(null);
-  const attempts = useRef(0);
+  const intentClose = useRef(false);
+
+  const send = useCallback((msg: unknown) => {
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify(msg));
+    }
+  }, []);
 
   const addLines = (raw: string, kind: TerminalLine["kind"] = "world") => {
     const lines = cleanTerminalText(raw).split("\n").filter(line => line.trim().length > 0);
@@ -324,53 +343,133 @@ export default function Game() {
     outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior: "smooth" });
   }, [terminal]);
 
+  // Conexão WS única. Permanece aberta entre auth e in_game; só fechamos
+  // quando o usuário desloga ou perde a conexão de fato.
   useEffect(() => {
-    if (!isAuthenticated || !user || !profile.data?.creationComplete) return;
-    let disposed = false;
+    intentClose.current = false;
+    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+    const socket = new WebSocket(`${protocol}://${window.location.host}/api/mud`);
+    wsRef.current = socket;
 
-    const connect = () => {
-      if (disposed) return;
-      setConnection("connecting");
-      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-      const socket = new WebSocket(`${protocol}://${window.location.host}/api/mud`);
-      wsRef.current = socket;
-
-      socket.onopen = () => {
-        attempts.current = 0;
-        console.info("[Aethernus] WebSocket conectado.");
-      };
-      socket.onmessage = event => {
-        const message = JSON.parse(event.data) as { type: string; output?: string; status?: MudStatus; state?: ConnectionState; reason?: string };
-        if (message.type === "output" && message.output) addLines(message.output);
-        if (message.type === "status" && message.status) setStatus(message.status);
-        if (message.type === "connection" && message.state) {
-          setConnection(message.state);
-          if (message.reason) addLines(`[sistema] ${message.reason}`, "system");
-        }
-      };
-      socket.onerror = () => {
-        console.warn("[Aethernus] Falha de WebSocket.");
-        setConnection("error");
-      };
-      socket.onclose = event => {
-        console.warn(`[Aethernus] WebSocket encerrado (${event.code}).`);
-        if (disposed) return;
-        setConnection("closed");
-        if (attempts.current < 3) {
-          const delay = 800 * (attempts.current + 1);
-          attempts.current += 1;
-          reconnectTimer.current = window.setTimeout(connect, delay);
-        }
-      };
+    socket.onopen = () => {
+      console.info("[Aethernus] WebSocket conectado; aguardando auth_required.");
     };
-
-    connect();
-    return () => {
-      disposed = true;
+    socket.onmessage = event => {
+      let message: { type: string; [k: string]: unknown };
+      try { message = JSON.parse(event.data) as { type: string; [k: string]: unknown }; }
+      catch { return; }
+      switch (message.type) {
+        case "auth_required":
+          setPhase("auth");
+          setLoginState(s => {
+            const saved = localStorage.getItem(STORAGE_NAME_KEY);
+            if (saved && s.name === saved) return { ...s, mode: "checking", error: null };
+            return { ...s, mode: "askName", error: null };
+          });
+          break;
+        case "auth_state": {
+          const state = message.state === "exists" ? "askPassword" : message.state === "new" ? "create" : null;
+          if (state) setLoginState(s => ({ ...s, mode: state, error: null }));
+          break;
+        }
+        case "auth_result":
+          if (message.state === "ok" && message.user) {
+            const user = message.user as AuthenticatedUser;
+            setCharacter(user);
+            localStorage.setItem(STORAGE_NAME_KEY, user.name);
+            setLoginState(s => ({ ...s, mode: "submitting" }));
+            socket.send(JSON.stringify({ type: "connect" }));
+          } else {
+            const err = (message.error as { message?: string } | undefined)?.message ?? "Falha na autenticação.";
+            setLoginState(s => ({ ...s, mode: s.password ? "askPassword" : "askName", password: "", error: err }));
+          }
+          break;
+        case "connection":
+          if (message.state === "connected") setPhase("in_game");
+          if (typeof message.state === "string") setConnection(message.state as ConnectionState);
+          if (typeof message.reason === "string") addLines(`[sistema] ${message.reason}`, "system");
+          break;
+        case "output":
+          if (typeof message.output === "string") addLines(message.output);
+          break;
+        case "status":
+          if (message.status) setStatus(message.status as MudStatus);
+          break;
+      }
+    };
+    socket.onerror = () => {
+      console.warn("[Aethernus] Falha de WebSocket.");
+      setConnection("error");
+    };
+    socket.onclose = event => {
+      console.warn(`[Aethernus] WebSocket encerrado (${event.code}).`);
+      if (intentClose.current) return;
+      setConnection("closed");
+      setPhase("auth");
+      setLoginState(s => ({ ...s, error: "A ponte foi encerrada. Reconectando..." }));
       if (reconnectTimer.current) window.clearTimeout(reconnectTimer.current);
-      wsRef.current?.close();
+      reconnectTimer.current = window.setTimeout(() => {
+        // pequeno reload: força a re-criação do socket via location.reload
+        // é o mais simples e robusto — recria o estado todo.
+        window.location.reload();
+      }, 1_500);
     };
-  }, [isAuthenticated, user?.id, profile.data?.creationComplete]);
+    return () => {
+      intentClose.current = true;
+      if (reconnectTimer.current) window.clearTimeout(reconnectTimer.current);
+      socket.close();
+      wsRef.current = null;
+    };
+  }, []);
+
+  // Auto-check assim que auth_required chega e temos nome salvo.
+  useEffect(() => {
+    if (phase !== "auth") return;
+    if (loginState.mode !== "checking") return;
+    send({ type: "auth_check", name: loginState.name });
+  }, [phase, loginState.mode, loginState.name, send]);
+
+  const loginActions: LoginActions = useMemo(() => ({
+    setName: (v) => setLoginState(s => ({ ...s, name: v, error: null })),
+    setPassword: (v) => setLoginState(s => ({ ...s, password: v, error: null })),
+    setHeritage: (v) => setLoginState(s => ({ ...s, heritage: v as HeritageId })),
+    setVocation: (v) => setLoginState(s => ({ ...s, vocation: v as VocationId })),
+    onSubmitName: () => {
+      const clean = loginState.name.trim();
+      if (clean.length < 3) { setLoginState(s => ({ ...s, error: "O nome deve ter pelo menos 3 caracteres." })); return; }
+      setLoginState(s => ({ ...s, name: clean, mode: "checking", error: null }));
+      send({ type: "auth_check", name: clean });
+    },
+    onSubmitLogin: () => {
+      if (!loginState.password) { setLoginState(s => ({ ...s, error: "Digite a senha." })); return; }
+      setLoginState(s => ({ ...s, mode: "submitting", error: null }));
+      send({ type: "auth_login", name: loginState.name.trim(), password: loginState.password });
+    },
+    onSubmitCreate: () => {
+      if (loginState.password.length < 6) { setLoginState(s => ({ ...s, error: "A senha deve ter pelo menos 6 caracteres." })); return; }
+      setLoginState(s => ({ ...s, mode: "submitting", error: null }));
+      send({ type: "auth_create", name: loginState.name.trim(), password: loginState.password, heritage: loginState.heritage, vocation: loginState.vocation });
+    },
+    onBackFromCreate: () => setLoginState(s => ({ ...s, mode: "askName", password: "", error: null })),
+    onRetry: () => {
+      localStorage.removeItem(STORAGE_NAME_KEY);
+      setLoginState({ ...initialLoginState, mode: "askName" });
+    },
+  }), [loginState, send]);
+
+  const logout = useCallback(() => {
+    intentClose.current = true;
+    localStorage.removeItem(STORAGE_NAME_KEY);
+    setCharacter(null);
+    setStatus(null);
+    setTerminal([]);
+    setCombatLog([]);
+    setConnection("connecting");
+    setLoginState({ ...initialLoginState, mode: "askName" });
+    setPhase("auth");
+    wsRef.current?.close();
+    setTimeout(() => window.location.reload(), 50);
+  }, []);
 
   const completion = useMemo(() => {
     const query = command.trim().toLowerCase();
@@ -379,8 +478,8 @@ export default function Game() {
 
   const sendCommand = () => {
     const value = command.trim();
-    if (!value || wsRef.current?.readyState !== WebSocket.OPEN) return;
-    wsRef.current.send(JSON.stringify({ type: "command", command: value }));
+    if (!value || connection !== "connected") return;
+    send({ type: "command", command: value });
     addLines(`> ${value}`, "command");
     setHistory(previous => [value, ...previous.filter(item => item !== value)].slice(0, 60));
     setHistoryIndex(-1);
@@ -407,9 +506,17 @@ export default function Game() {
     if (!status?.systems.soul?.isGhost && tab === "soul") setTab("status");
   }, [status?.systems.soul?.isGhost, tab]);
 
-  if (loading) return <div className="game-loader">Despertando o limiar…</div>;
-  if (profile.isLoading) return <div className="game-loader">Consultando o seu vínculo com o mundo…</div>;
-  if (!profile.data?.creationComplete) return <CharacterCreation onComplete={() => void profile.refetch()} />;
+  if (phase === "boot") return <div className="game-loader">Estabilizando a ponte…</div>;
+
+  if (phase === "auth") {
+    return (
+      <Login
+        ready={phase === "auth"}
+        state={loginState}
+        actions={loginActions}
+      />
+    );
+  }
 
   const tabs: { id: Tab; label: string; icon: typeof HeartPulse }[] = [
     { id: "status", label: "Status", icon: HeartPulse },
@@ -433,7 +540,7 @@ export default function Game() {
         </div>
         <div className="flex items-center gap-3">
           <span className={`connection-pill connection-${connection}`}><span className="connection-dot" />{connection === "connected" ? "MUNDO VIVO" : connection === "connecting" ? "VINCULANDO" : "DESCONECTADO"}</span>
-          <button className="topbar-user" onClick={async () => { await logout(); navigate("/"); }} title="Encerrar sessão"><span className="hidden sm:inline">{user?.name ?? "Viajante"}</span><LogOut size={14} /></button>
+          <button className="topbar-user" onClick={logout} title="Encerrar vínculo"><span className="hidden sm:inline">{character?.displayName ?? "Viajante"}</span><LogOut size={14} /></button>
         </div>
       </header>
 
@@ -463,14 +570,14 @@ export default function Game() {
             {tabs.map(item => { const Icon = item.icon; return <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}><Icon size={14} /><span>{item.label}</span></button>; })}
           </div>
           <div className="sidebar-content">
-            {tab === "status" && <StatusPanel status={status} />}
+            {tab === "status" && <StatusPanel status={status} character={character} />}
             {tab === "inventory" && <InventoryPanel inventory={status?.inventory} />}
             {tab === "map" && <MapPanel status={status} />}
             {tab === "combat" && <CombatPanel entries={combatLog} />}
             {tab === "systems" && <SystemsPanel status={status} />}
             {tab === "soul" && <SoulPanel status={status} />}
             {tab === "citadel" && <CitadelPanel status={status} />}
-            {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? profile.data.vocation} nodes={status?.systems.vocationTree} />}
+            {tab === "vocation" && <VocationTree vocation={status?.systems.className ?? character?.vocation} nodes={status?.systems.vocationTree} />}
             {tab === "bounty" && <BountyPanel />}
             {tab === "party" && <PartyPanel />}
           </div>
