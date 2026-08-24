@@ -268,15 +268,27 @@ class Hermes:
     async def _route_say(
         self, sender: PlayerSession, sender_name: str, text: str, event: dict
     ) -> None:
-        """say — broadcast pra todos na mesma sala do sender."""
+        """say — broadcast pra todos na mesma sala do sender.
+
+        Sender recebe 'Você disse: {text}' (auto-echo), outros recebem
+        '{name} diz: {text}'. Toggle `norepeat` suprime o auto-echo.
+        """
         room = sender.current_room
         listeners = self._sessions.in_room(room)
-        formatted = f"{sender_name} diz: {text}"
         sender_no_repeat = self._has_toggle(sender, "norepeat")
         for s in listeners:
             if sender_no_repeat and s is sender:
                 continue
-            await self._deliver_to(s, formatted, sender)
+            if s is sender:
+                # Auto-echo: 2a pessoa (você disse)
+                formatted_self = sender.t("comms.say_self", text=text)
+                await self._deliver_to(s, formatted_self, sender)
+            else:
+                # 3a pessoa: "{name} diz"
+                formatted_other = sender.t(
+                    "comms.say_other", name=sender_name, text=text
+                )
+                await self._deliver_to(s, formatted_other, sender)
         log.debug(
             "say: %s em %s (%d ouvintes)", sender.entity_id, room, len(listeners)
         )

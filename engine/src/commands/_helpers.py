@@ -211,6 +211,11 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
     A partir de 2026-08-10, o `room` vem do manifesto de spawn (zone.json)
     via `mob_loader.get_in_room()`. Não precisa mais passar room pro
     `spawn_mob` — ele já vem do manifesto.
+
+    IMPORTANTE: NÃO destruir o corpse de um mob morto. Se a entidade tem
+    Health mas está morta, deixa o corpse do Izanami intacto. O respawn é
+    responsabilidade do Izanami (via `izanami.soul_respawn.*` schedule),
+    não desta função.
     """
     created = []
     for bp, quantity in mob_loader.spawn_entries_in_room(room_vnum):
@@ -218,15 +223,13 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
         existing = set(mob_instances_in_room(tag_store, room_vnum, vnum))
         for index in range(1, quantity + 1):
             # NPC único é uma única entidade no mundo, não uma cópia por
-            # entrada de sala. Uma entidade viva, inclusive deslocada, não
-            # pode ganhar uma versão sufixada. Um morto, por outro lado,
-            # precisa liberar a identidade canônica para o respawn.
+            # entrada de sala. Se está vivo, mantém. Se está morto (Izanami
+            # tem o corpse), preserva o corpse — não respawn aqui.
             if quantity == 1:
                 if component_mod.has(tag_store, vnum, "Health"):
-                    if is_mob_alive(tag_store, vnum):
-                        continue
-                    despawn_mob(tag_store, vnum)
-                    existing.discard(vnum)
+                    # Vivo ou morto: nunca destruir/recriar aqui. Izanami
+                    # controla o ciclo de vida.
+                    continue
                 entity_id = vnum
             else:
                 entity_id = f"{vnum}@{room_vnum[-4:]}-{index}"

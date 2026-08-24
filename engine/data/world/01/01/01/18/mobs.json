@@ -34,6 +34,14 @@
       "short": {
         "pt": "salineira do véu",
         "en": "salineira do véu"
+      },
+      "short description": {
+        "pt": "uma salineira do véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma salineira do véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101180002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "contrabandista de sal",
         "en": "contrabandista de sal"
+      },
+      "short description": {
+        "pt": "uma contrabandista de sal jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma contrabandista de sal sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

@@ -29,6 +29,14 @@
       "short": {
         "pt": "argamassa de vigia",
         "en": "argamassa de vigia"
+      },
+      "short description": {
+        "pt": "uma argamassa de vigia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma argamassa de vigia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "O010101080002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — pedreira da lua baixa espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — pedreira da lua baixa com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

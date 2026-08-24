@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Couro fino e elástico, curtido para sobreviver à chuva.",
         "en": "Couro fino e elástico, curtido para sobreviver à chuva."
+      },
+      "short description": {
+        "pt": "uma pele de enguia jaz dobrada no chao.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pele de enguia que foi uma vez parte de algo vivo. O curtume deixou nele uma resistencia que o couro fresco nao tem, e a forma ja segue o contorno de um corpo que deixou de existir.",
+        "en": ""
       }
     },
     "A010101100002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Osso leve, aproveitado como agulha, anzol ou trava.",
         "en": "Osso leve, aproveitado como agulha, anzol ou trava."
+      },
+      "short description": {
+        "pt": "um osso de enguia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um osso de enguia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101100003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Extrato de casca usado no curtume da ponte.",
         "en": "Extrato de casca usado no curtume da ponte."
+      },
+      "short description": {
+        "pt": "um tanino de margem em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um tanino de margem usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

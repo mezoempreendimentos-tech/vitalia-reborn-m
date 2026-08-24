@@ -29,6 +29,14 @@
       "short": {
         "pt": "cunha de ferro",
         "en": "cunha de ferro"
+      },
+      "short description": {
+        "pt": "uma cunha de ferro jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cunha de ferro sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "O010101130002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — mina da veia rubra espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — mina da veia rubra com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

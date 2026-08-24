@@ -34,6 +34,14 @@
       "short": {
         "pt": "geóloga de khar",
         "en": "geóloga de khar"
+      },
+      "short description": {
+        "pt": "uma geóloga de khar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma geóloga de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101210002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "devoto de cinza",
         "en": "devoto de cinza"
+      },
+      "short description": {
+        "pt": "um devoto de cinza jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um devoto de cinza sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

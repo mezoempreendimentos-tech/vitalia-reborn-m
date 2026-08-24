@@ -29,6 +29,14 @@
       "short": {
         "pt": "kit de vigia",
         "en": "kit de vigia"
+      },
+      "short description": {
+        "pt": "um kit de vigia descansa por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um kit de vigia preparado( para durar — salgado, seco ou defumado, de modo que aguentaria semanas sem se deteriorar.",
+        "en": ""
       }
     },
     "O010101020002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — portão de brasa espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — portão de brasa com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     },
     "O010101020003": {
@@ -89,6 +105,14 @@
       "short": {
         "pt": "espada longa de",
         "en": "espada longa de"
+      },
+      "short description": {
+        "pt": "uma espada longa de sarn esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma espada longa de sarn com lâmina ainda afiada, equilibrio entre mao e ponta parecendo bem calibrada. Os primeiros ataques que uma arma dessas ve serao mais significativos que os ultimos.",
+        "en": ""
       }
     },
     "O010101020004": {
@@ -116,6 +140,14 @@
       "short": {
         "pt": "caderno de ferraria",
         "en": "caderno de ferraria"
+      },
+      "short description": {
+        "pt": "um caderno de ferraria — espada longa espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ferraria — espada longa com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     },
     "O010101020005": {
@@ -143,6 +175,14 @@
       "short": {
         "pt": "caderno de estilo",
         "en": "caderno de estilo"
+      },
+      "short description": {
+        "pt": "um caderno de estilo — lâmina élfica jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de estilo — lâmina élfica sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "O010101020006": {
@@ -171,6 +211,14 @@
       "short": {
         "pt": "pão do dique",
         "en": "pão do dique"
+      },
+      "short description": {
+        "pt": "ha um pão do dique aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pão do dique de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "O010101020007": {
@@ -195,6 +243,14 @@
       "short": {
         "pt": "atadura de linho",
         "en": "atadura de linho"
+      },
+      "short description": {
+        "pt": "uma atadura de linho descansa por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma atadura de linho preparado(a para durar — salgado, seco ou defumado, de modo que aguentaria semanas sem se deteriorar.",
+        "en": ""
       }
     },
     "O010101020008": {
@@ -219,6 +275,14 @@
       "short": {
         "pt": "lamparina de sebo",
         "en": "lamparina de sebo"
+      },
+      "short description": {
+        "pt": "uma lamparina de sebo jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lamparina de sebo de uso geral, nem especializado nem decorativo. O tipo de item que se torna util no momento exato em que voce descobre a necessidade.",
+        "en": ""
       }
     },
     "O010101020009": {
@@ -246,6 +310,14 @@
       "short": {
         "pt": "grampos de muralha",
         "en": "grampos de muralha"
+      },
+      "short description": {
+        "pt": "um grampos de muralha jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um grampos de muralha de uso geral, nem especializado nem decorativo. O tipo de item que se torna util no momento exato em que voce descobre a necessidade.",
+        "en": ""
       }
     },
     "O010101020010": {
@@ -275,6 +347,14 @@
       "short": {
         "pt": "bálsamo da nascente",
         "en": "bálsamo da nascente"
+      },
+      "short description": {
+        "pt": "um bálsamo da nascente descansa por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um bálsamo da nascente preparado( para durar — salgado, seco ou defumado, de modo que aguentaria semanas sem se deteriorar.",
+        "en": ""
       }
     },
     "O010101020090": {
@@ -315,6 +395,14 @@
       "long": {
         "pt": "Lâmina de ferro com cabo de couro. Pesada o bastante pra ser sentida, leve o bastante pra uma mão só.",
         "en": "A short iron blade with a leather-wrapped hilt. Heavy enough to feel, light enough to wield in one hand."
+      },
+      "short description": {
+        "pt": "uma espada curta de ferro esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma espada curta de ferro com lâmina ainda afiada, equilibrio entre mao e ponta parecendo bem calibrada. Os primeiros ataques que uma arma dessas ve serao mais significativos que os ultimos.",
+        "en": ""
       }
     },
     "O010101020091": {
@@ -354,6 +442,14 @@
       "long": {
         "pt": "Couro curtido, com tachas de bronze. Cobre o tronco até a cintura, sem restringir os braços.",
         "en": "Cured leather with bronze studs. Covers the torso to the waist, no arm movement penalty."
+      },
+      "short description": {
+        "pt": "um gibão de couro batido jaz dobrado no chao.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um gibão de couro batido feito( de camadas sobrepostas, projetado( para absorver o golpe antes que ele chegue ao corpo. O ajuste ja foi testado por alguem, a julgar pelas marcas.",
+        "en": ""
       }
     },
     "O010101020092": {
@@ -397,6 +493,14 @@
       "long": {
         "pt": "Anel simples de cobre, com o brasão da guilda dos caldeireiros. Não tem valor monetário, mas abre portas.",
         "en": "A simple copper ring engraved with the calderers guild crest. No monetary value, but it opens doors."
+      },
+      "short description": {
+        "pt": "um anel de cobre da guilda brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um anel de cobre da guilda pequeno( o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     },
     "O010101020093": {
@@ -440,6 +544,14 @@
       "long": {
         "pt": "Disco de carvalho com aro de ferro e couro cru na pega. Pesa o suficiente pra se sentir, leve o suficiente pra um braço segurar uma hora inteira.",
         "en": "An oak disc with an iron rim and rawhide grip. Heavy enough to feel, light enough to hold for an hour."
+      },
+      "short description": {
+        "pt": "um escudo redondo de carvalho jaz dobrado no chao.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um escudo redondo de carvalho feito( de camadas sobrepostas, projetado( para absorver o golpe antes que ele chegue ao corpo. O ajuste ja foi testado por alguem, a julgar pelas marcas.",
+        "en": ""
       }
     },
     "O010101020094": {
@@ -479,6 +591,14 @@
       "long": {
         "pt": "Capuz de lã grossa, com forro de linho. Esconde o rosto até o queixo — bom pra quem não quer ser reconhecido.",
         "en": "A thick wool hood with linen lining. Hides the face down to the chin — good for those who don't want to be recognized."
+      },
+      "short description": {
+        "pt": "um capuz de lã cinzenta jaz dobrado no chao.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um capuz de lã cinzenta feito( de camadas sobrepostas, projetado( para absorver o golpe antes que ele chegue ao corpo. O ajuste ja foi testado por alguem, a julgar pelas marcas.",
+        "en": ""
       }
     },
     "O010101020095": {
@@ -522,6 +642,14 @@
       "long": {
         "pt": "Argola de prata com uma pequena pérola no fecho. Foi dada em promessa — quem a usa lembra.",
         "en": "A silver hoop with a small pearl clasp. Given as a promise — those who wear it remember."
+      },
+      "short description": {
+        "pt": "um brinco de prata da promessa brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um brinco de prata da promessa pequeno( o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     },
     "O010101020096": {
@@ -563,6 +691,14 @@
       "long": {
         "pt": "Três fios de couro trançados, com um nó cego que só se desfaz com a unha. Cheira a casa.",
         "en": "Three braided leather cords with a hidden knot that only the thumbnail can untie. Smells like home."
+      },
+      "short description": {
+        "pt": "uma pulseira de couro trançado brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pulseira de couro trançado pequeno(a o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     },
     "O010101020097": {
@@ -605,6 +741,14 @@
       "long": {
         "pt": "Estopa enrolada num bastão, embebida em piche. Ilumina o suficiente pra ver três passos à frente — se o vento deixar.",
         "en": "Oakum wrapped around a stick, soaked in pitch. Lights up enough to see three paces ahead — if the wind allows."
+      },
+      "short description": {
+        "pt": "uma tocha de piche foi largada por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tocha de piche cuja utilidade salta aos olhos de qualquer um. Marcas de uso frequentes se veem na madeira gasta ou no cabo polido. Ferramentas como esta contam historias pelo que ja fizeram.",
+        "en": ""
       }
     },
     "O010101020098": {
@@ -651,6 +795,14 @@
       "long": {
         "pt": "Uma redoma de cristal fechada, dentro da qual uma chama branca flutua sem queimar o vidro. Brilha sozinha, sem precisar de mão.",
         "en": "A sealed crystal dome, inside which a white flame floats without burning the glass. Shines on its own, without needing a hand."
+      },
+      "short description": {
+        "pt": "uma lanterna ígnea de mercy brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lanterna ígnea de mercy pequeno(a o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     }
   }

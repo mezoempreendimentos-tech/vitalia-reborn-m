@@ -29,6 +29,14 @@
       "short": {
         "pt": "lente de dhor",
         "en": "lente de dhor"
+      },
+      "short description": {
+        "pt": "um lente de dhor brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um lente de dhor pequeno( o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     },
     "O010101200002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — observatório de dhor espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — observatório de dhor com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

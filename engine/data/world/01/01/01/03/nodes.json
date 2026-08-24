@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de apara",
         "en": "fonte de apara"
+      },
+      "short description": {
+        "pt": "um fonte de apara de cobre jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de apara de cobre sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101030002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de carvão",
         "en": "depósito de carvão"
+      },
+      "short description": {
+        "pt": "um depósito de carvão de fole jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de carvão de fole sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101030003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — bairro dos caldeireiros jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — bairro dos caldeireiros sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

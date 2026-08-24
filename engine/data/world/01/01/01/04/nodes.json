@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de fibra",
         "en": "fonte de fibra"
+      },
+      "short description": {
+        "pt": "um fonte de fibra de linho jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de fibra de linho sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101040002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de cera",
         "en": "depósito de cera"
+      },
+      "short description": {
+        "pt": "um depósito de cera de abelha jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de cera de abelha sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101040003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — feira das sete amarras jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — feira das sete amarras sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

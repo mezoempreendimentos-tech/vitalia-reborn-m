@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Grão úmido e doce, seco em lotes pequenos para não mofar.",
         "en": "Grão úmido e doce, seco em lotes pequenos para não mofar."
+      },
+      "short description": {
+        "pt": "uma cevada de várzea jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cevada de várzea sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101060002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Junco flexível para cestos, esteiras e ataduras rústicas.",
         "en": "Junco flexível para cestos, esteiras e ataduras rústicas."
+      },
+      "short description": {
+        "pt": "um junco de margem jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um junco de margem sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101060003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Água filtrada pela roda do moinho e mantida em jarro coberto.",
         "en": "Água filtrada pela roda do moinho e mantida em jarro coberto."
+      },
+      "short description": {
+        "pt": "uma água de sarna em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma água de sarna usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

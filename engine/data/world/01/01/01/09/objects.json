@@ -29,6 +29,14 @@
       "short": {
         "pt": "tocha de turfa",
         "en": "tocha de turfa"
+      },
+      "short description": {
+        "pt": "uma tocha de turfa jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tocha de turfa de uso geral, nem especializado nem decorativo. O tipo de item que se torna util no momento exato em que voce descobre a necessidade.",
+        "en": ""
       }
     },
     "O010101090002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — pântano de neral espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — pântano de neral com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

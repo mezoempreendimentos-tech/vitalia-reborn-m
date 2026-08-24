@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de resina",
         "en": "fonte de resina"
+      },
+      "short description": {
+        "pt": "um fonte de resina de viga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de resina de viga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101160002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de casca",
         "en": "depósito de casca"
+      },
+      "short description": {
+        "pt": "um depósito de casca de viga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de casca de viga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101160003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — mata de viga negra jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — mata de viga negra sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

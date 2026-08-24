@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de mel",
         "en": "fonte de mel"
+      },
+      "short description": {
+        "pt": "um fonte de mel de avelã jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de mel de avelã sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101110002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de cera",
         "en": "depósito de cera"
+      },
+      "short description": {
+        "pt": "um depósito de cera de colmeia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de cera de colmeia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101110003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — campos de avelã jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — campos de avelã sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

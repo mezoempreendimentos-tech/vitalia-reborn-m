@@ -496,23 +496,85 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
             await session.write_line(session.t("gather.skill_levelup", level=lv))
 
     async def cmd_skin(session, args):
-        """Esfola um cadáver de mob morto (yield: couro, meat, etc., via `try_skin`)."""
+        """Esfola um cadáver de mob morto (yield: couro, meat, etc., via `try_skin`).
+
+        Resolução (binding input 2026-08-24):
+          1. Se query casa com um mob vivo da sala → "must_kill_first".
+          2. Se query casa com um mob morto da sala (sem corpse) → skin direto.
+          3. Se query casa com um corpse → puxa o mob_vnum do corpse.of e skina.
+          4. Sem query → primeiro mob morto OU corpse da sala.
+        """
         eng = _get_angra(host)
         if eng is None:
             return await session.write_line(session.t("angra.unavailable"))
         query = args[0] if args else ""
-        bp = None
-        if query:
-            bp = session._mob_loader.find_by_name(session.current_room, query) if session._mob_loader else None
-        if bp is None:
-            for m in (session._mob_loader.get_in_room(session.current_room) if session._mob_loader else []):
-                if m.get("vnum") and not is_mob_alive(session._tag_store, m.get("vnum", "")):
-                    bp = m; break
-        if bp is None:
+
+        from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
+
+        def _resolve_corpse_to_mob_vnum(needle: str) -> str | None:
+            """Tenta achar um corpse na sala cujo conjunto de aliases
+            (cadáver, nome do mob, aliases do mob) case com `needle`.
+            Retorna o mob_vnum ou None."""
+            if not needle:
+                return None
+            from commands._helpers import parse_ordinal
+            from yggdrasil import component as component_mod
+            ordinal, word = parse_ordinal(needle)
+            word = word.casefold()
+            matches: list[str] = []
+            for cid in get_corpse_in_room(session._tag_store, session.current_room):
+                corpse = corpse_metadata(session._tag_store, cid) or {}
+                fallen = str(corpse.get("of", ""))
+                mob_comp = component_mod.get(session._tag_store, fallen, "Mob")
+                if mob_comp is None:
+                    continue
+                fallen_vnum = str(mob_comp.get("vnum", fallen))
+                blueprint = session._mob_loader.get(fallen_vnum) if session._mob_loader else None
+                bp_name = (blueprint or {}).get("name", {})
+                names = [str(bp_name.get("pt", "")), str(bp_name.get("en", ""))] if isinstance(bp_name, dict) else [str(bp_name)]
+                aliases = [
+                    "cadáver", "cadaver", "corpse", "corpo",
+                    *(f"cadáver de {n}" for n in names if n),
+                    *(f"cadaver de {n}" for n in names if n),
+                    *names,
+                    *[str(a) for a in (blueprint or {}).get("aliases", [])],
+                ]
+                if any(word == v.casefold() or (v and word in v.casefold()) for v in aliases if v):
+                    matches.append(fallen_vnum)
+            if len(matches) >= ordinal:
+                return matches[ordinal - 1]
+            return None
+
+        mob_vnum: str | None = None
+        # 1) query casa com mob vivo da sala? (mostra must_kill_first)
+        if query and session._mob_loader is not None:
+            mob_bp = session._mob_loader.find_by_name(session.current_room, query)
+            if mob_bp is not None:
+                v = str(mob_bp.get("vnum", ""))
+                if is_mob_alive(session._tag_store, v):
+                    return await session.write_line(session.t("skin.must_kill_first"))
+                mob_vnum = v
+        # 2) query casa com um corpse? (sem hardcode por corpo — usa o mob.of)
+        if mob_vnum is None and query:
+            mob_vnum = _resolve_corpse_to_mob_vnum(query)
+        # 3) sem query → primeiro corpse da sala, ou primeiro mob morto
+        if mob_vnum is None:
+            corpses = get_corpse_in_room(session._tag_store, session.current_room)
+            if corpses:
+                # Pega o mob_vnum do primeiro corpse
+                first = corpse_metadata(session._tag_store, corpses[0]) or {}
+                fallen = str(first.get("of", ""))
+                from yggdrasil import component as component_mod
+                mob_comp = component_mod.get(session._tag_store, fallen, "Mob")
+                if mob_comp is not None:
+                    mob_vnum = str(mob_comp.get("vnum", fallen))
+            else:
+                # Sem corpses → cai pro mob morto direto
+                for m in (session._mob_loader.get_in_room(session.current_room) if session._mob_loader else []):
+                    if m.get("vnum") and not is_mob_alive(session._tag_store, m.get("vnum", "")):
+                        mob_vnum = str(m.get("vnum", "")); break
+        if mob_vnum is None:
             return await session.write_line(session.t("skin.nothing_here"))
-        mob_vnum = bp.get("vnum", "")
-        if is_mob_alive(session._tag_store, mob_vnum):
-            return await session.write_line(session.t("skin.must_kill_first"))
         result = eng.skin(session.entity_id, mob_vnum, current_tick=time.time())
         if not result.get("ok"):
             return await session.write_line(_i18n_reason_message(session, "skin", result))

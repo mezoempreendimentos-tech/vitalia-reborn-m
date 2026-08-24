@@ -34,6 +34,14 @@
       "short": {
         "pt": "mineira da veia",
         "en": "mineira da veia"
+      },
+      "short description": {
+        "pt": "uma mineira da veia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma mineira da veia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101130002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "rato de mina",
         "en": "rato de mina"
+      },
+      "short description": {
+        "pt": "um rato de mina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um rato de mina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

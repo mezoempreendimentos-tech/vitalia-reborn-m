@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Sal branco de lagoa, valorizado por pureza e secagem lenta.",
         "en": "Sal branco de lagoa, valorizado por pureza e secagem lenta."
+      },
+      "short description": {
+        "pt": "um sal de véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um sal de véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101180002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Alga clara recolhida nas paredes dos tanques ao amanhecer.",
         "en": "Alga clara recolhida nas paredes dos tanques ao amanhecer."
+      },
+      "short description": {
+        "pt": "uma alga de névoa em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma alga de névoa usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101180003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Salmoura concentrada mantida na casa de evaporação.",
         "en": "Salmoura concentrada mantida na casa de evaporação."
+      },
+      "short description": {
+        "pt": "um água-mãe em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um água-mãe usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

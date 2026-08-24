@@ -33,6 +33,14 @@
       "short": {
         "pt": "lenhador juramentado",
         "en": "lenhador juramentado"
+      },
+      "short description": {
+        "pt": "um lenhador juramentado jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um lenhador juramentado sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101070002": {
@@ -64,6 +72,14 @@
       "short": {
         "pt": "javali de casca",
         "en": "javali de casca"
+      },
+      "short description": {
+        "pt": "um javali de casca jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um javali de casca sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

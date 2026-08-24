@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de sálvia",
         "en": "fonte de sálvia"
+      },
+      "short description": {
+        "pt": "um fonte de sálvia de sino jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de sálvia de sino sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101140002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de pétala",
         "en": "depósito de pétala"
+      },
+      "short description": {
+        "pt": "um depósito de pétala de alva jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de pétala de alva sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101140003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — mosteiro de alva funda jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — mosteiro de alva funda sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

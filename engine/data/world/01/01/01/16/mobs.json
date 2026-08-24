@@ -34,6 +34,14 @@
       "short": {
         "pt": "coletora de resina",
         "en": "coletora de resina"
+      },
+      "short description": {
+        "pt": "uma coletora de resina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma coletora de resina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101160002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "aranha de resina",
         "en": "aranha de resina"
+      },
+      "short description": {
+        "pt": "uma aranha de resina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma aranha de resina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

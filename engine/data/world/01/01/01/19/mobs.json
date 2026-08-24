@@ -34,6 +34,14 @@
       "short": {
         "pt": "vigia sem telhado",
         "en": "vigia sem telhado"
+      },
+      "short description": {
+        "pt": "uma vigia sem telhado jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma vigia sem telhado sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101190002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "saqueador de naufrágio",
         "en": "saqueador de naufrágio"
+      },
+      "short description": {
+        "pt": "um saqueador de naufrágio jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um saqueador de naufrágio sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

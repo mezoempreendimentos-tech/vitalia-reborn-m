@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de sal",
         "en": "fonte de sal"
+      },
+      "short description": {
+        "pt": "um fonte de sal de véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de sal de véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101180002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de alga",
         "en": "depósito de alga"
+      },
+      "short description": {
+        "pt": "um depósito de alga de névoa jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de alga de névoa sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101180003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — salinas do véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — salinas do véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

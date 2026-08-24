@@ -29,6 +29,14 @@
       "short": {
         "pt": "cataplasma de alva",
         "en": "cataplasma de alva"
+      },
+      "short description": {
+        "pt": "uma cataplasma de alva jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cataplasma de alva sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "O010101140002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — mosteiro de alva funda espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — mosteiro de alva funda com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

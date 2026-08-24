@@ -29,6 +29,14 @@
       "short": {
         "pt": "lâmina de obsidiana",
         "en": "lâmina de obsidiana"
+      },
+      "short description": {
+        "pt": "uma lâmina de obsidiana jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lâmina de obsidiana sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "O010101210002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — cratera de khar espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — cratera de khar com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

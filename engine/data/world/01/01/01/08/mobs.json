@@ -34,6 +34,14 @@
       "short": {
         "pt": "pedreira da lua",
         "en": "pedreira da lua"
+      },
+      "short description": {
+        "pt": "uma pedreira da lua jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pedreira da lua sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101080002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "ladrão de dinamite",
         "en": "ladrão de dinamite"
+      },
+      "short description": {
+        "pt": "um ladrão de dinamite jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um ladrão de dinamite sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

@@ -34,6 +34,14 @@
       "short": {
         "pt": "curtidor de ponte",
         "en": "curtidor de ponte"
+      },
+      "short description": {
+        "pt": "um curtidor de ponte jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um curtidor de ponte sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101100002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "pescador de anzol",
         "en": "pescador de anzol"
+      },
+      "short description": {
+        "pt": "um pescador de anzol jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pescador de anzol sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

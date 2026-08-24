@@ -36,6 +36,14 @@
       "short": {
         "pt": "velho poço de",
         "en": "velho poço de"
+      },
+      "short description": {
+        "pt": "um velho poço de pedra jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um velho poço de pedra sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101010002": {
@@ -65,7 +73,7 @@
         "cooldown_ticks": 1
       },
       "regen_ticks": 1,
-      "current_resource": 17,
+      "current_resource": 2,
       "current_resource_cap": 20,
       "aliases": [
         "árvore",
@@ -79,6 +87,14 @@
       "short": {
         "pt": "árvore de tangerinas",
         "en": "árvore de tangerinas"
+      },
+      "short description": {
+        "pt": "uma árvore de tangerinas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma árvore de tangerinas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101010003": {
@@ -118,6 +134,14 @@
       "short": {
         "pt": "forno de pedra",
         "en": "forno de pedra"
+      },
+      "short description": {
+        "pt": "um forno de pedra jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um forno de pedra sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101010004": {
@@ -160,6 +184,14 @@
       "short": {
         "pt": "arbusto de morangos",
         "en": "arbusto de morangos"
+      },
+      "short description": {
+        "pt": "um arbusto de morangos jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um arbusto de morangos sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101010005": {
@@ -193,6 +225,14 @@
       "short": {
         "pt": "fonte de eco",
         "en": "fonte de eco"
+      },
+      "short description": {
+        "pt": "uma fonte de eco jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma fonte de eco sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101010006": {
@@ -227,6 +267,14 @@
       "short": {
         "pt": "círculo de giz",
         "en": "círculo de giz"
+      },
+      "short description": {
+        "pt": "um círculo de giz jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um círculo de giz sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

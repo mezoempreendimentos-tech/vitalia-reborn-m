@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de calcário",
         "en": "fonte de calcário"
+      },
+      "short description": {
+        "pt": "um fonte de calcário de liga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de calcário de liga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101080002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de pó",
         "en": "depósito de pó"
+      },
+      "short description": {
+        "pt": "um depósito de pó de mica jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de pó de mica sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101080003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — pedreira da lua baixa jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — pedreira da lua baixa sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

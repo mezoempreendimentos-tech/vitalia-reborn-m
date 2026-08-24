@@ -34,6 +34,14 @@
       "short": {
         "pt": "tecelã de amarras",
         "en": "tecelã de amarras"
+      },
+      "short description": {
+        "pt": "uma tecelã de amarras jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tecelã de amarras sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101040002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "passador de fichas",
         "en": "passador de fichas"
+      },
+      "short description": {
+        "pt": "um passador de fichas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um passador de fichas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

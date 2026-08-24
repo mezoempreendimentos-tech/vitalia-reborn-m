@@ -34,6 +34,14 @@
       "short": {
         "pt": "barqueiro de estacas",
         "en": "barqueiro de estacas"
+      },
+      "short description": {
+        "pt": "um barqueiro de estacas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um barqueiro de estacas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101090002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "sanguessuga de lodo",
         "en": "sanguessuga de lodo"
+      },
+      "short description": {
+        "pt": "uma sanguessuga de lodo jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma sanguessuga de lodo sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

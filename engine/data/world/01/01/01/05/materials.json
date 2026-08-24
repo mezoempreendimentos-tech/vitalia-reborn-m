@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Carne firme de peixe do Sarna, pescada antes do degelo.",
         "en": "Carne firme de peixe do Sarna, pescada antes do degelo."
+      },
+      "short description": {
+        "pt": "ha um peixe de corrente aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um peixe de corrente de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "A010101050002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Cristais guardados em barril seco para não virar lama de porão.",
         "en": "Cristais guardados em barril seco para não virar lama de porão."
+      },
+      "short description": {
+        "pt": "um sal de barcaça jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um sal de barcaça sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101050003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Salmoura de trabalho que a mesa de cura repõe sem cobrar.",
         "en": "Salmoura de trabalho que a mesa de cura repõe sem cobrar."
+      },
+      "short description": {
+        "pt": "uma salmoura de cais em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma salmoura de cais usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

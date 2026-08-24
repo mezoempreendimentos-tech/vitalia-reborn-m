@@ -28,6 +28,14 @@
       "short": {
         "pt": "alma trêmula",
         "en": "alma trêmula"
+      },
+      "short description": {
+        "pt": "uma alma trêmula jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma alma trêmula sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000002": {
@@ -58,6 +66,14 @@
       "short": {
         "pt": "espírito cinzento",
         "en": "espírito cinzento"
+      },
+      "short description": {
+        "pt": "um espírito cinzento jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um espírito cinzento sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000003": {
@@ -88,6 +104,14 @@
       "short": {
         "pt": "pranteador sem nome",
         "en": "pranteador sem nome"
+      },
+      "short description": {
+        "pt": "um pranteador sem nome jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pranteador sem nome sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000004": {
@@ -118,6 +142,14 @@
       "short": {
         "pt": "sombra não vivida",
         "en": "sombra não vivida"
+      },
+      "short description": {
+        "pt": "uma sombra não vivida jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma sombra não vivida sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000005": {
@@ -148,6 +180,14 @@
       "short": {
         "pt": "remanescente sem estrela",
         "en": "remanescente sem estrela"
+      },
+      "short description": {
+        "pt": "um remanescente sem estrela jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um remanescente sem estrela sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000006": {
@@ -178,6 +218,14 @@
       "short": {
         "pt": "caçador oco",
         "en": "caçador oco"
+      },
+      "short description": {
+        "pt": "um caçador oco jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caçador oco sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101000007": {
@@ -208,6 +256,14 @@
       "short": {
         "pt": "revenante sem retorno",
         "en": "revenante sem retorno"
+      },
+      "short description": {
+        "pt": "um revenante sem retorno jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um revenante sem retorno sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

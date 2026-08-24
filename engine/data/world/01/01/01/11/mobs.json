@@ -34,6 +34,14 @@
       "short": {
         "pt": "apicultora de avelã",
         "en": "apicultora de avelã"
+      },
+      "short description": {
+        "pt": "uma apicultora de avelã jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma apicultora de avelã sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101110002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "ladrão de colmeia",
         "en": "ladrão de colmeia"
+      },
+      "short description": {
+        "pt": "um ladrão de colmeia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um ladrão de colmeia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

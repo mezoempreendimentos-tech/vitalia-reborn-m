@@ -34,6 +34,14 @@
       "short": {
         "pt": "restauradora de orsen",
         "en": "restauradora de orsen"
+      },
+      "short description": {
+        "pt": "uma restauradora de orsen jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma restauradora de orsen sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101150002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "escavador de túmulos",
         "en": "escavador de túmulos"
+      },
+      "short description": {
+        "pt": "um escavador de túmulos jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um escavador de túmulos sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

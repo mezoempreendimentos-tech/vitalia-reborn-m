@@ -1,4 +1,4 @@
-"""Comandos de look / examine."""
+﻿"""Comandos de look / examine."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,33 @@ from commands._helpers import find_mob_in_room, live_mobs_in_room, parse_ordinal
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
+
+
+def _describe_text(bp: dict[str, Any]) -> dict[str, str]:
+    """Resolve a descrição de examine com prioridade (binding 2026-08-24):
+
+    1. `long description` (PT) — prosa nova primária
+    2. `flavor` (PT) — override custom opcional
+    3. `long` (legado, dict i18n)
+    4. `description` (legado, dict i18n)
+
+    Retorna sempre um dict {lang: text} (possivelmente vazio).
+    """
+    if not isinstance(bp, dict):
+        return {}
+    long_desc = bp.get("long description")
+    if isinstance(long_desc, dict) and (long_desc.get("pt") or long_desc.get("en")):
+        return long_desc
+    flavor = bp.get("flavor")
+    if isinstance(flavor, dict) and (flavor.get("pt") or flavor.get("en")):
+        return flavor
+    long = bp.get("long")
+    if isinstance(long, dict) and (long.get("pt") or long.get("en")):
+        return long
+    desc = bp.get("description")
+    if isinstance(desc, dict):
+        return desc
+    return {}
 
 
 def _find_inventory_item(session, query: str) -> dict | None:
@@ -170,7 +197,7 @@ def _describe_target(session, room_vnum: str, query: str):
             return {
                 "type": "mob", "vnum": entity_id,
                 "name": bp.get("short", bp.get("name", {})),
-                "description": bp.get("long", bp.get("description", {})),
+                "description": _describe_text(bp),
                 "flavor": bp.get("flavor", {}),
                 "hp": int(health.get("hp", 0)) if health else 0,
                 "max_hp": int(health.get("max_hp", 0)) if health else 0,
@@ -182,7 +209,7 @@ def _describe_target(session, room_vnum: str, query: str):
             return {
                 "type": "node", "vnum": bp.get("vnum", ""),
                 "name": bp.get("short", bp.get("name", {})),
-                "description": bp.get("long", bp.get("description", {})),
+                "description": _describe_text(bp),
                 "flavor": bp.get("flavor", {}),
                 "kind": bp.get("kind", ""),
                 "resource": bp.get("resource", ""),
@@ -235,10 +262,11 @@ def _describe_target(session, room_vnum: str, query: str):
 def _format_ground_lore(session, item: dict, blueprint: dict | None, vnum: str) -> str:
     """Gera linha narrativa por item no chão (substitui o formato lista antigo).
 
-    Preferência:
-      1. `blueprint.flavor` (PT) — lore escrita à mão.
-      2. `look.ground.lore.{f|m}.sg` — template procedural com verbo.
-      3. `look.ground.{f|m}.{sg|pl}` — fallback simples ("jaz esquecida aqui").
+    Prioridade (binding input 2026-08-24 — mold unificado):
+      1. `short description` (PT) — lore inline escrita (procedural por padrão).
+      2. `flavor` (PT) — override custom (só itens icônicos).
+      3. Procedural — `look.ground.lore.{f|m}.sg` por categoria/kind.
+      4. Fallback simples — `look.ground.{f|m}.{sg|pl}` ("jaz esquecida aqui").
 
     A escolha entre f/m é feita por heurística na primeira palavra do
     `short` (termina em -a → feminino; -o/-e → masculino; sem pista → "um").
@@ -248,7 +276,10 @@ def _format_ground_lore(session, item: dict, blueprint: dict | None, vnum: str) 
     # Nome display: short (1-3 palavras) → name → vnum
     if blueprint is not None:
         name = session.pick(blueprint.get("short") or blueprint.get("name", {}), session.lang) or vnum
-        # Tenta pegar flavor em PT (sempre; user pediu "lore")
+        # short description (PT) — nova lore inline primária
+        short_desc = blueprint.get("short description")
+        short_desc_text = session.pick(short_desc, session.lang) if isinstance(short_desc, dict) else ""
+        # flavor (PT) — override custom opcional
         flavor = blueprint.get("flavor")
         if isinstance(flavor, dict):
             flavor_text = session.pick(flavor, session.lang)
@@ -256,9 +287,13 @@ def _format_ground_lore(session, item: dict, blueprint: dict | None, vnum: str) 
             flavor_text = ""
     else:
         name = vnum
+        short_desc_text = ""
         flavor_text = ""
 
-    # Se blueprint tem flavor próprio, usa ele (e adiciona a cor verde)
+    # Prioridade 1: short description (lore inline padrão)
+    if short_desc_text:
+        return session.t("look.ground.flavor", flavor=short_desc_text)
+    # Prioridade 2: flavor (override custom pra itens icônicos)
     if flavor_text:
         return session.t("look.ground.flavor", flavor=flavor_text)
 

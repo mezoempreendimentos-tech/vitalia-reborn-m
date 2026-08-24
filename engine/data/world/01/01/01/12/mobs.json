@@ -34,6 +34,14 @@
       "short": {
         "pt": "muleteiro de rask",
         "en": "muleteiro de rask"
+      },
+      "short description": {
+        "pt": "um muleteiro de rask jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um muleteiro de rask sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101120002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "corvo de carga",
         "en": "corvo de carga"
+      },
+      "short description": {
+        "pt": "um corvo de carga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um corvo de carga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

@@ -662,6 +662,16 @@ def equip_from_inventory(
         if prev_vnum:
             prev_blueprint = object_loader.get(prev_vnum) if object_loader else None
             prev_stackable = bool((prev_blueprint or {}).get("is_stackable", True))
+            # Nome display do item anterior — NUNCA vaza o vnum pro jogador.
+            # Se não tiver blueprint, usa o vnum como fallback (improvável).
+            if prev_blueprint is not None:
+                from yggdrasil.i18n import pick as _i18n_pick
+                prev_name = _i18n_pick(
+                    prev_blueprint.get("short") or prev_blueprint.get("name", {}),
+                    lang,
+                ) or prev_vnum
+            else:
+                prev_name = prev_vnum
             fits, _ = Inventory.can_fit(
                 tag_store, entity_id, prev_vnum, 1,
                 is_stackable=prev_stackable, object_loader=object_loader,
@@ -672,7 +682,7 @@ def equip_from_inventory(
                     is_stackable=prev_stackable, object_loader=object_loader,
                     crafted_id=prev_crafted,
                 )
-                previous_msg = f" (item anterior '{prev_vnum}' voltou ao inventário)"
+                previous_msg = f" (item anterior '{prev_name}' voltou ao inventário)"
             elif ground_id:
                 # Inventário cheio → chão
                 Inventory.add_item(
@@ -680,7 +690,7 @@ def equip_from_inventory(
                     is_stackable=prev_stackable, object_loader=object_loader,
                     crafted_id=prev_crafted,
                 )
-                previous_msg = f" (item anterior '{prev_vnum}' foi pro chão, inventário cheio)"
+                previous_msg = f" (item anterior '{prev_name}' foi pro chão, inventário cheio)"
             else:
                 # Sem chão também → rollback
                 Inventory.add_item(

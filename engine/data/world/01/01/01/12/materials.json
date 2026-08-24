@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Minério bruto de veios altos, rico em cobre e pobre em pressa.",
         "en": "Minério bruto de veios altos, rico em cobre e pobre em pressa."
+      },
+      "short description": {
+        "pt": "um fragmento de minério de cobre pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um minério de cobre de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101120002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Sal seco encontrado entre fissuras onde a água já não chega.",
         "en": "Sal seco encontrado entre fissuras onde a água já não chega."
+      },
+      "short description": {
+        "pt": "um sal de montanha jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um sal de montanha sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101120003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Carvão leve, guardado contra o vento na bigorna do passo.",
         "en": "Carvão leve, guardado contra o vento na bigorna do passo."
+      },
+      "short description": {
+        "pt": "um carvão de altura jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um carvão de altura sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

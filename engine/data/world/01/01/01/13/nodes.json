@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de ferro",
         "en": "fonte de ferro"
+      },
+      "short description": {
+        "pt": "um fonte de ferro rubro jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de ferro rubro sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101130002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de pó",
         "en": "depósito de pó"
+      },
+      "short description": {
+        "pt": "um depósito de pó de hematita jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de pó de hematita sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101130003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — mina da veia rubra jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — mina da veia rubra sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

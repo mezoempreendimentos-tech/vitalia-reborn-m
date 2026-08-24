@@ -39,6 +39,8 @@ COLORS: dict[str, str] = {
     "item_rare":     "\x1b[95m",  # bright magenta
     "item_quest":    "\x1b[33m",  # yellow (quest item)
     "item_corpse":   "\x1b[90m",  # gray
+    "item_ground":   "\x1b[32m",  # green (itens no chão — fácil de identificar)
+    "corpse":        "\x1b[1;91m",  # bold bright red (cadáveres)
 
     # Navegação
     "exit":          "\x1b[34m",  # blue

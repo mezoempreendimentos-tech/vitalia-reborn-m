@@ -34,6 +34,14 @@
       "short": {
         "pt": "aprendiz de caldeireiro",
         "en": "aprendiz de caldeireiro"
+      },
+      "short description": {
+        "pt": "um aprendiz de caldeireiro jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um aprendiz de caldeireiro sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101030002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "saqueador de escória",
         "en": "saqueador de escória"
+      },
+      "short description": {
+        "pt": "um saqueador de escória jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um saqueador de escória sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

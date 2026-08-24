@@ -1,4 +1,4 @@
-"""PlayerSession — gerencia a conexão de um jogador via telnet."""
+﻿"""PlayerSession — gerencia a conexão de um jogador via telnet."""
 from __future__ import annotations
 
 import asyncio
@@ -121,6 +121,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "comms.toggle_unknown": "Toggle desconhecido: {name}.\r\n",
         "comms.toggle_usage": "[EN-TBD] Uso: <togg>le <canal>. Disponíveis: notell, nogossip, noshout, nograts, noauction, nosummon, away, norepeat.\r\n",
         "comms.unknown_channel": "Canal desconhecido: {channel}\r\n",
+        "comms.say_self": "Você disse: {text}\r\n",
+        "comms.say_other": "{name} disse: {text}\r\n",
         "comms.usage_ask": "Uso: perguntar <pergunta>.\r\n",
         "comms.usage_gemote": "[EN-TBD] Uso: gemote <ação>.\r\n",
         "comms.usage_grats": "[EN-TBD] Uso: parabéns <mensagem>.\r\n",
@@ -428,7 +430,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "language.unknown_lang": "[EN-TBD] Você não tem '{lang}' na sua lista de línguas.\r\n",
         "language.usage": "Uso: language | language falar <lang> | language aprender <lang>\r\n",
         "look.body": "{description}\r\n",
-        "look.corpse_jaz": "  {c_corpse}The corpse of {name} lies here.{c_reset} Use 'loot {selector}' to search it.\r\n",
+        "look.corpse_jaz": "  {c_corpse}The corpse of {name} lies here.\r\n",
         "look.corpse_line": "[EN-TBD]   - o cadáver de {c_item_corpse}{name}{c_reset}\r\n",
         "look.ground.f.pl": "  {c_item_ground}{qty}\u00d7 {name} lie forgotten here.{c_reset}\r\n",
         "look.ground.f.sg": "  {c_item_ground}A {name} lies forgotten here.{c_reset}\r\n",
@@ -498,6 +500,9 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "recipes.none": "[EN-TBD] Você ainda não conhece nenhuma receita. Encontre pergaminhos (study <scroll>).\r\n",
         "room.not_found": "[EN-TBD] Você não está em lugar nenhum.\r\n",
         "skin.error.fail": "[EN-TBD] Você tenta esfolar, mas estraga a peça.\r\n",
+        "skin.error.no_loader": "[EN-TBD] Não há carregador de mobs.\r\n",
+        "skin.error.no_mob": "[EN-TBD] Esse corpo não corresponde a nenhuma criatura conhecida.\r\n",
+        "skin.error.cooldown": "[EN-TBD] Você acabou de esfolar — espere um pouco.\r\n",
         "skin.error.level_too_low": "[EN-TBD] Você precisa do nível {level} para esfolar isso.\r\n",
         "skin.error.no_skin": "[EN-TBD] Não há nada para esfolar.\r\n",
         "skin.error.no_tool": "[EN-TBD] Você precisa de uma ferramenta: {tool}.\r\n",
@@ -560,6 +565,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "comms.toggle_unknown": "Toggle desconhecido: {name}.\r\n",
         "comms.toggle_usage": "Uso: <togg>le <canal>. Disponíveis: notell, nogossip, noshout, nograts, noauction, nosummon, away, norepeat.\r\n",
         "comms.unknown_channel": "Canal desconhecido: {channel}\r\n",
+        "comms.say_self": "Você disse: {text}\r\n",
+        "comms.say_other": "{name} disse: {text}\r\n",
         "comms.usage_ask": "Uso: perguntar <pergunta>.\r\n",
         "comms.usage_gemote": "Uso: gemote <ação>.\r\n",
         "comms.usage_grats": "Uso: parabéns <mensagem>.\r\n",
@@ -872,7 +879,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "look.mob_line": "  - {c_mob}{name}{c_reset} (HP: {hp}/{max_hp})\r\n",
         "look.no_weather": "O ar está parado.\r\n",
         "look.node_line": "  - {c_node}{name}{c_reset}\r\n",
-        "look.corpse_jaz": "  {c_corpse}O cadáver de {name} jaz aqui.{c_reset} Use 'saquear {selector}' para vasculhá-lo.\r\n",
+        "look.corpse_jaz": "  {c_corpse}O cadáver de {name} jaz aqui.\r\n",
         "look.ground.f.pl": "  {c_item_ground}{qty}× {name} jazem esquecidas aqui.{c_reset}\r\n",
         "look.ground.f.sg": "  {c_item_ground}Uma {name} jaz esquecida aqui.{c_reset}\r\n",
         "look.ground.flavor": "  {c_item_ground}{flavor}{c_reset}\r\n",
@@ -937,6 +944,9 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "recipes.none": "Você ainda não conhece nenhuma receita. Encontre pergaminhos (study <scroll>).\r\n",
         "room.not_found": "Você não está em lugar nenhum.\r\n",
         "skin.error.fail": "Você tenta esfolar, mas estraga a peça.\r\n",
+        "skin.error.no_loader": "Não há carregador de mobs.\r\n",
+        "skin.error.no_mob": "Esse corpo não corresponde a nenhuma criatura conhecida.\r\n",
+        "skin.error.cooldown": "Você acabou de esfolar — espere um pouco.\r\n",
         "skin.error.level_too_low": "Você precisa do nível {level} para esfolar isso.\r\n",
         "skin.error.no_skin": "Não há nada para esfolar.\r\n",
         "skin.error.no_tool": "Você precisa de uma ferramenta: {tool}.\r\n",
@@ -1202,6 +1212,10 @@ class PlayerSession:
                 "characterKey": character_key,
                 "displayName": display_name or character_key,
             }
+            # Sincroniza self.name com o display name (binding 2026-08-24 — antes
+            # _actor_name caía em session.peer "127.0.0.1:51255" e o say mostrava
+            # IP em vez do nome do personagem).
+            self.name = display_name or character_key
             migrated_devkit = False
             if os.environ.get("YGGDRASIL_DEV") == "1":
                 migrated_devkit = _strip_legacy_devkit(self._tag_store, self.entity_id)

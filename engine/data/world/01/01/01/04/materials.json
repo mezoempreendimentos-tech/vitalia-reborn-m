@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Fio vegetal limpo, adequado para bandagens, cordões e trama leve.",
         "en": "Fio vegetal limpo, adequado para bandagens, cordões e trama leve."
+      },
+      "short description": {
+        "pt": "uma fibra de linho jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma fibra de linho sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101040002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Cera amarela que protege costura e sela embalagens de viagem.",
         "en": "Cera amarela que protege costura e sela embalagens de viagem."
+      },
+      "short description": {
+        "pt": "uma cera de abelha em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cera de abelha usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101040003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Linha comum mantida em estoque pelo tear da feira.",
         "en": "Linha comum mantida em estoque pelo tear da feira."
+      },
+      "short description": {
+        "pt": "uma linha de cânhamo jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma linha de cânhamo sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

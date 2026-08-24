@@ -34,6 +34,14 @@
       "short": {
         "pt": "lavradora de comporta",
         "en": "lavradora de comporta"
+      },
+      "short description": {
+        "pt": "uma lavradora de comporta jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lavradora de comporta sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101060002": {
@@ -63,6 +71,14 @@
       "short": {
         "pt": "cão-lama",
         "en": "cão-lama"
+      },
+      "short description": {
+        "pt": "uma cão-lama jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cão-lama sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

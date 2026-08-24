@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de minério",
         "en": "fonte de minério"
+      },
+      "short description": {
+        "pt": "um fonte de minério de cobre jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de minério de cobre sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101120002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de sal",
         "en": "depósito de sal"
+      },
+      "short description": {
+        "pt": "um depósito de sal de montanha jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de sal de montanha sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101120003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — passo de rask jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — passo de rask sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

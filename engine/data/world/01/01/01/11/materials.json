@@ -37,6 +37,14 @@
       "flavor": {
         "pt": "Mel espesso com perfume de noz e capim aquecido.",
         "en": "Mel espesso com perfume de noz e capim aquecido."
+      },
+      "short description": {
+        "pt": "ha um mel de avelã aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um mel de avelã de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "A010101110002": {
@@ -70,6 +78,14 @@
       "flavor": {
         "pt": "Cera clara para selos, ataduras e moldes de oficina.",
         "en": "Cera clara para selos, ataduras e moldes de oficina."
+      },
+      "short description": {
+        "pt": "uma cera de colmeia em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cera de colmeia usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101110003": {
@@ -101,6 +117,14 @@
       "flavor": {
         "pt": "Pólen peneirado na mesa do apiário para uso culinário.",
         "en": "Pólen peneirado na mesa do apiário para uso culinário."
+      },
+      "short description": {
+        "pt": "um pólen seco em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pólen seco usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

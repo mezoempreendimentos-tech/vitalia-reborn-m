@@ -26,6 +26,14 @@
       "flavor": {
         "en": "Warm to the touch, even when it isn't. It bends before you ask, dents before you swing. The first metal anyone ever held — and the one most likely to be left behind.",
         "pt": "Quente ao toque, mesmo quando não está. Dobra antes que você peça, amassa antes que você balance. O primeiro metal que alguém segurou — e o mais fácil de deixar para trás."
+      },
+      "short description": {
+        "pt": "um fragmento de cobre pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um cobre de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101010002": {
@@ -49,6 +57,14 @@
       "flavor": {
         "en": "Light enough to forget you are carrying it. It rings when you tap it — a thin sound, like a small bell that has given up on being heard.",
         "pt": "Leve o bastante pra você esquecer que está carregando. Toca quando bate — um som fino, como um sininho que desistiu de ser ouvido."
+      },
+      "short description": {
+        "pt": "um fragmento de estanho pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estanho de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101010003": {
@@ -72,6 +88,14 @@
       "flavor": {
         "en": "The metal that does not need a story. It is here. It will hold. It has held a thousand times before, and it will hold a thousand times after. It does not ask for thanks.",
         "pt": "O metal que não precisa de história. Está aqui. Vai aguentar. Já aguentou mil vezes antes, e vai aguentar mil vezes depois. Não pede agradecimento."
+      },
+      "short description": {
+        "pt": "um fragmento de ferro pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um ferro de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101010004": {
@@ -95,6 +119,14 @@
       "flavor": {
         "en": "Iron that has been asked to be more. It holds an edge longer than the arm that swung it. If you listen, just after the hammer falls, it hums for a moment — the sound of a thing that has decided to keep its shape.",
         "pt": "Ferro que foi pedido pra ser mais. Mantém o fio mais tempo que o braço que o brandiu. Se você escutar, bem depois do martelo cair, ele zumbe por um instante — o som de uma coisa que decidiu manter a sua forma."
+      },
+      "short description": {
+        "pt": "um fragmento de aço pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um aço de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101010005": {
@@ -118,6 +150,14 @@
       "flavor": {
         "en": "It does not reflect the light. It makes its own. The first time you hold it, your hand feels lighter than the hand. Some say it sings in the dark. Some say it is the dark, listening back.",
         "pt": "Não reflete a luz. Faz a sua. Na primeira vez que você segura, sua mão fica mais leve que a mão. Alguns dizem que ele canta no escuro. Alguns dizem que ele é o escuro, escutando de volta."
+      },
+      "short description": {
+        "pt": "um fragmento de mithrill pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um mithrill de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101010006": {
@@ -138,6 +178,14 @@
       "flavor": {
         "en": "Cut from a tree that took longer to grow than you have been alive. It remembers the handle it used to be. It will remember the next one too.",
         "pt": "Corte de uma árvore que levou mais tempo pra crescer do que você viveu. Lembra do cabo que já foi. Vai lembrar do próximo também."
+      },
+      "short description": {
+        "pt": "uma peca de carvalho esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um carvalho cortado( de uma arvore que um dia foi maior. Os anis de crescimento ainda dao a idade, e a madeira guarda o cheiro da floresta de origem.",
+        "en": ""
       }
     },
     "A010101010007": {
@@ -160,6 +208,14 @@
       "flavor": {
         "en": "Skin that decided to become something else. Soft enough to wear next to a wound, tough enough to take the next one. It smells faintly of the animal it used to be, no matter how long ago.",
         "pt": "Pele que decidiu virar outra coisa. Macia o bastante pra usar ao lado de um ferimento, dura o bastante pra aguentar o próximo. Cheira um pouco ao animal que foi, não importa quão longe."
+      },
+      "short description": {
+        "pt": "uma couro jaz dobrada no chao.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma couro que foi uma vez parte de algo vivo. O curtume deixou nele uma resistencia que o couro fresco nao tem, e a forma ja segue o contorno de um corpo que deixou de existir.",
+        "en": ""
       }
     },
     "A010101010008": {
@@ -187,6 +243,14 @@
       "flavor": {
         "en": "Sun-bright, dimpled, easy to peel in three strips if you know the trick. It smells like an afternoon that has not happened yet. Eating one makes you feel, briefly, like someone who is allowed to be hungry.",
         "pt": "Cor de sol, rugosa, fácil de descascar em três tiras se você souber o truque. Cheira a uma tarde que ainda não aconteceu. Comer uma faz você se sentir, brevemente, como alguém que tem permissão de estar com fome."
+      },
+      "short description": {
+        "pt": "uma tangerina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tangerina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010009": {
@@ -214,6 +278,14 @@
       "flavor": {
         "en": "Small, red, the color of a small lie or a small promise. It stains the fingers before it stains the tongue. The first bite is the only bite that matters.",
         "pt": "Pequeno, vermelho, da cor de uma mentirinha ou de uma promessa pequena. Mancha os dedos antes de manchar a língua. A primeira mordida é a única que importa."
+      },
+      "short description": {
+        "pt": "um morango jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um morango sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010010": {
@@ -235,6 +307,14 @@
       "flavor": {
         "en": "It was a grain once. It will be bread soon. For now it is the patience between the two — fine, white, and lighter than the wind that almost stirred it.",
         "pt": "Já foi grão. Vai ser pão logo. Por enquanto é a paciência entre os dois — fina, branca, mais leve que o vento que quase a levantou."
+      },
+      "short description": {
+        "pt": "uma farinha jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma farinha sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010011": {
@@ -258,6 +338,14 @@
       "flavor": {
         "en": "It does not know what it is for, but it is ready for all of it. Cold at the well, warm in the mouth, gone before you remember drinking. The most honest thing in Aethernus.",
         "pt": "Não sabe pra que serve, mas tá pronta pra tudo. Fria no poço, morna na boca, acabada antes que você lembre de beber. A coisa mais honesta de Aethernus."
+      },
+      "short description": {
+        "pt": "uma água jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma água sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010012": {
@@ -285,6 +373,14 @@
       "flavor": {
         "en": "The peel is the color of an idea you have not had yet. It does not need to be peeled at all — the whole fruit, eaten at once, tastes like a morning that took longer to arrive than the one you woke up to.",
         "pt": "A casca é da cor de uma ideia que você ainda não teve. Não precisa ser descascada — a fruta inteira, comida de uma vez, tem gosto de uma manhã que demorou mais pra chegar do que aquela em que você acordou."
+      },
+      "short description": {
+        "pt": "uma tangerina élfica jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tangerina élfica sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010013": {
@@ -312,6 +408,14 @@
       "flavor": {
         "en": "Smaller than the kind that grows in fields. The seeds are arranged like a small choir, all facing slightly different directions. It stains the fingers a color that does not exist in the mortal palette.",
         "pt": "Menor que o tipo que cresce nos campos. As sementes estão arranjadas como um pequeno coro, todas viradas pra direções ligeiramente diferentes. Mancha os dedos de uma cor que não existe na paleta mortal."
+      },
+      "short description": {
+        "pt": "um morango élfico jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um morango élfico sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101010014": {
@@ -333,6 +437,14 @@
       "flavor": {
         "en": "Ground from grain that sang while it grew. The bag weighs less than it should. If you listen, you can hear it settle, the way a memory settles when you are not paying attention to it.",
         "pt": "Moída de grão que cantou enquanto crescia. O saco pesa menos do que deveria. Se você escuta, dá pra ouvir acomodar, do jeito que uma memória acomoda quando você não está prestando atenção nela."
+      },
+      "short description": {
+        "pt": "uma farinha élfica jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma farinha élfica sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101020001": {
@@ -358,7 +470,15 @@
       "value": 100,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma pena de fênix em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pena de fênix usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020002": {
       "vnum": "A010101020002",
@@ -383,7 +503,15 @@
       "value": 500,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma coração de fênix em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma coração de fênix usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020003": {
       "vnum": "A010101020003",
@@ -408,7 +536,15 @@
       "value": 120,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma olho de falcão em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma olho de falcão usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020004": {
       "vnum": "A010101020004",
@@ -433,7 +569,15 @@
       "value": 600,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma suspiro de tempestade em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma suspiro de tempestade usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020005": {
       "vnum": "A010101020005",
@@ -458,7 +602,15 @@
       "value": 100,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma seixo antigo em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma seixo antigo usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020006": {
       "vnum": "A010101020006",
@@ -483,7 +635,15 @@
       "value": 500,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "um coração da montanha em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um coração da montanha usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020007": {
       "vnum": "A010101020007",
@@ -508,7 +668,15 @@
       "value": 150,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma lágrima de sereia em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lágrima de sereia usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020008": {
       "vnum": "A010101020008",
@@ -533,7 +701,15 @@
       "value": 700,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "um sangue de leviatã em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um sangue de leviatã usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020009": {
       "vnum": "A010101020009",
@@ -558,7 +734,15 @@
       "value": 120,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "um floco eterno em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um floco eterno usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020010": {
       "vnum": "A010101020010",
@@ -583,7 +767,15 @@
       "value": 600,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "um dente de ymir em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um dente de ymir usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020011": {
       "vnum": "A010101020011",
@@ -608,7 +800,15 @@
       "value": 130,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma garra de águia em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma garra de águia usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     },
     "A010101020012": {
       "vnum": "A010101020012",
@@ -633,7 +833,15 @@
       "value": 800,
       "is_stackable": true,
       "is_equippable": false,
-      "effects": {}
+      "effects": {},
+      "short description": {
+        "pt": "uma glândula de dragão em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma glândula de dragão usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     }
   }
 }

@@ -49,6 +49,14 @@
       "short": {
         "pt": "fonte de obsidiana",
         "en": "fonte de obsidiana"
+      },
+      "short description": {
+        "pt": "um fonte de obsidiana de khar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de obsidiana de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101210002": {
@@ -90,6 +98,14 @@
       "short": {
         "pt": "depósito de cinza",
         "en": "depósito de cinza"
+      },
+      "short description": {
+        "pt": "um depósito de cinza de khar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de cinza de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101210003": {
@@ -129,6 +145,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — cratera de khar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — cratera de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

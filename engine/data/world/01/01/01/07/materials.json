@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Madeira reta, boa para cabos, escudos leves e traves.",
         "en": "Madeira reta, boa para cabos, escudos leves e traves."
+      },
+      "short description": {
+        "pt": "uma peca de madeira de tior esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma madeira de tior cortado(a de uma arvore que um dia foi maior. Os anis de crescimento ainda dao a idade, e a madeira guarda o cheiro da floresta de origem.",
+        "en": ""
       }
     },
     "A010101070002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Seiva âmbar que endurece depressa fora da casca.",
         "en": "Seiva âmbar que endurece depressa fora da casca."
+      },
+      "short description": {
+        "pt": "uma seiva de tior em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma seiva de tior usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101070003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Cordão de tração mantido no cavalete por quem trabalha no bosque.",
         "en": "Cordão de tração mantido no cavalete por quem trabalha no bosque."
+      },
+      "short description": {
+        "pt": "um cordão de oficina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um cordão de oficina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

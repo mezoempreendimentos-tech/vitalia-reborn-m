@@ -37,6 +37,14 @@
       "flavor": {
         "pt": "Vidro vulcânico de aresta viva, instável junto a fontes de calor intenso.",
         "en": "Vidro vulcânico de aresta viva, instável junto a fontes de calor intenso."
+      },
+      "short description": {
+        "pt": "uma obsidiana de khar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma obsidiana de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101210002": {
@@ -70,6 +78,14 @@
       "flavor": {
         "pt": "Cinza mineral recolhida em frasco selado para não contaminar provisões.",
         "en": "Cinza mineral recolhida em frasco selado para não contaminar provisões."
+      },
+      "short description": {
+        "pt": "uma cinza de khar em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma cinza de khar usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101210003": {
@@ -101,6 +117,14 @@
       "flavor": {
         "pt": "Areia de lapidação mantida seca sob a proteção de pedra.",
         "en": "Areia de lapidação mantida seca sob a proteção de pedra."
+      },
+      "short description": {
+        "pt": "uma areia vulcânica em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma areia vulcânica usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

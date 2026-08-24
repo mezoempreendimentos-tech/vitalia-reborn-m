@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Madeira de poda urbana, seca pela fumaça das rondas.",
         "en": "Madeira de poda urbana, seca pela fumaça das rondas."
+      },
+      "short description": {
+        "pt": "uma peca de lenha de braseiro esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma lenha de braseiro cortado(a de uma arvore que um dia foi maior. Os anis de crescimento ainda dao a idade, e a madeira guarda o cheiro da floresta de origem.",
+        "en": ""
       }
     },
     "A010101020002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Pó negro recolhido onde o primeiro incêndio não conseguiu alcançar.",
         "en": "Pó negro recolhido onde o primeiro incêndio não conseguiu alcançar."
+      },
+      "short description": {
+        "pt": "um fuligem de muralha em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fuligem de muralha usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101020003": {
@@ -100,23 +116,97 @@
       "flavor": {
         "pt": "O óleo espesso mantém o ferro em movimento, mesmo no inverno.",
         "en": "O óleo espesso mantém o ferro em movimento, mesmo no inverno."
+      },
+      "short description": {
+        "pt": "um óleo de dobradiça em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um óleo de dobradiça usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101020004": {
-      "vnum": "A010101020004", "name": {"pt": "barra de ferro de Sarn", "en": "Sarn iron bar"},
-      "name_plural": {"pt": "barras de ferro de Sarn", "en": "Sarn iron bars"}, "category": "metal",
-      "effects": {"damage": 1}, "weight": 2, "value": 14, "is_stackable": true, "quality": 1,
-      "origin": {"world": "Aetherion", "continent": "Thariel", "region": "Marca de Sarn", "zone": 2},
-      "tags": ["sarn.zone.02", "resource.metal", "city.supply"],
-      "flavor": {"pt": "Ferro das rotas de Sarn, refundido nas braseiras da cidade.", "en": "Iron from Sarn's roads, refired in the city's braziers."}
+      "vnum": "A010101020004",
+      "name": {
+        "pt": "barra de ferro de Sarn",
+        "en": "Sarn iron bar"
+      },
+      "name_plural": {
+        "pt": "barras de ferro de Sarn",
+        "en": "Sarn iron bars"
+      },
+      "category": "metal",
+      "effects": {
+        "damage": 1
+      },
+      "weight": 2,
+      "value": 14,
+      "is_stackable": true,
+      "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 2
+      },
+      "tags": [
+        "sarn.zone.02",
+        "resource.metal",
+        "city.supply"
+      ],
+      "flavor": {
+        "pt": "Ferro das rotas de Sarn, refundido nas braseiras da cidade.",
+        "en": "Iron from Sarn's roads, refired in the city's braziers."
+      },
+      "short description": {
+        "pt": "um fragmento de barra de ferro de sarn pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma barra de ferro de sarn de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
+      }
     },
     "A010101020005": {
-      "vnum": "A010101020005", "name": {"pt": "frasco de vidro grosso", "en": "thick glass vial"},
-      "name_plural": {"pt": "frascos de vidro grosso", "en": "thick glass vials"}, "category": "reagent",
-      "effects": {}, "weight": 1, "value": 5, "is_stackable": true, "quality": 1,
-      "origin": {"world": "Aetherion", "continent": "Thariel", "region": "Marca de Sarn", "zone": 2},
-      "tags": ["sarn.zone.02", "resource.reagent", "city.supply"],
-      "flavor": {"pt": "Vidro espesso, feito para não ceder à primeira viagem.", "en": "Thick glass, made not to yield on the first journey."}
+      "vnum": "A010101020005",
+      "name": {
+        "pt": "frasco de vidro grosso",
+        "en": "thick glass vial"
+      },
+      "name_plural": {
+        "pt": "frascos de vidro grosso",
+        "en": "thick glass vials"
+      },
+      "category": "reagent",
+      "effects": {},
+      "weight": 1,
+      "value": 5,
+      "is_stackable": true,
+      "quality": 1,
+      "origin": {
+        "world": "Aetherion",
+        "continent": "Thariel",
+        "region": "Marca de Sarn",
+        "zone": 2
+      },
+      "tags": [
+        "sarn.zone.02",
+        "resource.reagent",
+        "city.supply"
+      ],
+      "flavor": {
+        "pt": "Vidro espesso, feito para não ceder à primeira viagem.",
+        "en": "Thick glass, made not to yield on the first journey."
+      },
+      "short description": {
+        "pt": "um frasco de vidro grosso em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um frasco de vidro grosso usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
+      }
     }
   }
 }

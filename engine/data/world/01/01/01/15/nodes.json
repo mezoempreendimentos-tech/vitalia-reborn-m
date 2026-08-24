@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de tessela",
         "en": "fonte de tessela"
+      },
+      "short description": {
+        "pt": "um fonte de tessela de orsen jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de tessela de orsen sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101150002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de argila",
         "en": "depósito de argila"
+      },
+      "short description": {
+        "pt": "um depósito de argila de junta jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de argila de junta sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101150003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — ruínas de orsen jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — ruínas de orsen sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

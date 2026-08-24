@@ -36,6 +36,14 @@
       "short": {
         "pt": "registro de entregas",
         "en": "registro de entregas"
+      },
+      "short description": {
+        "pt": "um registro de entregas da cidadela jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um registro de entregas da cidadela sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020002": {
@@ -69,6 +77,14 @@
       "short": {
         "pt": "quadro de obras",
         "en": "quadro de obras"
+      },
+      "short description": {
+        "pt": "um quadro de obras públicas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um quadro de obras públicas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020003": {
@@ -110,6 +126,14 @@
       "short": {
         "pt": "forja da guarda",
         "en": "forja da guarda"
+      },
+      "short description": {
+        "pt": "uma forja da guarda jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma forja da guarda sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020004": {
@@ -140,6 +164,14 @@
       "short": {
         "pt": "forno das comportas",
         "en": "forno das comportas"
+      },
+      "short description": {
+        "pt": "um forno das comportas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um forno das comportas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020005": {
@@ -170,6 +202,14 @@
       "short": {
         "pt": "bancada da nascente",
         "en": "bancada da nascente"
+      },
+      "short description": {
+        "pt": "uma bancada da nascente jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma bancada da nascente sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020006": {
@@ -196,6 +236,14 @@
       "short": {
         "pt": "quadro de rumores",
         "en": "quadro de rumores"
+      },
+      "short description": {
+        "pt": "um quadro de rumores jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um quadro de rumores sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101020007": {
@@ -222,6 +270,14 @@
       "short": {
         "pt": "braseiro dos retornos",
         "en": "braseiro dos retornos"
+      },
+      "short description": {
+        "pt": "um braseiro dos retornos jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um braseiro dos retornos sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

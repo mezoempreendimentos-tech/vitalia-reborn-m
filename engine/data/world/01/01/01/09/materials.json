@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Fibra úmida e resistente, usada em cestaria, pavio e cobertura.",
         "en": "Fibra úmida e resistente, usada em cestaria, pavio e cobertura."
+      },
+      "short description": {
+        "pt": "um junco de neral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um junco de neral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101090002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Combustível escuro prensado acima da linha da água.",
         "en": "Combustível escuro prensado acima da linha da água."
+      },
+      "short description": {
+        "pt": "uma turfa de neral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma turfa de neral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101090003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Resina espessa que protege fibra contra água e apodrecimento.",
         "en": "Resina espessa que protege fibra contra água e apodrecimento."
+      },
+      "short description": {
+        "pt": "uma resina de pântano em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma resina de pântano usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

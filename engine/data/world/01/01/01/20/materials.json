@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Fragmento de lente antiga que refrata luz em linhas muito nítidas.",
         "en": "Fragmento de lente antiga que refrata luz em linhas muito nítidas."
+      },
+      "short description": {
+        "pt": "um vidro-estelar jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um vidro-estelar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101200002": {
@@ -70,6 +78,14 @@
       "flavor": {
         "pt": "Pó escuro guardado em frasco de vidro grosso.",
         "en": "Pó escuro guardado em frasco de vidro grosso."
+      },
+      "short description": {
+        "pt": "um pó de meteorito em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pó de meteorito usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101200003": {
@@ -101,6 +117,14 @@
       "flavor": {
         "pt": "Resina transparente usada para fixar lente e aro sem turvar o foco.",
         "en": "Resina transparente usada para fixar lente e aro sem turvar o foco."
+      },
+      "short description": {
+        "pt": "uma resina ótica em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma resina ótica usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

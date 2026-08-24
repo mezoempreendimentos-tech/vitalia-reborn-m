@@ -29,6 +29,14 @@
       "short": {
         "pt": "selo de mosaico",
         "en": "selo de mosaico"
+      },
+      "short description": {
+        "pt": "um selo de mosaico brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um selo de mosaico pequeno( o bastante para ser carregado sem peso, mas com brilho suficiente para ser lembrado. Ha sempre um significado por tras de um trinket que alguem guarda.",
+        "en": ""
       }
     },
     "O010101150002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — ruínas de orsen espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — ruínas de orsen com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

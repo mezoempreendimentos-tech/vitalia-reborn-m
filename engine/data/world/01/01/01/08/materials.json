@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Pedra calcária densa, moída para argamassa e fornos.",
         "en": "Pedra calcária densa, moída para argamassa e fornos."
+      },
+      "short description": {
+        "pt": "um calcário de liga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um calcário de liga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101080002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Pó brilhante que se fixa em juntas e pigmentos de proteção.",
         "en": "Pó brilhante que se fixa em juntas e pigmentos de proteção."
+      },
+      "short description": {
+        "pt": "um pó de mica em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pó de mica usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101080003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Cal preparada no abrigo da pedreira, pronta para mistura controlada.",
         "en": "Cal preparada no abrigo da pedreira, pronta para mistura controlada."
+      },
+      "short description": {
+        "pt": "um cal apagada em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um cal apagada usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

@@ -34,6 +34,14 @@
       "short": {
         "pt": "astrônoma de dhor",
         "en": "astrônoma de dhor"
+      },
+      "short description": {
+        "pt": "uma astrônoma de dhor jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma astrônoma de dhor sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101200002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "colecionador de órbitas",
         "en": "colecionador de órbitas"
+      },
+      "short description": {
+        "pt": "um colecionador de órbitas jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um colecionador de órbitas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

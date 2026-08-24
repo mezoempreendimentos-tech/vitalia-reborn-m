@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de cânhamo",
         "en": "fonte de cânhamo"
+      },
+      "short description": {
+        "pt": "um fonte de cânhamo de penhasco jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de cânhamo de penhasco sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101170002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de gancho",
         "en": "depósito de gancho"
+      },
+      "short description": {
+        "pt": "um depósito de gancho de ferro gasto jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de gancho de ferro gasto sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101170003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — garganta de teral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — garganta de teral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

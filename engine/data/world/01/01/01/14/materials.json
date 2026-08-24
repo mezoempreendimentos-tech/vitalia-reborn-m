@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Erva aromática de altitude, secada à sombra para conservar o óleo.",
         "en": "Erva aromática de altitude, secada à sombra para conservar o óleo."
+      },
+      "short description": {
+        "pt": "uma sálvia de sino jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma sálvia de sino sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "A010101140002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Pétala pálida usada em infusões que acalmam febre e pânico.",
         "en": "Pétala pálida usada em infusões que acalmam febre e pânico."
+      },
+      "short description": {
+        "pt": "uma pétala de alva em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pétala de alva usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101140003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Água preparada pelos monges para unguentos e cataplasmas.",
         "en": "Água preparada pelos monges para unguentos e cataplasmas."
+      },
+      "short description": {
+        "pt": "uma água benta de alva em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma água benta de alva usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

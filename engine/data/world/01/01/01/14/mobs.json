@@ -34,6 +34,14 @@
       "short": {
         "pt": "monja do herbário",
         "en": "monja do herbário"
+      },
+      "short description": {
+        "pt": "uma monja do herbário jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma monja do herbário sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "M010101140002": {
@@ -65,6 +73,14 @@
       "short": {
         "pt": "penitente de capuz",
         "en": "penitente de capuz"
+      },
+      "short description": {
+        "pt": "um penitente de capuz jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um penitente de capuz sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

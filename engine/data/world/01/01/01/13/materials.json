@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Minério ferruginoso de cor intensa, próprio para liga de ferramenta.",
         "en": "Minério ferruginoso de cor intensa, próprio para liga de ferramenta."
+      },
+      "short description": {
+        "pt": "um fragmento de ferro rubro pesa no chao aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um ferro rubro de superficie irregular, mantendo as marcas do fogo e do martelo que o forjaram. Ha um peso aqui que nao e apenas fisico: o metal guarda a memoria do trabalho que o arrancou da terra.",
+        "en": ""
       }
     },
     "A010101130002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Pó mineral separado do minério limpo e usado em têmpera.",
         "en": "Pó mineral separado do minério limpo e usado em têmpera."
+      },
+      "short description": {
+        "pt": "um pó de hematita em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pó de hematita usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101130003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Água mineral filtrada pelo separador da mina.",
         "en": "Água mineral filtrada pelo separador da mina."
+      },
+      "short description": {
+        "pt": "uma água de calha em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma água de calha usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

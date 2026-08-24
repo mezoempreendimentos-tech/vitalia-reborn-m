@@ -34,6 +34,14 @@
       "long": {
         "en": "A short blade with a wooden handle worn smooth by every hand that has held it. Sharp enough to peel a tangerine in one long strip, or to do the kind of work that nobody wants to talk about later. It does not judge what you cut. It only cuts.",
         "pt": "Uma lâmina curta com cabo de madeira gasto até ficar liso por todas as mãos que a seguraram. Afiada o bastante pra descascar uma tangerina numa tira só, ou pra fazer o tipo de trabalho que ninguém quer comentar depois. Não julga o que você corta. Só corta."
+      },
+      "short description": {
+        "pt": "uma faca de cozinha foi largada por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma faca de cozinha cuja utilidade salta aos olhos de qualquer um. Marcas de uso frequentes se veem na madeira gasta ou no cabo polido. Ferramentas como esta contam historias pelo que ja fizeram.",
+        "en": ""
       }
     },
     "O010101010002": {
@@ -65,6 +73,14 @@
       "long": {
         "en": "A heavy head on a hickory handle, dark with use. It has struck a thousand blows, and it remembers the shape of every one. You do not swing it. You ask it a question, and it answers.",
         "pt": "Uma cabeça pesada num cabo de nogueira, escurecida de uso. Já deu mil golpes, e lembra do formato de cada um. Você não balança ele. Você faz uma pergunta, e ele responde."
+      },
+      "short description": {
+        "pt": "um martelo de ferreiro foi largado por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um martelo de ferreiro cuja utilidade salta aos olhos de qualquer um. Marcas de uso frequentes se veem na madeira gasta ou no cabo polido. Ferramentas como esta contam historias pelo que ja fizeram.",
+        "en": ""
       }
     },
     "O010101010003": {
@@ -96,6 +112,14 @@
       "long": {
         "en": "Cast iron, seasoned black, with a handle that has been gripped so many times the wood has taken the shape of a hand. It holds heat the way a promise holds a debt. Whatever you cook in it, it will remember the next time you pick it up.",
         "pt": "Ferro fundido, curada de preto, com um cabo que foi segurado tantas vezes que a madeira tomou a forma de uma mão. Segura o calor do jeito que uma promessa segura uma dívida. O que quer que você cozinhe nela, ela vai lembrar da próxima vez que você a pegar."
+      },
+      "short description": {
+        "pt": "uma frigideira foi largada por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma frigideira cuja utilidade salta aos olhos de qualquer um. Marcas de uso frequentes se veem na madeira gasta ou no cabo polido. Ferramentas como esta contam historias pelo que ja fizeram.",
+        "en": ""
       }
     },
     "O010101010004": {
@@ -129,6 +153,14 @@
       "long": {
         "en": "Still warm when it should not be. The crust flakes if you look at it too long, and the smell is the smell of a kitchen that has decided to keep going. You eat it before you remember you were hungry.",
         "pt": "Ainda quente quando não deveria estar. A massa esfarela se você olhar tempo demais, e o cheiro é o de uma cozinha que decidiu continuar. Você come antes de lembrar que estava com fome."
+      },
+      "short description": {
+        "pt": "ha uma torta de frutas aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma torta de frutas de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "O010101010005": {
@@ -161,6 +193,14 @@
       "long": {
         "en": "Heavy for its size, the way a small truth is heavy. The peel comes off in three strips if you know the trick. Underneath, the fruit is so bright it looks like it has not been told yet what the world is.",
         "pt": "Pesada pro tamanho, do jeito que uma verdade pequena é pesada. A casca sai em três tiras se você souber o truque. Por baixo, a fruta é tão cor de sol que parece que ainda não foi contada sobre o que é o mundo."
+      },
+      "short description": {
+        "pt": "ha uma tangerina aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tangerina de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "O010101010006": {
@@ -193,6 +233,14 @@
       "long": {
         "en": "The handwriting is small, deliberate, and the ink is the color of dried blood — though it is not dried blood. The recipe is short. Most of the scroll is taken up by a drawing of a tangerine with a face on it, smiling.",
         "pt": "A letra é pequena, deliberada, e a tinta é da cor de sangue seco — embora não seja sangue seco. A receita é curta. A maior parte do pergaminho é ocupada por um desenho de uma tangerina com um rosto, sorrindo."
+      },
+      "short description": {
+        "pt": "um pergaminho: torta de frutas espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pergaminho: torta de frutas com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     },
     "O010101010007": {
@@ -225,6 +273,14 @@
       "long": {
         "en": "The ink is not ink. It is the color of a dawn that took longer to arrive than the one you woke up to, and it moves if you watch it from the corner of your eye. The recipe is written in a hand that knew it had time. At the bottom, a small annotation in a different hand, shakier: 'This one remembers who eats it.'",
         "pt": "A tinta não é tinta. É da cor de uma aurora que demorou mais pra chegar do que aquela em que você acordou, e se mexe se você observa de canto. A receita é escrita numa letra que sabia que tinha tempo. No fim, uma anotação pequena em outra letra, mais trêmula: 'Esta lembra quem a come.'"
+      },
+      "short description": {
+        "pt": "um pergaminho: torta élfica de frutas espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pergaminho: torta élfica de frutas com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     },
     "O010101010008": {
@@ -254,6 +310,14 @@
       "long": {
         "en": "A slip of paper no larger than a child's palm, folded twice, the creases sharp as if made this morning. The paper is the color of weak tea and the ink is the color of stronger tea, and the handwriting is three hands, as you can tell by the slant: one careful, one hurried, one carefuler again. The first line reads, \"If you are reading this, the doors have been used.\" The second line is in a hand you do not recognize and says only, \"Do not drink from the third one.\" The third line has been folded under and cannot be read without damaging the page.",
         "pt": "Um pedaço de papel não maior que a palma da mão de uma criança, dobrado duas vezes, as dobras afiadas como se feitas esta manhã. O papel é da cor de chá fraco e a tinta é da cor de chá mais forte, e a letra é de três mãos, como dá pra ver pela inclinação: uma cuidadosa, uma apressada, uma cuidadosa de novo. A primeira linha diz: \"Se você está lendo isto, as portas já foram usadas.\" A segunda linha é numa letra que você não reconhece e diz apenas: \"Não beba da terceira.\" A terceira linha foi dobrada pra baixo e não dá pra ser lida sem estragar a página."
+      },
+      "short description": {
+        "pt": "um bilhete dobrado jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um bilhete dobrado sem funcao pratica obvia, mas com algum valor sentimental. Ha sempre alguem que vai pegar isto mesmo sem saber porque.",
+        "en": ""
       }
     },
     "O010101010009": {
@@ -283,6 +347,14 @@
       "long": {
         "en": "A book the size of a prayer book, bound in something that was once leather and is now only the idea of leather. The cover is grey with dust, and the dust is grey with the room, and if you brush the dust away you can see a single word stamped into the spine in a language you almost read. The pages are uneven at the edge, as if the book has been opened and closed at the same page many times, and the page it has been opened to is empty except for a single line of handwriting at the top, in the same careful hand as the first hand on the note downstairs, and the line reads: \"Do not begin on a day that ends in a question.\" The last page has been folded down so many times the corner is soft as cloth.",
         "pt": "Um livro do tamanho de um livro de oração, encadernado em algo que um dia foi couro e agora é só a ideia de couro. A capa é cinza de poeira, e a poeira é cinza do cômodo, e se você tira a poeira vê uma única palavra gravada na lombada numa língua que você quase lê. As páginas são desiguais na borda, como se o livro tivesse sido aberto e fechado na mesma página muitas vezes, e a página em que ele está aberto é vazia exceto por uma única linha de letra no topo, na mesma mão cuidadosa da primeira mão do bilhete lá embaixo, e a linha diz: \"Não comece num dia que termine em pergunta.\" A última página foi dobrada tantas vezes que a ponta está macia como pano."
+      },
+      "short description": {
+        "pt": "um grimório empoeirado jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um grimório empoeirado sem funcao pratica obvia, mas com algum valor sentimental. Ha sempre alguem que vai pegar isto mesmo sem saber porque.",
+        "en": ""
       }
     },
     "O010101010010": {
@@ -315,6 +387,14 @@
       "long": {
         "en": "A small loaf baked from fruit gathered in the Limbo orchard.",
         "pt": "Um pão pequeno assado com frutas colhidas no pomar do Limbo."
+      },
+      "short description": {
+        "pt": "ha um pão de frutas aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pão de frutas de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "O010101010011": {
@@ -356,7 +436,15 @@
       "tags": [
         "sarn.zone.01",
         "test-skin"
-      ]
+      ],
+      "short description": {
+        "pt": "uma faca de esfolar foi largada por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma faca de esfolar cuja utilidade salta aos olhos de qualquer um. Marcas de uso frequentes se veem na madeira gasta ou no cabo polido. Ferramentas como esta contam historias pelo que ja fizeram.",
+        "en": ""
+      }
     }
   }
 }

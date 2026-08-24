@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de cevada",
         "en": "fonte de cevada"
+      },
+      "short description": {
+        "pt": "um fonte de cevada de várzea jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de cevada de várzea sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101060002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de junco",
         "en": "depósito de junco"
+      },
+      "short description": {
+        "pt": "um depósito de junco de margem jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de junco de margem sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101060003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — várzea de salgueiros jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — várzea de salgueiros sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }

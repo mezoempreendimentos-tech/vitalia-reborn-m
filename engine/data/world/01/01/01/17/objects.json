@@ -29,6 +29,14 @@
       "short": {
         "pt": "corda de teral",
         "en": "corda de teral"
+      },
+      "short description": {
+        "pt": "uma corda de teral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma corda de teral de uso geral, nem especializado nem decorativo. O tipo de item que se torna util no momento exato em que voce descobre a necessidade.",
+        "en": ""
       }
     },
     "O010101170002": {
@@ -55,6 +63,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — garganta de teral espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — garganta de teral com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

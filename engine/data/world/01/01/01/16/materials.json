@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Resina escura, boa para selar cabo, couro e madeira.",
         "en": "Resina escura, boa para selar cabo, couro e madeira."
+      },
+      "short description": {
+        "pt": "uma resina de viga em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma resina de viga usado(a em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     },
     "A010101160002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Casca fibrosa usada em proteção leve e defumação.",
         "en": "Casca fibrosa usada em proteção leve e defumação."
+      },
+      "short description": {
+        "pt": "uma peca de casca de viga esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma casca de viga cortado(a de uma arvore que um dia foi maior. Os anis de crescimento ainda dao a idade, e a madeira guarda o cheiro da floresta de origem.",
+        "en": ""
       }
     },
     "A010101160003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Óleo usado no abrigo para diluir resina sem enfraquecê-la.",
         "en": "Óleo usado no abrigo para diluir resina sem enfraquecê-la."
+      },
+      "short description": {
+        "pt": "um óleo de noz em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um óleo de noz usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

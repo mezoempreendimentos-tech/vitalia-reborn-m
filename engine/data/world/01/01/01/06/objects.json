@@ -30,6 +30,14 @@
       "short": {
         "pt": "bolo de cevada",
         "en": "bolo de cevada"
+      },
+      "short description": {
+        "pt": "ha um bolo de cevada aqui, descansando.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um bolo de cevada de procedencia incerta, mas de aspecto saudavel. O cheiro nao e forte, mas existe. Quem souber cozinhar pode fazer algo com isto.",
+        "en": ""
       }
     },
     "O010101060002": {
@@ -56,6 +64,14 @@
       "short": {
         "pt": "caderno de ofício",
         "en": "caderno de ofício"
+      },
+      "short description": {
+        "pt": "um caderno de ofício — várzea de salgueiros espera ser lido( por alguem.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um caderno de ofício — várzea de salgueiros com tinta ainda legivel por algum tempo, descrevendo o processo de fazer algo que vale a pena. Quem copia uma receita destas esta copiando um pedaco de sabedoria pratica.",
+        "en": ""
       }
     }
   }

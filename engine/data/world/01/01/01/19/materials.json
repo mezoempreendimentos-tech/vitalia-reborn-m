@@ -36,6 +36,14 @@
       "flavor": {
         "pt": "Pérola de mar frio com brilho de nuvem antes de tempestade.",
         "en": "Pérola de mar frio com brilho de nuvem antes de tempestade."
+      },
+      "short description": {
+        "pt": "uma pérola cinzenta brilha discretamente aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma pérola cinzenta lapidado(a ou nao, com estrutura cristalina que desfaz a luz em outras cores. Nao e rara por ser bonito, e rara por ser dificil de encontrar assim.",
+        "en": ""
       }
     },
     "A010101190002": {
@@ -69,6 +77,14 @@
       "flavor": {
         "pt": "Madeira salgada e resistente, recuperada sem arrancar placa de sepultura.",
         "en": "Madeira salgada e resistente, recuperada sem arrancar placa de sepultura."
+      },
+      "short description": {
+        "pt": "uma peca de madeira de naufrágio esta encostada na parede.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma madeira de naufrágio cortado(a de uma arvore que um dia foi maior. Os anis de crescimento ainda dao a idade, e a madeira guarda o cheiro da floresta de origem.",
+        "en": ""
       }
     },
     "A010101190003": {
@@ -100,6 +116,14 @@
       "flavor": {
         "pt": "Pó fino usado na bancada para polir sem riscar a pérola.",
         "en": "Pó fino usado na bancada para polir sem riscar a pérola."
+      },
+      "short description": {
+        "pt": "um pó de concha em po repousa aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um pó de concha usado( em praticas que nao acontecem a vista de todos. O valor dele esta nao nele, mas no que alguem capaz pode extrair.",
+        "en": ""
       }
     }
   }

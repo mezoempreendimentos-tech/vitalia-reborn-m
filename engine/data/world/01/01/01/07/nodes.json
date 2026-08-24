@@ -44,6 +44,14 @@
       "short": {
         "pt": "fonte de madeira",
         "en": "fonte de madeira"
+      },
+      "short description": {
+        "pt": "um fonte de madeira de tior jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de madeira de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101070002": {
@@ -85,6 +93,14 @@
       "short": {
         "pt": "depósito de seiva",
         "en": "depósito de seiva"
+      },
+      "short description": {
+        "pt": "um depósito de seiva de tior jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um depósito de seiva de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     },
     "N010101070003": {
@@ -124,6 +140,14 @@
       "short": {
         "pt": "estação de ofício",
         "en": "estação de ofício"
+      },
+      "short description": {
+        "pt": "um estação de ofício — bosque de tior jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um estação de ofício — bosque de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
       }
     }
   }
