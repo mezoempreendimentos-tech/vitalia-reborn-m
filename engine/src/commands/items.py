@@ -282,11 +282,71 @@ def register(registry: Any, host: "EngineHost | None") -> None:
 
     async def cmd_drop(session: Any, args: list[str]) -> None:
         if not args:
-            await session.write_line("Uso: largar <item> — use 2.item quando houver nomes repetidos.")
+            await session.write_line("Uso: largar <item> | largar tudo — use 2.item quando houver nomes repetidos.")
+            return
+        # `largar tudo` (ou `drop all`): transfere TUDO do inventário pro chão.
+        # Binding input 2026-08-23 — espelha o `pegar tudo`.
+        if " ".join(args).strip().lower() in ("tudo", "all"):
+            from yggdrasil.inventory import Inventory as _Inv
+            inv_items = _Inv.get_items(session._tag_store, session.entity_id, None)
+            if not inv_items:
+                await session.write_line("Seu inventário está vazio — nada para largar.")
+                return
+            target = ensure_ground(session)
+            dropped = 0
+            skipped = 0
+            for it in list(inv_items):
+                bp_obj = session._object_loader.get(it["vnum"]) if session._object_loader else None
+                bp_mat = session._material_loader.get(it["vnum"]) if session._material_loader else None
+                bp = bp_obj or bp_mat
+                is_stackable = bool(it.get("is_stackable", True))
+                ok, _ = _Inv.can_fit(session._tag_store, target, it["vnum"], 1,
+                                      is_stackable=is_stackable, object_loader=session._object_loader)
+                if not ok:
+                    skipped += 1
+                    continue
+                removed = _Inv.remove_entry(session._tag_store, session.entity_id, dict(it), qty=1)
+                if removed != 1 or not _Inv.add_item(session._tag_store, target, it["vnum"], 1,
+                                                      is_stackable=is_stackable, object_loader=session._object_loader):
+                    if removed:
+                        _Inv.add_item(session._tag_store, session.entity_id, it["vnum"], removed,
+                                       is_stackable=is_stackable, object_loader=session._object_loader)
+                    skipped += 1
+                    continue
+                dropped += 1
+            tail = f" ({skipped} ignorado(s))" if skipped else ""
+            await session.write_line(f"Você larga {dropped} item(ns) no chão{tail}.")
             return
         from commands.look import _find_inventory_item
         found = _find_inventory_item(session, " ".join(args))
         if found is None:
+            # Mensagem mais útil (binding input 2026-08-23): se o item existe
+            # no chão, sugere `pegar X`. Senão, fala que não tem.
+            ground_id = f"GROUND::{session.current_room}"
+            ground = Inventory._inv(session._tag_store, ground_id) or {}
+            needle = " ".join(args).lower()
+            for git in ground.get("items", []):
+                bp = session._object_loader.get(git["vnum"]) if session._object_loader else None
+                if bp is None and session._material_loader:
+                    bp = session._material_loader.get(git["vnum"])
+                if bp is None:
+                    continue
+                name_dict = bp.get("name", {})
+                if isinstance(name_dict, dict):
+                    name_pt = name_dict.get("pt", "").lower()
+                    name_en = name_dict.get("en", "").lower()
+                else:
+                    name_pt = str(name_dict).lower()
+                    name_en = ""
+                aliases = [a.lower() for a in bp.get("aliases", [])]
+                if (needle == name_pt or needle == name_en
+                        or any(needle in a for a in aliases)
+                        or (name_pt and needle in name_pt)
+                        or (name_en and needle in name_en)):
+                    await session.write_line(
+                        f"Você não tem {needle} — está no chão. Use `pegar {needle}` pra recolher."
+                    )
+                    return
             await session.write_line("Você não possui esse item.")
             return
         target = ensure_ground(session)

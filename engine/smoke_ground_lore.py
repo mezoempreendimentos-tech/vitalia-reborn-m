@@ -29,8 +29,11 @@ EXPECTED_VERBS_BY_CATEGORY = {
         "m": ["está encostado na parede"],
     },
     "armor": {
-        "f": ["jaz dobrada no chão"],
-        "m": ["jaz dobrado no chão"],
+        # Binding input 2026-08-23: armaduras dobráveis (gibão, capuz)
+        # continuam "jaz dobrado". Escudo é sub-kind=shield — não se dobra.
+        # O look.py checa `kind` ANTES da categoria.
+        "f": ["jaz dobrada no chão", "pendurada num gancho aqui"],
+        "m": ["jaz dobrado no chão", "pendurado num gancho aqui"],
     },
     "trinket": {
         "f": ["brilha discretamente aqui"],

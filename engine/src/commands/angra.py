@@ -21,6 +21,52 @@ def _get_angra(host):
     return host.get("angra") if host is not None else None
 
 
+def _pluralize_pt(word: str) -> str:
+    """Plural PT heurístico. Cobre ~80% dos nomes de item (1-3 tokens).
+
+    Regras (binding input 2026-08-23 — fallback quando `name_plural` e
+    `short_plural` não existem):
+    - termina em "a" / "á" / "ã" → troca por "as" (faca → facas)
+    - termina em "o" / "ó" / "õ" → troca por "os" (escudo → escudos)
+    - termina em "e" / "é" / "ê" → troca por "es" (capuz → capuzes? não — vê)
+    - termina em "l" → troca por "is" (anel → anéis, papel → papéis)
+    - termina em "r" / "s" / "z" → troca por "es" (pão → pães? não — vê)
+    - termina em "m" → troca por "ns" (homem → homens)
+    - senão → sufixo "s" (couro → couros, item → itens, espada → espadas)
+
+    Pluralização PT é cheia de exceções. Esta heurística cobre o
+    vocabulário usado em items de Limbo/Valedouro, não pretende ser
+    completa. Para palavras fora do padrão, o autor do blueprint deve
+    preencher `name_plural` ou `short_plural`.
+    """
+    if not word:
+        return word
+    # Pluraliza só a PRIMEIRA palavra (substantivo principal).
+    # "faca de cozinha" → "facas de cozinha" (só "faca" pluraliza).
+    parts = word.split(" ", 1)
+    head = parts[0]
+    tail = (" " + parts[1]) if len(parts) > 1 else ""
+    lower = head.lower()
+    if lower.endswith(("a", "á", "ã")):
+        new_head = head[:-1] + "as"
+    elif lower.endswith(("o", "ó", "õ")):
+        new_head = head[:-1] + "os"
+    elif lower.endswith(("e", "é", "ê")):
+        # "capuz" → "capuzes", "noite" → "noites" — sufixo es
+        new_head = head + "s"
+    elif lower.endswith("l"):
+        # "papel" → "papeis", "anzol" → "anzóis" — simplificado pra "is"
+        new_head = head[:-1] + "is"
+    elif lower.endswith(("r", "s", "z")):
+        new_head = head + "es"
+    elif lower.endswith("m"):
+        # "homem" → "homens"
+        new_head = head[:-1] + "ns"
+    else:
+        new_head = head + "s"
+    return new_head + tail
+
+
 # Materials de station (infinite_materials) são renderizados com qty alta
 # suficiente pra nunca falhar a checagem de "tem o suficiente?".
 INFINITE_MATERIAL_QTY = 999
@@ -467,7 +513,7 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         mob_vnum = bp.get("vnum", "")
         if is_mob_alive(session._tag_store, mob_vnum):
             return await session.write_line(session.t("skin.must_kill_first"))
-        result = eng.skin(session.entity_id, mob_vnum, current_tick=0)
+        result = eng.skin(session.entity_id, mob_vnum, current_tick=time.time())
         if not result.get("ok"):
             return await session.write_line(_i18n_reason_message(session, "skin", result))
         await eng.emit_result(
@@ -554,7 +600,10 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                 if bp is None and session._material_loader:
                     bp = session._material_loader.get(vnum)
                 if bp is not None:
-                    # Nome: dinâmico (crafted) ou blueprint
+                    # Nome: dinâmico (crafted) ou blueprint.
+                    # Binding input 2026-08-23: o inventário usa `short` (1-3 palavras,
+                    # sem artigo) em vez de `name` (que vem com "um/uma" e é verbose
+                    # pra listagem). Fallback: `name` (legado).
                     crafted_id = it.get("crafted_id")
                     name = None
                     if crafted_id:
@@ -564,9 +613,22 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                         if crafted and crafted.get("name"):
                             name = crafted["name"]
                     if name is None:
-                        name = session.pick(bp.get("name", {}), session.lang)
-                    plural = session.pick(bp.get("name_plural", {}), session.lang)
-                    nm = plural if qty > 1 else name
+                        # Prioriza `short` (sem artigo). Se não tiver, cai pro `name` legado.
+                        short_dict = bp.get("short")
+                        if short_dict and session.pick(short_dict, session.lang):
+                            name = session.pick(short_dict, session.lang)
+                        else:
+                            name = session.pick(bp.get("name", {}), session.lang)
+                    # Plural: tenta `name_plural` legado, depois `short_plural`, depois
+                    # heurística simples PT (sufixo s).
+                    plural = session.pick(bp.get("name_plural", {}), session.lang) or ""
+                    if not plural and qty > 1:
+                        short_plural_dict = bp.get("short_plural")
+                        if short_plural_dict and session.pick(short_plural_dict, session.lang):
+                            plural = session.pick(short_plural_dict, session.lang)
+                    if not plural and qty > 1:
+                        plural = _pluralize_pt(name)
+                    nm = plural if (qty > 1 and plural) else name
                     if it.get("_is_container"):
                         await session.write_line(session.t("inv.container_line", name=nm, slots=bp.get("slot_count", 0)))
                     else:

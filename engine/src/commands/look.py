@@ -280,22 +280,31 @@ def _format_ground_lore(session, item: dict, blueprint: dict | None, vnum: str) 
     # Singular com verbo procedural (escolhe verbo pela categoria + gênero)
     if blueprint is not None:
         cat = str(blueprint.get("category", "")).lower()
+        kind = str(blueprint.get("kind", "")).lower()
         # verb_map[f|m]: cada categoria tem o verbo concordando com o gênero.
         # Verbos adverbiais (brilha discretamente, ilumina o chão) são iguais
         # pros dois gêneros.
-        verb_map = {
-            "food":      {"f": "descansa por aqui",          "m": "descansa por aqui"},
-            "tool":      {"f": "foi largada por aqui",       "m": "foi largado por aqui"},
-            "weapon":    {"f": "está encostada na parede",   "m": "está encostado na parede"},
-            "armor":     {"f": "jaz dobrada no chão",        "m": "jaz dobrado no chão"},
-            "trinket":   {"f": "brilha discretamente aqui",  "m": "brilha discretamente aqui"},
-            "light":     {"f": "ilumina o chão ao redor",    "m": "ilumina o chão ao redor"},
-            "recipe":    {"f": "espera ser lida por alguém", "m": "espera ser lido por alguém"},
-            "provision": {"f": "descansa por aqui",          "m": "descansa por aqui"},
-            "flavor":    {"f": "jaz por aqui",               "m": "jaz por aqui"},
-            "utility":   {"f": "jaz por aqui",               "m": "jaz por aqui"},
-        }
-        verb = verb_map.get(cat, {}).get(gender, "jaz por aqui")
+        # Sub-kind overrides (binding input 2026-08-23): shield NUNCA é "jaz
+        # dobrado" (escudo não se dobra — fica pendurado num gancho).
+        # Verbos mais específicos primeiro.
+        if kind == "shield":
+            verb = "pendurada num gancho aqui" if gender == "f" else "pendurado num gancho aqui"
+        elif kind == "cloak":
+            verb = "cai dobrada sobre uma pedra" if gender == "f" else "cai dobrado sobre uma pedra"
+        else:
+            verb_map = {
+                "food":      {"f": "descansa por aqui",          "m": "descansa por aqui"},
+                "tool":      {"f": "foi largada por aqui",       "m": "foi largado por aqui"},
+                "weapon":    {"f": "está encostada na parede",   "m": "está encostado na parede"},
+                "armor":     {"f": "jaz dobrada no chão",        "m": "jaz dobrado no chão"},
+                "trinket":   {"f": "brilha discretamente aqui",  "m": "brilha discretamente aqui"},
+                "light":     {"f": "ilumina o chão ao redor",    "m": "ilumina o chão ao redor"},
+                "recipe":    {"f": "espera ser lida por alguém", "m": "espera ser lido por alguém"},
+                "provision": {"f": "descansa por aqui",          "m": "descansa por aqui"},
+                "flavor":    {"f": "jaz por aqui",               "m": "jaz por aqui"},
+                "utility":   {"f": "jaz por aqui",               "m": "jaz por aqui"},
+            }
+            verb = verb_map.get(cat, {}).get(gender, "jaz por aqui")
     else:
         verb = "jaz por aqui"
     return session.t(f"look.ground.lore.{gender}.sg", name=name, verb=verb)
@@ -340,10 +349,15 @@ async def _look_room(session):
         await session.write_line(f"{session.t('exits.label')} {', '.join(exit_names)}")
     else:
         await session.write_line(session.t("exits.none"))
-    # 4. Nodes
+    # 4. Nodes — short (1-3 palavras, sem artigo) em vez de name (binding
+    # input 2026-08-23 — mesmo padrão de mobs/itens).
     if session._node_loader is not None:
         for n in session._node_loader.get_in_room(session.current_room):
-            nname = session.pick(n.get("name", {}), session.lang)
+            short_dict = n.get("short")
+            if short_dict and session.pick(short_dict, session.lang):
+                nname = session.pick(short_dict, session.lang)
+            else:
+                nname = session.pick(n.get("name", {}), session.lang)
             await session.write_line(session.t("look.node_line", name=nname))
     # 5. Itens no chão — linha narrativa procedural por item (não lista)
     ground_id = f"GROUND::{session.current_room}"

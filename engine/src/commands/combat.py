@@ -23,7 +23,10 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
         # Acha o mob na sala
         bp = find_mob_in_room(session, session.current_room, query)
         if bp is None:
-            await session.write_line(session.t("attack.nothing_here"))
+            # BUG FIX 2026-08-23: o template tem {target} e _format cai pro
+            # template intacto se o kwarg não for passado. Antes aparecia
+            # literal "Não há '{target}' aqui." — agora usa o query do user.
+            await session.write_line(session.t("attack.nothing_here", target=query))
             return
         target_id = bp.get("entity_id", "")
         if not is_mob_alive(session._tag_store, target_id):
