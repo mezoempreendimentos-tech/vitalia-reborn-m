@@ -180,10 +180,19 @@ class Izanami:
         # mantêm a restauração pela ressurreição; mobs transferem o saque
         # declarativo do spawn para o cadáver da sala em que morreram.
         possessions = self._extract_body_possessions(entity_id)
+        # Skin disponível no corpse: derivado do mob blueprint (binding 2026-08-24).
+        # Cada mob pode ter N yields de couro/carne/etc. — 0 = não esfolável.
+        skin_remaining = 0
+        if mob_comp is not None and self._mob_loader is not None:
+            mob_vnum = str(mob_comp.get("vnum", ""))
+            blueprint = self._mob_loader.get(mob_vnum) or {}
+            for action in (blueprint.get("gather_on_corpse") or {}).get("actions", []):
+                if action.get("command") == "skin":
+                    skin_remaining = max(skin_remaining, int(action.get("skin_count", 1)))
         corpse_id = create_corpse(
             self._tag_store, of=entity_id, killed_by=killer_id, room=corpse_room,
             tick=tick, decay_in=self.corpse_decay_ticks, fertility=self._get_fertility_modifier(tick),
-            possessions=possessions, death_room=death_room,
+            possessions=possessions, death_room=death_room, skin_remaining=skin_remaining,
         )
         await self._emit("soul_extracted", entity_id, tick, {"entity": entity_id, "killer": killer_id})
         await self._emit("corpse_created", corpse_id, tick, {"corpse": corpse_id, "of": entity_id, "killer": killer_id, "room": corpse_room, "death_room": death_room})

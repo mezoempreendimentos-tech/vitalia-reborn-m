@@ -44,6 +44,7 @@ def create_corpse(
     fertility: float = 1.0,
     possessions: str = "",
     death_room: str = "",
+    skin_remaining: int = 0,
 ) -> str:
     """Cria um cadáver e retorna o entity_id. Decai em `decay_in` ticks.
 
@@ -57,6 +58,9 @@ def create_corpse(
             1.0 = baseline, 1.5 = lua de Vael em new (corpos alimentam a terra).
             Armazenado no componente Corpse como `fertility` tag pra
             consumers futuros (soil recovery, etc).
+        skin_remaining: número de skins disponíveis neste corpse (binding
+            2026-08-24 — antes infinito). Decrementado a cada skin
+            bem-sucedida. 0 = "esfolado", skin retorna "empty".
     """
     corpse_id = _next_corpse_id(room)
     component.attach(
@@ -74,6 +78,7 @@ def create_corpse(
                 "fertility": fertility,
                 "possessions": possessions,
                 "death_room": death_room or room,
+                "skin_remaining": int(skin_remaining),
             },
         ),
     )

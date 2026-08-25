@@ -969,8 +969,10 @@ class WorldExpansionTests(unittest.TestCase):
         skills.tags["skin"] = 1
         component.attach(tags, player, skills)
         inv_mod.Inventory.init(tags, player)
+        # A faca de esfolar (O010101010011) tem tool: "skin" — é o que o
+        # espectro exige (M010101010001.gather_on_corpse.actions.skin.tool_required).
         self.assertTrue(inv_mod.Inventory.add_item(
-            tags, player, "O010101010001", is_stackable=False, object_loader=object_loader,
+            tags, player, "O010101010011", is_stackable=False, object_loader=object_loader,
         ))
 
         result = try_skin(
@@ -982,6 +984,72 @@ class WorldExpansionTests(unittest.TestCase):
 
         self.assertTrue(result["ok"])
         self.assertEqual([{"vnum": "A010101010007", "qty": 1}], result["yields"])
+
+    def test_skin_esgota_corpse_apos_skin_count(self) -> None:
+        """Binding 2026-08-24: corpse com skin_count=N aceita N skins,
+        depois retorna 'empty' (cadaver esfolado)."""
+        from engines.angra.gather import try_skin
+        from engines.izanami.corpse import create_corpse, corpse_metadata
+        from yggdrasil import component as component_mod
+        from yggdrasil.character import init_character
+        from yggdrasil.skills import init_skills
+
+        tags, player = TagStore(), "PTEST_SKIN_EXHAUST"
+        data_root = ENGINE_ROOT / "data"
+        object_loader = ObjectLoader(data_root)
+        init_character(tags, player)
+        init_skills(tags, player)
+        skills = component.get(tags, player, "Skills")
+        skills.tags["skin"] = 1
+        component.attach(tags, player, skills)
+        inv_mod.Inventory.init(tags, player)
+        # faca de esfolar (tool: skin)
+        inv_mod.Inventory.add_item(
+            tags, player, "O010101010011", is_stackable=False, object_loader=object_loader,
+        )
+        # Cria corpse com skin_remaining=2 (espectro blueprint: skin_count=2)
+        room = "R010101010003"
+        from yggdrasil.component import Component
+        cid = create_corpse(
+            tags, of="M010101000001", killed_by=player, room=room, tick=0,
+            skin_remaining=2,
+        )
+        corpse = corpse_metadata(tags, cid)
+        self.assertEqual(2, corpse.get("skin_remaining"))
+
+        # Skin #1: ok, decrementa pra 1
+        r1 = try_skin(
+            tags, player, "M010101010001",
+            corpse_id=cid,
+            mob_loader=MobLoader(data_root), material_loader=MaterialLoader(data_root),
+            object_loader=object_loader, skill_check_fn=lambda _l: ("success", 100),
+            xp_per_success=2, xp_per_critical=4, xp_per_narrow=1, current_tick=5,
+        )
+        self.assertTrue(r1["ok"], f"skin #1 falhou: {r1}")
+        self.assertEqual(1, r1["remaining"])
+        self.assertEqual(1, corpse_metadata(tags, cid).get("skin_remaining"))
+
+        # Skin #2: ok, decrementa pra 0
+        r2 = try_skin(
+            tags, player, "M010101010001",
+            corpse_id=cid,
+            mob_loader=MobLoader(data_root), material_loader=MaterialLoader(data_root),
+            object_loader=object_loader, skill_check_fn=lambda _l: ("success", 100),
+            xp_per_success=2, xp_per_critical=4, xp_per_narrow=1, current_tick=10,
+        )
+        self.assertTrue(r2["ok"], f"skin #2 falhou: {r2}")
+        self.assertEqual(0, r2["remaining"])
+
+        # Skin #3: empty (esfolado ate o ultimo retalho)
+        r3 = try_skin(
+            tags, player, "M010101010001",
+            corpse_id=cid,
+            mob_loader=MobLoader(data_root), material_loader=MaterialLoader(data_root),
+            object_loader=object_loader, skill_check_fn=lambda _l: ("success", 100),
+            xp_per_success=2, xp_per_critical=4, xp_per_narrow=1, current_tick=15,
+        )
+        self.assertFalse(r3["ok"])
+        self.assertEqual("empty", r3["reason"])
 
     def test_pegar_largar_e_examinar_cadaver_respeitam_sala_e_aliases(self) -> None:
         from engines.izanami.corpse import create_corpse, get_corpse_in_room
@@ -1593,13 +1661,14 @@ class WorldExpansionTests(unittest.TestCase):
         }
         self.assertIn("N010101010001", nodes_here)
         self.assertNotIn("N010101010003", nodes_here)
-        # 11 items no Limbo: 2 originais (faca + pergaminho) + 9 equipáveis
-        # cobrindo todos os 22 slots da nova taxonomia:
+        # 12 items no Limbo: 2 originais (faca cozinha + pergaminho) +
+        # 1 faca de esfolar (skin tool) + 9 equippáveis cobrindo os 22 slots:
         #   main_hand (espada), body (gibão), finger_l (anel),
         #   off_hand (escudo, tocha), head (capuz), ear_l (brinco),
         #   wrist_l (pulseira), light (lanterna ígnea)
         expected_objects = {
-            "O010101010001", "O010101010006",  # faca + pergaminho originais
+            "O010101010001", "O010101010006",  # faca cozinha + pergaminho
+            "O010101010011",                    # faca de esfolar (skin tool)
             "O010101020090",  # espada curta (main_hand)
             "O010101020091",  # gibão (body)
             "O010101020092",  # anel de cobre (finger_l)
@@ -1616,7 +1685,7 @@ class WorldExpansionTests(unittest.TestCase):
         manifest = ZoneManifest.load_all(data_root)
         seeded = _seed_ground_items(manifest, ObjectLoader(data_root), tags)
         inventory = inv_mod.Inventory._inv(tags, f"GROUND::{initial_room}") or {}
-        self.assertEqual(11, seeded)
+        self.assertEqual(12, seeded)
         self.assertEqual(expected_objects, {item["vnum"] for item in inventory["items"]})
         self.assertEqual(0, _seed_ground_items(manifest, ObjectLoader(data_root), tags))
 
@@ -1638,7 +1707,15 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("[]", skill_component.get("recipes_known"))
         self.assertFalse(_strip_legacy_devkit(tags, player))
 
-    def test_mob_unico_morto_reaparece_sem_criar_duplicata(self) -> None:
+    def test_mob_unico_morto_preserva_corpse_nao_respawna(self) -> None:
+        """Mob morto NÃO é tocado por `spawn_mobs_in_room` — preserva o corpse
+        do Izanami e deixa o respawn pra engine Izanami (`izanami.soul_respawn.*`).
+
+        Comportamento anterior (v0.4-): o helper destruía a entidade morta
+        e recriava. Isso COMIA o corpse/corpse_loot do Izanami e dava ao
+        player a impressão de que o mob tinha "respawnado" — mas o loot do
+        corpo evaporava.
+        """
         tags = TagStore()
         data_root = ENGINE_ROOT / "data"
         mob_loader = MobLoader(data_root, ZoneManifest.load_all(data_root))
@@ -1655,9 +1732,11 @@ class WorldExpansionTests(unittest.TestCase):
         attach(tags, vnum, mob)
 
         respawned = spawn_mobs_in_room(mob_loader, tags, room, tick=60)
-        self.assertEqual([vnum], respawned)
-        self.assertTrue(component.get(tags, vnum, "Mob").get("is_alive"))
-        self.assertEqual(1, len([entity for entity in tags.entities() if entity == vnum]))
+        # Mob morto: helper NÃO toca na entidade (preserva corpse).
+        # Respawn é controlado por Izanami, não por este helper.
+        self.assertEqual([], respawned)
+        self.assertFalse(component.get(tags, vnum, "Mob").get("is_alive"))
+        self.assertEqual(0, int(component.get(tags, vnum, "Health").get("hp", -1)))
 
 
 if __name__ == "__main__":

@@ -277,10 +277,18 @@ class Angra:
         entity_id: str,
         mob_vnum: str,
         current_tick: int = 0,
+        corpse_id: str = "",
     ) -> dict[str, Any]:
-        """Tenta esfolar um mob morto (chamado pelo player via corpse)."""
+        """Tenta esfolar um mob morto (chamado pelo player via corpse).
+
+        Args:
+            corpse_id: entity_id do corpse específico (binding 2026-08-24).
+                Sem ele, skin não tem contador e falha se o blueprint não
+                tiver skin_count explícito.
+        """
         return try_skin(
             self._tag_store, entity_id, mob_vnum,
+            corpse_id=corpse_id,
             mob_loader=self._mob_loader,
             material_loader=self._material_loader,
             object_loader=self._object_loader,

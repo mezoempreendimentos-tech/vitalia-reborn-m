@@ -214,6 +214,7 @@ def try_skin(
     entity_id: str,
     mob_vnum: str,
     *,
+    corpse_id: str = "",
     mob_loader,
     material_loader,
     object_loader,
@@ -223,7 +224,15 @@ def try_skin(
     xp_per_narrow: int,
     current_tick: int = 0,
 ) -> dict[str, Any]:
-    """Tenta esfolar um mob morto."""
+    """Tenta esfolar um mob morto.
+
+    Args:
+        corpse_id: entity_id do corpse específico sendo esfolado (binding
+            2026-08-24). Cada corpse tem `skin_remaining` no componente
+            Corpse. Quando 0, retorna "empty" (esfolado até o último
+            retalho). Sem corpse_id, não há contador — fallback de
+            compatibilidade.
+    """
     if mob_loader is None:
         return {"ok": False, "reason": "no_loader"}
 
@@ -233,6 +242,18 @@ def try_skin(
     gather = bp.get("gather_on_corpse", {})
     if not gather.get("enabled"):
         return {"ok": False, "reason": "not_skinable"}
+
+    # Skin counter: lê do corpse, bloqueia se esgotado (binding 2026-08-24).
+    from yggdrasil import component as component_mod
+    corpse_skin_key = f"corpse_skin_{corpse_id}"
+    corpse_comp = None
+    if corpse_id:
+        corpse_comp = component_mod.get(tag_store, corpse_id, "Corpse")
+        if corpse_comp is None:
+            return {"ok": False, "reason": "no_corpse"}
+        remaining = int(corpse_comp.get("skin_remaining", 0))
+        if remaining <= 0:
+            return {"ok": False, "reason": "empty", "remaining": 0}
 
     # Acha a config de skin
     skin_cfg = None
@@ -314,6 +335,20 @@ def try_skin(
         xp = xp_per_success
     leveled = skills_mod.add_xp(tag_store, entity_id, skill_name, xp)
 
+    # Decrementa skin_remaining do corpse (binding 2026-08-24).
+    remaining_after = -1
+    if corpse_comp is not None and corpse_id:
+        new_remaining = max(0, int(corpse_comp.get("skin_remaining", 0)) - 1)
+        # atualiza o componente Corpse no tag store
+        from yggdrasil.component import Component
+        existing = corpse_comp
+        if existing is not None:
+            component_mod.attach(
+                tag_store, corpse_id,
+                Component(name="Corpse", tags={**existing.tags, "skin_remaining": new_remaining}),
+            )
+        remaining_after = new_remaining
+
     return {
         "ok": True,
         "reason": result,
@@ -321,6 +356,7 @@ def try_skin(
         "yields": yields_got,
         "xp_gained": xp,
         "leveled_up": leveled,
+        "remaining": remaining_after,
     }
 
 

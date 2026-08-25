@@ -7,14 +7,16 @@
 // que o Game.tsx traduz em mudança de `mode`.
 //
 // Modos:
-//   askName    — campo único de nome; envia auth_check
-//   askPassword— nome já validado, pede senha (existe no DB)
-//   create     — nome já validado, pede senha + herança + vocação (novo)
-//   submitting — esperando auth_result
-//   checking   — esperando auth_check
+//   askName         — campo único de nome; envia auth_check
+//   checking        — esperando auth_check
+//   askPassword     — nome já validado, pede senha (existe no DB → login)
+//   createPassword  — passo 1/3 do wizard de criação: senha
+//   createHeritage  — passo 2/3: herança (espécie)
+//   createVocation  — passo 3/3: vocação (classe) — submit auth_create
+//   submitting      — esperando auth_result
 // =============================================================================
 
-import { ArrowRight, Check, Dna, Shield, Sparkles, Swords, Lock, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Dna, Lock, Shield, Sparkles, Swords, UserRound } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const HERITAGES = [
@@ -49,7 +51,14 @@ export type AuthenticatedUser = {
   createdAt: string;
 };
 
-export type AuthMode = "askName" | "checking" | "askPassword" | "create" | "submitting";
+export type AuthMode =
+  | "askName"
+  | "checking"
+  | "askPassword"
+  | "createPassword"
+  | "createHeritage"
+  | "createVocation"
+  | "submitting";
 
 export type LoginState = {
   mode: AuthMode;
@@ -67,8 +76,10 @@ export type LoginActions = {
   setVocation: (v: VocationId) => void;
   onSubmitName: () => void;
   onSubmitLogin: () => void;
-  onSubmitCreate: () => void;
-  onBackFromCreate: () => void;
+  onCreateNext: () => void;      // passo 1→2→3 do wizard
+  onCreateSubmit: () => void;    // passo 3 → auth_create
+  onCreateBack: () => void;      // volta um passo do wizard
+  onBackToAskName: () => void;   // sai do wizard pra trocar nome
   onRetry: () => void;
 };
 
@@ -78,16 +89,39 @@ export type LoginProps = {
   actions: LoginActions;
 };
 
+function stepNumber(mode: AuthMode): 0 | 1 | 2 | 3 {
+  switch (mode) {
+    case "createPassword": return 1;
+    case "createHeritage": return 2;
+    case "createVocation": return 3;
+    default: return 0;
+  }
+}
+
+function modeLabel(mode: AuthMode): string {
+  switch (mode) {
+    case "askName": return "IDENTIFICAÇÃO";
+    case "checking": return "VERIFICANDO";
+    case "askPassword": return "ACESSO";
+    case "createPassword": return "SENHA";
+    case "createHeritage": return "ESPÉCIE";
+    case "createVocation": return "CLASSE";
+    case "submitting": return "AUTENTICANDO";
+  }
+}
+
 export function Login({ ready, state, actions }: LoginProps) {
   const { mode, name, password, heritage, vocation, error } = state;
   const nameRef = useRef<HTMLInputElement | null>(null);
   const passRef = useRef<HTMLInputElement | null>(null);
   const selectedHeritage = HERITAGES.find(h => h.id === heritage)!;
   const selectedVocation = VOCATIONS.find(v => v.id === vocation)!;
+  const inWizard = mode === "createPassword" || mode === "createHeritage" || mode === "createVocation";
+  const step = stepNumber(mode);
 
   useEffect(() => {
     if (mode === "askName") nameRef.current?.focus();
-    if (mode === "askPassword" || mode === "create") passRef.current?.focus();
+    if (mode === "askPassword" || mode === "createPassword") passRef.current?.focus();
   }, [mode]);
 
   return (
@@ -96,7 +130,7 @@ export function Login({ ready, state, actions }: LoginProps) {
         <header className="flex shrink-0 items-center justify-between border-b border-white/[.08] pb-4">
           <div><p className="brand-wordmark">AETHERNUS</p><p className="brand-subtitle">LIMIAR · PONTE</p></div>
           <p className="font-mono text-[10px] tracking-[.15em] text-cyan-200">
-            {!ready ? "ESTABILIZANDO" : mode === "checking" ? "VERIFICANDO" : mode === "submitting" ? "AUTENTICANDO" : mode === "create" ? "INVOCAÇÃO" : mode === "askPassword" ? "ACESSO" : "IDENTIFICAÇÃO"}
+            {!ready ? "ESTABILIZANDO" : modeLabel(mode)}
           </p>
         </header>
 
@@ -105,20 +139,38 @@ export function Login({ ready, state, actions }: LoginProps) {
             <p className="eyebrow">A PORTE É SUA</p>
             <h1 className="mt-5 font-serif text-5xl leading-[.98] text-stone-100">Diga seu <em className="text-[#cbdfa8]">nome</em>.</h1>
             <p className="mt-6 max-w-md leading-7 text-slate-400">
-              Você já tem personagem? A ponte pede só a senha. Ainda não? Ela invoca uma nova com a herança e a vocação que escolher aqui.
+              Você já tem personagem? A ponte pede só a senha. Ainda não? Ela invoca uma nova em três passos.
             </p>
             <dl className="mt-8 space-y-3 border-l border-white/[.1] pl-4 font-mono text-[10px] tracking-[.1em] text-slate-500">
-              <div><dt>VÍNCULO</dt><dd className="mt-1 text-slate-200">{name ? `${name.toUpperCase()} · ${mode === "create" ? "INVOCAÇÃO PENDENTE" : mode === "askPassword" ? "AUTENTICAÇÃO" : "AGUARDANDO"}` : "AGUARDANDO NOME"}</dd></div>
-              <div><dt>MODO</dt><dd className="mt-1 text-slate-200">{mode === "create" ? `${selectedHeritage.title.toUpperCase()} · ${selectedVocation.title.toUpperCase()}` : "—"}</dd></div>
+              <div><dt>VÍNCULO</dt><dd className="mt-1 text-slate-200">{name ? `${name.toUpperCase()} · ${modeLabel(mode)}` : "AGUARDANDO NOME"}</dd></div>
+              {inWizard && (
+                <div><dt>RITUAL</dt>
+                  <dd className="mt-1 text-slate-200">
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3].map(n => (
+                        <span key={n} className={`inline-block h-1 flex-1 rounded-full ${n <= step ? "bg-cyan-200/60" : "bg-white/[.08]"}`} />
+                      ))}
+                    </div>
+                    <div className="mt-1 text-[9px] tracking-[.1em]">PASSO {step}/3 · {["SENHA","ESPÉCIE","CLASSE"][step-1]}</div>
+                  </dd>
+                </div>
+              )}
+              {inWizard && step === 2 && (
+                <div><dt>ESPÉCIE</dt><dd className="mt-1 text-slate-200">{selectedHeritage.title.toUpperCase()} · {selectedHeritage.aptitude.toUpperCase()}</dd></div>
+              )}
+              {inWizard && step === 3 && (
+                <div><dt>CLASSE</dt><dd className="mt-1 text-slate-200">{selectedVocation.title.toUpperCase()} · {selectedVocation.focus.toUpperCase()}</dd></div>
+              )}
             </dl>
           </section>
 
           <section className="flex min-h-0 flex-col rounded-2xl border border-white/[.1] bg-white/[.025] p-5 shadow-2xl sm:p-7">
+            {/* === TELA 1: NOME === */}
             {mode === "askName" && (
               <form onSubmit={e => { e.preventDefault(); actions.onSubmitName(); }} className="flex min-h-0 flex-1 flex-col">
                 <p className="terminal-label">QUEM O MUNDO RECONHECE</p>
                 <h2 className="mt-2 font-serif text-2xl text-stone-100">Diga seu nome.</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-400">A ponte procura no mundo. Se ninguém responder, ela invoca uma nova personagem pra você escolher a origem.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-400">A ponte procura no mundo. Se ninguém responder, ela abre o ritual de invocação.</p>
                 <label className="mt-5 block">
                   <span className="font-mono text-[10px] tracking-[.12em] text-slate-500">NOME NO MUNDO</span>
                   <div className="mt-1 flex items-center gap-2 rounded-lg border border-white/[.1] bg-black/20 px-3 py-2.5 focus-within:border-cyan-200/50">
@@ -146,6 +198,7 @@ export function Login({ ready, state, actions }: LoginProps) {
               </div>
             )}
 
+            {/* === LOGIN (nome existe) === */}
             {mode === "askPassword" && (
               <form onSubmit={e => { e.preventDefault(); actions.onSubmitLogin(); }} className="flex min-h-0 flex-1 flex-col">
                 <p className="terminal-label">VOLTAR AO MUNDO</p>
@@ -162,54 +215,77 @@ export function Login({ ready, state, actions }: LoginProps) {
                 </div>
                 {error && <p className="mt-3 text-sm text-rose-200">{error}</p>}
                 <footer className="mt-5 flex shrink-0 items-center justify-between gap-3 border-t border-white/[.07] pt-4">
-                  <button type="button" onClick={actions.onRetry} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100">OUTRO NOME</button>
+                  <button type="button" onClick={actions.onBackToAskName} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100"><ArrowLeft size={14} />OUTRO NOME</button>
                   <button type="submit" disabled={!password} className="aether-button disabled:cursor-not-allowed disabled:opacity-40">ENTRAR<ArrowRight size={15} /></button>
                 </footer>
               </form>
             )}
 
-            {mode === "create" && (
-              <form onSubmit={e => { e.preventDefault(); actions.onSubmitCreate(); }} className="flex min-h-0 flex-1 flex-col">
-                <p className="terminal-label">INVOCAÇÃO</p>
-                <h2 className="mt-2 font-serif text-2xl text-stone-100">{name}, escolha sua origem.</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-400">A senha abre a porta quando você voltar. Herança e vocação definem afinidades iniciais.</p>
-                <div className="mt-5 space-y-4 overflow-y-auto pr-1">
-                  <label className="block">
-                    <span className="font-mono text-[10px] tracking-[.12em] text-slate-500">SENHA</span>
-                    <div className="mt-1 flex items-center gap-2 rounded-lg border border-white/[.1] bg-black/20 px-3 py-2.5 focus-within:border-cyan-200/50">
-                      <Lock size={14} className="shrink-0 text-slate-500" />
-                      <input ref={passRef} type="password" autoFocus value={password} onChange={e => actions.setPassword(e.target.value)} className="w-full bg-transparent font-serif text-base text-stone-100 outline-none placeholder:text-slate-600" placeholder="Pelo menos 6 caracteres" />
-                    </div>
-                  </label>
-                  <div>
-                    <p className="terminal-label">ESPÉCIE</p>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {HERITAGES.map(h => (
-                        <button key={h.id} type="button" onClick={() => actions.setHeritage(h.id)} className={`rounded-lg border p-3 text-left ${heritage === h.id ? "border-amber-200/60 bg-amber-200/[.08]" : "border-white/[.08] bg-white/[.02] hover:border-white/[.18]"}`}>
-                          <span className="flex items-center justify-between gap-3"><strong className="text-sm text-stone-100">{h.title}</strong>{heritage === h.id && <Check size={14} className="text-amber-200" />}</span>
-                          <span className="mt-1 block text-xs leading-5 text-slate-500">{h.detail}</span>
-                        </button>
-                      ))}
-                    </div>
+            {/* === WIZARD 1/3: SENHA === */}
+            {mode === "createPassword" && (
+              <form onSubmit={e => { e.preventDefault(); actions.onCreateNext(); }} className="flex min-h-0 flex-1 flex-col">
+                <p className="terminal-label">PASSO 1 DE 3 · SENHA</p>
+                <h2 className="mt-2 font-serif text-2xl text-stone-100">Defina a senha, {name}.</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-400">É o que abre a porta quando você voltar. Ninguém mais pode criar com este nome.</p>
+                <label className="mt-5 block">
+                  <span className="font-mono text-[10px] tracking-[.12em] text-slate-500">SENHA</span>
+                  <div className="mt-1 flex items-center gap-2 rounded-lg border border-white/[.1] bg-black/20 px-3 py-2.5 focus-within:border-cyan-200/50">
+                    <Lock size={14} className="shrink-0 text-slate-500" />
+                    <input ref={passRef} type="password" autoFocus value={password} onChange={e => actions.setPassword(e.target.value)} className="w-full bg-transparent font-serif text-base text-stone-100 outline-none placeholder:text-slate-600" placeholder="Pelo menos 6 caracteres" />
                   </div>
-                  <div>
-                    <p className="terminal-label">CLASSE INICIAL</p>
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {VOCATIONS.map(v => { const Icon = v.icon; return (
-                        <button key={v.id} type="button" onClick={() => actions.setVocation(v.id)} className={`rounded-lg border p-3 text-left ${vocation === v.id ? "border-cyan-200/55 bg-cyan-200/[.07]" : "border-white/[.08] bg-white/[.02] hover:border-white/[.18]"}`}>
-                          <span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-sm text-stone-100"><Icon size={14} className="text-cyan-200" />{v.title}</span>{vocation === v.id && <Check size={14} className="text-cyan-200" />}</span>
-                          <span className="mt-1 block text-xs leading-5 text-slate-500">{v.detail}</span>
-                        </button>
-                      ); })}
-                    </div>
-                  </div>
+                </label>
+                {error && <p className="mt-3 text-sm text-rose-200">{error}</p>}
+                <footer className="mt-5 flex shrink-0 items-center justify-between gap-3 border-t border-white/[.07] pt-4">
+                  <button type="button" onClick={actions.onBackToAskName} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100"><ArrowLeft size={14} />OUTRO NOME</button>
+                  <button type="submit" disabled={password.length < 6} className="aether-button disabled:cursor-not-allowed disabled:opacity-40">CONTINUAR<ArrowRight size={15} /></button>
+                </footer>
+              </form>
+            )}
+
+            {/* === WIZARD 2/3: HERANÇA === */}
+            {mode === "createHeritage" && (
+              <div className="flex min-h-0 flex-1 flex-col">
+                <p className="terminal-label">PASSO 2 DE 3 · ESPÉCIE</p>
+                <h2 className="mt-2 font-serif text-2xl text-stone-100">De onde você vem?</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-400">A espécie define afinidades iniciais. Você pode refinar depois com a árvore de classe.</p>
+                <div className="mt-5 grid min-h-0 flex-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+                  {HERITAGES.map(h => (
+                    <button key={h.id} type="button" onClick={() => actions.setHeritage(h.id)} className={`rounded-lg border p-3 text-left ${heritage === h.id ? "border-amber-200/60 bg-amber-200/[.08]" : "border-white/[.08] bg-white/[.02] hover:border-white/[.18]"}`}>
+                      <span className="flex items-center justify-between gap-3"><strong className="text-sm text-stone-100">{h.title}</strong>{heritage === h.id && <Check size={14} className="text-amber-200" />}</span>
+                      <span className="mt-1 block text-xs leading-5 text-slate-500">{h.detail}</span>
+                      <span className="mt-2 inline-block font-mono text-[9px] tracking-[.1em] text-amber-200/70">{h.aptitude.toUpperCase()}</span>
+                    </button>
+                  ))}
                 </div>
                 {error && <p className="mt-3 text-sm text-rose-200">{error}</p>}
                 <footer className="mt-5 flex shrink-0 items-center justify-between gap-3 border-t border-white/[.07] pt-4">
-                  <button type="button" onClick={actions.onBackFromCreate} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100">VOLTAR</button>
-                  <button type="submit" disabled={password.length < 6} className="aether-button disabled:cursor-not-allowed disabled:opacity-40">INVOCAR<Sparkles size={15} /></button>
+                  <button type="button" onClick={actions.onCreateBack} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100"><ArrowLeft size={14} />VOLTAR</button>
+                  <button type="button" onClick={actions.onCreateNext} className="aether-button">CONTINUAR<ArrowRight size={15} /></button>
                 </footer>
-              </form>
+              </div>
+            )}
+
+            {/* === WIZARD 3/3: VOCAÇÃO === */}
+            {mode === "createVocation" && (
+              <div className="flex min-h-0 flex-1 flex-col">
+                <p className="terminal-label">PASSO 3 DE 3 · CLASSE</p>
+                <h2 className="mt-2 font-serif text-2xl text-stone-100">O que você já sabe fazer?</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-400">A vocação inicial é o ofício com que você acorda. O resto você descobre vivendo.</p>
+                <div className="mt-5 grid min-h-0 flex-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+                  {VOCATIONS.map(v => { const Icon = v.icon; return (
+                    <button key={v.id} type="button" onClick={() => actions.setVocation(v.id)} className={`rounded-lg border p-3 text-left ${vocation === v.id ? "border-cyan-200/55 bg-cyan-200/[.07]" : "border-white/[.08] bg-white/[.02] hover:border-white/[.18]"}`}>
+                      <span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-sm text-stone-100"><Icon size={14} className="text-cyan-200" />{v.title}</span>{vocation === v.id && <Check size={14} className="text-cyan-200" />}</span>
+                      <span className="mt-1 block text-xs leading-5 text-slate-500">{v.detail}</span>
+                      <span className="mt-2 inline-block font-mono text-[9px] tracking-[.1em] text-cyan-200/70">{v.focus.toUpperCase()}</span>
+                    </button>
+                  ); })}
+                </div>
+                {error && <p className="mt-3 text-sm text-rose-200">{error}</p>}
+                <footer className="mt-5 flex shrink-0 items-center justify-between gap-3 border-t border-white/[.07] pt-4">
+                  <button type="button" onClick={actions.onCreateBack} className="inline-flex items-center gap-2 px-2 py-2 font-mono text-[10px] tracking-[.12em] text-slate-400 hover:text-slate-100"><ArrowLeft size={14} />VOLTAR</button>
+                  <button type="button" onClick={actions.onCreateSubmit} className="aether-button">INVOCAR<Sparkles size={15} /></button>
+                </footer>
+              </div>
             )}
 
             {mode === "submitting" && (

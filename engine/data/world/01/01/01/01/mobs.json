@@ -52,6 +52,7 @@
             "skill_min": 0,
             "level_min": 1,
             "cooldown_ticks": 3,
+            "skin_count": 2,
             "yields": [
               {
                 "vnum": "A010101010007",
@@ -147,8 +148,12 @@
         "pt": "coletora"
       },
       "description": {
-        "en": "She follows the orchard and kitchen route with a wicker basket.",
-        "pt": "Ela percorre o pomar e a cozinha com um cesto de vime."
+        "en": "She follows the orchard and kitchen route with a wicker basket, the way a river follows the lowest ground — not by choice, by gravity. The basket is older than she is, and the wicker has taken the shape of her hands the way a glove takes the shape of a fist. She does not sing. She hums, very low, and the tune sounds like the orchard taught it to her and she has not yet had the heart to teach it back.",
+        "pt": "Ela percorre o pomar e a cozinha com um cesto de vime, do jeito que um rio percorre o chão mais baixo — não por escolha, por gravidade. O cesto é mais velho do que ela, e o vime tomou a forma das mãos dela do jeito que uma luva toma a forma de um punho. Não canta. Canta baixo, e a melodia soa como se o pomar tivesse ensinado a ela, e ela ainda não tivesse coragem de ensinar de volta."
+      },
+      "flavor": {
+        "en": "She knows every tangerine by the sound it makes when it is ripe. She has never picked one early. The tangerines trust her for this, the way a cat trusts a hand that has never once moved too fast.",
+        "pt": "Ela conhece cada tangerina pelo som que faz quando está madura. Nunca colheu uma verde. As tangerinas confiam nela por isso, do jeito que um gato confia numa mão que nunca se moveu rápido demais."
       },
       "max_hp": 24,
       "armor_class": 0,
@@ -167,11 +172,11 @@
         "collector"
       ],
       "short description": {
-        "pt": "uma coletora de frutas jaz por aqui.",
+        "pt": "uma coletora de frutas caminha entre o pomar e a cozinha, cantarolando uma música que aprendeu com as árvores.",
         "en": ""
       },
       "long description": {
-        "pt": "Uma coletora de frutas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "pt": "A pele do rosto é da cor de quem trabalha ao ar livre mesmo quando não há ar. O cesto de vime pende do braço esquerdo, sempre o esquerdo, e a mão direita fica livre — pra colher, pra segurar, pra abrir uma porta que esteja emperrada. Ela te vê, mas não te cumprimenta. Não por grosseria; ela está escutando. As tangerinas estão dizendo alguma coisa, e ela ainda não terminou de ouvir. Se você esperar, ela te oferece uma. Se não esperar, talvez a fruta caia do galho mais baixo. Cuidado com o que você aceita: a oferta dela nunca é só fruta.",
         "en": ""
       }
     },
@@ -186,8 +191,12 @@
         "pt": "padeiro"
       },
       "description": {
-        "en": "A baker keeps the oven warm and buys fruit from the collector.",
-        "pt": "Um padeiro mantém o forno quente e compra frutas da coletora."
+        "en": "A baker keeps the oven warm and buys fruit from the collector. He has flour in his beard the way old captains have salt — it is the kind of detail that tells you he has been at this long enough to have stopped noticing it. He speaks to the oven the way other men speak to their wives: in the same voice, for the same long stretches, expecting the same patience. The oven answers with a sound only he pretends to hear.",
+        "pt": "Um padeiro mantém o forno quente e compra frutas da coletora. Tem farinha na barba do jeito que capitães velhos têm sal — é o tipo de detalhe que diz que ele está nisso há tempo o bastante pra ter parado de notar. Fala com o forno do jeito que outros homens falam com as esposas: na mesma voz, pelas mesmas pausas longas, esperando a mesma paciência. O forno responde com um som que só ele finge ouvir."
+      },
+      "flavor": {
+        "en": "He has not, in twenty years, baked a loaf that was not for someone else. He is not unhappy about this. He has simply stopped keeping count, the way rivers stop keeping count of the rain.",
+        "pt": "Em vinte anos, não assou um pão que não fosse pra outra pessoa. Não está infeliz com isso. Simplesmente parou de contar, do jeito que os rios param de contar a chuva."
       },
       "max_hp": 28,
       "armor_class": 0,
@@ -205,11 +214,11 @@
         "forno"
       ],
       "short description": {
-        "pt": "um padeiro do limbo jaz por aqui.",
+        "pt": "um padeiro do limbo tem farinha na barba e conversa com o forno como se ele fosse responder.",
         "en": ""
       },
       "long description": {
-        "pt": "Um padeiro do limbo sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "pt": "Ele fica ao lado do forno, sovando a massa com a cadência exata de quem não precisa mais pensar pra isso. A farinha cai dele como se fosse parte do corpo — na testa, nos cílios, na dobra entre o indicador e o polegar. Tem mãos largas e quentes, e um jeito de olhar pra quem entra que não pergunta nem oferece; apenas reconhece. Você está aqui, ele registra. Senta. Come ou não come. Ele cuida do forno e do pão, e em algum momento do dia, sem avisar, te oferece um gole de algo âmbar que está numa garrafa sem rótulo. Não pergunte o que é. Pergunte de onde veio, se quiser a resposta verdadeira.",
         "en": ""
       }
     },
@@ -224,8 +233,12 @@
         "pt": "caravana"
       },
       "description": {
-        "en": "Covered wagons from distant cities wait briefly under armed discretion.",
-        "pt": "Carroças cobertas de cidades distantes aguardam por pouco tempo sob discrição armada."
+        "en": "Covered wagons from distant cities wait briefly under armed discretion. The drivers do not look at you. The guards do, and only once, and the look says: we are not from here, we will not be here long, and we are carrying something that does not want to be looked at. The horses — if they are horses — pull without being told, the way a dog fetches without being asked when the throw has already happened in its sleep.",
+        "pt": "Carroças cobertas vindas de cidades distantes esperam por pouco tempo sob discrição armada. Os cocheiros não te olham. Os guardas olham, e só uma vez, e o olhar diz: não somos daqui, não ficaremos muito, e carregamos algo que não quer ser olhado. Os cavalos — se é que são cavalos — puxam sem que ninguém mande, do jeito que um cachorro busca sem ser chamado quando o arremesso já aconteceu no sono dele."
+      },
+      "flavor": {
+        "en": "What the caravan carries is never the same thing twice, and is never spoken of. The drivers trade in small, careful silences the size of a coin. The wagons creak in a language the road itself pretends not to understand. The caravan will be gone by morning. The road will remember the shape of its passing for longer than the road will remember yours.",
+        "pt": "O que a caravana carrega nunca é a mesma coisa duas vezes, e nunca é dito em voz alta. Os cocheiros negociam em silêncios pequenos e cuidadosos do tamanho de uma moeda. As carroças rangem numa língua que a estrada finge não entender. A caravana vai ter partido de manhã. A estrada vai lembrar da forma da passagem dela por mais tempo do que vai lembrar da tua."
       },
       "max_hp": 60,
       "armor_class": 4,
@@ -244,11 +257,11 @@
         "wagon"
       ],
       "short description": {
-        "pt": "uma caravana de contrabando jaz por aqui.",
+        "pt": "uma caravana de contrabando descansa em silêncio armado, esperando a noite se decidir.",
         "en": ""
       },
       "long description": {
-        "pt": "Uma caravana de contrabando sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "pt": "As lonas das carroças são da cor de estrada depois de chuva. Há guardas, sim, mas não te encaram — apenas registram que você existe, e em silêncio, decidem que você não é problema. Os cocheiros mastigam palha sem pressa. O que quer que esteja dentro, sob a lona, faz um som macio de coisa viva que dorme, mas não é o som de dormir. É o som de fingir. Se a caravana partir antes do amanhecer, não tente segui-la. As estradas daqui não gostam de ser acompanhadas, e fazem a parte delas pra perder quem insiste.",
         "en": ""
       }
     }

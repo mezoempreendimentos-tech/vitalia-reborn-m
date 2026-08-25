@@ -368,7 +368,7 @@ export default function Game() {
           });
           break;
         case "auth_state": {
-          const state = message.state === "exists" ? "askPassword" : message.state === "new" ? "create" : null;
+          const state = message.state === "exists" ? "askPassword" : message.state === "new" ? "createPassword" : null;
           if (state) setLoginState(s => ({ ...s, mode: state, error: null }));
           break;
         }
@@ -445,12 +445,40 @@ export default function Game() {
       setLoginState(s => ({ ...s, mode: "submitting", error: null }));
       send({ type: "auth_login", name: loginState.name.trim(), password: loginState.password });
     },
-    onSubmitCreate: () => {
+    onCreateNext: () => {
+      // Passo 1→2: valida senha. Passo 2→3: já não precisa validar (heritage tem default).
+      if (loginState.mode === "createPassword") {
+        if (loginState.password.length < 6) {
+          setLoginState(s => ({ ...s, error: "A senha deve ter pelo menos 6 caracteres." }));
+          return;
+        }
+        setLoginState(s => ({ ...s, mode: "createHeritage", error: null }));
+      } else if (loginState.mode === "createHeritage") {
+        setLoginState(s => ({ ...s, mode: "createVocation", error: null }));
+      }
+    },
+    onCreateSubmit: () => {
       if (loginState.password.length < 6) { setLoginState(s => ({ ...s, error: "A senha deve ter pelo menos 6 caracteres." })); return; }
       setLoginState(s => ({ ...s, mode: "submitting", error: null }));
-      send({ type: "auth_create", name: loginState.name.trim(), password: loginState.password, heritage: loginState.heritage, vocation: loginState.vocation });
+      send({
+        type: "auth_create",
+        name: loginState.name.trim(),
+        password: loginState.password,
+        heritage: loginState.heritage,
+        vocation: loginState.vocation,
+      });
     },
-    onBackFromCreate: () => setLoginState(s => ({ ...s, mode: "askName", password: "", error: null })),
+    onCreateBack: () => {
+      setLoginState(s => ({
+        ...s,
+        mode: s.mode === "createVocation" ? "createHeritage" : "createPassword",
+        error: null,
+      }));
+    },
+    onBackToAskName: () => {
+      localStorage.removeItem(STORAGE_NAME_KEY);
+      setLoginState({ ...initialLoginState, mode: "askName" });
+    },
     onRetry: () => {
       localStorage.removeItem(STORAGE_NAME_KEY);
       setLoginState({ ...initialLoginState, mode: "askName" });

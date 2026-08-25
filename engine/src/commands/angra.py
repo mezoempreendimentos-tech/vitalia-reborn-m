@@ -511,17 +511,17 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
 
         from engines.izanami.corpse import corpse_metadata, get_corpse_in_room
 
-        def _resolve_corpse_to_mob_vnum(needle: str) -> str | None:
+        def _resolve_corpse(needle: str) -> tuple[str, str] | None:
             """Tenta achar um corpse na sala cujo conjunto de aliases
             (cadáver, nome do mob, aliases do mob) case com `needle`.
-            Retorna o mob_vnum ou None."""
+            Retorna (mob_vnum, corpse_id) ou None."""
             if not needle:
                 return None
             from commands._helpers import parse_ordinal
             from yggdrasil import component as component_mod
             ordinal, word = parse_ordinal(needle)
             word = word.casefold()
-            matches: list[str] = []
+            matches: list[tuple[str, str]] = []
             for cid in get_corpse_in_room(session._tag_store, session.current_room):
                 corpse = corpse_metadata(session._tag_store, cid) or {}
                 fallen = str(corpse.get("of", ""))
@@ -540,12 +540,13 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                     *[str(a) for a in (blueprint or {}).get("aliases", [])],
                 ]
                 if any(word == v.casefold() or (v and word in v.casefold()) for v in aliases if v):
-                    matches.append(fallen_vnum)
+                    matches.append((fallen_vnum, cid))
             if len(matches) >= ordinal:
                 return matches[ordinal - 1]
             return None
 
         mob_vnum: str | None = None
+        corpse_id: str = ""
         # 1) query casa com mob vivo da sala? (mostra must_kill_first)
         if query and session._mob_loader is not None:
             mob_bp = session._mob_loader.find_by_name(session.current_room, query)
@@ -556,7 +557,9 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                 mob_vnum = v
         # 2) query casa com um corpse? (sem hardcode por corpo — usa o mob.of)
         if mob_vnum is None and query:
-            mob_vnum = _resolve_corpse_to_mob_vnum(query)
+            resolved = _resolve_corpse(query)
+            if resolved is not None:
+                mob_vnum, corpse_id = resolved
         # 3) sem query → primeiro corpse da sala, ou primeiro mob morto
         if mob_vnum is None:
             corpses = get_corpse_in_room(session._tag_store, session.current_room)
@@ -568,6 +571,7 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                 mob_comp = component_mod.get(session._tag_store, fallen, "Mob")
                 if mob_comp is not None:
                     mob_vnum = str(mob_comp.get("vnum", fallen))
+                    corpse_id = corpses[0]
             else:
                 # Sem corpses → cai pro mob morto direto
                 for m in (session._mob_loader.get_in_room(session.current_room) if session._mob_loader else []):
@@ -575,7 +579,16 @@ def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> Non
                         mob_vnum = str(m.get("vnum", "")); break
         if mob_vnum is None:
             return await session.write_line(session.t("skin.nothing_here"))
-        result = eng.skin(session.entity_id, mob_vnum, current_tick=time.time())
+        # Se o mob está morto mas não tem corpse na sala (morto sem ter virado
+        # corpse — fallback), tenta achar o corpse pelo of
+        if not corpse_id:
+            from yggdrasil import component as component_mod
+            for cid in get_corpse_in_room(session._tag_store, session.current_room):
+                corpse = corpse_metadata(session._tag_store, cid) or {}
+                if str(corpse.get("of", "")) == mob_vnum or str(corpse.get("of", "")).endswith(mob_vnum):
+                    corpse_id = cid
+                    break
+        result = eng.skin(session.entity_id, mob_vnum, current_tick=time.time(), corpse_id=corpse_id)
         if not result.get("ok"):
             return await session.write_line(_i18n_reason_message(session, "skin", result))
         await eng.emit_result(
