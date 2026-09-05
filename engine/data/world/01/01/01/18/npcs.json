@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101180001": {
+      "vnum": "N010101180001",
+      "name": {
+        "pt": "salineira do véu",
+        "en": "salineira do véu"
+      },
+      "description": {
+        "pt": "Ela prova um cristal e sabe qual tanque mentiu.",
+        "en": "Ela prova um cristal e sabe qual tanque mentiu."
+      },
+      "aliases": [
+        "salineira",
+        "do",
+        "véu"
+      ],
+      "level": 18,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.18"
+      ],
+      "short": {
+        "pt": "salineira do véu",
+        "en": "salineira do véu"
+      },
+      "short description": {
+        "pt": "uma salineira do véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma salineira do véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "18",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "18"
+  "zone_path": "01/01/01/18"
 }

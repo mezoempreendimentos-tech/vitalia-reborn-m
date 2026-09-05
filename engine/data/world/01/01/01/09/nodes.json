@@ -5,55 +5,6 @@
     "en": "Pântano de Neral"
   },
   "nodes": {
-    "N010101090001": {
-      "vnum": "N010101090001",
-      "name": {
-        "pt": "fonte de junco de neral",
-        "en": "fonte de junco de neral"
-      },
-      "description": {
-        "pt": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação.",
-        "en": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação."
-      },
-      "flavor": {
-        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
-        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
-      },
-      "kind": "gatherable",
-      "resource": "junco de neral",
-      "room": "R010101090003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101090001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 8,
-        "difficulty": 5,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 17,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "junco de neral",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de junco",
-        "en": "fonte de junco"
-      },
-      "short description": {
-        "pt": "um fonte de junco de neral jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de junco de neral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101090002": {
       "vnum": "N010101090002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — pântano de neral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101090801": {
+      "vnum": "N010101090801",
+      "name": {
+        "pt": "fonte de junco de neral",
+        "en": "fonte de junco de neral"
+      },
+      "description": {
+        "pt": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação.",
+        "en": "Juncos de neral crescem acima da água escura, cortados baixos para que a raiz sobreviva à próxima estação."
+      },
+      "flavor": {
+        "pt": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada.",
+        "en": "O povo de Neral não aponta para luzes distantes; chama-as de pessoas procurando a margem errada."
+      },
+      "kind": "gatherable",
+      "resource": "junco de neral",
+      "room": "R010101090003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101090001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 8,
+        "difficulty": 5,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 17,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "junco de neral",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de junco",
+        "en": "fonte de junco"
+      },
+      "short description": {
+        "pt": "um fonte de junco de neral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de junco de neral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

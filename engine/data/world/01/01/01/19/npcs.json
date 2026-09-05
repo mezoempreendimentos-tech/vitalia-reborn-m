@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101190001": {
+      "vnum": "N010101190001",
+      "name": {
+        "pt": "vigia sem telhado",
+        "en": "vigia sem telhado"
+      },
+      "description": {
+        "pt": "Ela registra navios que ninguém no porto admite ter visto.",
+        "en": "Ela registra navios que ninguém no porto admite ter visto."
+      },
+      "aliases": [
+        "vigia",
+        "sem",
+        "telhado"
+      ],
+      "level": 19,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.19"
+      ],
+      "short": {
+        "pt": "vigia sem telhado",
+        "en": "vigia sem telhado"
+      },
+      "short description": {
+        "pt": "uma vigia sem telhado jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma vigia sem telhado sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "19",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "19"
+  "zone_path": "01/01/01/19"
 }

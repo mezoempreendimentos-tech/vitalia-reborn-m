@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101040001": {
+      "vnum": "N010101040001",
+      "name": {
+        "pt": "tecelã de amarras",
+        "en": "tecelã de amarras"
+      },
+      "description": {
+        "pt": "Ela sabe quais mercadores mentem antes de eles abrirem a boca.",
+        "en": "Ela sabe quais mercadores mentem antes de eles abrirem a boca."
+      },
+      "aliases": [
+        "tecelã",
+        "de",
+        "amarras"
+      ],
+      "level": 4,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.04"
+      ],
+      "short": {
+        "pt": "tecelã de amarras",
+        "en": "tecelã de amarras"
+      },
+      "short description": {
+        "pt": "uma tecelã de amarras jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma tecelã de amarras sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "04",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "04"
+  "zone_path": "01/01/01/04"
 }

@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101130001": {
+      "vnum": "N010101130001",
+      "name": {
+        "pt": "mineira da veia",
+        "en": "mineira da veia"
+      },
+      "description": {
+        "pt": "Ela risca a parede e sabe se a montanha está cansada.",
+        "en": "Ela risca a parede e sabe se a montanha está cansada."
+      },
+      "aliases": [
+        "mineira",
+        "da",
+        "veia"
+      ],
+      "level": 13,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.13"
+      ],
+      "short": {
+        "pt": "mineira da veia",
+        "en": "mineira da veia"
+      },
+      "short description": {
+        "pt": "uma mineira da veia jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma mineira da veia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "13",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "13"
+  "zone_path": "01/01/01/13"
 }

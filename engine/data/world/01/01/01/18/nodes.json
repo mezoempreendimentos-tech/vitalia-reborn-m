@@ -5,55 +5,6 @@
     "en": "Salinas do Véu"
   },
   "nodes": {
-    "N010101180001": {
-      "vnum": "N010101180001",
-      "name": {
-        "pt": "fonte de sal de véu",
-        "en": "fonte de sal de véu"
-      },
-      "description": {
-        "pt": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame.",
-        "en": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame."
-      },
-      "flavor": {
-        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
-        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
-      },
-      "kind": "gatherable",
-      "resource": "sal de véu",
-      "room": "R010101180003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101180001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 17,
-        "difficulty": 10,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 26,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "sal de véu",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de sal",
-        "en": "fonte de sal"
-      },
-      "short description": {
-        "pt": "um fonte de sal de véu jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de sal de véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101180002": {
       "vnum": "N010101180002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — salinas do véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101180801": {
+      "vnum": "N010101180801",
+      "name": {
+        "pt": "fonte de sal de véu",
+        "en": "fonte de sal de véu"
+      },
+      "description": {
+        "pt": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame.",
+        "en": "Cristais de sal do véu são raspados em placas finas, secos ao vento e guardados antes que a umidade os reclame."
+      },
+      "flavor": {
+        "pt": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora.",
+        "en": "Ninguém nas salinas assobia quando a névoa cobre os tanques; dizem que o som chama a maré antes da hora."
+      },
+      "kind": "gatherable",
+      "resource": "sal de véu",
+      "room": "R010101180003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101180001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 17,
+        "difficulty": 10,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 26,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "sal de véu",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de sal",
+        "en": "fonte de sal"
+      },
+      "short description": {
+        "pt": "um fonte de sal de véu jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de sal de véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

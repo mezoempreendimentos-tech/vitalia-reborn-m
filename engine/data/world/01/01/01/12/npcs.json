@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101120001": {
+      "vnum": "N010101120001",
+      "name": {
+        "pt": "muleteiro de rask",
+        "en": "muleteiro de rask"
+      },
+      "description": {
+        "pt": "Ele escuta ferradura frouxa antes de qualquer outro som.",
+        "en": "Ele escuta ferradura frouxa antes de qualquer outro som."
+      },
+      "aliases": [
+        "muleteiro",
+        "de",
+        "rask"
+      ],
+      "level": 12,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.12"
+      ],
+      "short": {
+        "pt": "muleteiro de rask",
+        "en": "muleteiro de rask"
+      },
+      "short description": {
+        "pt": "um muleteiro de rask jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um muleteiro de rask sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "12",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "12"
+  "zone_path": "01/01/01/12"
 }

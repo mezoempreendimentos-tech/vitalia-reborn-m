@@ -5,55 +5,6 @@
     "en": "Várzea de Salgueiros"
   },
   "nodes": {
-    "N010101060001": {
-      "vnum": "N010101060001",
-      "name": {
-        "pt": "fonte de cevada de várzea",
-        "en": "fonte de cevada de várzea"
-      },
-      "description": {
-        "pt": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha.",
-        "en": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha."
-      },
-      "flavor": {
-        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
-        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
-      },
-      "kind": "gatherable",
-      "resource": "cevada de várzea",
-      "room": "R010101060003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101060001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 5,
-        "difficulty": 4,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 14,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "cevada de várzea",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de cevada",
-        "en": "fonte de cevada"
-      },
-      "short description": {
-        "pt": "um fonte de cevada de várzea jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de cevada de várzea sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101060002": {
       "vnum": "N010101060002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — várzea de salgueiros sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101060801": {
+      "vnum": "N010101060801",
+      "name": {
+        "pt": "fonte de cevada de várzea",
+        "en": "fonte de cevada de várzea"
+      },
+      "description": {
+        "pt": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha.",
+        "en": "Cevada alta balança nas partes menos encharcadas, protegida por espantalhos com sinos de concha."
+      },
+      "flavor": {
+        "pt": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento.",
+        "en": "Os sinos dos espantalhos foram postos para assustar pássaros, mas os lavradores nunca explicam o que escutam quando eles tocam sem vento."
+      },
+      "kind": "gatherable",
+      "resource": "cevada de várzea",
+      "room": "R010101060003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101060001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 5,
+        "difficulty": 4,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 14,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "cevada de várzea",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de cevada",
+        "en": "fonte de cevada"
+      },
+      "short description": {
+        "pt": "um fonte de cevada de várzea jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de cevada de várzea sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101100001": {
+      "vnum": "N010101100001",
+      "name": {
+        "pt": "curtidor de ponte",
+        "en": "curtidor de ponte"
+      },
+      "description": {
+        "pt": "Ele sabe que toda boa bolsa começa num cheiro ruim.",
+        "en": "Ele sabe que toda boa bolsa começa num cheiro ruim."
+      },
+      "aliases": [
+        "curtidor",
+        "de",
+        "ponte"
+      ],
+      "level": 10,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.10"
+      ],
+      "short": {
+        "pt": "curtidor de ponte",
+        "en": "curtidor de ponte"
+      },
+      "short description": {
+        "pt": "um curtidor de ponte jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um curtidor de ponte sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "10",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "10"
+  "zone_path": "01/01/01/10"
 }

@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101030001": {
+      "vnum": "N010101030001",
+      "name": {
+        "pt": "aprendiz de caldeireiro",
+        "en": "aprendiz de caldeireiro"
+      },
+      "description": {
+        "pt": "As luvas são grandes demais; o olhar, não.",
+        "en": "As luvas são grandes demais; o olhar, não."
+      },
+      "aliases": [
+        "aprendiz",
+        "de",
+        "caldeireiro"
+      ],
+      "level": 3,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.03"
+      ],
+      "short": {
+        "pt": "aprendiz de caldeireiro",
+        "en": "aprendiz de caldeireiro"
+      },
+      "short description": {
+        "pt": "um aprendiz de caldeireiro jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um aprendiz de caldeireiro sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "03",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "03"
+  "zone_path": "01/01/01/03"
 }

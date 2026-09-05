@@ -5,55 +5,6 @@
     "en": "Mosteiro de Alva Funda"
   },
   "nodes": {
-    "N010101140001": {
-      "vnum": "N010101140001",
-      "name": {
-        "pt": "fonte de sálvia de sino",
-        "en": "fonte de sálvia de sino"
-      },
-      "description": {
-        "pt": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo.",
-        "en": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo."
-      },
-      "flavor": {
-        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
-        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
-      },
-      "kind": "gatherable",
-      "resource": "sálvia de sino",
-      "room": "R010101140003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101140001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 13,
-        "difficulty": 8,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 22,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "sálvia de sino",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de sálvia",
-        "en": "fonte de sálvia"
-      },
-      "short description": {
-        "pt": "um fonte de sálvia de sino jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de sálvia de sino sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101140002": {
       "vnum": "N010101140002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — mosteiro de alva funda sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101140801": {
+      "vnum": "N010101140801",
+      "name": {
+        "pt": "fonte de sálvia de sino",
+        "en": "fonte de sálvia de sino"
+      },
+      "description": {
+        "pt": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo.",
+        "en": "Sálvia de sino cresce entre lajes aquecidas pelo sol breve, colhida folha por folha para não quebrar o talo."
+      },
+      "flavor": {
+        "pt": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende.",
+        "en": "Os sinos soam uma vez a mais quando alguém deixa o mosteiro carregando algo que não entende."
+      },
+      "kind": "gatherable",
+      "resource": "sálvia de sino",
+      "room": "R010101140003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101140001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 13,
+        "difficulty": 8,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 22,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "sálvia de sino",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de sálvia",
+        "en": "fonte de sálvia"
+      },
+      "short description": {
+        "pt": "um fonte de sálvia de sino jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de sálvia de sino sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

@@ -5,55 +5,6 @@
     "en": "Garganta de Teral"
   },
   "nodes": {
-    "N010101170001": {
-      "vnum": "N010101170001",
-      "name": {
-        "pt": "fonte de cânhamo de penhasco",
-        "en": "fonte de cânhamo de penhasco"
-      },
-      "description": {
-        "pt": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo.",
-        "en": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo."
-      },
-      "flavor": {
-        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
-        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
-      },
-      "kind": "gatherable",
-      "resource": "cânhamo de penhasco",
-      "room": "R010101170003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101170001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 16,
-        "difficulty": 9,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 25,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "cânhamo de penhasco",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de cânhamo",
-        "en": "fonte de cânhamo"
-      },
-      "short description": {
-        "pt": "um fonte de cânhamo de penhasco jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de cânhamo de penhasco sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101170002": {
       "vnum": "N010101170002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — garganta de teral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101170801": {
+      "vnum": "N010101170801",
+      "name": {
+        "pt": "fonte de cânhamo de penhasco",
+        "en": "fonte de cânhamo de penhasco"
+      },
+      "description": {
+        "pt": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo.",
+        "en": "Cânhamo de penhasco cresce em frestas estreitas, cortado por alpinistas que amarram a própria cintura antes de alcançar o talo."
+      },
+      "flavor": {
+        "pt": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha.",
+        "en": "Teral era o nome de uma corda, não de uma pessoa; dizem que ela puxou sete pessoas de um abismo antes de arrebentar sozinha."
+      },
+      "kind": "gatherable",
+      "resource": "cânhamo de penhasco",
+      "room": "R010101170003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101170001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 16,
+        "difficulty": 9,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 25,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "cânhamo de penhasco",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de cânhamo",
+        "en": "fonte de cânhamo"
+      },
+      "short description": {
+        "pt": "um fonte de cânhamo de penhasco jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de cânhamo de penhasco sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

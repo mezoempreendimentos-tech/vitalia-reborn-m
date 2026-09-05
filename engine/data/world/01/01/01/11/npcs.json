@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101110001": {
+      "vnum": "N010101110001",
+      "name": {
+        "pt": "apicultora de avelã",
+        "en": "apicultora de avelã"
+      },
+      "description": {
+        "pt": "Ela chama cada enxame pelo humor, nunca pelo número.",
+        "en": "Ela chama cada enxame pelo humor, nunca pelo número."
+      },
+      "aliases": [
+        "apicultora",
+        "de",
+        "avelã"
+      ],
+      "level": 11,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.11"
+      ],
+      "short": {
+        "pt": "apicultora de avelã",
+        "en": "apicultora de avelã"
+      },
+      "short description": {
+        "pt": "uma apicultora de avelã jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma apicultora de avelã sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "11",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "11"
+  "zone_path": "01/01/01/11"
 }

@@ -5,55 +5,6 @@
     "en": "Pedreira da Lua Baixa"
   },
   "nodes": {
-    "N010101080001": {
-      "vnum": "N010101080001",
-      "name": {
-        "pt": "fonte de calcário de liga",
-        "en": "fonte de calcário de liga"
-      },
-      "description": {
-        "pt": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa.",
-        "en": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa."
-      },
-      "flavor": {
-        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
-        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
-      },
-      "kind": "gatherable",
-      "resource": "calcário de liga",
-      "room": "R010101080003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101080001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 7,
-        "difficulty": 5,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 16,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "calcário de liga",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de calcário",
-        "en": "fonte de calcário"
-      },
-      "short description": {
-        "pt": "um fonte de calcário de liga jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de calcário de liga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101080002": {
       "vnum": "N010101080002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — pedreira da lua baixa sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101080801": {
+      "vnum": "N010101080801",
+      "name": {
+        "pt": "fonte de calcário de liga",
+        "en": "fonte de calcário de liga"
+      },
+      "description": {
+        "pt": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa.",
+        "en": "Blocos de calcário de liga esperam a marreta certa; os ruins viram piso, os bons sustentam fogo e argamassa."
+      },
+      "flavor": {
+        "pt": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira.",
+        "en": "A lua no paredão só aparece inteira quando ninguém carrega uma lâmina desembainhada pela pedreira."
+      },
+      "kind": "gatherable",
+      "resource": "calcário de liga",
+      "room": "R010101080003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101080001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 7,
+        "difficulty": 5,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 16,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "calcário de liga",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de calcário",
+        "en": "fonte de calcário"
+      },
+      "short description": {
+        "pt": "um fonte de calcário de liga jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de calcário de liga sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

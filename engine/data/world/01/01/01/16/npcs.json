@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101160001": {
+      "vnum": "N010101160001",
+      "name": {
+        "pt": "coletora de resina",
+        "en": "coletora de resina"
+      },
+      "description": {
+        "pt": "Ela escuta a mata antes de fazer qualquer corte.",
+        "en": "Ela escuta a mata antes de fazer qualquer corte."
+      },
+      "aliases": [
+        "coletora",
+        "de",
+        "resina"
+      ],
+      "level": 16,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.16"
+      ],
+      "short": {
+        "pt": "coletora de resina",
+        "en": "coletora de resina"
+      },
+      "short description": {
+        "pt": "uma coletora de resina jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma coletora de resina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "16",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "16"
+  "zone_path": "01/01/01/16"
 }

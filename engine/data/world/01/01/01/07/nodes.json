@@ -5,55 +5,6 @@
     "en": "Bosque de Tior"
   },
   "nodes": {
-    "N010101070001": {
-      "vnum": "N010101070001",
-      "name": {
-        "pt": "fonte de madeira de tior",
-        "en": "fonte de madeira de tior"
-      },
-      "description": {
-        "pt": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta.",
-        "en": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta."
-      },
-      "flavor": {
-        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
-        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
-      },
-      "kind": "gatherable",
-      "resource": "madeira de tior",
-      "room": "R010101070003",
-      "gather": {
-        "enabled": true,
-        "material_vnum": "A010101070001",
-        "material_qty_per_use": 1,
-        "skill_required": "gather",
-        "skill_min": 0,
-        "level_min": 6,
-        "difficulty": 4,
-        "tool_required": null,
-        "cooldown_ticks": 2
-      },
-      "regen_ticks": 15,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "madeira de tior",
-        "recurso",
-        "fonte"
-      ],
-      "short": {
-        "pt": "fonte de madeira",
-        "en": "fonte de madeira"
-      },
-      "short description": {
-        "pt": "um fonte de madeira de tior jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um fonte de madeira de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101070002": {
       "vnum": "N010101070002",
       "name": {
@@ -147,6 +98,55 @@
       },
       "long description": {
         "pt": "Um estação de ofício — bosque de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101070801": {
+      "vnum": "N010101070801",
+      "name": {
+        "pt": "fonte de madeira de tior",
+        "en": "fonte de madeira de tior"
+      },
+      "description": {
+        "pt": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta.",
+        "en": "Galhos caídos de tior são separados por veios antes de virar viga, cabo ou apenas lenha honesta."
+      },
+      "flavor": {
+        "pt": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois.",
+        "en": "Nenhum tior é cortado sem que alguém diga o nome da árvore; os velhos afirmam que a madeira escuta o silêncio depois."
+      },
+      "kind": "gatherable",
+      "resource": "madeira de tior",
+      "room": "R010101070003",
+      "gather": {
+        "enabled": true,
+        "material_vnum": "A010101070001",
+        "material_qty_per_use": 1,
+        "skill_required": "gather",
+        "skill_min": 0,
+        "level_min": 6,
+        "difficulty": 4,
+        "tool_required": null,
+        "cooldown_ticks": 2
+      },
+      "regen_ticks": 15,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "madeira de tior",
+        "recurso",
+        "fonte"
+      ],
+      "short": {
+        "pt": "fonte de madeira",
+        "en": "fonte de madeira"
+      },
+      "short description": {
+        "pt": "um fonte de madeira de tior jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um fonte de madeira de tior sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
         "en": ""
       }
     }

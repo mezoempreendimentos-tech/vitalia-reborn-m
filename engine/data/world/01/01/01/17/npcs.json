@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101170001": {
+      "vnum": "N010101170001",
+      "name": {
+        "pt": "cordeiro de teral",
+        "en": "cordeiro de teral"
+      },
+      "description": {
+        "pt": "O artesão fala baixo, mas seus nós são respostas completas.",
+        "en": "O artesão fala baixo, mas seus nós são respostas completas."
+      },
+      "aliases": [
+        "cordeiro",
+        "de",
+        "teral"
+      ],
+      "level": 17,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.17"
+      ],
+      "short": {
+        "pt": "cordeiro de teral",
+        "en": "cordeiro de teral"
+      },
+      "short description": {
+        "pt": "um cordeiro de teral jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um cordeiro de teral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "17",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "17"
+  "zone_path": "01/01/01/17"
 }

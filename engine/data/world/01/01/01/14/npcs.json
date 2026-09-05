@@ -1,10 +1,51 @@
-﻿
-  "npcs": {},
+{
+  "npcs": {
+    "N010101140001": {
+      "vnum": "N010101140001",
+      "name": {
+        "pt": "monja do herbário",
+        "en": "monja do herbário"
+      },
+      "description": {
+        "pt": "Ela pesa remédio e intenção na mesma balança.",
+        "en": "Ela pesa remédio e intenção na mesma balança."
+      },
+      "aliases": [
+        "monja",
+        "do",
+        "herbário"
+      ],
+      "level": 14,
+      "is_npc": true,
+      "tags": [
+        "sarn",
+        "civilian",
+        "zone.14"
+      ],
+      "short": {
+        "pt": "monja do herbário",
+        "en": "monja do herbário"
+      },
+      "short description": {
+        "pt": "uma monja do herbário jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Uma monja do herbário sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      },
+      "is_attackable": false,
+      "kind": "npc",
+      "schema": "npcs-v1",
+      "last_seen_tick": 0,
+      "memory": {}
+    }
+  },
   "_meta": {
     "zone": "14",
     "schema": "npcs-v1",
     "created_by": "Mavis (NPC vs MOB foundation, slice 3)",
     "created_on": "2026-09-05"
   },
-  "zone_path": "14"
+  "zone_path": "01/01/01/14"
 }

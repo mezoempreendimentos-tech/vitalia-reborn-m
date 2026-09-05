@@ -5,47 +5,6 @@
     "en": "Valedouro"
   },
   "nodes": {
-    "N010101020001": {
-      "vnum": "N010101020001",
-      "name": {
-        "pt": "registro de entregas da Cidadela",
-        "en": "registro de entregas da Cidadela"
-      },
-      "description": {
-        "pt": "Escribas registram recursos entregues, incluindo a zona de origem.",
-        "en": "Escribas registram recursos entregues, incluindo a zona de origem."
-      },
-      "flavor": {
-        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
-        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
-      },
-      "kind": "gatherable",
-      "resource": "lenha de braseiro",
-      "room": "R010101020007",
-      "gather": {
-        "enabled": false
-      },
-      "regen_ticks": 10,
-      "current_resource": 12,
-      "current_resource_cap": 12,
-      "aliases": [
-        "entregas",
-        "registro",
-        "armazem"
-      ],
-      "short": {
-        "pt": "registro de entregas",
-        "en": "registro de entregas"
-      },
-      "short description": {
-        "pt": "um registro de entregas da cidadela jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um registro de entregas da cidadela sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "N010101020002": {
       "vnum": "N010101020002",
       "name": {
@@ -87,8 +46,49 @@
         "en": ""
       }
     },
-    "N010101020003": {
-      "vnum": "N010101020003",
+    "N010101020801": {
+      "vnum": "N010101020801",
+      "name": {
+        "pt": "registro de entregas da Cidadela",
+        "en": "registro de entregas da Cidadela"
+      },
+      "description": {
+        "pt": "Escribas registram recursos entregues, incluindo a zona de origem.",
+        "en": "Escribas registram recursos entregues, incluindo a zona de origem."
+      },
+      "flavor": {
+        "pt": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger.",
+        "en": "Dizem que a brasa da guarita só apaga quando Sarn deixa de ter alguém para proteger."
+      },
+      "kind": "gatherable",
+      "resource": "lenha de braseiro",
+      "room": "R010101020007",
+      "gather": {
+        "enabled": false
+      },
+      "regen_ticks": 10,
+      "current_resource": 12,
+      "current_resource_cap": 12,
+      "aliases": [
+        "entregas",
+        "registro",
+        "armazem"
+      ],
+      "short": {
+        "pt": "registro de entregas",
+        "en": "registro de entregas"
+      },
+      "short description": {
+        "pt": "um registro de entregas da cidadela jaz por aqui.",
+        "en": ""
+      },
+      "long description": {
+        "pt": "Um registro de entregas da cidadela sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
+        "en": ""
+      }
+    },
+    "N010101020803": {
+      "vnum": "N010101020803",
       "name": {
         "pt": "forja da guarda",
         "en": "forja da guarda"
@@ -136,8 +136,8 @@
         "en": ""
       }
     },
-    "N010101020004": {
-      "vnum": "N010101020004",
+    "N010101020804": {
+      "vnum": "N010101020804",
       "name": {
         "pt": "forno das comportas",
         "en": "forno das comportas"
@@ -174,8 +174,8 @@
         "en": ""
       }
     },
-    "N010101020005": {
-      "vnum": "N010101020005",
+    "N010101020805": {
+      "vnum": "N010101020805",
       "name": {
         "pt": "bancada da nascente",
         "en": "bancada da nascente"
@@ -212,8 +212,8 @@
         "en": ""
       }
     },
-    "N010101020006": {
-      "vnum": "N010101020006",
+    "N010101020806": {
+      "vnum": "N010101020806",
       "name": {
         "pt": "quadro de rumores",
         "en": "quadro de rumores"
@@ -246,8 +246,8 @@
         "en": ""
       }
     },
-    "N010101020007": {
-      "vnum": "N010101020007",
+    "N010101020807": {
+      "vnum": "N010101020807",
       "name": {
         "pt": "braseiro dos retornos",
         "en": "braseiro dos retornos"
