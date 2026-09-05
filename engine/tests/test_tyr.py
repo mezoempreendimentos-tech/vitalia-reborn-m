@@ -52,7 +52,11 @@ class _FakeTagStore:
 
 
 def _run(coro):  # helper para ``async def`` em testes síncronos
-    return asyncio.get_event_loop().run_until_complete(coro)
+    # Slice 3 (2026-09-05): asyncio.run em vez de get_event_loop
+    # (Python 3.12 deprecou get_event_loop, e o estado compartilhado
+    # de event loop entre testes quebra quando asyncio.run é usado
+    # em outro test do mesmo run).
+    return asyncio.run(coro)
 
 
 class TyrApiTests(unittest.TestCase):
