@@ -6,6 +6,7 @@ from typing import Any
 
 from yggdrasil import component as component_mod
 from yggdrasil.mob_spawn import despawn_mob, is_mob_alive, mob_instances_in_room, spawn_mob
+from yggdrasil.npc_spawn import spawn_npc
 
 log = logging.getLogger("yggdrasil.commands.helpers")
 
@@ -20,7 +21,11 @@ def parse_ordinal(query: str) -> tuple[int, str]:
 
 
 def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_dead: bool = False) -> list[dict]:
-    """Resolve blueprints e instâncias concretas presentes na sala."""
+    """Resolve blueprints e instâncias concretas de MOB presentes na sala.
+
+    Slice 3 (2026-09-05): separa MOB (matável) de NPC (imortal). Esta função
+    lista só MOB. Para listar NPC, use ``live_npcs_in_room``.
+    """
     loader = getattr(session, "_mob_loader", None)
     if loader is None:
         return []
@@ -28,6 +33,13 @@ def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_
     result: list[dict] = []
     for entity_id in mob_instances_in_room(session._tag_store, room_vnum):
         mob = component_mod.get(session._tag_store, entity_id, "Mob")
+        if mob is None:
+            continue
+        # Filtra NPC: NPC tem kind='npc' ou is_attackable=False no Mob component
+        if str(mob.get("kind", "")) == "npc":
+            continue
+        if mob.get("is_attackable") is False:
+            continue
         vnum = str(mob.get("vnum", "")) if mob else ""
         blueprint = loader.get(vnum)
         if blueprint is None or (not include_dead and not is_mob_alive(session._tag_store, entity_id)):
@@ -43,10 +55,49 @@ def live_mobs_in_room(session: Any, room_vnum: str, query: str = "", *, include_
     return result
 
 
+def live_npcs_in_room(session: Any, room_vnum: str, query: str = "") -> list[dict]:
+    """Resolve blueprints de NPC (imortais) presentes na sala.
+
+    Espelho de ``live_mobs_in_room``. O entity_id é o VNUM (NPC único).
+    """
+    loader = getattr(session, "_npc_loader", None)
+    if loader is None:
+        return []
+    needle = query.lower().strip()
+    result: list[dict] = []
+    for entity_id in mob_instances_in_room(session._tag_store, room_vnum):
+        mob = component_mod.get(session._tag_store, entity_id, "Mob")
+        if mob is None:
+            continue
+        # Só NPC: kind='npc' ou is_attackable=False
+        if str(mob.get("kind", "")) != "npc" and mob.get("is_attackable") is not False:
+            continue
+        vnum = str(mob.get("vnum", ""))
+        blueprint = loader.get(vnum)
+        if blueprint is None:
+            continue
+        candidates = [
+            str(blueprint.get("name", {}).get("pt", "")).lower(),
+            str(blueprint.get("name", {}).get("en", "")).lower(), vnum.lower(),
+            *[str(alias).lower() for alias in blueprint.get("aliases", [])],
+        ]
+        if needle and not any(needle == candidate or (candidate and needle in candidate) for candidate in candidates):
+            continue
+        result.append({**blueprint, "entity_id": entity_id})
+    return result
+
+
 def find_mob_in_room(session: Any, room_vnum: str, query: str, *, include_dead: bool = False) -> dict | None:
-    """Acha uma instância viva, aceitando o seletor ordinal ``2.alvo``."""
+    """Acha uma instância viva de MOB, aceitando o seletor ordinal ``2.alvo``."""
     ordinal, needle = parse_ordinal(query)
     found = live_mobs_in_room(session, room_vnum, needle, include_dead=include_dead)
+    return found[ordinal - 1] if len(found) >= ordinal else None
+
+
+def find_npc_in_room(session: Any, room_vnum: str, query: str) -> dict | None:
+    """Acha um NPC na sala pelo nome/alias. Aceita o seletor ordinal ``2.alvo``."""
+    ordinal, needle = parse_ordinal(query)
+    found = live_npcs_in_room(session, room_vnum, needle)
     return found[ordinal - 1] if len(found) >= ordinal else None
 
 
@@ -241,8 +292,32 @@ def spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=0):
     return created
 
 
+def spawn_npcs_in_room(npc_loader, tag_store, room_vnum, tick=0):
+    """Spawna todos os NPCs que devem estar na sala.
+
+    Espelho de ``spawn_mobs_in_room`` mas para NPCs (imortais).
+
+    NPC é sempre único: a entity_id é o próprio VNUM, sem sufixo de sala
+    ou índice. Se o NPC já tem Position (já está em alguma sala), não
+    duplica — a movimentação de NPC é responsabilidade do Omoikane
+    (motor de agência narrativa) ou do Athena (civic agenda).
+    """
+    from yggdrasil.npc_spawn import spawn_npc as _spawn_npc
+    created = []
+    for bp, quantity in npc_loader.spawn_entries_in_room(room_vnum):
+        vnum = str(bp.get("vnum", ""))
+        if not vnum:
+            continue
+        # NPC é único — uma única entidade no mundo
+        eid = _spawn_npc(tag_store, bp, room=room_vnum, tick=tick, entity_id=vnum)
+        if eid:
+            created.append(eid)
+    return created
+
+
 __all__ = [
-    "find_mob_in_room", "find_node_in_room",
-    "find_drinkable", "find_edible", "live_mobs_in_room", "parse_ordinal",
-    "describe_target", "pick_localized", "spawn_mobs_in_room",
+    "find_mob_in_room", "find_npc_in_room", "find_node_in_room",
+    "find_drinkable", "find_edible", "live_mobs_in_room", "live_npcs_in_room",
+    "parse_ordinal",
+    "describe_target", "pick_localized", "spawn_mobs_in_room", "spawn_npcs_in_room",
 ]

@@ -1032,6 +1032,7 @@ class PlayerSession:
         bus: EventBus | None = None,
         node_loader: "NodeLoader | None" = None,
         mob_loader: "MobLoader | None" = None,
+        npc_loader: "Any | None" = None,  # NpcLoader (imported lazily to avoid cycle)
         material_loader: "MaterialLoader | None" = None,
         object_loader: "ObjectLoader | None" = None,
         recipe_loader: "RecipeLoader | None" = None,
@@ -1049,6 +1050,10 @@ class PlayerSession:
         self._hermes = hermes
         self._node_loader = node_loader
         self._mob_loader = mob_loader
+        # Slice 3 (2026-09-05): NPC imortal (kind=npc, is_attackable=False).
+        # Loader próprio (prefixo VNUM 'N'). Pode ser None em testes que não
+        # passam npc_loader.
+        self._npc_loader = npc_loader
         self._material_loader = material_loader
         self._object_loader = object_loader
         self._recipe_loader = recipe_loader

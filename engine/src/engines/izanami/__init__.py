@@ -153,6 +153,12 @@ class Izanami:
         if not entity_id:
             log.warning("death event sem entity: %r", event)
             return
+        # Slice 3 (2026-09-05): NPC é imortal. Izanami não processa morte
+        # de NPC. Se um death event chegar, ignora silenciosamente.
+        mob_comp_check = component.get(self._tag_store, entity_id, "Mob")
+        if mob_comp_check is not None and mob_comp_check.get("is_attackable") is False:
+            log.info("izanami: ignorando death de NPC imortal %s", entity_id)
+            return
         if self._is_wandering_soul(entity_id):
             await self._schedule_wandering_soul_respawn(entity_id, tick)
             await self._grant_wandering_soul_reward(entity_id, killer_id, tick)

@@ -20,6 +20,7 @@ from .loader import register_engines_from_config
 from .material_loader import MaterialLoader
 from .mob_loader import MobLoader
 from .node_loader import NodeLoader
+from .npc_loader import NpcLoader
 from .object_loader import ObjectLoader
 from .recipe_loader import RecipeLoader
 from .room_loader import RoomLoader
@@ -66,6 +67,22 @@ def _spawn_all_mobs(manifest, mob_loader, tag_store, tick=0):
     total = 0
     for room_vnum in manifest.rooms_with_spawns(type_="mob"):
         created = spawn_mobs_in_room(mob_loader, tag_store, room_vnum, tick=tick)
+        total += len(created)
+    return total
+
+
+def _spawn_all_npcs(manifest, npc_loader, tag_store, tick=0):
+    """Spawna todos os NPCs declarados no manifesto de spawn (zone.json).
+
+    Slice 3 (2026-09-05): NPCs (imortais, com história) ganham o seu próprio
+    caminho de spawn. A separação de MOB e NPC garante que Athena continua
+    dona de movimento de mob, Omoikane (futuro) de agência de NPC.
+    """
+    from commands._helpers import spawn_npcs_in_room
+
+    total = 0
+    for room_vnum in manifest.rooms_with_spawns(type_="npc"):
+        created = spawn_npcs_in_room(npc_loader, tag_store, room_vnum, tick=tick)
         total += len(created)
     return total
 
@@ -148,6 +165,7 @@ async def run(tick_interval: float | None = None) -> None:
     room_loader = RoomLoader(data_root=data_root)
     node_loader = NodeLoader(data_root=data_root, manifest=manifest)
     mob_loader = MobLoader(data_root=data_root, manifest=manifest)
+    npc_loader = NpcLoader(data_root=data_root, manifest=manifest)
     material_loader = MaterialLoader(data_root=data_root)
     object_loader = ObjectLoader(data_root=data_root)
     recipe_loader = RecipeLoader(data_root=data_root)
@@ -173,6 +191,7 @@ async def run(tick_interval: float | None = None) -> None:
             "zone_manifest": manifest,
             "node_loader": node_loader,
             "mob_loader": mob_loader,
+            "npc_loader": npc_loader,
             "material_loader": material_loader,
             "object_loader": object_loader,
             "recipe_loader": recipe_loader,
@@ -188,6 +207,8 @@ async def run(tick_interval: float | None = None) -> None:
     # Spawn inicial: percorre TODAS as rooms com mob no manifesto.
     total_spawned = _spawn_all_mobs(manifest, mob_loader, tag_store, tick=0)
     log.info("Spawn inicial: %d mob(s) instanciado(s)", total_spawned)
+    total_npcs = _spawn_all_npcs(manifest, npc_loader, tag_store, tick=0)
+    log.info("Spawn inicial: %d npc(s) instanciado(s)", total_npcs)
     total_ground_items = _seed_ground_items(manifest, object_loader, tag_store)
     log.info("Spawn inicial: %d objeto(s) solto(s)", total_ground_items)
 
@@ -257,7 +278,7 @@ async def run(tick_interval: float | None = None) -> None:
         host=telnet_host, port=telnet_port,
         tag_store=tag_store, room_loader=room_loader,
         registry=registry, bus=bus,
-        node_loader=node_loader, mob_loader=mob_loader,
+        node_loader=node_loader, mob_loader=mob_loader, npc_loader=npc_loader,
         material_loader=material_loader, object_loader=object_loader,
         recipe_loader=recipe_loader,
         speech_loader=speech_loader,

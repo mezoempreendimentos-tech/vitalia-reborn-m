@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
-from commands._helpers import find_mob_in_room
+from commands._helpers import find_mob_in_room, find_npc_in_room
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -15,11 +15,23 @@ if TYPE_CHECKING:
 def register(registry: CommandRegistry, host: "EngineHost | None" = None) -> None:
     """Registra o comando attack (entra em combate com mob da sala)."""
     async def cmd_attack(session, args):
-        """Ataca um mob na sala. Dispara `attack` no bus → Ares processa."""
+        """Ataca um mob na sala. Dispara `attack` no bus → Ares processa.
+
+        Slice 3 (2026-09-05): NPC (imortal, com história) é imune. Se o alvo
+        casa com um NPC presente, devolve mensagem amigável — sem ataque.
+        """
         if session._mob_loader is None:
             await session.write_line(session.t("attack.no_mobs"))
             return
         query = args[0] if args else ""
+        # Defesa: rejeita NPC (imortal) com mensagem dedicada
+        npc_bp = find_npc_in_room(session, session.current_room, query)
+        if npc_bp is not None:
+            npc_name = session.pick(npc_bp.get("name", {}), session.lang)
+            await session.write_line(
+                f"{npc_name} não é ameaça — você não pode atacar alguém assim."
+            )
+            return
         # Acha o mob na sala
         bp = find_mob_in_room(session, session.current_room, query)
         if bp is None:

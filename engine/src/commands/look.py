@@ -9,7 +9,7 @@ from shared.live_state import load_json
 from yggdrasil import inventory as inv_mod
 from commands.registry import CommandRegistry
 from yggdrasil.mob_spawn import is_mob_alive
-from commands._helpers import find_mob_in_room, live_mobs_in_room, parse_ordinal
+from commands._helpers import find_mob_in_room, find_npc_in_room, live_mobs_in_room, live_npcs_in_room, parse_ordinal
 
 if TYPE_CHECKING:
     from yggdrasil.engine_host import EngineHost
@@ -429,7 +429,15 @@ async def _look_room(session):
                 continue
             other_name = getattr(other, "_character_name", None) or other.entity_id
             await session.write_line(f"  • {other_name} está aqui.")
-    # 7. Mobs (sempre por último — é o que decide o combate)
+    # 7. NPCs (imortais, com história) — listados ANTES dos mobs.
+    # Slice 3 (2026-09-05): NPC não é matável; usa descrição curta (sem HP).
+    if session._npc_loader is not None:
+        for npc_bp in live_npcs_in_room(session, session.current_room):
+            npc_name = session.pick(npc_bp.get("short", npc_bp.get("name", {})), session.lang)
+            await session.write_line(
+                session.t("look.npc_line", name=npc_name)
+            )
+    # 8. Mobs (sempre por último — é o que decide o combate)
     if session._mob_loader is not None:
         for mob_bp in live_mobs_in_room(session, session.current_room):
             entity_id = str(mob_bp.get("entity_id", ""))

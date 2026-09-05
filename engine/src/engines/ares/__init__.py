@@ -86,6 +86,9 @@ class Ares:
         Payload: {attacker, defender} ou source/target.
 
         Idempotente: se já estão em combate, não faz nada.
+
+        Slice 3 (2026-09-05): NPC (imortal, is_attackable=False) é
+        imune a ataque. Rejeita silenciosamente — sem entrar em combate.
         """
         from .pulse import enter_combat
 
@@ -97,6 +100,26 @@ class Ares:
             return
         if attacker_id == defender_id:
             log.warning("attack contra si mesmo: %s", attacker_id)
+            return
+        # Defesa: NPC é imune (Mob component tem is_attackable=False)
+        defender_mob = component.get(self._tag_store, defender_id, "Mob")
+        if defender_mob is not None and defender_mob.get("is_attackable") is False:
+            log.info(
+                "ares: attack %s → %s rejeitado (NPC imortal)",
+                attacker_id, defender_id,
+            )
+            await self._bus.emit({
+                "type": "attack_rejected",
+                "source": self.name,
+                "target": attacker_id,
+                "tick": int(event.get("tick", 0)),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "priority": "low",
+                "payload": {
+                    "attacker": attacker_id, "defender": defender_id,
+                    "reason": "npc_immortal",
+                },
+            })
             return
         tick = int(event.get("tick", 0))
         started = enter_combat(self._tag_store, attacker_id, defender_id, tick)
