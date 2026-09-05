@@ -56,8 +56,8 @@ def spawn_npc(
     if not vnum:
         log.warning("spawn_npc: blueprint sem vnum")
         return None
-    if not vnum.startswith("N"):
-        log.error("spawn_npc: VNUM %r não começa com N — recusando", vnum)
+    if not vnum.startswith("P"):
+        log.error("spawn_npc: VNUM %r não começa com P — recusando", vnum)
         return None
     entity_id = entity_id or str(vnum)
 

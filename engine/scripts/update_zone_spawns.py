@@ -1,31 +1,26 @@
-"""Atualiza zone.json: vnum M<...> → N<...> + type 'mob' → 'npc' para NPCs.
+"""Atualiza zone.json: vnum M<...> → P<...> + type 'mob' → 'npc' para NPCs.
 
-Slice 3 (2026-09-05).
+Slice 3 (2026-09-05) - RE-MIGRADO (NPC usa P, nao N).
 
 Lê cada zone.json, varre o array ``spawn`` e para cada entrada:
 - Se o VNUM começa com 'M' e o NPC correspondente existe em npcs.json
   (imortal, tem kind='npc'), então:
-  - vnum: M... → N...
+  - vnum: M... → P...
   - type: 'mob' → 'npc'
 
 Idempotente: rodar 2x não duplica. Dry-run por padrão. Use --apply.
 
 NÃO mexe em spawns de mob (que continuam com type='mob' e prefixo M).
-NÃO mexe em spawns de node (type='node', VNUM começa com N — mas é o N
-do NpcLoader, não! node VNUM começa com 'N' também! Ver abaixo.)
-
-Espera, há ambiguidade no prefixo 'N'? Não:
-- NPC: N<world><continent><region><zone><entity> → N010101020003
-- Node: N<world><continent><region><zone><entity> → N010101010001
-
-Ambos começam com 'N'. O ZoneManifest distingue por ``type``. O critério
-correto aqui é o VNUM estar em npcs.json (kind='npc') — se sim, é NPC.
-Se não, é node.
+NÃO mexe em spawns de node (type='node', VNUM começa com N — node e
+NPC tem prefixos diferentes, sem ambiguidade).
 
 Uso:
     python engine/scripts/update_zone_spawns.py
     python engine/scripts/update_zone_spawns.py --apply
     python engine/scripts/update_zone_spawns.py --verify
+
+NOTA: este script é a primeira tentativa de migracao. Use
+``remigrate_npc_to_p_prefix.py`` para o caso de precisar re-migrar.
 """
 from __future__ import annotations
 

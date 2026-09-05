@@ -1,6 +1,6 @@
 """NpcLoader — carrega blueprints de NPC do filesystem (data/).
 
-Endereçamento derivável da VNUM: N<world><continent><region><zone><entity>
+Endereçamento derivável da VNUM: P<world><continent><region><zone><entity>
 → path: <data_root>/world/<world>/<continent>/<region>/<zone>/npcs.json
 
 **Slice 3 (2026-09-05):** NPC é uma classe distinta de MOB.
@@ -8,10 +8,18 @@ Endereçamento derivável da VNUM: N<world><continent><region><zone><entity>
 - NPC tem identidade, história, civic_role, relações.
 - O motor que cuida da agência narrativa do NPC é **Omoikane** (a criar).
 
+**Letra de VNUM:** ``P`` (Person/Personagem). Letras canônicas em uso no
+Aethernus: R=Room, M=Mob, N=Node, O=Object, A=Material, E=Recipe, S=Speech.
+``P`` estava marcada como "Player runtime" mas Player usa entity_id de
+sessão (não canônico) — o namespace ``P<13chars>`` está livre para NPC.
+``C`` é o prefixo de Corpse (entity_id runtime ``C<room>-<seq>``) — não
+conflita com VNUM canônico ``C<13chars>`` mas escolhemos ``P`` por
+convenção Diku-MUD (P=Person, R=Room, M=Mob, N=Node, O=Object).
+
 Este loader é só o lado de dados: lê o JSON, cacheia, resolve por nome na
 sala. A runtime (imortalidade, defesa em combat, isolamento em izanami/athena)
-fica em outros pontos do motor. A separação por prefixo de VNUM (``N`` vs
-``M``) é a fonte canônica da distinção.
+fica em outros pontos do motor. A separação por prefixo de VNUM (``P`` para
+NPC imortal, ``M`` para mob matável) é a fonte canônica da distinção.
 """
 from __future__ import annotations
 
@@ -40,7 +48,7 @@ class NpcLoader:
         """Deriva o path do arquivo JSON a partir da VNUM."""
         if len(vnum) < 13:
             return None
-        if vnum[0] not in "N":
+        if vnum[0] not in "P":
             return None
         world = vnum[1:3]
         continent = vnum[3:5]

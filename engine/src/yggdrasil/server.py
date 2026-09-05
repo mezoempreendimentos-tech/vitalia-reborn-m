@@ -164,11 +164,8 @@ async def run(tick_interval: float | None = None) -> None:
     manifest = ZoneManifest.load_all(data_root)
     room_loader = RoomLoader(data_root=data_root)
     node_loader = NodeLoader(data_root=data_root, manifest=manifest)
-    mob_loader = MobLoader(data_root=data_root, manifest=manifest, npc_loader=None)
+    mob_loader = MobLoader(data_root=data_root, manifest=manifest)
     npc_loader = NpcLoader(data_root=data_root, manifest=manifest)
-    # Slice 3: alias M_TO_N — mob_loader pode redirecionar VNUMs M
-    # para npcs.json (janela de compat durante a migração).
-    mob_loader._npc_loader = npc_loader  # type: ignore[attr-defined]
     material_loader = MaterialLoader(data_root=data_root)
     object_loader = ObjectLoader(data_root=data_root)
     recipe_loader = RecipeLoader(data_root=data_root)

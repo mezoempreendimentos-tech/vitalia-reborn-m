@@ -1,7 +1,7 @@
 {
   "npcs": {
-    "N010101080001": {
-      "vnum": "N010101080001",
+    "P010101080001": {
+      "vnum": "P010101080001",
       "name": {
         "pt": "pedreira da lua",
         "en": "pedreira da lua"

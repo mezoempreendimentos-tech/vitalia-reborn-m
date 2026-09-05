@@ -9,11 +9,12 @@ receber um `ZoneManifest` opcional — se injetado, `get_in_room()` consulta
 o manifesto; se não, faz fallback pro comportamento antigo (filtra por
 `room` no blueprint) pra manter compat com blueprints legados.
 
-**Slice 3 (2026-09-05):** alias de compat `M_TO_N`. Se um NpcLoader for
-injetado, `get()` aceita VNUM `M<...>` que aponta pra um NPC migrado
-(hoje em npcs.json) e retorna o blueprint NPC. Isso permite referências
-legadas (citadel state, Moiras, scripts) que ainda usam `M<...>` resolverem
-transparentemente durante a janela de migração.
+**Slice 3 (2026-09-05):** NPC tem VNUM próprio (P<...>), não usa M.
+MobLoader é estritamente M<...> — sem alias. O alias M_TO_N foi
+removido quando NPC migrou pra P<...> (letra livre). Cuidado: se você
+vir `mob_loader.get("M010101020003")` em código, esse VNUM agora aponta
+para MOB (criatura matável), não para NPC. Use `npc_loader.get("P010101020003")`
+para Livia.
 """
 from __future__ import annotations
 
@@ -32,16 +33,11 @@ class MobLoader:
         self,
         data_root: Path,
         manifest: "Any | None" = None,  # ZoneManifest (forward ref)
-        npc_loader: "Any | None" = None,  # NpcLoader (alias M_TO_N)
     ) -> None:
         self.data_root = data_root
         self._cache: dict[str, dict[str, Any]] = {}
         # Se injetado, get_in_room consulta o manifesto ao invés do blueprint.
         self._manifest = manifest
-        # Slice 3: alias M_TO_N — se MobLoader recebe VNUM M<...> que não
-        # existe em mobs.json mas existe em npcs.json (NPC migrado),
-        # redireciona via NpcLoader. Janela de migração: 30-90 dias.
-        self._npc_loader = npc_loader
 
     def _vnum_to_path(self, vnum: str) -> Path | None:
         """Deriva o path do arquivo JSON a partir da VNUM."""
@@ -58,16 +54,14 @@ class MobLoader:
     def get(self, vnum: str) -> dict[str, Any] | None:
         """Retorna o blueprint do mob pela VNUM, ou None.
 
-        Slice 3 (2026-09-05): se o VNUM começa com M mas não está em
-        mobs.json e o NpcLoader foi injetado, redireciona via alias
-        M_TO_N. Exemplo: mob_loader.get("M010101020003") retorna o
-        NPC Livia Marro enquanto a referência não é atualizada.
+        Slice 3 (2026-09-05): MobLoader é estritamente M<...> — sem
+        alias M_TO_N. NPC migrou pra VNUM P<...> (letra livre).
         """
         if vnum in self._cache:
             return self._cache[vnum]
         path = self._vnum_to_path(vnum)
         if path is None or not path.exists():
-            return self._alias_lookup(vnum)
+            return None
         try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
@@ -78,23 +72,7 @@ class MobLoader:
         mob = mobs.get(vnum)
         if mob is not None:
             self._cache[vnum] = mob
-            return mob
-        # Não achou no mobs.json — tenta alias M_TO_N
-        return self._alias_lookup(vnum)
-
-    def _alias_lookup(self, vnum: str) -> dict[str, Any] | None:
-        """Redireciona VNUM M<...> para N<...> via NpcLoader (se injetado)."""
-        if self._npc_loader is None:
-            return None
-        if not vnum or vnum[0] != "M":
-            return None
-        new_vnum = "N" + vnum[1:]
-        bp = self._npc_loader.get(new_vnum)
-        if bp is not None:
-            log.debug("mob_loader: alias M_TO_N %s -> %s", vnum, new_vnum)
-            self._cache[vnum] = bp  # cacheia para não re-resolver
-            return bp
-        return None
+        return mob
 
     def get_in_room(self, room_vnum: str) -> list[dict[str, Any]]:
         """Retorna os mob blueprints que devem estar nesta sala.

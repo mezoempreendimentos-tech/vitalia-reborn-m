@@ -1,7 +1,7 @@
 {
   "npcs": {
-    "N010101020001": {
-      "vnum": "N010101020001",
+    "P010101020001": {
+      "vnum": "P010101020001",
       "name": {
         "pt": "guarda de brasa",
         "en": "guarda de brasa"
@@ -40,8 +40,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020003": {
-      "vnum": "N010101020003",
+    "P010101020003": {
+      "vnum": "P010101020003",
       "name": {
         "pt": "Livia Marro, prefeita de Valedouro",
         "en": "Livia Marro, prefeita de Valedouro"
@@ -101,8 +101,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020004": {
-      "vnum": "N010101020004",
+    "P010101020004": {
+      "vnum": "P010101020004",
       "name": {
         "pt": "Orsino das Balanças",
         "en": "Orsino das Balanças"
@@ -160,8 +160,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020005": {
-      "vnum": "N010101020005",
+    "P010101020005": {
+      "vnum": "P010101020005",
       "name": {
         "pt": "Maela Ferralta",
         "en": "Maela Ferralta"
@@ -218,8 +218,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020006": {
-      "vnum": "N010101020006",
+    "P010101020006": {
+      "vnum": "P010101020006",
       "name": {
         "pt": "Capitão Varo",
         "en": "Capitão Varo"
@@ -276,8 +276,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020007": {
-      "vnum": "N010101020007",
+    "P010101020007": {
+      "vnum": "P010101020007",
       "name": {
         "pt": "Iria, escriba dos celeiros",
         "en": "Iria, escriba dos celeiros"
@@ -334,8 +334,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020008": {
-      "vnum": "N010101020008",
+    "P010101020008": {
+      "vnum": "P010101020008",
       "name": {
         "pt": "Tomas do Retorno",
         "en": "Tomas do Retorno"
@@ -391,8 +391,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020009": {
-      "vnum": "N010101020009",
+    "P010101020009": {
+      "vnum": "P010101020009",
       "name": {
         "pt": "Nessa das Amarras",
         "en": "Nessa das Amarras"
@@ -448,8 +448,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020010": {
-      "vnum": "N010101020010",
+    "P010101020010": {
+      "vnum": "P010101020010",
       "name": {
         "pt": "Patrulheira Sera",
         "en": "Patrulheira Sera"
@@ -504,8 +504,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020011": {
-      "vnum": "N010101020011",
+    "P010101020011": {
+      "vnum": "P010101020011",
       "name": {
         "pt": "Irmão Cael",
         "en": "Irmão Cael"
@@ -560,8 +560,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020012": {
-      "vnum": "N010101020012",
+    "P010101020012": {
+      "vnum": "P010101020012",
       "name": {
         "pt": "Davo, mestre carroceiro",
         "en": "Davo, mestre carroceiro"
@@ -617,8 +617,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020013": {
-      "vnum": "N010101020013",
+    "P010101020013": {
+      "vnum": "P010101020013",
       "name": {
         "pt": "Carna Varela, padeira",
         "en": "Carna Varela, padeira"
@@ -676,8 +676,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020014": {
-      "vnum": "N010101020014",
+    "P010101020014": {
+      "vnum": "P010101020014",
       "name": {
         "pt": "Ilyon Merê, alquimista",
         "en": "Ilyon Merê, alquimista"
@@ -745,8 +745,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020015": {
-      "vnum": "N010101020015",
+    "P010101020015": {
+      "vnum": "P010101020015",
       "name": {
         "pt": "Sálvia do Junco, taberneira",
         "en": "Sálvia do Junco, taberneira"
@@ -805,8 +805,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020016": {
-      "vnum": "N010101020016",
+    "P010101020016": {
+      "vnum": "P010101020016",
       "name": {
         "pt": "Lopo, arquivista da Baixada",
         "en": "Lopo, arquivista da Baixada"
@@ -865,8 +865,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020017": {
-      "vnum": "N010101020017",
+    "P010101020017": {
+      "vnum": "P010101020017",
       "name": {
         "pt": "Eça Risco, mensageira",
         "en": "Eça Risco, mensageira"
@@ -922,8 +922,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020018": {
-      "vnum": "N010101020018",
+    "P010101020018": {
+      "vnum": "P010101020018",
       "name": {
         "pt": "Breno da Vigília",
         "en": "Breno da Vigília"
@@ -979,8 +979,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020019": {
-      "vnum": "N010101020019",
+    "P010101020019": {
+      "vnum": "P010101020019",
       "name": {
         "pt": "guarda de Valedouro",
         "en": "Valedouro guard"
@@ -1026,8 +1026,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020020": {
-      "vnum": "N010101020020",
+    "P010101020020": {
+      "vnum": "P010101020020",
       "name": {
         "pt": "morador de Valedouro",
         "en": "Valedouro resident"
@@ -1073,8 +1073,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020021": {
-      "vnum": "N010101020021",
+    "P010101020021": {
+      "vnum": "P010101020021",
       "name": {
         "pt": "mercador ambulante",
         "en": "street merchant"
@@ -1120,8 +1120,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020022": {
-      "vnum": "N010101020022",
+    "P010101020022": {
+      "vnum": "P010101020022",
       "name": {
         "pt": "oficial de ofício",
         "en": "craft guild hand"
@@ -1167,8 +1167,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020023": {
-      "vnum": "N010101020023",
+    "P010101020023": {
+      "vnum": "P010101020023",
       "name": {
         "pt": "peregrino do dique",
         "en": "dyke pilgrim"
@@ -1213,8 +1213,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020029": {
-      "vnum": "N010101020029",
+    "P010101020029": {
+      "vnum": "P010101020029",
       "name": {
         "pt": "recruta da vigília",
         "en": "watch recruit"
@@ -1259,8 +1259,8 @@
       "last_seen_tick": 0,
       "memory": {}
     },
-    "N010101020030": {
-      "vnum": "N010101020030",
+    "P010101020030": {
+      "vnum": "P010101020030",
       "name": {
         "pt": "Beren Dobraferro, ferreiro",
         "en": "Beren Ironbender, smith"

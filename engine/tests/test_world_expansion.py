@@ -169,8 +169,8 @@ class WorldExpansionTests(unittest.TestCase):
 
         # Recorrentes separam: NPC civís (recorrentes, mas imortais)
         npc_recurring = {
-            "N010101020019", "N010101020020", "N010101020021", "N010101020022",
-            "N010101020023", "N010101020029",
+            "P010101020019", "P010101020020", "P010101020021", "P010101020022",
+            "P010101020023", "P010101020029",
         }
         # MOB recorrentes: inclui hostis (024, 026-028) E não-hostis (025: cão de rua)
         mob_recurring = {
@@ -194,8 +194,8 @@ class WorldExpansionTests(unittest.TestCase):
         # NPCs (civis) têm is_attackable=False
         self.assertTrue(all(npcs[vnum].get("is_attackable") is False for vnum in npc_recurring))
         # Spawns de NPC/MOB preservam qty/rooms originais
-        self.assertEqual(2, npc_spawn_by_vnum["N010101020019"]["qty"])
-        self.assertIn("R010101020001", npc_spawn_by_vnum["N010101020019"]["rooms"])
+        self.assertEqual(2, npc_spawn_by_vnum["P010101020019"]["qty"])
+        self.assertIn("R010101020001", npc_spawn_by_vnum["P010101020019"]["rooms"])
         self.assertEqual(3, mob_spawn_by_vnum["M010101020026"]["qty"])
         self.assertEqual(["R010101020040"], mob_spawn_by_vnum["M010101020028"]["rooms"])
 
@@ -213,11 +213,11 @@ class WorldExpansionTests(unittest.TestCase):
             self.assertTrue(speech.get("opening"))
             self.assertIsNotNone(loader.get(vnum))
         # Slice 3 (2026-09-05): civis com fala migraram pra npcs.json.
-        for npc_vnum in {"N010101020019", "N010101020020", "N010101020021", "N010101020022", "N010101020023"}:
+        for npc_vnum in {"P010101020019", "P010101020020", "P010101020021", "P010101020022", "P010101020023"}:
             self.assertIn("speech", npcs[npc_vnum])
             self.assertIn(npcs[npc_vnum]["speech"], speeches)
             self.assertNotIn("dialogue", npcs[npc_vnum])
-        merchant_speech = speeches[npcs["N010101020021"]["speech"]]
+        merchant_speech = speeches[npcs["P010101020021"]["speech"]]
         service = merchant_speech["services"]["street_stall"]
         self.assertEqual("shop", service["kind"])
         self.assertTrue(service["buyback"])
@@ -228,8 +228,8 @@ class WorldExpansionTests(unittest.TestCase):
         # Slice 3 (2026-09-05): artesãos (Beren Dobraferro, Ilyon Merê) migraram
         # pra npcs.json (são NPCs imortais com ofício, não MOBs).
         for npc_vnum, service_id, output in (
-            ("N010101020030", "forge_counter", "O010101020009"),
-            ("N010101020014", "apothecary_counter", "O010101020010"),
+            ("P010101020030", "forge_counter", "O010101020009"),
+            ("P010101020014", "apothecary_counter", "O010101020010"),
         ):
             artisan = npcs[npc_vnum]
             self.assertIn("artisan", artisan)
@@ -270,9 +270,9 @@ class WorldExpansionTests(unittest.TestCase):
         object_loader = ObjectLoader(data_root)
         midas = MidasEngine({"starting_copper": 40}, EventBus(), tags, object_loader)
         # Slice 3: mercador ambulante é NPC (imortal), não MOB.
-        merchant = npc_loader.get("N010101020021")
+        merchant = npc_loader.get("P010101020021")
         self.assertIsNotNone(merchant)
-        spawn_npc(tags, merchant, room="R010101020001", entity_id="N010101020021")
+        spawn_npc(tags, merchant, room="R010101020001", entity_id="P010101020021")
 
         session = PlayerSession.__new__(PlayerSession)
         session._tag_store = tags
@@ -326,7 +326,7 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("Valedouro", context["zone_name"]["pt"])
         self.assertEqual("Dique de Valedouro", context["district_name"])
         self.assertEqual(
-            ["N010101210801"],
+            ["N010101210001"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
         )
         self.assertEqual("crystal", material_loader.get("A010101210001")["category"])
@@ -790,7 +790,7 @@ class WorldExpansionTests(unittest.TestCase):
 
         recipe_vnum = "E010101020002"
         self.assertEqual("masterpiece", select_crafted_quality(recipe_vnum, lambda: 0.0, allow_masterpiece=True).key)
-        self.assertTrue(claim_masterpiece(recipe_vnum, "N010101020003", "Mestre Forjador", "craf_test"))
+        self.assertTrue(claim_masterpiece(recipe_vnum, "P010101020003", "Mestre Forjador", "craf_test"))
         self.assertEqual("Mestre Forjador", masterpiece_record(recipe_vnum)["creator_name"])
         self.assertFalse(claim_masterpiece(recipe_vnum, "PTEST", "Jogador", "craf_second"))
         self.assertNotEqual("masterpiece", select_crafted_quality(recipe_vnum, lambda: 0.0, allow_masterpiece=True).key)
@@ -865,7 +865,7 @@ class WorldExpansionTests(unittest.TestCase):
         # Slice 3 (2026-09-05): artesão (Ilyon Merê) é NPC imortal, não MOB.
         data_root = ENGINE_ROOT / "data"
         npc_loader = NpcLoader(data_root, manifest=ZoneManifest.load_all(data_root))
-        artisan = npc_loader.get("N010101020014")
+        artisan = npc_loader.get("P010101020014")
         self.assertIsNotNone(artisan)
 
         class SingleArtisanLoader:
@@ -875,13 +875,13 @@ class WorldExpansionTests(unittest.TestCase):
 
         tags = TagStore()
         first = spawn_npcs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=1)
-        position_mod.set_position(tags, "N010101020014", "R010101020001", tick=2)
+        position_mod.set_position(tags, "P010101020014", "R010101020001", tick=2)
         second = spawn_npcs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=3)
 
-        self.assertEqual(["N010101020014"], first)
+        self.assertEqual(["P010101020014"], first)
         self.assertEqual([], second)
         # NPC não tem Health (é imortal)
-        self.assertFalse(component.has(tags, "N010101020014", "Health"))
+        self.assertFalse(component.has(tags, "P010101020014", "Health"))
 
     def test_cacador_persegue_jogador_entre_salas_e_fica_mais_forte_ao_vencer(self) -> None:
         tags, bus = TagStore(), EventBus()
@@ -1463,7 +1463,7 @@ class WorldExpansionTests(unittest.TestCase):
 
         citadel._state["alpha_candidates"]["market"][1]["civic_weight"] = 120
         citadel._hold_election()
-        self.assertEqual("N010101020009", citadel.leaders()["market"]["npc_vnum"])
+        self.assertEqual("P010101020009", citadel.leaders()["market"]["npc_vnum"])
         self.assertTrue(any(event["kind"] == "alpha_succession" for event in citadel._state["recent_events"]))
 
         citadel._state["relations"]["cratera_de_khar"]["tension"] = 82

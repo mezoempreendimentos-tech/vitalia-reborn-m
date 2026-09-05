@@ -40,11 +40,12 @@ def _zone(tmp_path: Path, world: str, continent: str, region: str, zone: str, np
 
 
 def _vnum(world: str, continent: str, region: str, zone: str, n: int) -> str:
-    """Constrói VNUM canônica: ``N<world><continent><region><zone><entity>`` = 13 chars.
+    """Constrói VNUM canônica: ``P<world><continent><region><zone><entity>`` = 13 chars.
 
+    Slice 3 (2026-09-05): NPC usa P (Person), nao N (Node).
     Entity tem 4 dígitos (canônico de Aethernus, ver ``mob_loader._vnum_to_path``).
     """
-    return f"N{world}{continent}{region}{zone}{n:04d}"
+    return f"P{world}{continent}{region}{zone}{n:04d}"
 
 
 def _room(world: str, continent: str, region: str, zone: str, n: int) -> str:
