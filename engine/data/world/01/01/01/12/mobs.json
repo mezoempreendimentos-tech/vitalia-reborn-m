@@ -5,45 +5,6 @@
     "en": "Passo de Rask"
   },
   "mobs": {
-    "M010101120001": {
-      "vnum": "M010101120001",
-      "name": {
-        "pt": "muleteiro de rask",
-        "en": "muleteiro de rask"
-      },
-      "description": {
-        "pt": "Ele escuta ferradura frouxa antes de qualquer outro som.",
-        "en": "Ele escuta ferradura frouxa antes de qualquer outro som."
-      },
-      "aliases": [
-        "muleteiro",
-        "de",
-        "rask"
-      ],
-      "level": 12,
-      "health": 131,
-      "xp": 54,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.12"
-      ],
-      "short": {
-        "pt": "muleteiro de rask",
-        "en": "muleteiro de rask"
-      },
-      "short description": {
-        "pt": "um muleteiro de rask jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um muleteiro de rask sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101120002": {
       "vnum": "M010101120002",
       "name": {

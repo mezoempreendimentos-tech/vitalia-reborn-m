@@ -5,45 +5,6 @@
     "en": "Bairro dos Caldeireiros"
   },
   "mobs": {
-    "M010101030001": {
-      "vnum": "M010101030001",
-      "name": {
-        "pt": "aprendiz de caldeireiro",
-        "en": "aprendiz de caldeireiro"
-      },
-      "description": {
-        "pt": "As luvas são grandes demais; o olhar, não.",
-        "en": "As luvas são grandes demais; o olhar, não."
-      },
-      "aliases": [
-        "aprendiz",
-        "de",
-        "caldeireiro"
-      ],
-      "level": 3,
-      "health": 59,
-      "xp": 18,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.03"
-      ],
-      "short": {
-        "pt": "aprendiz de caldeireiro",
-        "en": "aprendiz de caldeireiro"
-      },
-      "short description": {
-        "pt": "um aprendiz de caldeireiro jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um aprendiz de caldeireiro sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101030002": {
       "vnum": "M010101030002",
       "name": {

@@ -5,45 +5,6 @@
     "en": "Enseada da Vigia"
   },
   "mobs": {
-    "M010101190001": {
-      "vnum": "M010101190001",
-      "name": {
-        "pt": "vigia sem telhado",
-        "en": "vigia sem telhado"
-      },
-      "description": {
-        "pt": "Ela registra navios que ninguém no porto admite ter visto.",
-        "en": "Ela registra navios que ninguém no porto admite ter visto."
-      },
-      "aliases": [
-        "vigia",
-        "sem",
-        "telhado"
-      ],
-      "level": 19,
-      "health": 187,
-      "xp": 82,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.19"
-      ],
-      "short": {
-        "pt": "vigia sem telhado",
-        "en": "vigia sem telhado"
-      },
-      "short description": {
-        "pt": "uma vigia sem telhado jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma vigia sem telhado sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101190002": {
       "vnum": "M010101190002",
       "name": {

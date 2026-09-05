@@ -5,45 +5,6 @@
     "en": "Ponte de Lodo"
   },
   "mobs": {
-    "M010101100001": {
-      "vnum": "M010101100001",
-      "name": {
-        "pt": "curtidor de ponte",
-        "en": "curtidor de ponte"
-      },
-      "description": {
-        "pt": "Ele sabe que toda boa bolsa começa num cheiro ruim.",
-        "en": "Ele sabe que toda boa bolsa começa num cheiro ruim."
-      },
-      "aliases": [
-        "curtidor",
-        "de",
-        "ponte"
-      ],
-      "level": 10,
-      "health": 115,
-      "xp": 46,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.10"
-      ],
-      "short": {
-        "pt": "curtidor de ponte",
-        "en": "curtidor de ponte"
-      },
-      "short description": {
-        "pt": "um curtidor de ponte jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um curtidor de ponte sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101100002": {
       "vnum": "M010101100002",
       "name": {

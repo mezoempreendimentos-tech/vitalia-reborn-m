@@ -5,45 +5,6 @@
     "en": "Garganta de Teral"
   },
   "mobs": {
-    "M010101170001": {
-      "vnum": "M010101170001",
-      "name": {
-        "pt": "cordeiro de teral",
-        "en": "cordeiro de teral"
-      },
-      "description": {
-        "pt": "O artesão fala baixo, mas seus nós são respostas completas.",
-        "en": "O artesão fala baixo, mas seus nós são respostas completas."
-      },
-      "aliases": [
-        "cordeiro",
-        "de",
-        "teral"
-      ],
-      "level": 17,
-      "health": 171,
-      "xp": 74,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.17"
-      ],
-      "short": {
-        "pt": "cordeiro de teral",
-        "en": "cordeiro de teral"
-      },
-      "short description": {
-        "pt": "um cordeiro de teral jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um cordeiro de teral sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101170002": {
       "vnum": "M010101170002",
       "name": {

@@ -5,45 +5,6 @@
     "en": "Campos de Avelã"
   },
   "mobs": {
-    "M010101110001": {
-      "vnum": "M010101110001",
-      "name": {
-        "pt": "apicultora de avelã",
-        "en": "apicultora de avelã"
-      },
-      "description": {
-        "pt": "Ela chama cada enxame pelo humor, nunca pelo número.",
-        "en": "Ela chama cada enxame pelo humor, nunca pelo número."
-      },
-      "aliases": [
-        "apicultora",
-        "de",
-        "avelã"
-      ],
-      "level": 11,
-      "health": 123,
-      "xp": 50,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.11"
-      ],
-      "short": {
-        "pt": "apicultora de avelã",
-        "en": "apicultora de avelã"
-      },
-      "short description": {
-        "pt": "uma apicultora de avelã jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma apicultora de avelã sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101110002": {
       "vnum": "M010101110002",
       "name": {

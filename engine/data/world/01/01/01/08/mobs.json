@@ -5,45 +5,6 @@
     "en": "Pedreira da Lua Baixa"
   },
   "mobs": {
-    "M010101080001": {
-      "vnum": "M010101080001",
-      "name": {
-        "pt": "pedreira da lua",
-        "en": "pedreira da lua"
-      },
-      "description": {
-        "pt": "O mestre de turno conversa com a pedra antes de escolher onde bater.",
-        "en": "O mestre de turno conversa com a pedra antes de escolher onde bater."
-      },
-      "aliases": [
-        "pedreira",
-        "da",
-        "lua"
-      ],
-      "level": 8,
-      "health": 99,
-      "xp": 38,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.08"
-      ],
-      "short": {
-        "pt": "pedreira da lua",
-        "en": "pedreira da lua"
-      },
-      "short description": {
-        "pt": "uma pedreira da lua jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma pedreira da lua sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101080002": {
       "vnum": "M010101080002",
       "name": {

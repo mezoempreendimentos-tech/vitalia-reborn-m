@@ -5,45 +5,6 @@
     "en": "Mina da Veia Rubra"
   },
   "mobs": {
-    "M010101130001": {
-      "vnum": "M010101130001",
-      "name": {
-        "pt": "mineira da veia",
-        "en": "mineira da veia"
-      },
-      "description": {
-        "pt": "Ela risca a parede e sabe se a montanha está cansada.",
-        "en": "Ela risca a parede e sabe se a montanha está cansada."
-      },
-      "aliases": [
-        "mineira",
-        "da",
-        "veia"
-      ],
-      "level": 13,
-      "health": 139,
-      "xp": 58,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.13"
-      ],
-      "short": {
-        "pt": "mineira da veia",
-        "en": "mineira da veia"
-      },
-      "short description": {
-        "pt": "uma mineira da veia jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma mineira da veia sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101130002": {
       "vnum": "M010101130002",
       "name": {

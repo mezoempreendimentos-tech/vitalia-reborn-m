@@ -5,45 +5,6 @@
     "en": "Cratera de Khar"
   },
   "mobs": {
-    "M010101210001": {
-      "vnum": "M010101210001",
-      "name": {
-        "pt": "geóloga de khar",
-        "en": "geóloga de khar"
-      },
-      "description": {
-        "pt": "Ela anota tremores sem prometer que saberá o que eles significam.",
-        "en": "Ela anota tremores sem prometer que saberá o que eles significam."
-      },
-      "aliases": [
-        "geóloga",
-        "de",
-        "khar"
-      ],
-      "level": 21,
-      "health": 203,
-      "xp": 90,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.21"
-      ],
-      "short": {
-        "pt": "geóloga de khar",
-        "en": "geóloga de khar"
-      },
-      "short description": {
-        "pt": "uma geóloga de khar jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma geóloga de khar sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101210002": {
       "vnum": "M010101210002",
       "name": {

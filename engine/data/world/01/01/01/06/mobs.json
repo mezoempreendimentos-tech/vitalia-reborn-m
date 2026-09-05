@@ -5,45 +5,6 @@
     "en": "Várzea de Salgueiros"
   },
   "mobs": {
-    "M010101060001": {
-      "vnum": "M010101060001",
-      "name": {
-        "pt": "lavradora de comporta",
-        "en": "lavradora de comporta"
-      },
-      "description": {
-        "pt": "Ela conhece a ordem dos canais como uma oração.",
-        "en": "Ela conhece a ordem dos canais como uma oração."
-      },
-      "aliases": [
-        "lavradora",
-        "de",
-        "comporta"
-      ],
-      "level": 6,
-      "health": 83,
-      "xp": 30,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.06"
-      ],
-      "short": {
-        "pt": "lavradora de comporta",
-        "en": "lavradora de comporta"
-      },
-      "short description": {
-        "pt": "uma lavradora de comporta jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma lavradora de comporta sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101060002": {
       "vnum": "M010101060002",
       "name": {

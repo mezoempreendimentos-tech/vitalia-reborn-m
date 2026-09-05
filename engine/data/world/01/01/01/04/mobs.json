@@ -5,45 +5,6 @@
     "en": "Feira das Sete Amarras"
   },
   "mobs": {
-    "M010101040001": {
-      "vnum": "M010101040001",
-      "name": {
-        "pt": "tecelã de amarras",
-        "en": "tecelã de amarras"
-      },
-      "description": {
-        "pt": "Ela sabe quais mercadores mentem antes de eles abrirem a boca.",
-        "en": "Ela sabe quais mercadores mentem antes de eles abrirem a boca."
-      },
-      "aliases": [
-        "tecelã",
-        "de",
-        "amarras"
-      ],
-      "level": 4,
-      "health": 67,
-      "xp": 22,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.04"
-      ],
-      "short": {
-        "pt": "tecelã de amarras",
-        "en": "tecelã de amarras"
-      },
-      "short description": {
-        "pt": "uma tecelã de amarras jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma tecelã de amarras sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101040002": {
       "vnum": "M010101040002",
       "name": {

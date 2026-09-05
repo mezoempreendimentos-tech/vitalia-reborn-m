@@ -5,45 +5,6 @@
     "en": "Pântano de Neral"
   },
   "mobs": {
-    "M010101090001": {
-      "vnum": "M010101090001",
-      "name": {
-        "pt": "barqueiro de estacas",
-        "en": "barqueiro de estacas"
-      },
-      "description": {
-        "pt": "Ele conhece a estrada por memória de pés que não voltaram.",
-        "en": "Ele conhece a estrada por memória de pés que não voltaram."
-      },
-      "aliases": [
-        "barqueiro",
-        "de",
-        "estacas"
-      ],
-      "level": 9,
-      "health": 107,
-      "xp": 42,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.09"
-      ],
-      "short": {
-        "pt": "barqueiro de estacas",
-        "en": "barqueiro de estacas"
-      },
-      "short description": {
-        "pt": "um barqueiro de estacas jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um barqueiro de estacas sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101090002": {
       "vnum": "M010101090002",
       "name": {

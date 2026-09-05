@@ -5,45 +5,6 @@
     "en": "Ruínas de Orsen"
   },
   "mobs": {
-    "M010101150001": {
-      "vnum": "M010101150001",
-      "name": {
-        "pt": "restauradora de orsen",
-        "en": "restauradora de orsen"
-      },
-      "description": {
-        "pt": "Ela sabe quais rachaduras são antigas e quais foram feitas por ganância.",
-        "en": "Ela sabe quais rachaduras são antigas e quais foram feitas por ganância."
-      },
-      "aliases": [
-        "restauradora",
-        "de",
-        "orsen"
-      ],
-      "level": 15,
-      "health": 155,
-      "xp": 66,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.15"
-      ],
-      "short": {
-        "pt": "restauradora de orsen",
-        "en": "restauradora de orsen"
-      },
-      "short description": {
-        "pt": "uma restauradora de orsen jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma restauradora de orsen sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101150002": {
       "vnum": "M010101150002",
       "name": {

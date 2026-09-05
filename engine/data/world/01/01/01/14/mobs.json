@@ -5,45 +5,6 @@
     "en": "Mosteiro de Alva Funda"
   },
   "mobs": {
-    "M010101140001": {
-      "vnum": "M010101140001",
-      "name": {
-        "pt": "monja do herbário",
-        "en": "monja do herbário"
-      },
-      "description": {
-        "pt": "Ela pesa remédio e intenção na mesma balança.",
-        "en": "Ela pesa remédio e intenção na mesma balança."
-      },
-      "aliases": [
-        "monja",
-        "do",
-        "herbário"
-      ],
-      "level": 14,
-      "health": 147,
-      "xp": 62,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.14"
-      ],
-      "short": {
-        "pt": "monja do herbário",
-        "en": "monja do herbário"
-      },
-      "short description": {
-        "pt": "uma monja do herbário jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma monja do herbário sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101140002": {
       "vnum": "M010101140002",
       "name": {

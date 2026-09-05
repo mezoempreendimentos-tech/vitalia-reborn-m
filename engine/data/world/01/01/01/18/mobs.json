@@ -5,45 +5,6 @@
     "en": "Salinas do Véu"
   },
   "mobs": {
-    "M010101180001": {
-      "vnum": "M010101180001",
-      "name": {
-        "pt": "salineira do véu",
-        "en": "salineira do véu"
-      },
-      "description": {
-        "pt": "Ela prova um cristal e sabe qual tanque mentiu.",
-        "en": "Ela prova um cristal e sabe qual tanque mentiu."
-      },
-      "aliases": [
-        "salineira",
-        "do",
-        "véu"
-      ],
-      "level": 18,
-      "health": 179,
-      "xp": 78,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.18"
-      ],
-      "short": {
-        "pt": "salineira do véu",
-        "en": "salineira do véu"
-      },
-      "short description": {
-        "pt": "uma salineira do véu jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma salineira do véu sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101180002": {
       "vnum": "M010101180002",
       "name": {

@@ -5,45 +5,6 @@
     "en": "Mata de Viga Negra"
   },
   "mobs": {
-    "M010101160001": {
-      "vnum": "M010101160001",
-      "name": {
-        "pt": "coletora de resina",
-        "en": "coletora de resina"
-      },
-      "description": {
-        "pt": "Ela escuta a mata antes de fazer qualquer corte.",
-        "en": "Ela escuta a mata antes de fazer qualquer corte."
-      },
-      "aliases": [
-        "coletora",
-        "de",
-        "resina"
-      ],
-      "level": 16,
-      "health": 163,
-      "xp": 70,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.16"
-      ],
-      "short": {
-        "pt": "coletora de resina",
-        "en": "coletora de resina"
-      },
-      "short description": {
-        "pt": "uma coletora de resina jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma coletora de resina sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101160002": {
       "vnum": "M010101160002",
       "name": {

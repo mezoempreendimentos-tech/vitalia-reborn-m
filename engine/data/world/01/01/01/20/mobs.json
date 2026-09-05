@@ -5,45 +5,6 @@
     "en": "Observatório de Dhor"
   },
   "mobs": {
-    "M010101200001": {
-      "vnum": "M010101200001",
-      "name": {
-        "pt": "astrônoma de dhor",
-        "en": "astrônoma de dhor"
-      },
-      "description": {
-        "pt": "Ela prefere uma pergunta medida a uma resposta vendida.",
-        "en": "Ela prefere uma pergunta medida a uma resposta vendida."
-      },
-      "aliases": [
-        "astrônoma",
-        "de",
-        "dhor"
-      ],
-      "level": 20,
-      "health": 195,
-      "xp": 86,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.20"
-      ],
-      "short": {
-        "pt": "astrônoma de dhor",
-        "en": "astrônoma de dhor"
-      },
-      "short description": {
-        "pt": "uma astrônoma de dhor jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Uma astrônoma de dhor sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101200002": {
       "vnum": "M010101200002",
       "name": {

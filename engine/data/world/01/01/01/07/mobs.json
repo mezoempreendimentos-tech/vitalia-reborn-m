@@ -5,44 +5,6 @@
     "en": "Bosque de Tior"
   },
   "mobs": {
-    "M010101070001": {
-      "vnum": "M010101070001",
-      "name": {
-        "pt": "lenhador juramentado",
-        "en": "lenhador juramentado"
-      },
-      "description": {
-        "pt": "Ele conta árvores cortadas e tempestades sobrevividas na mesma voz.",
-        "en": "Ele conta árvores cortadas e tempestades sobrevividas na mesma voz."
-      },
-      "aliases": [
-        "lenhador",
-        "juramentado"
-      ],
-      "level": 7,
-      "health": 91,
-      "xp": 34,
-      "aggressive": false,
-      "is_hostile": false,
-      "is_npc": true,
-      "tags": [
-        "sarn",
-        "civilian",
-        "zone.07"
-      ],
-      "short": {
-        "pt": "lenhador juramentado",
-        "en": "lenhador juramentado"
-      },
-      "short description": {
-        "pt": "um lenhador juramentado jaz por aqui.",
-        "en": ""
-      },
-      "long description": {
-        "pt": "Um lenhador juramentado sem detalhes excepcionais alem de existir. A historia deste objeto esta esperando alguem que decida conta-la.",
-        "en": ""
-      }
-    },
     "M010101070002": {
       "vnum": "M010101070002",
       "name": {
