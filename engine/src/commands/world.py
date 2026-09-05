@@ -6,10 +6,17 @@ from typing import Any
 
 
 def _speech_for_target(session: Any, target: str) -> tuple[dict[str, Any], dict[str, Any]] | None:
-    """Resolve a instância local e a fala referenciada pelo seu blueprint."""
-    from commands._helpers import find_mob_in_room
+    """Resolve a instância local e a fala referenciada pelo seu blueprint.
+
+    Slice 3 (2026-09-05): tenta MOB primeiro, depois NPC. NPC e MOB têm
+    o mesmo shape de blueprint (vnum, name, speech) — só o caminho de
+    spawn difere. A fala é resolvida pelo VNUM em ambos os casos.
+    """
+    from commands._helpers import find_mob_in_room, find_npc_in_room
 
     mob = find_mob_in_room(session, session.current_room, target)
+    if mob is None:
+        mob = find_npc_in_room(session, session.current_room, target)
     if mob is None:
         return None
     speech_vnum = str(mob.get("speech", ""))

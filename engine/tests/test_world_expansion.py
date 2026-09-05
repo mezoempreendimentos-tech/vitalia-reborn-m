@@ -46,7 +46,7 @@ from commands.items import register as register_items
 from commands.look import register as register_look
 from commands.registry import CommandRegistry
 from commands.world import register as register_world
-from commands._helpers import parse_ordinal, spawn_mobs_in_room
+from commands._helpers import parse_ordinal, spawn_mobs_in_room, spawn_npcs_in_room
 from session.player import PlayerSession, _strip_legacy_devkit
 from shared.live_state import load_json, player_path, save_json
 from yggdrasil import character, component, heritage, inventory as inv_mod, movement as movement_mod, skills
@@ -57,6 +57,8 @@ from yggdrasil.engine_host import EngineHost
 from yggdrasil.material_loader import MaterialLoader
 from yggdrasil.mob_loader import MobLoader
 from yggdrasil.node_loader import NodeLoader
+from yggdrasil.npc_loader import NpcLoader
+from yggdrasil.npc_spawn import spawn_npc
 from yggdrasil.object_loader import ObjectLoader
 from yggdrasil.recipe_loader import RecipeLoader
 from yggdrasil.room_loader import RoomLoader
@@ -111,7 +113,7 @@ class WorldExpansionTests(unittest.TestCase):
             for filename in ("zone.json", "objects.json", "materials.json", "nodes.json", "mobs.json", "recipes.json"):
                 self.assertTrue((root / filename).exists(), f"{zone['path']} sem {filename}")
             spawn = json.loads((root / "zone.json").read_text(encoding="utf-8"))["spawn"]
-            self.assertEqual({"mob", "node"}, {entry["type"] for entry in spawn})
+            self.assertEqual({"mob", "node", "npc"}, {entry["type"] for entry in spawn})
             materials = json.loads((root / "materials.json").read_text(encoding="utf-8"))["materials"]
             self.assertGreaterEqual(len(materials), 3)
             for material_vnum, material in materials.items():
@@ -156,33 +158,52 @@ class WorldExpansionTests(unittest.TestCase):
                 self.assertEqual("obsidiana_de_khar", corruption_nodes[0]["angra_corruption"]["source"])
 
     def test_valedouro_has_recurring_civilians_guards_and_local_threats(self) -> None:
+        """Slice 3 (2026-09-05): recorrentes separam-se em NPC (civis/guarda)
+        e MOB (hostis). Cada um mora no seu arquivo e tem seu spawn."""
         root = WORLD_ROOT / "01/01/01/02"
         mobs = json.loads((root / "mobs.json").read_text(encoding="utf-8"))["mobs"]
+        npcs = json.loads((root / "npcs.json").read_text(encoding="utf-8"))["npcs"]
         spawns = json.loads((root / "zone.json").read_text(encoding="utf-8"))["spawn"]
-        spawn_by_vnum = {entry["vnum"]: entry for entry in spawns if entry["type"] == "mob"}
+        mob_spawn_by_vnum = {entry["vnum"]: entry for entry in spawns if entry["type"] == "mob"}
+        npc_spawn_by_vnum = {entry["vnum"]: entry for entry in spawns if entry["type"] == "npc"}
 
-        recurring_vnums = {
-            "M010101020019", "M010101020020", "M010101020021", "M010101020022",
-            "M010101020023", "M010101020024", "M010101020025", "M010101020026",
-            "M010101020027", "M010101020028", "M010101020029",
+        # Recorrentes separam: NPC civís (recorrentes, mas imortais)
+        npc_recurring = {
+            "N010101020019", "N010101020020", "N010101020021", "N010101020022",
+            "N010101020023", "N010101020029",
         }
-        self.assertTrue(recurring_vnums.issubset(mobs))
-        self.assertTrue(recurring_vnums.issubset(spawn_by_vnum))
-        self.assertTrue(all("recurring" in mobs[vnum]["tags"] for vnum in recurring_vnums))
+        # MOB recorrentes: inclui hostis (024, 026-028) E não-hostis (025: cão de rua)
+        mob_recurring = {
+            "M010101020024", "M010101020025", "M010101020026",
+            "M010101020027", "M010101020028",
+        }
+        self.assertTrue(npc_recurring.issubset(npcs))
+        self.assertTrue(mob_recurring.issubset(mobs))
+        self.assertTrue(all("recurring" in npcs[vnum]["tags"] for vnum in npc_recurring))
+        self.assertTrue(all("recurring" in mobs[vnum]["tags"] for vnum in mob_recurring))
+        self.assertTrue(npc_recurring.issubset(npc_spawn_by_vnum))
+        self.assertTrue(mob_recurring.issubset(mob_spawn_by_vnum))
 
-        civic_vnums = {"M010101020019", "M010101020020", "M010101020021", "M010101020022", "M010101020023", "M010101020025", "M010101020029"}
-        hostile_vnums = {"M010101020024", "M010101020026", "M010101020027", "M010101020028"}
-        self.assertTrue(all(not mobs[vnum]["is_hostile"] for vnum in civic_vnums))
-        self.assertTrue(all(mobs[vnum]["is_hostile"] for vnum in hostile_vnums))
-        self.assertEqual(2, spawn_by_vnum["M010101020019"]["qty"])
-        self.assertIn("R010101020001", spawn_by_vnum["M010101020019"]["rooms"])
-        self.assertEqual(3, spawn_by_vnum["M010101020026"]["qty"])
-        self.assertEqual(["R010101020040"], spawn_by_vnum["M010101020028"]["rooms"])
+        # Hostilidade: NPC é sempre não-hostil; MOBs hostis (024, 026-028) são
+        # hostis; MOB 025 (cão de rua) é não-hostil.
+        self.assertTrue(all(npcs[vnum].get("is_hostile") in (False, None) for vnum in npc_recurring))
+        mob_hostile = {"M010101020024", "M010101020026", "M010101020027", "M010101020028"}
+        mob_non_hostile = {"M010101020025"}
+        self.assertTrue(all(mobs[vnum]["is_hostile"] for vnum in mob_hostile))
+        self.assertTrue(all(not mobs[vnum]["is_hostile"] for vnum in mob_non_hostile))
+        # NPCs (civis) têm is_attackable=False
+        self.assertTrue(all(npcs[vnum].get("is_attackable") is False for vnum in npc_recurring))
+        # Spawns de NPC/MOB preservam qty/rooms originais
+        self.assertEqual(2, npc_spawn_by_vnum["N010101020019"]["qty"])
+        self.assertIn("R010101020001", npc_spawn_by_vnum["N010101020019"]["rooms"])
+        self.assertEqual(3, mob_spawn_by_vnum["M010101020026"]["qty"])
+        self.assertEqual(["R010101020040"], mob_spawn_by_vnum["M010101020028"]["rooms"])
 
     def test_valedouro_declara_falas_s_e_comercio_sem_texto_nos_mobs(self) -> None:
         root = WORLD_ROOT / "01/01/01/02"
         speeches = json.loads((root / "speeches.json").read_text(encoding="utf-8"))["speeches"]
         mobs = json.loads((root / "mobs.json").read_text(encoding="utf-8"))["mobs"]
+        npcs = json.loads((root / "npcs.json").read_text(encoding="utf-8"))["npcs"]
         loader = SpeechLoader(ENGINE_ROOT / "data")
 
         for vnum, speech in speeches.items():
@@ -191,11 +212,12 @@ class WorldExpansionTests(unittest.TestCase):
             self.assertEqual(vnum, speech["vnum"])
             self.assertTrue(speech.get("opening"))
             self.assertIsNotNone(loader.get(vnum))
-        for mob_vnum in {"M010101020019", "M010101020020", "M010101020021", "M010101020022", "M010101020023"}:
-            self.assertIn("speech", mobs[mob_vnum])
-            self.assertIn(mobs[mob_vnum]["speech"], speeches)
-            self.assertNotIn("dialogue", mobs[mob_vnum])
-        merchant_speech = speeches[mobs["M010101020021"]["speech"]]
+        # Slice 3 (2026-09-05): civis com fala migraram pra npcs.json.
+        for npc_vnum in {"N010101020019", "N010101020020", "N010101020021", "N010101020022", "N010101020023"}:
+            self.assertIn("speech", npcs[npc_vnum])
+            self.assertIn(npcs[npc_vnum]["speech"], speeches)
+            self.assertNotIn("dialogue", npcs[npc_vnum])
+        merchant_speech = speeches[npcs["N010101020021"]["speech"]]
         service = merchant_speech["services"]["street_stall"]
         self.assertEqual("shop", service["kind"])
         self.assertTrue(service["buyback"])
@@ -203,11 +225,13 @@ class WorldExpansionTests(unittest.TestCase):
 
         recipes = json.loads((root / "recipes.json").read_text(encoding="utf-8"))["recipes"]
         materials = json.loads((root / "materials.json").read_text(encoding="utf-8"))["materials"]
-        for mob_vnum, service_id, output in (
-            ("M010101020030", "forge_counter", "O010101020009"),
-            ("M010101020014", "apothecary_counter", "O010101020010"),
+        # Slice 3 (2026-09-05): artesãos (Beren Dobraferro, Ilyon Merê) migraram
+        # pra npcs.json (são NPCs imortais com ofício, não MOBs).
+        for npc_vnum, service_id, output in (
+            ("N010101020030", "forge_counter", "O010101020009"),
+            ("N010101020014", "apothecary_counter", "O010101020010"),
         ):
-            artisan = mobs[mob_vnum]
+            artisan = npcs[npc_vnum]
             self.assertIn("artisan", artisan)
             self.assertIn(service_id, artisan["artisan"]["services"])
             artisan_speech = speeches[artisan["speech"]]
@@ -242,11 +266,13 @@ class WorldExpansionTests(unittest.TestCase):
         data_root = ENGINE_ROOT / "data"
         manifest = ZoneManifest.load_all(data_root)
         mob_loader = MobLoader(data_root, manifest=manifest)
+        npc_loader = NpcLoader(data_root, manifest=manifest)
         object_loader = ObjectLoader(data_root)
         midas = MidasEngine({"starting_copper": 40}, EventBus(), tags, object_loader)
-        merchant = mob_loader.get("M010101020021")
+        # Slice 3: mercador ambulante é NPC (imortal), não MOB.
+        merchant = npc_loader.get("N010101020021")
         self.assertIsNotNone(merchant)
-        spawn_mob(tags, merchant, room="R010101020001", entity_id="MTEST_MERCHANT")
+        spawn_npc(tags, merchant, room="R010101020001", entity_id="N010101020021")
 
         session = PlayerSession.__new__(PlayerSession)
         session._tag_store = tags
@@ -254,6 +280,7 @@ class WorldExpansionTests(unittest.TestCase):
         session.current_room = "R010101020001"
         session.lang = "pt"
         session._mob_loader = mob_loader
+        session._npc_loader = npc_loader  # Slice 3: mercador é NPC
         session._object_loader = object_loader
         session._material_loader = None
         session._speech_loader = SpeechLoader(data_root)
@@ -299,7 +326,7 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("Valedouro", context["zone_name"]["pt"])
         self.assertEqual("Dique de Valedouro", context["district_name"])
         self.assertEqual(
-            ["N010101210001"],
+            ["N010101210801"],
             [node["vnum"] for node in node_loader.get_in_room("R010101210003")],
         )
         self.assertEqual("crystal", material_loader.get("A010101210001")["category"])
@@ -835,9 +862,10 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertEqual("stationary", tags.get(artisan, "athena.intent"))
 
     def test_spawn_de_sala_nao_clona_npc_unico_ja_existente(self) -> None:
+        # Slice 3 (2026-09-05): artesão (Ilyon Merê) é NPC imortal, não MOB.
         data_root = ENGINE_ROOT / "data"
-        mob_loader = MobLoader(data_root, manifest=ZoneManifest.load_all(data_root))
-        artisan = mob_loader.get("M010101020014")
+        npc_loader = NpcLoader(data_root, manifest=ZoneManifest.load_all(data_root))
+        artisan = npc_loader.get("N010101020014")
         self.assertIsNotNone(artisan)
 
         class SingleArtisanLoader:
@@ -846,13 +874,14 @@ class WorldExpansionTests(unittest.TestCase):
                 return [(artisan, 1)]
 
         tags = TagStore()
-        first = spawn_mobs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=1)
-        position_mod.set_position(tags, "M010101020014", "R010101020001", tick=2)
-        second = spawn_mobs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=3)
+        first = spawn_npcs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=1)
+        position_mod.set_position(tags, "N010101020014", "R010101020001", tick=2)
+        second = spawn_npcs_in_room(SingleArtisanLoader(), tags, "R010101020014", tick=3)
 
-        self.assertEqual(["M010101020014"], first)
+        self.assertEqual(["N010101020014"], first)
         self.assertEqual([], second)
-        self.assertFalse(component.has(tags, "M010101020014@2014-1", "Health"))
+        # NPC não tem Health (é imortal)
+        self.assertFalse(component.has(tags, "N010101020014", "Health"))
 
     def test_cacador_persegue_jogador_entre_salas_e_fica_mais_forte_ao_vencer(self) -> None:
         tags, bus = TagStore(), EventBus()
@@ -1434,7 +1463,7 @@ class WorldExpansionTests(unittest.TestCase):
 
         citadel._state["alpha_candidates"]["market"][1]["civic_weight"] = 120
         citadel._hold_election()
-        self.assertEqual("M010101020009", citadel.leaders()["market"]["npc_vnum"])
+        self.assertEqual("N010101020009", citadel.leaders()["market"]["npc_vnum"])
         self.assertTrue(any(event["kind"] == "alpha_succession" for event in citadel._state["recent_events"]))
 
         citadel._state["relations"]["cratera_de_khar"]["tension"] = 82
@@ -1496,26 +1525,30 @@ class WorldExpansionTests(unittest.TestCase):
         self.assertIn("civic_response", {event["kind"] for event in citadel._state["recent_events"]})
 
     def test_athena_move_npcs_civicos_e_responde_a_ataque_em_omphalia(self) -> None:
+        # Slice 3 (2026-09-05): Athena só processa MOB. NPCs (Livia, Varo)
+        # são Omoikane. Aqui usamos mobs sintéticos com civic_role pra
+        # testar a lógica de Athena: civic agenda move MOB, attack em
+        # Valedouro despacha guarda.
         tags, bus = TagStore(), EventBus()
-        livia, varo = "M010101020003", "M010101020006"
+        mob_alpha, mob_guard = "MTEST_ALPHA", "MTEST_GUARD"
         for entity, room, roles, agenda in (
-            (livia, "R010101020003", ["alpha", "mayor", "civic"], {"allow_roam": True, "day": ["R010101020003", "R010101020002"]}),
-            (varo, "R010101020011", ["alpha", "guard", "commander"], {}),
+            (mob_alpha, "R010101020003", ["alpha", "mayor", "civic"], {"allow_roam": True, "day": ["R010101020003", "R010101020002"]}),
+            (mob_guard, "R010101020011", ["alpha", "guard", "commander"], {}),
         ):
             attach(tags, entity, Component(name="Health", tags={"hp": 74, "max_hp": 74}))
             attach(tags, entity, Component(name="Mob", tags={"civic_role": ",".join(roles), "agenda": json.dumps(agenda)}))
             attach(tags, entity, Component(name="Position", tags={"room": room, "entered_at": 0}))
         athena = AthenaEngine({}, bus, tags, RoomLoader(ENGINE_ROOT / "data"))
         asyncio.run(athena.on_tick(16))
-        self.assertEqual("R010101020002", component.get(tags, livia, "Position").get("room"))
-        self.assertEqual("civic_agenda", tags.get(livia, "athena.intent"))
+        self.assertEqual("R010101020002", component.get(tags, mob_alpha, "Position").get("room"))
+        self.assertEqual("civic_agenda", tags.get(mob_alpha, "athena.intent"))
         asyncio.run(athena.on_event({"type": "attack", "source": "player", "payload": {"room": "R010101020005"}}))
-        self.assertEqual("R010101020011", component.get(tags, varo, "Position").get("room"))
-        self.assertEqual("respond_pending", tags.get(varo, "athena.intent"))
-        self.assertEqual("R010101020005", tags.get(varo, "athena.response_destination"))
+        self.assertEqual("R010101020011", component.get(tags, mob_guard, "Position").get("room"))
+        self.assertEqual("respond_pending", tags.get(mob_guard, "athena.intent"))
+        self.assertEqual("R010101020005", tags.get(mob_guard, "athena.response_destination"))
         asyncio.run(athena.on_tick(32))
-        self.assertNotEqual("R010101020011", component.get(tags, varo, "Position").get("room"))
-        self.assertEqual("respond", tags.get(varo, "athena.intent"))
+        self.assertNotEqual("R010101020011", component.get(tags, mob_guard, "Position").get("room"))
+        self.assertEqual("respond", tags.get(mob_guard, "athena.intent"))
 
     def test_obras_de_omphalia_bloqueiam_e_liberam_movimento_real(self) -> None:
         loader = RoomLoader(ENGINE_ROOT / "data")

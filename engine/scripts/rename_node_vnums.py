@@ -107,18 +107,22 @@ def rename_apply(data_root: Path) -> int:
                 nodes[new] = bp
         _atomic_write(nodes_file, nodes_data)
 
-        # 2. zone.json: atualiza spawn com vnum novo
+        # 2. zone.json: atualiza APENAS spawns com type='node' (não toca
+        # em spawns de NPC/MOB que possam ter o mesmo VNUM antigo).
         zone_data = json.loads(zone_file.read_text(encoding="utf-8"))
         old_set = {old for _, old, _, _ in items}
+        renamed_in_zone = 0
         for entry in (zone_data.get("spawn") or []):
             if not isinstance(entry, dict):
                 continue
             v = str(entry.get("vnum", ""))
-            if v in old_set:
+            t = str(entry.get("type", ""))
+            if v in old_set and t == "node":
                 entry["vnum"] = _node_vnum_to_new(v)
+                renamed_in_zone += 1
         _atomic_write(zone_file, zone_data)
 
-        print(f"  renomeados em zone {zp}: {len(items)} node(s)")
+        print(f"  renomeados em zone {zp}: {len(items)} node(s) blueprint, {renamed_in_zone} spawn(s) zone.json")
 
     return len(collisions)
 

@@ -5,13 +5,13 @@
         "civic_weight": 67,
         "institution": "guarda",
         "name": "Capitão Varo",
-        "npc_vnum": "M010101020006"
+        "npc_vnum": "N010101020006"
       },
       {
         "civic_weight": 52,
         "institution": "guarda",
         "name": "Patrulheira Sera",
-        "npc_vnum": "M010101020010"
+        "npc_vnum": "N010101020010"
       }
     ],
     "guild": [
@@ -19,13 +19,13 @@
         "civic_weight": 55,
         "institution": "guildas",
         "name": "Maela Ferralta",
-        "npc_vnum": "M010101020005"
+        "npc_vnum": "N010101020005"
       },
       {
         "civic_weight": 47,
         "institution": "guildas",
         "name": "Davo, mestre carroceiro",
-        "npc_vnum": "M010101020012"
+        "npc_vnum": "N010101020012"
       }
     ],
     "market": [
@@ -33,13 +33,13 @@
         "civic_weight": 58,
         "institution": "mercado",
         "name": "Orsino das Balanças",
-        "npc_vnum": "M010101020004"
+        "npc_vnum": "N010101020004"
       },
       {
         "civic_weight": 51,
         "institution": "mercado",
         "name": "Nessa das Amarras",
-        "npc_vnum": "M010101020009"
+        "npc_vnum": "N010101020009"
       }
     ],
     "mayor": [
@@ -47,13 +47,13 @@
         "civic_weight": 65,
         "institution": "prefeitura",
         "name": "Livia Marro",
-        "npc_vnum": "M010101020003"
+        "npc_vnum": "N010101020003"
       },
       {
         "civic_weight": 42,
         "institution": "prefeitura",
         "name": "Iria dos Celeiros",
-        "npc_vnum": "M010101020007"
+        "npc_vnum": "N010101020007"
       }
     ]
   },
@@ -62,10 +62,10 @@
     "records": []
   },
   "artisan_workshop_state": {
-    "M010101020014:apothecary_counter:O010101020010": {
+    "N010101020014:apothecary_counter:O010101020010": {
       "last_production_cycle": 443
     },
-    "M010101020030:forge_counter:O010101020009": {
+    "N010101020030:forge_counter:O010101020009": {
       "last_production_cycle": 441
     }
   },
@@ -542,28 +542,28 @@
       "institution": "guarda",
       "legitimacy": 42,
       "name": "Capitão Varo",
-      "npc_vnum": "M010101020006",
+      "npc_vnum": "N010101020006",
       "term_until": 480
     },
     "guild": {
       "institution": "guildas",
       "legitimacy": 55,
       "name": "Maela Ferralta",
-      "npc_vnum": "M010101020005",
+      "npc_vnum": "N010101020005",
       "term_until": 480
     },
     "market": {
       "institution": "mercado",
       "legitimacy": 100,
       "name": "Orsino das Balanças",
-      "npc_vnum": "M010101020004",
+      "npc_vnum": "N010101020004",
       "term_until": 480
     },
     "mayor": {
       "institution": "prefeitura",
       "legitimacy": 45,
       "name": "Livia Marro",
-      "npc_vnum": "M010101020003",
+      "npc_vnum": "N010101020003",
       "term_until": 480
     }
   },
@@ -985,19 +985,19 @@
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de reagent dos armazéns."
     },
     {
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de reagent dos armazéns."
     },
     {
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de wood dos armazéns."
     },
     {
       "at": 1787179148,
@@ -1009,19 +1009,19 @@
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de metal dos armazéns."
+      "text": "N010101020030 retirou 1 unidade(s) de metal dos armazéns."
     },
     {
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de reagent dos armazéns."
+      "text": "N010101020030 retirou 1 unidade(s) de reagent dos armazéns."
     },
     {
       "at": 1787179148,
       "cycle": 441,
       "kind": "artisan_withdrawal",
-      "text": "M010101020030 retirou 1 unidade(s) de wood dos armazéns."
+      "text": "N010101020030 retirou 1 unidade(s) de wood dos armazéns."
     },
     {
       "at": 1787179148,
@@ -1105,19 +1105,19 @@
       "at": 1787179205,
       "cycle": 443,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de reagent dos armazéns."
     },
     {
       "at": 1787179205,
       "cycle": 443,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de reagent dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de reagent dos armazéns."
     },
     {
       "at": 1787179205,
       "cycle": 443,
       "kind": "artisan_withdrawal",
-      "text": "M010101020014 retirou 1 unidade(s) de wood dos armazéns."
+      "text": "N010101020014 retirou 1 unidade(s) de wood dos armazéns."
     },
     {
       "at": 1787179205,

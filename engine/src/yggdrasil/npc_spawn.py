@@ -87,13 +87,17 @@ def spawn_npc(
         }),
     )
 
-    # Se o NPC tem `memory` ou `last_seen_tick` no blueprint, preserva
+    # Se o NPC tem `last_seen_tick` no blueprint, preserva como tag
+    # (memory é serializado em JSON porque tag_store só aceita tipos
+    # escalares — str/int/float/bool).
     if "last_seen_tick" in blueprint:
+        import json as _json
+        memory_dict = blueprint.get("memory", {})
         component.attach(
             tag_store, entity_id,
             Component(name="Memory", tags={
                 "last_seen_tick": int(blueprint.get("last_seen_tick", 0)),
-                "memory": blueprint.get("memory", {}),
+                "memory": _json.dumps(memory_dict, ensure_ascii=False, sort_keys=True),
             }),
         )
 
