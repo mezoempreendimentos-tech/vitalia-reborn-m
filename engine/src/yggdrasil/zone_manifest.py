@@ -135,6 +135,15 @@ class ZoneManifest:
         """VNUMs de nodes que devem estar na sala."""
         return [e.vnum for e in self.spawns_in_room(room_vnum, "node")]
 
+    def npc_vnums_in_room(self, room_vnum: str) -> list[str]:
+        """VNUMs de NPCs (imortais, com história) que devem estar na sala.
+
+        Slice 3 (2026-09-05): NPCs migram de ``mobs.json`` para ``npcs.json``,
+        trocando o prefixo VNUM de ``M`` para ``N``. O manifesto aceita o
+        novo tipo ``"npc"`` no ``zone.json`` sem mudar contratos anteriores.
+        """
+        return [e.vnum for e in self.spawns_in_room(room_vnum, "npc")]
+
     def has_spawn(self, vnum: str) -> bool:
         return vnum in self._by_vnum
 
